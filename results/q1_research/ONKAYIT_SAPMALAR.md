@@ -97,3 +97,45 @@ A9 kapsamında K-a için 2q − 1 satırı, yani simetrik payın yönlü payı D
 A10 kapsamında birincil panelden ResNet-18 türevi dört üye (Wong2020Fast, Sehwag2021Proxy_R18, Addepalli2022Efficient_RN18, Rade2021Helper_R18_ddpm) çıkarılmıştır; mimari RobustBench model nesnelerinden doğrulanmıştır. Yeni tablo `raporlar/konsey_2026-10-29/hucre_tablosu_a10.json` dosyasıdır ve dondurulmuş tablodan yalnız bu dört üyenin `birincil_panel` alanıyla ve belgeleme amaçlı `a10_kesifsel` anahtarıyla ayrılır. ÖK §2 birincil panelin en az beş üyeli olmasını istediğinden dondurulmuş betik varsayılan bayrakla iki kipte de hata kaydı üretmiştir (`results/q1/konsey_ek_masa/a10_b4_varsayilan_bekci.json`, `a10_b2_varsayilan_bekci.json`). Çözümleme, betiğin kendi isteğe bağlı `--panel-en-az 3` bayrağıyla ve betik değiştirilmeden yinelenmiştir (`a10_b4.json`, `a10_b2.json`; özet `a10_panel.json`). Bu kural bilerek gevşetildiğinden sonuçlar ön kayıt dışıdır ve dondurulmuş panelin kararlarının yerine geçmez. Üç üyeli panelde H1, H2, H3, K-a, K-b ve K-c kararları ile sonuç bölgesi dondurulmuş paneldekilerle aynı çıkmış, kestirimlerin yönü de korunmuştur.
 
 Sayılar föyün M12 bölümüne betikle taşınmıştır. M12 bölümü çıkarıldığında föyün önceki SHA-256 özeti (`42c7dc34ea0671aeda99de493ce1023dbfec728465592a7d32b987fab9ef1801`) bayt bayt geri gelmektedir (`arsiv/b2_yardimci/_m12_kontrol.py`).
+
+### 03.12.2026, çürütme ek ön kaydı §15: B bloğunun ofis makinesinde bağımsız yeniden koşusu (K8, sapma)
+
+Bu kayıt, sonuç görülmeden, ofis makinesinde (RTX 5060 Ti 16 GB, yerel Windows) yazılmıştır. Koşu sonrası çıktılar "sapma sonrası" diye işaretlenir.
+
+**Neden.** K8 (`BEKLEYEN_KARARLAR.md`) iki şey söyler:
+- Ana makinedeki B koşusunun çekişmeli aşaması paylaşımlı GPU ve kesinti yüzünden tohum sınırına takıldı. Seçilen epoklar 2 ve 31'dir (`V_scrp_240{1,2}_sure_siniri.json`, ana makinede).
+- Kullanıcı 03.12.2026'da seçenek 2'yi (yeniden koşu) seçti ve koşunun ofis makinesinde yapılmasını istedi.
+
+Ana makinedeki temiz kontrol noktaları ve B çıktıları ofis makinesinde yoktur; GitHub'daki `q1` dalı 6bbcfdf'de durmaktadır. Bu yüzden K8 seçenek 2'nin tarif ettiği yol, yani kayıtlı temiz kontrol noktalarından yalnız AT'yi yinelemek, burada uygulanamaz. Bunun yerine B bloğu bu makinede baştan, bağımsız bir tekrar olarak koşulur. Ana makinedeki K8 yeniden koşusu bu kaydın yerine geçmez; ikisi de yapılırsa ayrı ayrı raporlanır.
+
+**Ön kayıttan ayrılışlar:**
+1. **Yer ve ortam.** Ön kayıt ortamı: `adeb_eval` NGC konteyneri, PyTorch 2.6.0a0+nv25.01, CUDA 12.8, timm 1.0.27, RTX 5090. Bu koşunun ortamı: yerel Windows 11, PyTorch 2.14.1+cu130, torchvision 0.29.1, timm 1.0.30, RTX 5060 Ti.
+   - TF32 matmul varsayılanı kapalıdır (`torch.backends.cuda.matmul.allow_tf32 = False`); NGC konteynerinde bu ayar okunmamıştır.
+   - DataLoader Windows'ta `spawn` ile başlar.
+   - Kod, tarif ve bayraklar `q1` 6bbcfdf ile aynıdır, betiklerin SHA-256 özetleri değişmemiştir.
+2. **Temiz aşama baştan koşulur.** §6'nın kuralı harfiyen uygulanır:
+   - Tohum 2401 ile iki epokluk pilot (`-e 200 --stop-epoch 2`) koşulur.
+   - t, `scripts/curutme_denetim.py epok` ile hesaplanır ve E_temiz = min(200, floor(6300 s / t)) iki tohum için kilitlenir. Bu GPU'da E_temiz'in 200'ün altında çıkması beklenir.
+   - Pilot GPU'da başka iş yokken koşulur.
+   - Manipülasyon eşiği 88,00 aynen uygulanır; tutmayan tohumun AT'si koşulmaz.
+3. **Duvar saati sınırı.** §6'daki 5,0 saatlik tohum sınırı (temiz ve AT birlikte) bu makinede uygulanmaz. Çekişmeli aşama B3 tarifiyle tam koşulur: tavan 80 epok, sabır 20, `--save-every 10`, `--resume`.
+   - Gerekçe: bu kartta ölçülen AT epoğu yaklaşık 10,5 dakikadır (ölçüm 03.12.2026, sentetik girdiyle). Sınır uygulanırsa B, K8'in düzeltmeye çalıştığı biçimde yine kırpılır.
+   - Sınırın konmama nedeni tarif değil, donanım kapasitesidir. Yine de bu bir sapmadır ve böyle raporlanır.
+4. **Takma adlar ve dizinler.**
+   - Takma adlar: `V_scrp_ofis_s2401` ve `V_scrp_ofis_s2402`.
+   - Kontrol noktaları: `models/q1/curutme_ofis/` (depo dışı).
+   - Çıktılar: `results/q1/curutme_2026-11-08/ofis_B/`.
+   - Loglar: `logs/curutme_2026-11-08/ofis_B/`.
+   - Hücre tablosu: `raporlar/konsey_2026-10-29/hucre_tablosu_curutme_ofis.json`. Bu dosya `hucre_tablosu_curutme.json`'un kopyasıdır; tek farkı `V_scrp_s240{1,2}` girdilerinin bu takma adlarla değiştirilmesidir ve hücre adı `V-scr+` kalır.
+   - Böylece ana makinenin `V_scrp_s240x` hücreleriyle çakışma olmaz.
+5. **Değerlendirme.**
+   - Yeni hücreler ile birincil panelin yedi modeli arasındaki hücreler dondurulmuş `experiments/c1_c3_transfer_matrix.py` ile üretilir: iki yön ve kendi hücresi, n = 10 000, seed 42, B4 ile aynı bayraklar.
+   - Çözümleme `experiments/q1_curutme_cozumleme.py --blok B` ile yapılır, `--matris-dizini` iki kez verilir: `results/q1/konsey_b4_matris` ve yeni dizin.
+   - R224-scr ve V-scr hücreleri bu yüzden ana makinede üretilmiş B4 hücreleridir. B4 hücreleri kendi panel hücreleriyle, yeni hücreler ise bu makinede yeniden üretilmiş panel hücreleriyle birleşir.
+
+**Ön koşul, yer denetimi.** Karar ölçütü sonuç görülmeden yazılmıştır. B'nin karar niceliği σ(V-scr+) − σ(R224-scr), iki makinede üretilmiş hücreleri birleştirir. Bu yüzden eğitimden önce panelin yedi modeli arasındaki 49 hücre bu makinede aynı betik ve bayraklarla yeniden üretilir ve `results/q1/konsey_b4_matris` dosyalarıyla karşılaştırılır.
+- Ölçüt, hedef-doğru transfer oranının hücre başına mutlak farkıdır.
+- **Geçer:** bu fark her hücrede ≤ 1,0 puan ve 49 hücrenin ortalamasında ≤ 0,3 puan.
+- **Geçmezse:** B'nin karar etiketi "yer karışık" diye işaretlenir, eğitim başlamadan kullanıcıya sorulur ve yalnız betimsel sonuç verilir.
+- Örnek düzeyinde uyum oranı da raporlanır.
+- Denetim çıktıları: `results/q1/curutme_2026-11-08/ofis_B/yer_denetimi/`.
