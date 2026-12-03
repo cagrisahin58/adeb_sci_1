@@ -131,7 +131,9 @@ Ana makinedeki temiz kontrol noktaları ve B çıktıları ofis makinesinde yokt
 5. **Değerlendirme.**
    - Yeni hücreler ile birincil panelin yedi modeli arasındaki hücreler dondurulmuş `experiments/c1_c3_transfer_matrix.py` ile üretilir: iki yön ve kendi hücresi, n = 10 000, seed 42, B4 ile aynı bayraklar.
    - Çözümleme `experiments/q1_curutme_cozumleme.py --blok B` ile yapılır, `--matris-dizini` iki kez verilir: `results/q1/konsey_b4_matris` ve yeni dizin.
-   - R224-scr ve V-scr hücreleri bu yüzden ana makinede üretilmiş B4 hücreleridir. B4 hücreleri kendi panel hücreleriyle, yeni hücreler ise bu makinede yeniden üretilmiş panel hücreleriyle birleşir.
+   - R224-scr ve V-scr hücreleri bu yüzden ana makinede üretilmiş B4 hücreleridir. Yeni matris panel↔panel hücrelerini de yeniden üretir.
+   - Çakışan hücrelerde `Matris.ekle` ilk verilen dizini (B4) kullanır, atlanan kopyayı çıktının `cakisma` alanına yazar. Bu yüzden V-scr+ için σ ve ρ, bu makinede üretilen V-scr+↔panel hücreleriyle B4'ün panel kendi hücrelerini (w) birleştirir.
+   - Orkestrasyon betiği: `scripts/ofis_b_tekrar.sh`. Bu kayıtla aynı commit'e girer.
 
 **Ön koşul, yer denetimi.** Karar ölçütü sonuç görülmeden yazılmıştır. B'nin karar niceliği σ(V-scr+) − σ(R224-scr), iki makinede üretilmiş hücreleri birleştirir. Bu yüzden eğitimden önce panelin yedi modeli arasındaki 49 hücre bu makinede aynı betik ve bayraklarla yeniden üretilir ve `results/q1/konsey_b4_matris` dosyalarıyla karşılaştırılır.
 - Ölçüt, hedef-doğru transfer oranının hücre başına mutlak farkıdır.
