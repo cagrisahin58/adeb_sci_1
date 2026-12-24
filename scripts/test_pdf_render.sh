@@ -11,7 +11,8 @@ set -u
 KOK=/home/firat/projects/adeb_sci_1
 cd "$KOK/paper" || exit 1
 T=$(mktemp -d); trap 'rm -rf "$T" "$KOK"/results/q1_research/_sinama_k[01].pdf' EXIT
-cp -r manuscript "$T/m"; cp -r figures "$T/figures"
+# 2026-12-24: makale sekilleri paper/figures_v3 altindan okunuyor (yalniz kurulu PDF'ler gerekir).
+cp -r manuscript "$T/m"; mkdir "$T/figures_v3"; cp figures_v3/*.pdf "$T/figures_v3/"
 
 derle_ve_kopyala() {  # $1 = kol adi
     (cd "$T/m" && latexmk -C >/dev/null 2>&1; latexmk -pdf -interaction=nonstopmode main.tex >/dev/null 2>&1)

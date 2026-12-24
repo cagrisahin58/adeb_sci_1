@@ -108,7 +108,8 @@ kontrol("yazar bandinda kucuk 'ı' kalintisi yok", not kotu, f"bulunan: {kotu}")
 kotu_bio = re.findall(r"[A-ZÇĞİÖŞÜ]{2,}ı[A-ZÇĞİÖŞÜı]*", son)
 kontrol("biyografi basliklarinda kucuk 'ı' kalintisi yok", not kotu_bio, f"bulunan: {kotu_bio}")
 
-kontrol("sayfa sayisi 15-30 arasinda", 15 <= n <= 30, f"n={n}")
+# kullanici karari 24.12.2026: yeni sekil takimi ve iki ek sekil asil makaleye gecti (ust sinir 30 -> 32).
+kontrol("sayfa sayisi 15-32 arasinda", 15 <= n <= 32, f"n={n}")
 kontrol("son sayfada biyografi var", ("received the" in son) or ("is with the" in son))
 kontrol("PDF'te 'undefined' / '??' gonderme yok", "??" not in s1 and "??" not in son)
 
