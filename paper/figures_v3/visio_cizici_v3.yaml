@@ -1,0 +1,27 @@
+# visio-cizici proje ayarı: adeb_sci_1 şekil v3 (Üslup H, içeriği dolu çok panelli dil), 24.12.2026.
+# paper/figures (v1) ve paper/figures_v2 ayarları değişmez; bu dosya yalnız paper/figures_v3 yapımları içindir.
+# Ortam değişkenlerini paper/figures_v3/_v3.py kurar: VZ_PROJE_KOKU, VZ_PROJE_AYARI, VZ_PALET_DIZINI,
+# VZ_TASKLIST_LOG, VZ_USLUP. Yollar depo köküne göredir.
+
+visio:
+  out_dir: paper/figures_v3/yapim/visio
+  preview_dir: paper/figures_v3/onizleme
+  dpi: 120                      # 24.12.2026 ölçümü: visiofig._system_dpi, GetDeviceCaps(LOGPIXELSX) = 120
+  tasklist_log: paper/figures_v3/visio_loglari/visio_tasklist.log
+
+install:                        # AŞAMA 2 kurulum yolları
+  target: paper/figures_v3
+  visio_dir: paper/figures_v3/yapim/visio
+  charts_dir: paper/figures_v3/yapim/charts
+  qc_dir: paper/figures_v3/qc
+  mapping: paper/figures_v3/qc/ESLEME.md
+  log: paper/figures_v3/visio_loglari/kurulum.log
+  name_pattern: '^(fig(S?)(\d+)_[a-z0-9_]+|addendum_[a-z_]+)$'   # iki ek şekil numarasız kökle kurulur
+
+language: en
+venue: ieee_access              # raporlar/visio_2026-10-31/venue_probe_ieee_access.json: 85.290 / 177.530 mm, gövde 10 pt
+# Yazı ailesi: Open Sans (üsluptan; font: anahtarı bilerek yok). Times New Roman tezin FBE kuralıdır, buraya taşınmaz.
+# Punto: venue tabanı 8.0 pt. 120 DPI ızgarasında (0.6 pt) 8.0 pt 7.8 basılabildiği için basamaklar ızgara katlarıdır.
+type_ladder: [8.4, 9.0, 9.6]
+palette: paper/figures_v3/palettes/adeb_v3.yaml
+uc_boyut: {gorunum: "egik 45", derinlik: 0.5}   # makalenin tek 3B görünümü; yalnız şemada katman yığını ve panel destesi

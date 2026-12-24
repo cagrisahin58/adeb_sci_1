@@ -1,0 +1,356 @@
+{
+  "stem": "design_recipe",
+  "uslup": "H",
+  "degerler": [
+    {
+      "etiket": "V-scr clean epochs, lr, seeds, batch",
+      "deger": [
+        200,
+        "0.001",
+        [
+          2001,
+          2002,
+          2003
+        ],
+        128
+      ],
+      "kaynak": "results/q1/konsey_b3_tarif.json",
+      "anahtar_yolu": "hucreler.V-scr.(tohumlar, kosular.*.temiz.epok_bayragi, batch, eniyileyici_lr_etkin)",
+      "hesap": "read as stored; bar length epochs / 200",
+      "kaynak_sha256": "6f211b0f561015fdb7d5d8fafda1d67c89fc647926ce92f4c7cd07dfe7441727"
+    },
+    {
+      "etiket": "V-IN clean epochs, lr, seeds, batch",
+      "deger": [
+        30,
+        "0.0001",
+        [
+          2101,
+          2102
+        ],
+        128
+      ],
+      "kaynak": "results/q1/konsey_b3_tarif.json",
+      "anahtar_yolu": "hucreler.V-IN.(tohumlar, kosular.*.temiz.epok_bayragi, batch, eniyileyici_lr_etkin)",
+      "hesap": "read as stored; bar length epochs / 200",
+      "kaynak_sha256": "6f211b0f561015fdb7d5d8fafda1d67c89fc647926ce92f4c7cd07dfe7441727"
+    },
+    {
+      "etiket": "R224-scr clean epochs, lr, seeds, batch",
+      "deger": [
+        200,
+        "0.001",
+        [
+          1201,
+          1202
+        ],
+        128
+      ],
+      "kaynak": "results/q1/konsey_b3_tarif.json",
+      "anahtar_yolu": "hucreler.R224-scr.(tohumlar, kosular.*.temiz.epok_bayragi, batch, eniyileyici_lr_etkin)",
+      "hesap": "read as stored; bar length epochs / 200",
+      "kaynak_sha256": "6f211b0f561015fdb7d5d8fafda1d67c89fc647926ce92f4c7cd07dfe7441727"
+    },
+    {
+      "etiket": "R224-IN clean epochs, lr, seeds, batch",
+      "deger": [
+        30,
+        "0.0001",
+        [
+          1301,
+          1302
+        ],
+        128
+      ],
+      "kaynak": "results/q1/konsey_b3_tarif.json",
+      "anahtar_yolu": "hucreler.R224-IN.(tohumlar, kosular.*.temiz.epok_bayragi, batch, eniyileyici_lr_etkin)",
+      "hesap": "read as stored; bar length epochs / 200",
+      "kaynak_sha256": "6f211b0f561015fdb7d5d8fafda1d67c89fc647926ce92f4c7cd07dfe7441727"
+    },
+    {
+      "etiket": "C1-R32 clean epochs, lr, seeds, batch",
+      "deger": [
+        200,
+        "0.1",
+        [
+          1001,
+          1002,
+          1003
+        ],
+        128
+      ],
+      "kaynak": "results/q1/konsey_b3_tarif.json",
+      "anahtar_yolu": "hucreler.C1-R32.(tohumlar, kosular.*.temiz.epok_bayragi, batch, eniyileyici_lr_etkin)",
+      "hesap": "read as stored; bar length epochs / 200",
+      "kaynak_sha256": "6f211b0f561015fdb7d5d8fafda1d67c89fc647926ce92f4c7cd07dfe7441727"
+    },
+    {
+      "etiket": "shared AT recipe",
+      "deger": [
+        "PGD-10",
+        "ε 8/255",
+        "α 2/255",
+        "clean and adversarial, mix 0.5",
+        "AdamW",
+        "lr 0.001",
+        "wd 0.05",
+        "batch 64",
+        "patience 20",
+        "cap 80 epochs",
+        "V-scr 100"
+      ],
+      "kaynak": "results/q1/konsey_b3_tarif.json",
+      "anahtar_yolu": "hucreler.V-IN.kosular.*.AT.*; ortak.at_kaybi.mix_ratio; hucreler.V-scr.kosular.*.AT.epok_bayragi",
+      "hesap": "read as stored",
+      "kaynak_sha256": "6f211b0f561015fdb7d5d8fafda1d67c89fc647926ce92f4c7cd07dfe7441727"
+    },
+    {
+      "etiket": "R32 recipe",
+      "deger": [
+        0.9,
+        0.001,
+        128,
+        100
+      ],
+      "kaynak": "results/q1/konsey_b3_tarif.json",
+      "anahtar_yolu": "hucreler.C1-R32.kosular.*",
+      "hesap": "read as stored",
+      "kaynak_sha256": "6f211b0f561015fdb7d5d8fafda1d67c89fc647926ce92f4c7cd07dfe7441727"
+    },
+    {
+      "etiket": "ResNet-18 224 stem",
+      "deger": "7x7",
+      "kaynak": "src/models/r224.py",
+      "anahtar_yolu": "docstring stem",
+      "hesap": "design fact",
+      "kaynak_sha256": "71a10c699b3ea946fc7dd93a94006d2d2a9bf70540b2f603315cfec71d531b59"
+    }
+  ],
+  "records_sha256": null,
+  "foy_karsilastirmasi": {
+    "karsilastirma_sayisi": 30,
+    "uyusmayan": 0,
+    "sonuc": "TAMAM",
+    "foy": "results\\C1_REFERANS_FOYU.md",
+    "foy_sha256": "761c5144d4b7ec029d877c8b8348651d30b6cb2980da6e46fab51d4d35a25f21",
+    "ayrinti": [
+      {
+        "ad": "M13.1(a) V-scr seeds",
+        "aranan_metin": "2001, 2002, 2003",
+        "foy_satiri": 2394,
+        "capa": "| V-scr | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(b) V-scr clean",
+        "aranan_metin": "| V-scr | 200 | AdamW | 0.001 | 0.05 |",
+        "foy_satiri": 2404,
+        "capa": "| V-scr | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(c) V-scr AT",
+        "aranan_metin": "| V-scr | 100 | cosine (T_max 100) | 20 | AdamW | 0.001 | 0.05 |",
+        "foy_satiri": 2414,
+        "capa": "| V-scr | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(c) V-scr AT batch/eps/alpha/steps",
+        "aranan_metin": "| 64 | 8/255 | 2/255 | 10 |",
+        "foy_satiri": 2414,
+        "capa": "| V-scr | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(a) V-IN seeds",
+        "aranan_metin": "2101, 2102",
+        "foy_satiri": 2395,
+        "capa": "| V-IN | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(b) V-IN clean",
+        "aranan_metin": "| V-IN | 30 | AdamW | 0.0001 | 0.05 |",
+        "foy_satiri": 2405,
+        "capa": "| V-IN | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(c) V-IN AT",
+        "aranan_metin": "| V-IN | 80 | cosine (T_max 100) | 20 | AdamW | 0.001 | 0.05 |",
+        "foy_satiri": 2415,
+        "capa": "| V-IN | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(c) V-IN AT batch/eps/alpha/steps",
+        "aranan_metin": "| 64 | 8/255 | 2/255 | 10 |",
+        "foy_satiri": 2415,
+        "capa": "| V-IN | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(a) R224-scr seeds",
+        "aranan_metin": "1201, 1202",
+        "foy_satiri": 2396,
+        "capa": "| R224-scr | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(b) R224-scr clean",
+        "aranan_metin": "| R224-scr | 200 | AdamW | 0.001 | 0.05 |",
+        "foy_satiri": 2406,
+        "capa": "| R224-scr | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(c) R224-scr AT",
+        "aranan_metin": "| R224-scr | 80 | cosine (T_max 100) | 20 | AdamW | 0.001 | 0.05 |",
+        "foy_satiri": 2416,
+        "capa": "| R224-scr | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(c) R224-scr AT batch/eps/alpha/steps",
+        "aranan_metin": "| 64 | 8/255 | 2/255 | 10 |",
+        "foy_satiri": 2416,
+        "capa": "| R224-scr | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(a) R224-IN seeds",
+        "aranan_metin": "1301, 1302",
+        "foy_satiri": 2397,
+        "capa": "| R224-IN | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(b) R224-IN clean",
+        "aranan_metin": "| R224-IN | 30 | AdamW | 0.0001 | 0.05 |",
+        "foy_satiri": 2407,
+        "capa": "| R224-IN | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(c) R224-IN AT",
+        "aranan_metin": "| R224-IN | 80 | cosine (T_max 100) | 20 | AdamW | 0.001 | 0.05 |",
+        "foy_satiri": 2417,
+        "capa": "| R224-IN | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(c) R224-IN AT batch/eps/alpha/steps",
+        "aranan_metin": "| 64 | 8/255 | 2/255 | 10 |",
+        "foy_satiri": 2417,
+        "capa": "| R224-IN | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(a) C1-R32 seeds",
+        "aranan_metin": "1001, 1002, 1003",
+        "foy_satiri": 2398,
+        "capa": "| C1-R32 | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(b) C1-R32 clean",
+        "aranan_metin": "| C1-R32 | 200 | SGD | 0.1 | 0.0005 |",
+        "foy_satiri": 2408,
+        "capa": "| C1-R32 | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(c) C1-R32 AT",
+        "aranan_metin": "| C1-R32 | 100 | cosine (T_max 100) | 20 | SGD | 0.001 | 0.0005 |",
+        "foy_satiri": 2418,
+        "capa": "| C1-R32 | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1(c) C1-R32 AT batch/eps/alpha/steps",
+        "aranan_metin": "| 128 | 8/255 | 2/255 | 10 |",
+        "foy_satiri": 2418,
+        "capa": "| C1-R32 | ",
+        "eslesti": true
+      },
+      {
+        "ad": "M9.1 V_IN_s2101 seed",
+        "aranan_metin": "| V_IN_s2101 | V-IN | 2101 |",
+        "foy_satiri": 1452,
+        "capa": "| V_IN_s2101 |",
+        "eslesti": true
+      },
+      {
+        "ad": "M9.1 V_IN_s2102 seed",
+        "aranan_metin": "| V_IN_s2102 | V-IN | 2102 |",
+        "foy_satiri": 1455,
+        "capa": "| V_IN_s2102 |",
+        "eslesti": true
+      },
+      {
+        "ad": "M9.1 R224_scr_s1201 seed",
+        "aranan_metin": "| R224_scr_s1201 | R224-scr | 1201 |",
+        "foy_satiri": 1454,
+        "capa": "| R224_scr_s1201 |",
+        "eslesti": true
+      },
+      {
+        "ad": "M9.1 R224_scr_s1202 seed",
+        "aranan_metin": "| R224_scr_s1202 | R224-scr | 1202 |",
+        "foy_satiri": 1457,
+        "capa": "| R224_scr_s1202 |",
+        "eslesti": true
+      },
+      {
+        "ad": "M9.1 R224_IN_s1301 seed",
+        "aranan_metin": "| R224_IN_s1301 | R224-IN | 1301 |",
+        "foy_satiri": 1453,
+        "capa": "| R224_IN_s1301 |",
+        "eslesti": true
+      },
+      {
+        "ad": "M9.1 R224_IN_s1302 seed",
+        "aranan_metin": "| R224_IN_s1302 | R224-IN | 1302 |",
+        "foy_satiri": 1456,
+        "capa": "| R224_IN_s1302 |",
+        "eslesti": true
+      },
+      {
+        "ad": "cell definitions (line 1443)",
+        "aranan_metin": "C1-R32: C1 ResNet-18 AT, 32x32 girdi (mevcut, kopru karsitligi S1 ve B2)",
+        "foy_satiri": 1443,
+        "capa": "Hucre tanimlari",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1 common: mix ratio and min_delta",
+        "aranan_metin": "mix_ratio 0.5",
+        "foy_satiri": 2420,
+        "capa": "Ortak (`ortak`)",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1 common: validation n",
+        "aranan_metin": "n 2000",
+        "foy_satiri": 2420,
+        "capa": "Ortak (`ortak`)",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.1 common: pilot cap",
+        "aranan_metin": "pilot secilen tavan 80",
+        "foy_satiri": 2420,
+        "capa": "Ortak (`ortak`)",
+        "eslesti": true
+      }
+    ]
+  },
+  "betik": "paper/figures_v3/sema_sekilleri.py design_recipe",
+  "palet": "paper/figures_v3/palettes/adeb_v3.yaml",
+  "palet_sha256": "b9147e4d0a3a17675942e12d447ad541a9412a8d47362af5b473c4efcfac883e",
+  "karantina_denetimi": {
+    "results/q1/konsey_b3_tarif.json": "karantinalı yol yok",
+    "src/models/r224.py": "karantinalı yol yok"
+  }
+}

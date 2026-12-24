@@ -1,0 +1,153 @@
+{
+  "stem": "fig17_feature_degradation",
+  "builder": "figspec.export.save",
+  "figspec_version": "1.0.0",
+  "venue": "ieee_access",
+  "venue_olcum": "olculdu",
+  "palette": "adeb_v3",
+  "palette_path": "paper/figures_v3/palettes/adeb_v3.yaml",
+  "uslup": "H",
+  "uslup_uc_boyut": "egik 45 x0.5",
+  "uslup_uc_boyut_kaynagi": "proje",
+  "kind": "single",
+  "panels": [
+    1,
+    3
+  ],
+  "panels_n_exempt": {},
+  "naming_step": 4,
+  "naming_kind": "serit",
+  "naming": {
+    "step": 4,
+    "kind": "serit",
+    "kind_drawn": "serit",
+    "types": [
+      "strip"
+    ],
+    "panels": {
+      "Entropy change": "strip",
+      "Attention displacement": "strip",
+      "Block-output cosine": "strip"
+    },
+    "badges": [],
+    "badge_suppressed": [],
+    "strips": [
+      {
+        "cards": [
+          "Entropy change"
+        ],
+        "baseline_mm": 5.733,
+        "row_top_mm": 0.5
+      },
+      {
+        "cards": [
+          "Attention displacement"
+        ],
+        "baseline_mm": 35.733,
+        "row_top_mm": 30.5
+      },
+      {
+        "cards": [
+          "Block-output cosine"
+        ],
+        "baseline_mm": 64.733,
+        "row_top_mm": 59.5
+      }
+    ],
+    "flows": []
+  },
+  "sunum_kalibi": "dikey_yigin",
+  "sunum": {
+    "kalip": "dikey_yigin",
+    "acik_panel": 3,
+    "title_rules": 0,
+    "outer_frames": [],
+    "rules": [],
+    "stacks": [
+      {
+        "cards": [
+          "Entropy change",
+          "Attention displacement",
+          "Block-output cosine"
+        ],
+        "share_x": true
+      }
+    ],
+    "row_tables": []
+  },
+  "figsize_in": [
+    3.35787394492874,
+    3.8582677165354333
+  ],
+  "geometry": {
+    "pdf_width_pt": 241.7669240349,
+    "expected_pdf_width_pt": 241.76692403486928,
+    "a1": {
+      "kind": "single",
+      "expected_pt": 241.767,
+      "width_pt": 241.767,
+      "scale": 1.0,
+      "ok": true,
+      "gate_points": 6,
+      "gate_blocks": false
+    }
+  },
+  "type_scale": {
+    "floor": 8.0,
+    "tick": 8.0,
+    "annot": 8.0,
+    "label": 9.0,
+    "title": 10.0,
+    "panel": 10.0
+  },
+  "font_sans": [
+    "Open Sans",
+    "DejaVu Sans"
+  ],
+  "font_fallback": [],
+  "entities": {
+    "vit": "#136868"
+  },
+  "derived_colours": {},
+  "errorbar_kinds": [],
+  "provenance": "computed",
+  "sources": [
+    {
+      "path": "results/c1_c4/pair1/c4_summary.json",
+      "exists": true,
+      "sha256": "1c614f4425907b6f55c53c32fbb5e88914971b18169457375152c5ef3a2f7db1"
+    },
+    {
+      "path": "results/c1_c4/pair2/c4_summary.json",
+      "exists": true,
+      "sha256": "a4a8d92289f233a75cd17573b8f7ac0b66ade1a6acd0798d69686e1ad6f1da03"
+    },
+    {
+      "path": "results/c1_c4/pair3/c4_summary.json",
+      "exists": true,
+      "sha256": "f3287f3940f84211a2d12316a2f24caae1603438eefd31044d43928f8895e234"
+    },
+    {
+      "path": "results/c1_c4/c4_entropy_tost.json",
+      "exists": true,
+      "sha256": "7d52487754cc91253e710e03e9f20ceb23dbf0ef9cc9f1f74f85cb77d153e0c3"
+    },
+    {
+      "path": "results/c1_c4/c4_entropy_tost.json",
+      "exists": true,
+      "sha256": "7d52487754cc91253e710e03e9f20ceb23dbf0ef9cc9f1f74f85cb77d153e0c3"
+    }
+  ],
+  "message": "Under attack the ViT's attention entropy stays put while attention moves and the CLS output degrades.",
+  "caption_hint": null,
+  "notes": null,
+  "git_rev": "5a37de9",
+  "formats": {
+    "pdf": "fig17_feature_degradation.pdf",
+    "eps": "fig17_feature_degradation.eps",
+    "svg": "fig17_feature_degradation.svg",
+    "png": "fig17_feature_degradation.png"
+  },
+  "sablon": "ortak_satirli_katlar",
+  "altyazi_taslagi": "Feature degradation of ViT-Tiny under its own PGD-10. Panels share the block axis, means over three runs. Entropy change: CLS attention entropy with 90% intervals of the run-level TOST inside the shaded ±0.05-nat margin; Attention displacement: total variation of CLS attention. Block-output cosine: CLS token, patch-token mean and all tokens; both with SD."
+}

@@ -1,0 +1,75 @@
+{
+  "stem": "decomposition_schematic",
+  "uslup": "H",
+  "degerler": [
+    {
+      "etiket": "symmetric share of the source gap",
+      "deger": 0.9362955216499116,
+      "kaynak": "results/q1/konsey_ayrisim_b2.json",
+      "anahtar_yolu": "b2.F_B2.K-a.sinama.ort",
+      "hesap": "bar proportion and printed share",
+      "foy_satiri": 1587,
+      "kaynak_sha256": "3c736f89964ccd76a541a917db67e1719a8f92eb674326340696695867f89e27"
+    },
+    {
+      "etiket": "matrix of rates, smallest and largest cell",
+      "deger": [
+        8.52,
+        55.91
+      ],
+      "kaynak": "results/q1/konsey_b4_matris/transfer_matrix.json",
+      "anahtar_yolu": "results.<source>-><target>.cond_fooling",
+      "hesap": "colour bar ends, in %; marked cells are ResNet18_AT_s1001 and ViT_Tiny_AT_s2001",
+      "kaynak_sha256": "4e2de4c6c01075802993a8cc561efb97e1b7a52187a8c6a9724b09c43c8864da"
+    },
+    {
+      "etiket": "marked cells T(i, j), T(j, i), w(i), w(j)",
+      "deger": [
+        19.73,
+        14.98,
+        47.56,
+        55.91
+      ],
+      "kaynak": "results/q1/konsey_b4_matris/transfer_matrix.json",
+      "anahtar_yolu": "results.<source>-><target>.cond_fooling",
+      "hesap": "colour only",
+      "kaynak_sha256": "4e2de4c6c01075802993a8cc561efb97e1b7a52187a8c6a9724b09c43c8864da"
+    },
+    {
+      "etiket": "definitions",
+      "deger": "log T = log w + log tau-bar + r/2",
+      "kaynak": "paper/manuscript/sections/03_methodology.tex",
+      "anahtar_yolu": "Section 3, decomposition equations",
+      "hesap": "symbolic, no measured number",
+      "kaynak_sha256": "eaba0714b468fac952f51fb517671bbd622eef921392a8126156c1d116b439f4"
+    }
+  ],
+  "records_sha256": null,
+  "foy_karsilastirmasi": {
+    "karsilastirma_sayisi": 1,
+    "uyusmayan": 0,
+    "sonuc": "TAMAM",
+    "foy": "results\\C1_REFERANS_FOYU.md",
+    "foy_sha256": "761c5144d4b7ec029d877c8b8348651d30b6cb2980da6e46fab51d4d35a25f21",
+    "ayrinti": [
+      {
+        "ad": "K-a mean share",
+        "json_degeri": 0.9362955216499116,
+        "foy_satiri": 1587,
+        "capa": "| K-a, simetrik oran",
+        "foy_en_yakin": 0.936,
+        "ondalik": 3,
+        "tolerans": 0.000500001,
+        "eslesti": true
+      }
+    ]
+  },
+  "betik": "paper/figures_v3/sema_sekilleri.py decomposition_schematic",
+  "palet": "paper/figures_v3/palettes/adeb_v3.yaml",
+  "palet_sha256": "b9147e4d0a3a17675942e12d447ad541a9412a8d47362af5b473c4efcfac883e",
+  "karantina_denetimi": {
+    "paper/manuscript/sections/03_methodology.tex": "karantinalı yol yok",
+    "results/q1/konsey_ayrisim_b2.json": "karantinalı yol yok",
+    "results/q1/konsey_b4_matris/transfer_matrix.json": "karantinalı yol yok"
+  }
+}

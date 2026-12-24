@@ -1,0 +1,104 @@
+{
+ "addendum_sensitivity": {
+  "page_mm": [
+   177.53,
+   92.0
+  ],
+  "fonts": [
+   "OpenSans-Regular",
+   "OpenSans-SemiBold"
+  ],
+  "min_pt": 8.0,
+  "spans": 46,
+  "issues": [],
+  "checks": {
+   "page_size": {
+    "verdict": "PASS",
+    "issues": [],
+    "detail": "177.530 x 92.000 mm"
+   },
+   "fonts": {
+    "verdict": "PASS",
+    "issues": [],
+    "detail": "OpenSans-Regular, OpenSans-SemiBold"
+   },
+   "min_type": {
+    "verdict": "PASS",
+    "issues": [],
+    "detail": "smallest 8.000 pt"
+   },
+   "text_overlap": {
+    "verdict": "PASS",
+    "issues": [],
+    "detail": "46 spans"
+   },
+   "box_spill": {
+    "verdict": "PASS",
+    "issues": [],
+    "detail": "3 closed boxes"
+   }
+  },
+  "inputs": {
+   "page_text_sha256": "e568490f7c8c6b23c2ddd43d0a7296f167dcd6e2d746c151570d25d17dafa6a6",
+   "spans": 46,
+   "lines": 46,
+   "drawings": 92,
+   "closed_boxes": 3
+  },
+  "verdict": "PASS",
+  "expected_from": "mm.json",
+  "floor_pt": 8.0,
+  "cizgi": {
+   "basili_pt": [
+    0.4,
+    0.6,
+    0.8,
+    1.2,
+    2.0,
+    6.0
+   ],
+   "tokenlar_pt": {
+    "ince": 0.4,
+    "normal": 0.6,
+    "vurgu": 1.2,
+    "eksen": 0.6
+   },
+   "basili_uzunluk_mm": {
+    "0.400": 412.95,
+    "0.600": 377.93,
+    "0.800": 80.09,
+    "1.200": 2.29,
+    "2.000": 251.17,
+    "6.000": 2.29
+   },
+   "ok_ucu": {
+    "basili_mm": [],
+    "token_mm": 1.83,
+    "bicim": [],
+    "olculen": 0,
+    "beklenen": 0,
+    "beklenen_kaynagi": "manifest naming.flows (kind arrow)",
+    "adaylar": []
+   },
+   "sorunlar": [
+    "printed width(s) [0.8, 2.0, 6.0] pt match no token [0.4, 0.6, 1.2]"
+   ],
+   "uyumlu": false,
+   "token_kaynagi": "style H",
+   "basim_modeli": {
+    "model": null
+   }
+  },
+  "glif": {
+   "tounicode_yok": [],
+   "suphe": []
+  },
+  "egri": {
+   "sayi": 0,
+   "metinden_gecen": []
+  },
+  "uyarilar": [
+   "T4: printed width(s) [0.8, 2.0, 6.0] pt match no token [0.4, 0.6, 1.2]"
+  ]
+ }
+}

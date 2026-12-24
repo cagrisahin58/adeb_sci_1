@@ -1,0 +1,103 @@
+{
+ "cells_interaction_H": {
+  "page_mm": [
+   85.29,
+   80.5
+  ],
+  "fonts": [
+   "OpenSans-Regular",
+   "OpenSans-SemiBold"
+  ],
+  "min_pt": 8.0,
+  "spans": 35,
+  "issues": [],
+  "checks": {
+   "page_size": {
+    "verdict": "PASS",
+    "issues": [],
+    "detail": "85.290 x 80.500 mm"
+   },
+   "fonts": {
+    "verdict": "PASS",
+    "issues": [],
+    "detail": "OpenSans-Regular, OpenSans-SemiBold"
+   },
+   "min_type": {
+    "verdict": "PASS",
+    "issues": [],
+    "detail": "smallest 8.000 pt"
+   },
+   "text_overlap": {
+    "verdict": "PASS",
+    "issues": [],
+    "detail": "35 spans"
+   },
+   "box_spill": {
+    "verdict": "PASS",
+    "issues": [],
+    "detail": "1 closed boxes"
+   }
+  },
+  "inputs": {
+   "page_text_sha256": "b0f34c6b03895c869ac07344a131b136fadeee3686d950daacf0ff3e8762f4bd",
+   "spans": 35,
+   "lines": 34,
+   "drawings": 74,
+   "closed_boxes": 1
+  },
+  "verdict": "PASS",
+  "expected_from": "mm.json",
+  "floor_pt": 8.0,
+  "cizgi": {
+   "basili_pt": [
+    0.5,
+    0.6,
+    0.8,
+    1.2
+   ],
+   "tokenlar_pt": {
+    "ince": 0.4,
+    "normal": 0.6,
+    "vurgu": 1.2,
+    "eksen": 0.6
+   },
+   "basili_uzunluk_mm": {
+    "0.500": 558.41,
+    "0.600": 222.75,
+    "0.800": 94.97,
+    "1.200": 104.94
+   },
+   "ok_ucu": {
+    "basili_mm": [],
+    "token_mm": 1.83,
+    "bicim": [],
+    "olculen": 0,
+    "beklenen": 0,
+    "beklenen_kaynagi": "manifest naming.flows (kind arrow)",
+    "adaylar": []
+   },
+   "sorunlar": [
+    "printed width(s) [0.5, 0.8] pt match no token [0.4, 0.6, 1.2]",
+    "token width(s) [0.4] pt never printed"
+   ],
+   "uyumlu": false,
+   "token_kaynagi": "style H",
+   "basim_modeli": {
+    "model": null
+   }
+  },
+  "glif": {
+   "tounicode_yok": [],
+   "suphe": []
+  },
+  "egri": {
+   "sayi": 1,
+   "metinden_gecen": []
+  },
+  "uyarilar": [
+   "T4: printed width(s) [0.5, 0.8] pt match no token [0.4, 0.6, 1.2]",
+   "T4: token width(s) [0.4] pt never printed",
+   "T11: 1 curve(s) printed; checked against text by sampling; look at the PNG as well"
+  ]
+ }
+}

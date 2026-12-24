@@ -1,0 +1,185 @@
+# adeb_sci_1 şekil v3 paleti; paper/figures_v3/_palet_v3.py üretir, elle düzenlenmez.
+# Gerekçe: iki model ailesi komşu iki tondur (çam yeşili-camgöbeği ve adaçayı yeşili); model olmayan her şey gridir.
+# Kart zeminleri anlam grubunu taşır: k_vit, k_cnn, k_kayit (kayıt ve protokol), k_coz (çözümleme), k_veri. Tek sıcak vurgu.
+# İkinci kanal: aile = işaret biçimi (üçgen ViT, daire ResNet-18 224, eşkenar dörtgen R32, kare panel);
+# dolu işaret = ImageNet başlatması, boş işaret = sıfırdan. Dolu/boş başka hiçbir şeyi kodlamaz:
+# betimsel ya da eşleşmeyen kestirim orta griyle, eşdeğerlik ve kayıt bandı tek tonla (bant),
+# dört koşullama protokolü bu dizi dışında kullanılmayan kuru gül tonlarıyla (prot_*) gösterilir;
+# hücre ortalaması dik çizgiyle, kırpılmış eğitim (V-scr+) işaretin üstündeki çapraz çizgiyle gösterilir.
+paper: adeb_v3
+entities:
+  vit:
+    hex: '#136868'
+    marker: '^'
+    ls: '-'
+    label: 'ViT-Tiny and other vision transformers under study'
+    direct_label: true
+    oklch: {L: 0.471, C: 0.075, h: 195}
+  r224:
+    hex: '#89A04B'
+    marker: 'o'
+    ls: '-'
+    label: 'ResNet-18, 224-pixel pipeline (and CNN of a pair)'
+    direct_label: true
+    oklch: {L: 0.669, C: 0.115, h: 122}
+  r32:
+    hex: '#558C64'
+    marker: 'D'
+    ls: '--'
+    label: 'ResNet-18 with the CIFAR stem (R32)'
+    direct_label: true
+    oklch: {L: 0.590, C: 0.085, h: 152}
+  panel:
+    hex: '#B6B6B6'
+    marker: 's'
+    ls: ':'
+    label: 'robust CNN panel member'
+    direct_label: true
+    oklch: {L: 0.776, C: 0.000, h: 0}
+  xcit:
+    hex: '#D4D4D4'
+    marker: 'v'
+    ls: '-.'
+    label: 'secondary panel member'
+    direct_label: true
+    oklch: {L: 0.870, C: 0.000, h: 0}
+  sym:
+    hex: '#3D3D3D'
+    marker: 'h'
+    ls: '-'
+    label: 'symmetric similarity (sigma, log tau-bar)'
+    direct_label: true
+    oklch: {L: 0.360, C: 0.000, h: 0}
+  dir:
+    hex: '#747474'
+    marker: 'X'
+    ls: '--'
+    label: 'directional part (rho, r)'
+    direct_label: true
+    oklch: {L: 0.559, C: 0.000, h: 0}
+  vul:
+    hex: '#9B9B9B'
+    marker: 'P'
+    ls: '-.'
+    label: 'vulnerability (omega, log w)'
+    direct_label: true
+    oklch: {L: 0.689, C: 0.000, h: 0}
+  vurgu:
+    hex: '#B36C46'
+    marker: '*'
+    ls: '-'
+    label: 'one warm accent: numbered links, the key number, a registered limit or a warning'
+    direct_label: true
+    oklch: {L: 0.601, C: 0.105, h: 48}
+  prot_raw:
+    hex: '#E3C8D6'
+    marker: 's'
+    ls: '-'
+    label: 'Unconditioned protocol'
+    direct_label: true
+    oklch: {L: 0.859, C: 0.035, h: 345}
+  prot_tc:
+    hex: '#C29AB0'
+    marker: 'p'
+    ls: '--'
+    label: 'Target-correct protocol'
+    direct_label: true
+    oklch: {L: 0.730, C: 0.056, h: 345}
+  prot_bc:
+    hex: '#946880'
+    marker: 'h'
+    ls: '-.'
+    label: 'Both-correct protocol'
+    direct_label: true
+    oklch: {L: 0.570, C: 0.065, h: 345}
+  prot_ss:
+    hex: '#5C384C'
+    marker: '8'
+    ls: ':'
+    label: 'Successful-source protocol'
+    direct_label: true
+    oklch: {L: 0.391, C: 0.059, h: 345}
+structural:
+  ink: '#262A2A'
+  muted: '#5E6464'
+  frame: '#B9BFBE'
+  arrow: '#4A5050'
+  grid: '#E3E6E5'
+  band: '#EDEFEE'
+  kural: '#D3D8D7'
+  gri_orta: '#8A8F8E'
+  gri_acik: '#A8AEAD'
+  bant: '#F3E2D0'
+  dolgu_kart: '#F4F6F5'
+  kenar_kart: '#DADFDD'
+  dolgu_kart_beyaz: '#FFFFFF'
+  kenar_kart_beyaz: '#DADFDD'
+  dolgu_serit: '#EDEFEE'
+  kenar_serit: '#EDEFEE'
+  dolgu_neutral: '#F4F6F5'
+  kenar_neutral: '#DADFDD'
+  dolgu_kutu: '#F4F6F5'
+  kenar_kutu: '#DADFDD'
+  dolgu_m_vit: '#9CC0C0'
+  kenar_m_vit: '#136868'
+  dolgu_a_vit: '#E7F0F0'
+  kenar_a_vit: '#A1C3C3'
+  dolgu_m_r224: '#CDD7B3'
+  kenar_m_r224: '#89A04B'
+  dolgu_a_r224: '#F3F6ED'
+  kenar_a_r224: '#D0D9B7'
+  dolgu_m_r32: '#B8CFBE'
+  kenar_m_r32: '#558C64'
+  dolgu_a_r32: '#EEF4F0'
+  kenar_a_r32: '#BBD1C1'
+  dolgu_k_vit: '#E9F3F1'
+  kenar_k_vit: '#C3DAD6'
+  dolgu_k_cnn: '#F1F5E5'
+  kenar_k_cnn: '#D4DEB8'
+  dolgu_k_kayit: '#FAF1E7'
+  kenar_k_kayit: '#E7D3BC'
+  dolgu_k_coz: '#F1EFF7'
+  kenar_k_coz: '#D3CEE2'
+  dolgu_k_veri: '#F4F6F5'
+  kenar_k_veri: '#DADFDD'
+  dolgu_k_vurgu: '#F8E9E0'
+  kenar_k_vurgu: '#C98A68'
+  dolgu_bant: '#F3E2D0'
+  kenar_bant: '#F3E2D0'
+  dolgu_isi_1: '#F4F2F8'
+  kenar_isi_1: '#F4F2F8'
+  dolgu_isi_2: '#D9D4E6'
+  kenar_isi_2: '#D9D4E6'
+  dolgu_isi_3: '#B5ADCB'
+  kenar_isi_3: '#B5ADCB'
+  dolgu_isi_4: '#8B81A9'
+  kenar_isi_4: '#8B81A9'
+  dolgu_isi_5: '#5C5380'
+  kenar_isi_5: '#5C5380'
+  dolgu_m_panel: '#E2E2E2'
+  kenar_m_panel: '#B6B6B6'
+fills:
+  kart: ['#F4F6F5', '#DADFDD']
+  kart_beyaz: ['#FFFFFF', '#DADFDD']
+  serit: ['#EDEFEE', '#EDEFEE']
+  neutral: ['#F4F6F5', '#DADFDD']
+  kutu: ['#F4F6F5', '#DADFDD']
+  m_vit: ['#9CC0C0', '#136868']
+  a_vit: ['#E7F0F0', '#A1C3C3']
+  m_r224: ['#CDD7B3', '#89A04B']
+  a_r224: ['#F3F6ED', '#D0D9B7']
+  m_r32: ['#B8CFBE', '#558C64']
+  a_r32: ['#EEF4F0', '#BBD1C1']
+  k_vit: ['#E9F3F1', '#C3DAD6']
+  k_cnn: ['#F1F5E5', '#D4DEB8']
+  k_kayit: ['#FAF1E7', '#E7D3BC']
+  k_coz: ['#F1EFF7', '#D3CEE2']
+  k_veri: ['#F4F6F5', '#DADFDD']
+  k_vurgu: ['#F8E9E0', '#C98A68']
+  bant: ['#F3E2D0', '#F3E2D0']
+  isi_1: ['#F4F2F8', '#F4F2F8']
+  isi_2: ['#D9D4E6', '#D9D4E6']
+  isi_3: ['#B5ADCB', '#B5ADCB']
+  isi_4: ['#8B81A9', '#8B81A9']
+  isi_5: ['#5C5380', '#5C5380']
+  m_panel: ['#E2E2E2', '#B6B6B6']
