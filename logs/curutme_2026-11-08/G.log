@@ -1,0 +1,13 @@
+[2026-11-09T16:06:53Z] KOMUT python experiments/q1_curutme_cka.py --model-seti d28 --eksik-atla --n 5000 --n-pgd 1000 --onbellek /mnt/d/adeb_sci_1_veri/onbellek/curutme_adv --cikti results/q1/curutme_2026-11-08/G --zaman-asimi-s 1020
+/workspace/experiments/q1_curutme_cka.py:155: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /opt/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  Xk = torch.from_numpy(np.ascontiguousarray(adv)).to(device)
+yazildi results/q1/curutme_2026-11-08/G/cka_temiz_ozet.json
+yazildi results/q1/curutme_2026-11-08/G/cka_pgd_ozet.json
+[2026-11-09T16:08:42Z] KOMUT python experiments/q1_ek_gradyan_kosinus.py mantel --kosinus results/q1/curutme_2026-11-08/G/cka_temiz_ozet.json --matris-dizini results/q1/curutme_2026-11-08/D_matris --veri-kumesi cifar10 --perm 9999 --cikti results/q1/curutme_2026-11-08/G/mantel_cka_temiz.json
+yazildi: results/q1/curutme_2026-11-08/G/mantel_cka_temiz.json {'ham': (0.327, 0.001), 'ana_etki_artik': (0.578, 0.0001), 'kismi_omega': (0.231, 0.0058), 'kismi_omega_gradnorm': (0.231, 0.0058)}
+[2026-11-09T16:08:46Z] KOMUT python experiments/q1_ek_gradyan_kosinus.py mantel --kosinus results/q1/curutme_2026-11-08/G/cka_pgd_ozet.json --matris-dizini results/q1/curutme_2026-11-08/D_matris --veri-kumesi cifar10 --perm 9999 --cikti results/q1/curutme_2026-11-08/G/mantel_cka_pgd.json
+yazildi: results/q1/curutme_2026-11-08/G/mantel_cka_pgd.json {'ham': (0.356, 0.0001), 'ana_etki_artik': (0.629, 0.0001), 'kismi_omega': (0.232, 0.0043), 'kismi_omega_gradnorm': (0.232, 0.0043)}
+[2026-11-09T16:08:51Z] KOMUT python experiments/q1_curutme_cozumleme.py --blok G --matris-dizini results/q1/curutme_2026-11-08/D_matris  --mantel results/q1/curutme_2026-11-08/G/mantel_cka_temiz.json --cikti results/q1/curutme_2026-11-08/cozumleme_G.json
+yazildi results/q1/curutme_2026-11-08/cozumleme_G.json
+[2026-11-09T16:08:54Z] KOMUT python experiments/q1_curutme_cozumleme.py --blok G --matris-dizini results/q1/curutme_2026-11-08/D_matris  --mantel results/q1/curutme_2026-11-08/G/mantel_cka_pgd.json --cikti results/q1/curutme_2026-11-08/cozumleme_G_pgdcka.json
+yazildi results/q1/curutme_2026-11-08/cozumleme_G_pgdcka.json

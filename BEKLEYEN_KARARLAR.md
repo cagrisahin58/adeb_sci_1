@@ -96,4 +96,4 @@ Seçenekler: (1) Sonuç olduğu gibi raporlanır, B "yetersiz eğitim, karar yok
 
 Öneri: Seçenek 2, çünkü kırpılma deneyin tasarımından değil ortamın yük durumundan geldi ve iki sonucu yan yana vermek hiçbir şeyi saklamaz; yalnız tam sonucu vermek ise sapmayı gizlerdi.
 
-Cevap: (bekliyor)
+Cevap (kullanıcı, 24.12.2026; sözleri "yeni eğitim başlatma" ve "gpu kullanmadan veya çok minimize kullanım hakkı vererek bütün kalan işleri planla ve sırayla bitir"): Seçenek 1. Çekişmeli aşama yeniden koşulmaz; B bloğu kırpılmış kontrol noktalarıyla (tohum 2401 seçilen epok 2, tohum 2402 seçilen epok 31) olduğu gibi raporlanır, kırpılma ve nedeni (paylaşımlı GPU ile 08.11 kesintisi) sapma kaydına ve makalenin Sınırlılıklar bölümüne yazılır. Bu iki model G bloğunun regresyonuna da girdiği için aynı uyarı G'nin okumasına da düşülür. İleride GPU boşaldığında yeniden koşu istenirse seçenek 2 ayrı bir sapma kaydıyla açıktır.

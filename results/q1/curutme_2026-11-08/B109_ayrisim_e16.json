@@ -1,0 +1,3012 @@
+{
+ "meta": {
+  "betik": "experiments/q1_konsey_ayrisim.py",
+  "betik_sha256": "4bce2c983ace1d2ce877af7fa9406d3bdb5cd137f422bcd5f55b11d91b667389",
+  "hucre_tablosu": "raporlar/konsey_2026-10-29/hucre_tablosu.json",
+  "hucre_tablosu_sha256": "2a891331f8c59897db14b30fb27a46c836ad391957aa4ff54a0ffef00bfe5500",
+  "mod": "b4",
+  "matris_dizinleri": [
+   "results/q1/curutme_2026-11-08/B109_e16"
+  ],
+  "uretildi_utc": "2026-11-09T23:25:51.684028+00:00",
+  "delta": 0.1,
+  "delta_duyarlilik": 0.06,
+  "alfa": 0.05,
+  "bootstrap_B": 2000,
+  "bootstrap_tohum": 20261029,
+  "panel_en_az": 5,
+  "maskeleme_isaretli": [],
+  "numpy": "1.26.4"
+ },
+ "veri": {
+  "n_goruntu": 10000,
+  "modeller": [
+   "Addepalli2022Efficient_RN18",
+   "Carmon2019Unlabeled",
+   "Debenedetti2022Light_XCiT-S12",
+   "Engstrom2019Robustness",
+   "Gowal2020Uncovering_28_10_extra",
+   "R224_IN_s1301",
+   "R224_IN_s1302",
+   "R224_scr_s1201",
+   "R224_scr_s1202",
+   "Rade2021Helper_R18_ddpm",
+   "ResNet18_AT_s1001",
+   "ResNet18_AT_s1002",
+   "ResNet18_AT_s1003",
+   "Sehwag2021Proxy_R18",
+   "V_IN_s2101",
+   "V_IN_s2102",
+   "ViT_Tiny_AT_s2001",
+   "ViT_Tiny_AT_s2002",
+   "ViT_Tiny_AT_s2003",
+   "Wong2020Fast"
+  ],
+  "hucre_sayisi": 400,
+  "cakismalar": [],
+  "tutarlilik": {
+   "hedef_maskesi_tutarli": true,
+   "tutarsiz_hedefler": []
+  },
+  "tablo_disi_modeller": [],
+  "girdi_sha256": {
+   "results/q1/curutme_2026-11-08/B109_e16/transfer_matrix.json": "d908241f1a133ad31090415cc39fca40405ce221ab3b085cbc34e6bfbc11f541",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_ResNet18_AT_s1001.npz": "23fdfd312702a060f935bd2b7e36488ff6787a45931c16c8f9a4ee49d81f3265",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_ResNet18_AT_s1002.npz": "32eb2100a4a66681e3c35016255477b38ae153fc85f80bbbbad376a90d9d3b53",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_ResNet18_AT_s1003.npz": "1919b9970372b94429a6844934357d3bafdd8691ca2422774f1434cc336780a2",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_ViT_Tiny_AT_s2001.npz": "5021dd4380b27c3698afc9990e7d963ba12a30b0fc24211a6c806d7217dcd654",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_ViT_Tiny_AT_s2002.npz": "04ea55844658fd48c087937aa0e09a02820a8a067a93a8a32aa409bfbec137b7",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_ViT_Tiny_AT_s2003.npz": "0ed3b306bcd4f2ba914cf31133a4e8ba2444158ddfb10cf2af7c16023f3d9f6f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_V_IN_s2101.npz": "7c32cca1e12727aee38c403017946ae4e48a341f9f0a0e78ba419d7bdecfd160",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_V_IN_s2102.npz": "aa7c0e763a9a30bc34913c6de3b2ffea0ec5af4f00ff226b4ae1d08cb99ea4b5",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_R224_IN_s1301.npz": "88b3430412d43a71689c833d575054d42b52d47a0895be564be965ff2f6f3b79",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_R224_IN_s1302.npz": "d2a94fd7339848d9e5b2f68145294fa7680112826e3de17f6a2f717dc4a13af5",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_R224_scr_s1201.npz": "18e16a6db0e2ca23e8988d87f1feef4f98113e166879d18f922cd822b515266c",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_R224_scr_s1202.npz": "610952d912dcdc2febdd56197eefba67ef3a9941ccf9d535a68ff54ac0af93d3",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_Wong2020Fast.npz": "5232b7893160c1bdfb283854edccdee96f0ef8c331ac7008a167d73105081d5a",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_Engstrom2019Robustness.npz": "02eec9afa300328872335bed83a2df42baa7e2e54148149543e0e08afb02bd89",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_Carmon2019Unlabeled.npz": "c6f81fda074911d2f19e9c1abc8f018df09bdd25fc248fca7e179c7bd59c7d33",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_Gowal2020Uncovering_28_10_extra.npz": "59780537d5970bce4eeb8c0b046e640b2aef683f4f82167bc09cd4e8e666da0c",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_Sehwag2021Proxy_R18.npz": "69a8d71dd6228f636823d807e3676a062867a51b90c04d08cb74bbd72bdcf6b9",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_Addepalli2022Efficient_RN18.npz": "6e062c4ddb6acb484585a1b5fbb26c46b32ce897954e30a6f6be83339d56f57d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_Rade2021Helper_R18_ddpm.npz": "65516aaf5080084ad581492b33bf55b072f2f461efe359391e7b1c7e0a9665a3",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1001_to_Debenedetti2022Light_XCiT-S12.npz": "5413f339236197cbe0f6956ef11ec22e63a7daf971d7de4792794daabd6f7a88",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_ResNet18_AT_s1001.npz": "0dd28c385ffc39eae33b6e83ca2d3721ed6857c14d05034cfcfc213448daf6e3",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_ResNet18_AT_s1002.npz": "4ac72e06152a6381968296f335203a9b49b89368e92516b6cbcaa9a5be620e39",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_ResNet18_AT_s1003.npz": "5bfb005090ad212b13cb15ebd357a1065e35606620442126abbffd5707bceac8",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_ViT_Tiny_AT_s2001.npz": "6668edb8b660ef3962ea9375d0bcd24b5094d55efb7247d0622f8c5f230f8150",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_ViT_Tiny_AT_s2002.npz": "e8a31c949a0b5c695458fc3ee5397e3976d9623d9d2764ad9a9e98cd996d194b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_ViT_Tiny_AT_s2003.npz": "6345cbc5b07b677126697e3e8f7d5945ef0637073bca7d9610685efb649ea6f0",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_V_IN_s2101.npz": "f8bdd33dd79d8a7cf5e82021018c24713765f45c4efa8e0be068f2850b6b0d7d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_V_IN_s2102.npz": "dc0c983c768a8919bc2be590721b73a76f6ce91ab5e90a889e51aef423ae7ea0",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_R224_IN_s1301.npz": "c19606651abd201edf6c834ba2464d2185a89875cc05b29d1bb2e4d466accb43",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_R224_IN_s1302.npz": "8a89bb678a53b745c48275cc9b87f92750a89b552131bb8f822596c4e84e588e",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_R224_scr_s1201.npz": "acf93324a65458ec9886dba0ef0a73794ae835d0999c0c13c3ca4d3d0634f620",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_R224_scr_s1202.npz": "4d7353dbf2d51eb3047487b9129faf172b53b3c7e13b4b2f885d874122f5daf9",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_Wong2020Fast.npz": "12899e4ccc351cb1ac0859ca0c3ab5aa271f0d148e9aa298fadf6bc7961ba9a3",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_Engstrom2019Robustness.npz": "485f79700bc1b4e266d5db85b903b6647f8547d0b3fffac4b199dccedbad1d04",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_Carmon2019Unlabeled.npz": "101c162b3cc2cbbd4ec2a5bcbd77099f34b2ac7459263354bbc717a9a768b857",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_Gowal2020Uncovering_28_10_extra.npz": "6fc15040e0975637a4cfa146d4158cfb8556eaf5633028143a2daf057b146ed2",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_Sehwag2021Proxy_R18.npz": "d06a2ba6c9418e21a69fd05d6b590785ee80fe91652a847624d532c10cd3f94d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_Addepalli2022Efficient_RN18.npz": "f6582c771aa5a94223b8712fc70b813ef29aec6b5973616bb38f4a114a94a2f9",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_Rade2021Helper_R18_ddpm.npz": "79782bc0dd3c975d5ad14fbfc08528de1213c8700a751add4d8857d25a289165",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1002_to_Debenedetti2022Light_XCiT-S12.npz": "a12468261c39a2a79d373fe293a60fc659a64e4bbf938b5ae7d78bd9e428b672",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_ResNet18_AT_s1001.npz": "a5790d238c6dd6bd0cb3f19d60ed72af7217a5d5aef3452ec56d9777488539ba",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_ResNet18_AT_s1002.npz": "2cbe8f729d4d7bde2d34716c148f6ec17ebac1d3581bff3704ea4174ae611520",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_ResNet18_AT_s1003.npz": "9b874a941993f1f756f99866c898f77de5853b75044e2a545d4bb46c300491fd",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_ViT_Tiny_AT_s2001.npz": "76c7d947bc86ab4ff327d38a3d4df525c4d13ca03d5d82cc17088f4daeef68dd",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_ViT_Tiny_AT_s2002.npz": "b9f684ea29e3c4e12a6342ee976b1949ae9d86b5702f3dad68f3b3c640d1fa34",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_ViT_Tiny_AT_s2003.npz": "c3282ab4a30cf89095f9dbb127970b863c2bedfc58609798ce3ca7e743a5398c",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_V_IN_s2101.npz": "3aa7e9033bca4c85001f8703c2d5422887e1fbac0f644f731dcee533624f0358",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_V_IN_s2102.npz": "d3672a633e6ac76b6423ecf394e7d737b6117d34e13449799ffaddfc4950089d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_R224_IN_s1301.npz": "d7c0b032b6b91b91aaa5d2e4ca47b60bb5074bdff65d1a01fc1ebfaa41236afa",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_R224_IN_s1302.npz": "6bbdb0280a0d8ffce6278fa9a906670809c975917403b0a0d8e2e84f4a68e5d4",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_R224_scr_s1201.npz": "a80c62268aaa68f29d8d0af6bdf9f763101603d48a596650e1f005acb03bf202",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_R224_scr_s1202.npz": "38ebae42b69b318fc54f9176f6bfb22640f78860ef45c095d30b08eea49db519",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_Wong2020Fast.npz": "4c9cbe391cfdb706c4fa931c1a8123011260b5e6a3437c56cc174e9bf32ffacd",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_Engstrom2019Robustness.npz": "ea11a9dfafef2b1db43b084a7b54afa93c7b3afa771b83b92ba4026e769c66e9",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_Carmon2019Unlabeled.npz": "c1933d4794ed81260e5f1aa5d7d1fbf917c8726b1dd9989fe7d6a2a8bfa6ef97",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_Gowal2020Uncovering_28_10_extra.npz": "0ab6eb5bd82218257ca2bbcf7afc2bd5aa965da69e242ff07600da4a2867ec3e",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_Sehwag2021Proxy_R18.npz": "299bf77378076ffd0009140eb1edfebb93822eb0770cbe7b5d9ff47a52523b6c",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_Addepalli2022Efficient_RN18.npz": "92586c2d3db43a83033d9f328112dbf3053acaa11ed2999fb3e0764a134ef6b5",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_Rade2021Helper_R18_ddpm.npz": "dfaa879b4fc070b218a3e3fa7a43fbd32668d209189cc20c3fce52409e814f8c",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ResNet18_AT_s1003_to_Debenedetti2022Light_XCiT-S12.npz": "9ad8621fa9a1638abd39f80062303d2ca541d61846ad9842ff561e1be1ec621a",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_ResNet18_AT_s1001.npz": "b635cfb83c7e9e1843c480891e9e2cd5eef450f6f9d6ac2b3cd59757705067e5",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_ResNet18_AT_s1002.npz": "06c6a5c4312e9b94b0f48ec87cbdd4c1daeafb6c33cf2febd802f5516dacd289",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_ResNet18_AT_s1003.npz": "eb8e47deae2ef4f71a3cd84bdd3e4539d44ee9f25657c9eb887c553baf1a778c",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_ViT_Tiny_AT_s2001.npz": "2aadb20af65b175bacc8c51d10030626bbc104c64b36cfb001b572c66fbb0b59",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_ViT_Tiny_AT_s2002.npz": "8d41d7fb0e65e4d636f35972a7338a111acddc1f0dda7d597e309b606d175b19",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_ViT_Tiny_AT_s2003.npz": "dff4ab7234ef2adb20ff95a4ef1926808417ca2199e11ee69ac5c07dfca4f9bf",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_V_IN_s2101.npz": "0a5758532c3c9923b947e905c240c16d47384ea81ad82b0bcda6a361fe11d567",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_V_IN_s2102.npz": "bf98608671363b837e9af5011e60847c66af4f4da7845741e1ae1635a89d2030",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_R224_IN_s1301.npz": "db0d33586a088eef21a9c9500443dd552f1444e939cc73f780d9617b9f3c6ffa",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_R224_IN_s1302.npz": "bca833147c4451ad1b5386c739221da9f771f17e5ebb97f342508a3164cd027d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_R224_scr_s1201.npz": "8611a7f6e2e44f5cf16d62a98442a8ac67ad5fa73f7a651769a02e7efcc5c756",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_R224_scr_s1202.npz": "a8071045ee402a483e946c3f43bc623d1832b26d605c59594f3fc0dd34d30470",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_Wong2020Fast.npz": "ad02653318641f1c5a4683ee64ff17a97a21f515fcb52ed7f1ba3148efe25a88",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_Engstrom2019Robustness.npz": "b091533ac06592fe6cb7a0f4fd601e86a8cf76aab7ae1582423cf3c8c999041b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_Carmon2019Unlabeled.npz": "d39f692cae288d8b23bae83eb1d33744523b8deb1f5d64bb9818ae001fc50dc5",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_Gowal2020Uncovering_28_10_extra.npz": "64d5f56842fd2aadfc36d9779abcf42f950b1b65217dda9ac5bb62216f4c0023",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_Sehwag2021Proxy_R18.npz": "f782abd2bcdd4b3c87162299e20757455e738cd42a3d54ccab756c027642ce66",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_Addepalli2022Efficient_RN18.npz": "d938515841179d36f2e1de79f7d093410942864417b5fbc2275240e315458908",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_Rade2021Helper_R18_ddpm.npz": "cbd4147296ab58ccbd6caf5faa2e86366bd04d485a37f4ed59cd240b87e8bebc",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2001_to_Debenedetti2022Light_XCiT-S12.npz": "d6b23c75316e6981878448974c4f634a3b994efab4bd71f628354011d1f099ec",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_ResNet18_AT_s1001.npz": "4e993774f9811dbc350763c10c3ce5e6a6fc53b8541f420f0e66c8ab072f9ec4",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_ResNet18_AT_s1002.npz": "35e87aa818948620bceaa03ba8fed7f78c2c5068c537803b07a47832018f5c75",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_ResNet18_AT_s1003.npz": "a92c8b4f5555b61f2ea388909164c339481191ca333dae0d397c637f5b87be34",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_ViT_Tiny_AT_s2001.npz": "124ca8d2f9dc88796289932b042faf63aa0aad2fdd1f3c977128fdb6ef113362",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_ViT_Tiny_AT_s2002.npz": "39bb62964e8dbe33fd94c1db489d5d722853c4cc8c0234938447dff02e2fe1e8",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_ViT_Tiny_AT_s2003.npz": "df33618e44f3fe6eaedb35d0ce3832cb6c6368654f481f8e8101ca1b1578fa1f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_V_IN_s2101.npz": "e7edd00d3de60901c369f9f9d7f8f8f011d3f7e022c09f63037f62bfcae9189c",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_V_IN_s2102.npz": "06ab496b6f186748c52ab48ad1948b89154133d3212fc8fbd980bdb08be3bcbb",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_R224_IN_s1301.npz": "0a2b30ceed8a6684d85eb75b3a5354b95067e72adccff038dd91dd70d0c8b4f8",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_R224_IN_s1302.npz": "2dd8cb28a5f966c7bf947630e05010fbf0ef2bdef486f147b0355cbc6cdcdbeb",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_R224_scr_s1201.npz": "6cfca881d4d8a74a7085dcef9cd17ffd5dc765e4bf9b2f7260d7965cc76f74ef",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_R224_scr_s1202.npz": "efd6de2f0125dc751064827694d582ecba66dc76a37594e778f96a6785dd3be2",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_Wong2020Fast.npz": "97acb88907141a70c02ce86b5546ab7ed89db0bc64ce19f92a8200ad309be404",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_Engstrom2019Robustness.npz": "b4f5436301820075e5dc496731e6b086e837a87de0e4ed3f0a619be8c46512dc",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_Carmon2019Unlabeled.npz": "16d59bd1c5ab3c6306d5c2d748fee85dfdc1c4beff3b3d1a0ea64a8355b08477",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_Gowal2020Uncovering_28_10_extra.npz": "a96f9b3b5a294507ea16f8a9dd1575130ab803f4cdc35fcd9710967d13df0faa",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_Sehwag2021Proxy_R18.npz": "e44e01525b6554a5ad88c0821bed407a15a0249a7afce0b4ad9be0fd872c923e",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_Addepalli2022Efficient_RN18.npz": "bfd445358cc9788e4c0b5fc16b8476dff8526d4c7684122fa525ff758ff7d4ff",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_Rade2021Helper_R18_ddpm.npz": "8fd3701d1b45e8b3b67af71defc5f8699baf2e0a6bcf38a051f3123dd5df36fc",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2002_to_Debenedetti2022Light_XCiT-S12.npz": "43a8ef509955f85a17ed4d1c14df615e306aff1fa771c83ef1d7850ca18a6c97",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_ResNet18_AT_s1001.npz": "92e9cd4818127c05126bb8dec8729191221d353bdfe0f17657a6553b9713ccae",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_ResNet18_AT_s1002.npz": "cc095c7d08bc8e3258e39b5962f44b24c47419e39eed04845eb3a0fb2e35a263",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_ResNet18_AT_s1003.npz": "e069b9d367b79158bf460e0a8e14ced1259432fd9c3dcc8a72529b02abaeb350",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_ViT_Tiny_AT_s2001.npz": "ae3ab5e48a26f0effdbfaecd443fd0597cf124d8560c2014f0ad5f3eafd19a41",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_ViT_Tiny_AT_s2002.npz": "4bc9b40b66b810bacb276ccb8cecf0c6d97bd89f806efc0c99de6e8a6c19f302",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_ViT_Tiny_AT_s2003.npz": "06423d7bffe9517e032e706db5072c1516b194697ac932647773ab5fb6afd375",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_V_IN_s2101.npz": "2067b8beafd10c970484a2ff18b3537574b0e7fe743bbe734017dec19423c7c3",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_V_IN_s2102.npz": "dbb91158486427443dda8d1e73f4662eec1ad5e2607c4f5e351fab6089f81649",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_R224_IN_s1301.npz": "3e1e021ba4f1bd8672151f117bb6ea3c1e24b4ce2b464b9f60308d3665576743",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_R224_IN_s1302.npz": "be53e1c8dabd2acb8488c37096eb3f808a6893bb697ee369bc63d3625a4bfcb9",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_R224_scr_s1201.npz": "0c34726f44696e24d694b6e85aeaffa1ffe1c250c3943a657122f1212a18d48b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_R224_scr_s1202.npz": "b39ecdb52d50db1b264b3f96aed5f90b15983900dbaab1233b80ae7f4f4ed163",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_Wong2020Fast.npz": "d60eff61f66d8b095e21923d4b8ae3a585e4818e14a9d5fdabbf2b45859316c9",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_Engstrom2019Robustness.npz": "3af45b0c4db1b00b10dac2ddf6433dbb9e90cf21a5d43648afa1247fa3edfefb",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_Carmon2019Unlabeled.npz": "6f44fe5123ab2691e519addd652926bbb0bae68fe6f1f53ad479e0bda85a5625",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_Gowal2020Uncovering_28_10_extra.npz": "90e35a95235b9ca16d89c1fe66acda0b4f9577c9d8af323ace2aef929059daa6",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_Sehwag2021Proxy_R18.npz": "21a9279d6420c5d62704af7721ebc801a30cc09f6883e2c6be2dbd1051f75bd0",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_Addepalli2022Efficient_RN18.npz": "80d1526c4b97f0ccc6c9b94544be47274d3026617657955b71965bf1d76d8ff4",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_Rade2021Helper_R18_ddpm.npz": "a9f839528f9b51c92f8bcd56a29cae1103d406ad32d23c3df9e5814a81cf6c76",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_ViT_Tiny_AT_s2003_to_Debenedetti2022Light_XCiT-S12.npz": "8dcd1b02578d96fa078881e5dfd52b43a8070214432e36eac953e713407a9ee8",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_ResNet18_AT_s1001.npz": "3dff900e41bfef7f5a7215d0fb48f5a522a2ec6620ea14824b0caa3276e7752f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_ResNet18_AT_s1002.npz": "95bf34b27d26b20cc3f60927e2936c3aab9e4faaee5ce08d0835504c3d0af3a6",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_ResNet18_AT_s1003.npz": "11ab1ffc16d3cdb7e6fdea4c67956b49dd2dcbbf9340aea1b6c61fb49ea78274",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_ViT_Tiny_AT_s2001.npz": "68813dc3ca727249845c29191818c0644dcf474926dbf1c0ac0b8e4fea0fd82b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_ViT_Tiny_AT_s2002.npz": "bbfd9316356c3054ce946370b6d6ab885cbf1a9c2e26d91e9ff1b3fa0320b76c",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_ViT_Tiny_AT_s2003.npz": "8a341182725d5f04ec5bab52a08793e3a7c627880fe72af08a5e841d17c3d68a",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_V_IN_s2101.npz": "40df1d3b1d038c66170f4ae2ccfdc7ee95f15c30212e04359789c6109e35a2da",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_V_IN_s2102.npz": "3695c00780637ad92cd8fb5097839536ff7c5298f35ff6767f5948b14228bd1c",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_R224_IN_s1301.npz": "89ebdc1f93c444696fd08b10d9d12aa5f9686cf6ec1692d2342c1aec478e3a8b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_R224_IN_s1302.npz": "45665c9221ba6241f8f26556637380e4aaad6fe5fa85ed94c63985ce1999f4d4",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_R224_scr_s1201.npz": "8b3ed59599d7aa2aec885de99d187502cdb83e96e43c2f68c6cd88768de0d458",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_R224_scr_s1202.npz": "0d22ae2ed46a638289f2c0cb23a4f156982a300cb0e9ca13eb8e4e5d6680aad1",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_Wong2020Fast.npz": "296b73fe0fa0bd64dd0e95604863bbfa6310f1b5d7dc9dc9957c78b6aaccf3d9",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_Engstrom2019Robustness.npz": "867f2472881f75e4c22c89ec9497b3f6fa018904026d4c57b079e8b3185602bb",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_Carmon2019Unlabeled.npz": "64d41c231abf244117188589a1d5e3cc3f9552dd3fe128e471874f3afb9ab96f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_Gowal2020Uncovering_28_10_extra.npz": "1daaa5848e1422f44ef1606d629ad9762fba4a1ba9c3a5c710e1b8b573e5d33f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_Sehwag2021Proxy_R18.npz": "f864e15b917f5c9162374464b1cb4a175e2a0f041dd20cd22583e7e19d5bc9e8",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_Addepalli2022Efficient_RN18.npz": "651ef0628be7fcb6f94c1d620bd7e54f73333528043a762db5b37316d0b3f644",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_Rade2021Helper_R18_ddpm.npz": "1a2446bf0c680104c098abaf0b7abd4e95fb56f072fd6088f1fe5000da2c1a84",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2101_to_Debenedetti2022Light_XCiT-S12.npz": "98471dffd0e90c3cf98053c98c244387b8ea0ca2feb8e4e30877d8b0202e47ff",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_ResNet18_AT_s1001.npz": "25aa072b14e9b394d407b89331e8bdd769e23c9989e64f1ed0257c60ccf0b8ea",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_ResNet18_AT_s1002.npz": "fdd0b0d8b9429f8d0c2a8b410bde323d78ac5e734abbd043cb7d0ba61515b88b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_ResNet18_AT_s1003.npz": "40a3d6702ee5604b20f27e2200598891dfbeff3eaa54de0c97253f0052f23a64",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_ViT_Tiny_AT_s2001.npz": "071a1072693815048f2d420344f2ac1df9db02a425957c73df6155c59d5c2761",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_ViT_Tiny_AT_s2002.npz": "e6adf3b7f0a14e478ec1866e7d638632cc108daa296d81e238603178f5632663",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_ViT_Tiny_AT_s2003.npz": "e0d7c36701d71085dc848fd4c903e8971d1b7e8704a408da5f3e4032a1eecd58",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_V_IN_s2101.npz": "885350145dd9566fede3048e4734eae145390820bf296cdf46968ae469f18dd6",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_V_IN_s2102.npz": "0a65b4d8c84536222bc3a0b9a49c2b111b693e8d026b619485182b658cfa1112",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_R224_IN_s1301.npz": "d667c55f508e40913dd38ecfc6fff0c193803cc9ba51f5c206196391b6bbf5ed",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_R224_IN_s1302.npz": "20e788b9270fdf329da4b14de3f2070311a329f9acd14634b73758ad7d5efd7f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_R224_scr_s1201.npz": "2ab59f958160f82ee0f62e4eb8f87b68db94cae0955b386251835167959b1ce3",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_R224_scr_s1202.npz": "93593c66752dec829b05e20831c0acfb40274dc5b2e360fa26455a311e02814d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_Wong2020Fast.npz": "48bd84899de1c92ff1c9faa0bcce3c3b08f0d71da5fdf9c71150060f384b927b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_Engstrom2019Robustness.npz": "48223feea70d5620002afadadb9c996f95e9e0c6fadb35decf6e6365fdfe6993",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_Carmon2019Unlabeled.npz": "919117d4d7db4a4958b96abf4485e99eef8509a368f7410d66829a84fc8e2ecc",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_Gowal2020Uncovering_28_10_extra.npz": "3632af764851c91675f8a2331e400b5d62cb35a354936e23f6d5b0b58e7e2a13",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_Sehwag2021Proxy_R18.npz": "21b13451be68b7e10ec7574ad42898dbdc0c7fb0b202a42a6e772d22ca5abbc6",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_Addepalli2022Efficient_RN18.npz": "a996a56fb9d25a6d4bb00227de601b06bdcbc3a4ac288e6813559dd3c04ab316",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_Rade2021Helper_R18_ddpm.npz": "f54d57869a5c59dec45450a7711469c7afd8f2b438faef85415a813156e1bcc7",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_V_IN_s2102_to_Debenedetti2022Light_XCiT-S12.npz": "9a98c5d12171916b86822f2acc5bf74b871991e097e57c500e0b289f5c15be5d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_ResNet18_AT_s1001.npz": "1b42a0849ecdc8b7b53a047ef034feb634245724b59bd3b968d3f532de10a519",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_ResNet18_AT_s1002.npz": "9e0f0b378028041aa1ef1dbcc1387fcb67b2554c56fd4de0ce72562ea811c1bb",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_ResNet18_AT_s1003.npz": "4f4ac180a020d4ca0716c9e816528274e85afb0591baca6c458900399c6ca021",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_ViT_Tiny_AT_s2001.npz": "a6daf70b3ebafb08fefae3c9d59772dc5b809523247d21a2f258b37031f7131b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_ViT_Tiny_AT_s2002.npz": "f94132facb764092dfe68165fc73ab2d10a9c403f12e9518cb9dcd61e8c31029",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_ViT_Tiny_AT_s2003.npz": "ed58e86250bb1bfd5183eb0264e09906062b46455bc5387247f9c3948f297156",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_V_IN_s2101.npz": "258df604beb4c6b5e22424264881ec45f241f136b62a84d11f5b77651d9c3566",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_V_IN_s2102.npz": "627627ae3a2633800aba3cdff084fdc25cace2f8e1af56ad492c5cb9391aea8f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_R224_IN_s1301.npz": "141fedf877f6334c5f7aa53d6d9247aa6e324316bd7596b87e1851f6ec0ca74d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_R224_IN_s1302.npz": "f7521e578ecb0f3a5fea90289d1b932e0b6c1e5977ed199f682aa13e757c3977",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_R224_scr_s1201.npz": "18ecc5cbaa3e4de3dcb268ff252efa79e6631e88aa91a2db28b42483c80b430f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_R224_scr_s1202.npz": "152b95649556d8f07d2a57c41a426347704ee3315afa42d5dc2d22a0fa6da757",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_Wong2020Fast.npz": "ef8334683d0e4458161ae8420604ada102c0fb8c50daadff4293a6762233f8a1",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_Engstrom2019Robustness.npz": "b932023f729b004cfaba35f65d2947d66b7af8d1c4eb4717a14f58f97b6bc71a",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_Carmon2019Unlabeled.npz": "fecce14ab73c9dc3f01c59e893f4b5f1fa70bfa259e6fd6de1c03af8a3164951",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_Gowal2020Uncovering_28_10_extra.npz": "ef0807816108d9814cee2f0ecaa31e489d6c4e0cca7c93c0d41885514b892e78",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_Sehwag2021Proxy_R18.npz": "906a0a517c82a96e573c7d3eb230ea3560388156a56171f633dde43ceeacfd77",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_Addepalli2022Efficient_RN18.npz": "532c8f50bf4c2dbe449d957a5931104ec15d49079b7d7455d14490ac9f1c8831",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_Rade2021Helper_R18_ddpm.npz": "2f6aa40693ed9dbc0e4450d010e1382ec0246b51ad959e6071037d4494dda12a",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1301_to_Debenedetti2022Light_XCiT-S12.npz": "5d70bb16c8fc793f3feda57939ea366b894acdf8d83ac42167b8c9ffb2040ebf",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_ResNet18_AT_s1001.npz": "c8dc7fe1ed20073fc74671b918e2e8ee4fa7fea3a8d86c322d10babeab442694",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_ResNet18_AT_s1002.npz": "a5b9b54195eefb4b7b6c40df74bdccaab9a1b87a1c512d699c20a9d6c492114e",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_ResNet18_AT_s1003.npz": "0b75f5ba6bb4123fb8e9d9ed9d58452957dacc3c9c86754320176ba8f3d269d6",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_ViT_Tiny_AT_s2001.npz": "b30c7c096260c7f576b04c1dbc2b0dcb72a726f0b24bcb800bfc0a7ecdaa9300",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_ViT_Tiny_AT_s2002.npz": "50965e8d94d183a2b6a486ebf3c8445e036b7e3e4d11d7001d0ca105e7e07ed4",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_ViT_Tiny_AT_s2003.npz": "dba48448e4cf865fee4bbb95a1822b6c91c99d36f4b4ce96cba72697cb3d6470",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_V_IN_s2101.npz": "139051951763d11d5806e3d1afcc454cbd8096bdc54f8c51e868ed4102ac8f8c",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_V_IN_s2102.npz": "ffb207fd4ad1794046efbc5886034adda31c481da5424177e55f0153c2a2de7e",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_R224_IN_s1301.npz": "32cdbec179f08239c17c0f7e22d4495cbf8a35a16a0f8cd050ec3ababc8c1123",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_R224_IN_s1302.npz": "97419ef184e58fcd2f99ab3623975847cdde6d87240d2b20d50c57b677df4d7c",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_R224_scr_s1201.npz": "54b321b324e4bdb86e471d2bf701166bd4208dd500d3f5fa7d27b3f2f0b06476",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_R224_scr_s1202.npz": "c2e54843b2591cfcff808eceac1bb3cf5b6101ba570ec0781b710002f7eeea77",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_Wong2020Fast.npz": "45c40849943155cebabbd4d067f179304af2a881d9159c14c2e5efbf343e8bc4",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_Engstrom2019Robustness.npz": "983173ad64ecbb06c04eee8818d22fcf6d104a46732d387f5a29f61ee7d06606",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_Carmon2019Unlabeled.npz": "c958a55056012decbd466e58aca7a4f2c5daa93218789c62d398e7df56196984",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_Gowal2020Uncovering_28_10_extra.npz": "dd1e35c41d9b1ffda204776ee9bbae7fd3e9eeb163faee256c929802b48a74dc",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_Sehwag2021Proxy_R18.npz": "8fc910bf95f2539f0755e6b468a3964c3438f2f833ffde374e17c9e7e2f0a64b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_Addepalli2022Efficient_RN18.npz": "ad41c955a3300b25d57a0190a84129ff7fd7824c3665ca5ad94769e12734da61",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_Rade2021Helper_R18_ddpm.npz": "132558aa6a28e5ea50f33b44eefee17c017eb832d5ca8286c947fe70aed9ca14",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_IN_s1302_to_Debenedetti2022Light_XCiT-S12.npz": "61dd53bd69620e1b8d4a15e91c166ba0c119aaf127ed547e6be4fe23b56adf3b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_ResNet18_AT_s1001.npz": "8f8250b28e9343c4a4ca94d16c7aa9b50a2567fe6bb505e8ae70f8ea4c951648",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_ResNet18_AT_s1002.npz": "75a4003f85456b902d16e5f3bef03d2ab891a5ca4c1f0c26f6342a86f0a85ab2",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_ResNet18_AT_s1003.npz": "ece4da04c13aa232dc56c9760f44d6f800dc3af0b9a82a147a89a8ca21341081",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_ViT_Tiny_AT_s2001.npz": "2072788a4d6705b1e00458c37b6edb00cea00979b033ec3628f494b721476998",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_ViT_Tiny_AT_s2002.npz": "4bbb390d1765ced73aec5b31b7844186407ff75685434900d9740afbfdc4349e",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_ViT_Tiny_AT_s2003.npz": "803ea109e3a308f41526e7cd87af2da14af56a35b0d957b529f826f6efeefc00",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_V_IN_s2101.npz": "8d0ac36abf2d1014bf8365fe5a7fb1d4e11a51f1b68212a4e7a2b2a20da53373",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_V_IN_s2102.npz": "2d43bec785cd33e54de9788561cf8baebbcf67c454d7aae2fad58a2f765bc758",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_R224_IN_s1301.npz": "809beb4cd47cfa4dd13daa84c4ae52e57417efa778e19f8dd3fda340880eaafc",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_R224_IN_s1302.npz": "fc10209690619518f84c11bf3bd0d43a4b3939c315244f4cc169bd5df4d360f8",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_R224_scr_s1201.npz": "ac5b0f2c7b83c0d127640e982883a9fb2a723543815ad80f31a8fa0dac44dc14",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_R224_scr_s1202.npz": "c4c7fb5d121d3ad986f3d42266f2d6600c1f05d2eff454acc68157521e05d216",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_Wong2020Fast.npz": "74d4a0f2aa41e8a45cf088206228659706801210fc9e8909067f738bef07e0a9",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_Engstrom2019Robustness.npz": "c27549b50cf8007b00ec06ba54b84ce77e69c012319045546191e91890fcc94d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_Carmon2019Unlabeled.npz": "ef7c2d1b4bcc4e661ebbf53f59f210085eaa056e2a98e71436b0df4667951f8f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_Gowal2020Uncovering_28_10_extra.npz": "a044bd3961891cf3c157bdacda5b38d3c03eba7829de967e4daa414d3d05dcb1",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_Sehwag2021Proxy_R18.npz": "85ad6231cd60aaf77678b7b7984405ffc54a89f605b06f6e516307fec0e380fc",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_Addepalli2022Efficient_RN18.npz": "3562fef89f4d12d4b5bdaca2e082f2845ef304189d50ac862956fb22fd28640e",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_Rade2021Helper_R18_ddpm.npz": "e4d887a739fc7a02af4150a30345334f01fcff8fc85b4cb083270c9eb559d4f6",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1201_to_Debenedetti2022Light_XCiT-S12.npz": "200dc65edde79c72237dfc4c0f8242427a3b1ffecd6158807afb116746092918",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_ResNet18_AT_s1001.npz": "6ce247ec1b4243b82de2179dca89d9a0b578a1c0b4971c1526b0af34b55d071d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_ResNet18_AT_s1002.npz": "e4f08e06651fb0bbebbd8a9e9b731167be10dea2cf881c5bdeb4911ed9c8429d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_ResNet18_AT_s1003.npz": "86213f1751080609ba9654a414d8a614a43e6a3e74e61c8121dfae6344a5135d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_ViT_Tiny_AT_s2001.npz": "850ad7a686ca3307f1ee9e076a6ebc937639588f4e31585907d8d48568b2aedb",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_ViT_Tiny_AT_s2002.npz": "900caf8333124504b73531f8b115aa12058ae5e4c417f6e20bf63d2d2ce8297e",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_ViT_Tiny_AT_s2003.npz": "3574f129571ef7afd29566b0aae257c43f79b4e863eed0cbcdce3f3694fd1f6d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_V_IN_s2101.npz": "3edfeec07f3329c07071127b70a4029721461ec63397361ddb7cc77d6b9066df",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_V_IN_s2102.npz": "12de8ed97b9142520ffb57b33e7dd64f568307dba91f46864dac3efdae9540f8",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_R224_IN_s1301.npz": "1b297bb0f3c6a8e22c0553633bf8fd0d8e9924e8a23e291778df23294eca7473",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_R224_IN_s1302.npz": "beb898b0693d9cbadef9b759600768ed4babdec6d70aa63343f8bb1f69c5f3fb",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_R224_scr_s1201.npz": "4fb95cd395d82efab31decd8e42fe0c6d3ce944fc7e679e6b3b7e6d88c184aa0",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_R224_scr_s1202.npz": "921c02368744fc89fb753cbc1cd944798c7147dfa1efa1cb4101d4f5814f6f34",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_Wong2020Fast.npz": "fd621c92f5f4f70777db1b51a84f37fc1430a74fb39b36888c0a60967f43c830",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_Engstrom2019Robustness.npz": "36d1bdc5c8e802e33acac88f4f48f1c4564826430acc693a1255a37a2e895f15",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_Carmon2019Unlabeled.npz": "bf205096aaca2380610e0110c593bae7f865b0c143cf66a25f3ceb4a7ab942ae",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_Gowal2020Uncovering_28_10_extra.npz": "93d7e15f85a40af3cde8992f881fd304c2c4a09e27ecf2f435099278e2fc57cc",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_Sehwag2021Proxy_R18.npz": "13cbe4dd88f79baac7b664ca04ca510b94a65930dbaf5d840723547394ffce28",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_Addepalli2022Efficient_RN18.npz": "fa0e0fbcb6949b8d6cadfb1a069cb3c2c544d302cebb64be818936ce785bfd9b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_Rade2021Helper_R18_ddpm.npz": "4077bb7aa8cd0118af3b7dff8259b2d1bafdc469a104df2611c7a4a807aa97a1",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_R224_scr_s1202_to_Debenedetti2022Light_XCiT-S12.npz": "3aa563347b7c8bd9ea217e2a7c0bccdb32f8356c8ba8cf32c15d820e66a05ecc",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_ResNet18_AT_s1001.npz": "2f96b53f9d779a6768a98c3956292d9147919ba1e48f321c914f6ad384080116",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_ResNet18_AT_s1002.npz": "8d09e3fe0cda51060c33fcda0a8b50e610400bde4a30c2d68a441f518593723b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_ResNet18_AT_s1003.npz": "05ecd66e9c6e69cf81c7970d8507f4f49cdc1a6de411810dd35e55d130b0ac0a",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_ViT_Tiny_AT_s2001.npz": "46368bf6780b4c1d347983a3b8599a92e065e58b89196f57a424c9c7e32d60ef",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_ViT_Tiny_AT_s2002.npz": "9a7b66a88772eff0827704cf403ec1d17c7ed75eefd1ab1f36ff28ce8f2c349a",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_ViT_Tiny_AT_s2003.npz": "f53a2975213f81a46f584e108a4c19eca63c85f812bd7694fd7d1a7248a87ec5",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_V_IN_s2101.npz": "cca4d362eccfb23aa89b5ef9133f313202ed46ff24eb0fc48e004406eb7dc83f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_V_IN_s2102.npz": "f742d432e3cc21f96e3b218297adaea514b2593e9b84dbae90d14c1034a083d3",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_R224_IN_s1301.npz": "9cf5a15929b5e880183372c7b79c8fd7be9c68a5529762348ce00107db1aa4ba",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_R224_IN_s1302.npz": "a70790c1614bdbd54bb1cf05ad90b9ec69dd39766ee7244cb9480b67bde0e4d8",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_R224_scr_s1201.npz": "10e9e7306945dafb027bdeaa6603effceaedd7a1def147e3547e2225961853fa",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_R224_scr_s1202.npz": "2b681aedfc0a79a3de9761d745d3df9f622c4cad3deac87fff55ced5be399355",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_Wong2020Fast.npz": "2443c30294e5865e7370dcc0beb563e6783b029bd5a9dfe4f7459c89a50f25fd",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_Engstrom2019Robustness.npz": "11a43af3c851c24d23016e62590bf6cc0a99a92fd20fe76941eba799b6f4113b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_Carmon2019Unlabeled.npz": "5c0ce7945d96097ad7b4b644c4474968904640a9589ae01777e7b72552d34577",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_Gowal2020Uncovering_28_10_extra.npz": "b1362502d6894cbf1acabce2d463ba915a24a6781d3b502ac1f429f8c4dd7af9",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_Sehwag2021Proxy_R18.npz": "492748e7a66f9649d4020c33aaa30b584911db8f59e9b6ece2aafc2903a4d2b3",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_Addepalli2022Efficient_RN18.npz": "5fee1be4eaffe228139768aa716b30dda6fa50352e4090faa33cb3b955e5a103",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_Rade2021Helper_R18_ddpm.npz": "f0d472618be9e44251d6ccfa7e7a095c5302c6db4340b3af31ed15c04c184426",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Wong2020Fast_to_Debenedetti2022Light_XCiT-S12.npz": "88158b28ddd314d668340302ad34d4caf9861da86fbea13244fd88f0d160314d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_ResNet18_AT_s1001.npz": "c25169a16a10377f6959910342af342c9d4b82148448d388c8f269e87831c2c9",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_ResNet18_AT_s1002.npz": "c87cb23d3d443f0a536a9aa7c6cf17eda1695bd709bffc4254d5e45c8134da9c",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_ResNet18_AT_s1003.npz": "cd1088533f149bcdadb646fb619709c220e7a11a786044db94e25629b561cf79",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_ViT_Tiny_AT_s2001.npz": "c1812560024a2f9b081ec06d5473316a46ed08f8026aaefcb067cd1ef7eee11a",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_ViT_Tiny_AT_s2002.npz": "cc16c6f06f4e5f4ba4c332abd86c6f0b642b64ec858585402a7c0a278b19d6ec",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_ViT_Tiny_AT_s2003.npz": "3a0c00a8cb5a8495ee8c82efdd55dc1e6d9d5e199346634e7bba5b1880c30541",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_V_IN_s2101.npz": "6c0a135fa1c3f01c7c10175e75a0f532f755087f6efb4d9c5de75c3825d26a14",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_V_IN_s2102.npz": "2c76304bdff00d0f149bac572c7743b21769878102566043ff4b08f3ca6eb2cc",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_R224_IN_s1301.npz": "4ec26039282e94b35934804ac76a3cc49bded437b7c5cb2fb424af6f18a41d50",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_R224_IN_s1302.npz": "9356cd6dadd3a7a0080eeffcb26a060717de273da4c41c4f854d4286b6e89e93",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_R224_scr_s1201.npz": "695adfc7363f47d80a8fa305099a660e66702c0b802c4c39b53375188d04bdc6",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_R224_scr_s1202.npz": "0a9f5809fcbb0cad8421dcf9c26e7bb5dab221376bd1523bf3b95047d3053d49",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_Wong2020Fast.npz": "3fe420601889634f948d267ff17afe7e953447d6e19d099c395b90c9bec8fdf0",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_Engstrom2019Robustness.npz": "105dd34a41faf95046af5e9896614ee7a0830274ee36300696f1142480ae6216",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_Carmon2019Unlabeled.npz": "66e80c59239036d9ec467f5f008aec33c6354f39fcb0ba679ede40dc209356e1",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_Gowal2020Uncovering_28_10_extra.npz": "3bed8209dcf77fa472cbac44c898caf730fc454315bf130aeb6d5bb70de73e32",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_Sehwag2021Proxy_R18.npz": "dd5f1dde5badd317efd2bfb776d9205a556a63e744c5ecbdff0a34bfb89a1831",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_Addepalli2022Efficient_RN18.npz": "a0483f4dee7f4e436f47b52678e6b84309e30652dbd0ff10f94c9430171342b0",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_Rade2021Helper_R18_ddpm.npz": "edf8ecdddf826a709c1ec4400dcc61fc27a7e17aee181bda6cd84cc0d901ca53",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Engstrom2019Robustness_to_Debenedetti2022Light_XCiT-S12.npz": "7c95cde6c51091311257c75e34386d072e5f42e61333bea45de664e424d28a0f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_ResNet18_AT_s1001.npz": "63885b03e19709663b6fca92166099d7531f9e8e46f0cca946088c978a133819",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_ResNet18_AT_s1002.npz": "abbdf353a238894b10d9d847674672cfe4579d2e466050b206c27d0fede1d802",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_ResNet18_AT_s1003.npz": "08ef963ff5ddb61f22d04830658f5a6182b2c7e03f759804d609a197bbe7d178",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_ViT_Tiny_AT_s2001.npz": "46e2d6d9022b1fa861d606ce2b519fd1387cf30bc7c647d4aafb1cdbcc56ea32",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_ViT_Tiny_AT_s2002.npz": "b7c4b7b42c9f3aafb47d5660469e67b9c1c4de3f4edb37874eb043a74483a594",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_ViT_Tiny_AT_s2003.npz": "1326dc64a424a3da384530a6d4a28bac33ff0304c2ba6dab2e463361080cddf9",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_V_IN_s2101.npz": "b4ed494c9f5f0075b72c7632cdde327362d4e44d776e889d29c7121e6824e838",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_V_IN_s2102.npz": "7082a6c149c22f5ed888f5ea189b2474ac45328660bd0ae4f808c9119165a12e",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_R224_IN_s1301.npz": "99cfdccf87e51494b6a670bd55290451810a6f6c0baa460f4d070fc69bdef491",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_R224_IN_s1302.npz": "a9c2d9f9129b3dc8c11e2d0ad917365b3c702a98062f61702b8070de6371e10f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_R224_scr_s1201.npz": "ea4b2b2e71cce8bb6dee03859123687b8206029be3010a50ec02c0d5f7d5a906",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_R224_scr_s1202.npz": "530bfe4250a0e013585f66250332f60e12f6694135f6ecef94c08bdc815cb07b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_Wong2020Fast.npz": "6a53b9ef4ff6851bae3e8519c88be02e3d4aa72bfbaaed3c7218956dcd4b29d8",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_Engstrom2019Robustness.npz": "7080a48c18b28e2fb13ffdde4845da4895f00f4a6f01af0ccfc8a13366891fd4",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_Carmon2019Unlabeled.npz": "0240f65993f563cd0228a002884528c4fb3b53a098b54768e97aff7bae626ed0",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_Gowal2020Uncovering_28_10_extra.npz": "40182e42daa15d71476e097ef742f16b464a009d1a715398027ed6fddc621600",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_Sehwag2021Proxy_R18.npz": "ce4bc0235603a11abd0470d51be69e96a4137f5ba504ab14958806ba1b3df18b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_Addepalli2022Efficient_RN18.npz": "263bb0dc42cf6c387e2621f230bc75aacdc859ce8abdf1433afec1366f63f698",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_Rade2021Helper_R18_ddpm.npz": "f4adf81cb426b0ad4c28290c226da32556475b79415d8fe989f105c1be7fa794",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Carmon2019Unlabeled_to_Debenedetti2022Light_XCiT-S12.npz": "914fdff07206700460f6965ea9e7738e717c0b0fd693f62accc28b5de78f8da7",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_ResNet18_AT_s1001.npz": "71791c770aedd61fb28ecd6a0e5a426e32352973629fac8a72968aa75e5d400e",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_ResNet18_AT_s1002.npz": "715c321ed4812992f7f13b0d84e19c18c9ed45502f365a573eb204be53a83228",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_ResNet18_AT_s1003.npz": "af6c6576d0eed577e46db7b4123619a9c85dacb17e8f657aecff188c888dadf1",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_ViT_Tiny_AT_s2001.npz": "18ffc17b37c0561571cb082dbf10c501ccd987d89f9fd8d27d886a4c2c01cc91",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_ViT_Tiny_AT_s2002.npz": "579baf3fc30639cbc547b90170f2acd1b816fffc35e9a70a004e552c6076fc52",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_ViT_Tiny_AT_s2003.npz": "ea59fd0268c1f210a818c3f60f5477ec379e29392ad82d57c3f9701c3f9abb44",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_V_IN_s2101.npz": "45b3e2489a96b3d68e0f660c50971b7b3cd91f5e376a7cfaa64e25016cfada20",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_V_IN_s2102.npz": "bbc19ba5576fc876716a6dd9715525f7368573bbead1b1be9b78100e2ded2a8f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_R224_IN_s1301.npz": "55b4d7ddd45b8ec9f342084335e9a55cd4f2eca50e57dce52c36c96d88d80ab0",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_R224_IN_s1302.npz": "756f4c930b501db4438c436b776eeb2f24c729e13a9382796b57f03ccaec25af",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_R224_scr_s1201.npz": "6e4b6942267e0af44414e0aeb129f4b05a0c2c4c65d9d0e20bf7428c0b489849",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_R224_scr_s1202.npz": "2c412c2927fe69cef0c377d7c7c2fd2ad7b1ae4c7c41ffdfa027ffe04ec33460",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_Wong2020Fast.npz": "b4a934d3affac42e1102af3bf33183af0eb25ed97bd9e405eef3ffde347ab8a9",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_Engstrom2019Robustness.npz": "1447b52ca250d9ecf87e04778acf725287f08857f2761b5c9eb7ec5d20350dc5",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_Carmon2019Unlabeled.npz": "ea394c5a01ae2d1d2b854f43c9f548a07943d753ff780f7ffcaa807cf355e53d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_Gowal2020Uncovering_28_10_extra.npz": "84578d9c04ca0b0c0c359f0066e2961ca74082e327480948e54409a75d9fcf4b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_Sehwag2021Proxy_R18.npz": "6f25c5449deb22d36e0b5ee638b8e1635e42a41d0bed03a8aae31bf4aefaee41",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_Addepalli2022Efficient_RN18.npz": "76cdcb10e8bf26ef57cfe62943143e6c52fe13f1e4491e6c4b40ceed87afd491",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_Rade2021Helper_R18_ddpm.npz": "bc65bec4de5d2e679341132eaf85780897f984b4d8843b238a24eaca651b9c18",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Gowal2020Uncovering_28_10_extra_to_Debenedetti2022Light_XCiT-S12.npz": "7b6eb65895a18d56fd03c97a7df6eed0c70acdf0374a5799b0005a3b1dd70eef",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_ResNet18_AT_s1001.npz": "0b6612a8ad423dda4c8f64ed3349536600fb27f0c157808d1171c0fb8bb87365",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_ResNet18_AT_s1002.npz": "43bc92fd73bd8bc0541ab637ee97a638819352e16e6c251b8676eece2ac09363",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_ResNet18_AT_s1003.npz": "6c2cc90a6715f85324c6e7c8115678a7727be011224acd3c5506f463df448136",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_ViT_Tiny_AT_s2001.npz": "cfb457946bab5898950979f65f97aa576763ce23678f6cd41689f902a978058c",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_ViT_Tiny_AT_s2002.npz": "992e687dc70326084d3326a1a875006515b3c5c564fb85703839a72dd7d25256",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_ViT_Tiny_AT_s2003.npz": "6e886389a00209ef65a14acfdb2a622ef575ef724573445050ecaeb18afd3274",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_V_IN_s2101.npz": "b38950cb43a42570049e03eb1e9390732de6043971f78faccd28fa76a70539a9",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_V_IN_s2102.npz": "3bbb2200928d47b7cfdd1b840b32bdcc097e24e6cf0908f53bcfea4956b4b4f7",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_R224_IN_s1301.npz": "8b08800985d96b8e6acf21fe6f7c16b4b39979f3b1c5c9277a02d7e5777c7de2",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_R224_IN_s1302.npz": "9b077d129faf21c2485d5c45f62b95655eb2ecbf4096e4ed5c4e7550135b8ca0",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_R224_scr_s1201.npz": "1ed1dfeeec197c59dde037febc8dc78f210b04ab5a293356475e997e87c103f1",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_R224_scr_s1202.npz": "15644ee42c3719544d51b2094578db86a40f580d058019eb320f11cf82014ac9",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_Wong2020Fast.npz": "a2f458a74ff4ea2c59a1f938a71afdeecd3837eb2c8250cda3db7a3a0a57d3bf",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_Engstrom2019Robustness.npz": "cf63d7bf1c82af86b892538c19a586d86b60aa4b7d834fdba7ce04ebb748b60e",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_Carmon2019Unlabeled.npz": "06a71fbaef4ea48bd9fa567e20ec04d2e82eb9c4c86fe605a5c73c71d8c740a8",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_Gowal2020Uncovering_28_10_extra.npz": "f5386f559da6cd1fbc5ebd5b751242927865bff4074990a18c0efe20dc135d1b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_Sehwag2021Proxy_R18.npz": "bdd0d033b07bad119b7a07ad973dd5af568be7f27eb0b49a7169da00c9b8db8a",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_Addepalli2022Efficient_RN18.npz": "0579ea2138163ae8085a247f81d46acb3b32cdd0bdd1139c68fc99a1c59bff75",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_Rade2021Helper_R18_ddpm.npz": "9a593229b68f1243616233cfe15353fce26b8f1bd7c24832f33bded08e9bf514",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Sehwag2021Proxy_R18_to_Debenedetti2022Light_XCiT-S12.npz": "679314877409c64c9fa3037293cc1c532dab1c3293f28b2b4173d92f6dec2ca8",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_ResNet18_AT_s1001.npz": "5cac31f9c2ced780ac83f7bf6f31c2bd2dce9fc84e98cc2793167666183c6a4c",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_ResNet18_AT_s1002.npz": "9cc31a4fe6e4ed39033ec4ff50333ae919e18b1cfeab789aa58621299beec165",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_ResNet18_AT_s1003.npz": "06a7239bcef4007fd59894e670997c5522d30756f2fcda45bf1be8b7b19c20ef",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_ViT_Tiny_AT_s2001.npz": "d5f5bfc26c0195b0f05b50d3528d35efd873086e987a147de39d97f71255c9df",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_ViT_Tiny_AT_s2002.npz": "e8a7e4f98be5bd96e52d3b61e148165a33c38b7e040bbf6f43c4d30cc28ab653",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_ViT_Tiny_AT_s2003.npz": "d64ddf716e29a452498eb0c548a3995bd70bbb468d52a8aa326d9f3a681e7116",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_V_IN_s2101.npz": "86164407dc0d48792d29528eef2b73d0d823c301b3aadb622ac1e090c9532179",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_V_IN_s2102.npz": "5810df10db4532db14ce9638e22d419d18857ecbb28df1c51589996449467acb",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_R224_IN_s1301.npz": "f62c9c2994b0281d52629782bafca79bc66fa7a38556e4f556c7d581030a8781",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_R224_IN_s1302.npz": "8694418dd98bf7e353d307eb7342cb6b8522e48e6a44aada654bd5571caea60f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_R224_scr_s1201.npz": "13cebedd72ec4424cbf39128f1f80aa087409b861281a6f82f584e50a013877f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_R224_scr_s1202.npz": "85e53b691bc243ec01897e603db4f6f0c3ed4eda35e91cb0687cfa7c1569554d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_Wong2020Fast.npz": "c129cca71a96e6a5e839455d535262bc54cc36d6985fb09b8896cb3765e88723",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_Engstrom2019Robustness.npz": "430b4e786e147b4c1d7a871b721cbf93ee654cf824aabeeaa6bce89aba5278cf",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_Carmon2019Unlabeled.npz": "908000f3f9c310c20ee73cea99d4c034860da241447e4976d2bcb12a41b5e231",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_Gowal2020Uncovering_28_10_extra.npz": "cead39dfe45e292d3edd03cb54622f748440ca5840357817f3f49d30c9116cf0",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_Sehwag2021Proxy_R18.npz": "512d33b3a0bb91b125b15418f1c25c87d7b22812e8e09c91f541916eb3f6e9e2",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_Addepalli2022Efficient_RN18.npz": "ecf8cc2f40326d49111da793070f087f6eaa565a274f62bff3146447948ee010",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_Rade2021Helper_R18_ddpm.npz": "e51b7589693238d6413a65acccb52e76c0b94bb2673edda549d366a8bee895ea",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Addepalli2022Efficient_RN18_to_Debenedetti2022Light_XCiT-S12.npz": "590efcee63ca1e75521883b7dcd1d1d96edd59652d4ef9f141ceb5b2c889de9b",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_ResNet18_AT_s1001.npz": "954956ee3caaf143b8c4ec18b749a86a5e525a2176579aa03ccb04e1ea502413",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_ResNet18_AT_s1002.npz": "9a947c3289ec70accc2a2d63b7ce89e2a05bfe6ced8d07bdbf5947f452518643",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_ResNet18_AT_s1003.npz": "f6f03b942a4682fd774be78b01a6e8f1d55806bde1b70b405c121858fd6ecdc0",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_ViT_Tiny_AT_s2001.npz": "301133a866e742585a9b78bb47c7916787763323bfe36a7b1b5f473b86d41071",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_ViT_Tiny_AT_s2002.npz": "c526c214a165b7357616bf3cd87cf8c2ea4d6c5ecbdb2057897052b2a6a64a46",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_ViT_Tiny_AT_s2003.npz": "7e1459c99a4e073a7cbbd4250be187a6b5cfdfb821893d7d86ed6162b433286a",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_V_IN_s2101.npz": "0845fb89ebb46844455cc1ae6f58c800534f24ef22b5731fcd335f95c36bd0d4",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_V_IN_s2102.npz": "fa7ebadf57ab1a6d17f96eabed7f61cb4e4abf6b11e85fe77462217eb3dce706",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_R224_IN_s1301.npz": "03f5cfc732505862fb46e8a719f5a14e4e3eb3edab4d5177ddc8dcbca66e7dd7",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_R224_IN_s1302.npz": "d8fad520240d4d6cf8b5f138887215c68acf3e0867ccf5b8c8c702a8c05e91dd",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_R224_scr_s1201.npz": "4a19f2d44d38dae7ecaf40599351ff3962e21a4f0938176904d904a053d4b123",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_R224_scr_s1202.npz": "5b290093f19363f80d2fd3bf779659e963060aaf2576ba270522392f857c43c2",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_Wong2020Fast.npz": "882a2720f7550bf1a43c11a8480be1bce2c9edbf2d90eb4ab34d1379eab250ea",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_Engstrom2019Robustness.npz": "003976ee302145db46f88594a2733afca657635184b11ba4937f4e4e3883fa3f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_Carmon2019Unlabeled.npz": "1e7985144f72fea26690b1fb8a0c29b082d8cb628801bf0a795e0c0acaed429f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_Gowal2020Uncovering_28_10_extra.npz": "bdb3f8d6da969d34df8c3f3f545ae846c02a3a30495799176591af283dbc9cdb",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_Sehwag2021Proxy_R18.npz": "eb96c20ad1d2c9158b79983c6bfc3b30fbc1ff4b53993384cc581079554c33c9",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_Addepalli2022Efficient_RN18.npz": "46460eda33c19f512b73381405a57f634c756887d4ba8df9822a181682b8982d",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_Rade2021Helper_R18_ddpm.npz": "37ff77925470c529b98fc3f4bd3f309bacb30ae3bf690b50f9637bd50ee38cce",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Rade2021Helper_R18_ddpm_to_Debenedetti2022Light_XCiT-S12.npz": "beefb2be9a9fa6464dace790e41075f59cd9be0d67e21aa45c24ed983eb5437c",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_ResNet18_AT_s1001.npz": "5e30e56c8bd6aabef839ee0a2e3e5dcb8ec3e233925763ff7a6ffb7e9463b349",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_ResNet18_AT_s1002.npz": "68fb47338ff2d83931232ebf8a36d3246ccb2f9e53c32a608d649ae989c061b7",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_ResNet18_AT_s1003.npz": "6a6e7c5b9eaf632cf9b9a7f7633543833d5af7cbb24b81dcce232bcbe430348c",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_ViT_Tiny_AT_s2001.npz": "ef63b786744dfa232c89570994375bb25dcb66950d03826698b5e492cbf83dcf",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_ViT_Tiny_AT_s2002.npz": "37c2517c5fc5b9cacd4b21550cf2e34d6861bff5fd5dcd62e50997c5a4d7cd85",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_ViT_Tiny_AT_s2003.npz": "adc88f75bfd92fc4b9994cf4f7b0a071736f4742922ea9d006db512007a83201",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_V_IN_s2101.npz": "ebbd14baf51bc33f1e1eeac044e99456b677bb8d57830f9051bbc9d25adc5971",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_V_IN_s2102.npz": "4659270e5684885f6cc32f81306b589c399b6d73e94bed4aa610d8cb3e1ad3d8",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_R224_IN_s1301.npz": "f96944f36db8b42b491fc4ffc0e6151490233004ef6fadd1d4eef50532e2a781",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_R224_IN_s1302.npz": "7ba515f531eb992cb7858c0a6b51e8115b9166b88e98c64da71a2a792c1a6bcc",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_R224_scr_s1201.npz": "7405867ebc298f2f0398f62448cbe117a1594145676cd8b1ffbdd71a47f18ddc",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_R224_scr_s1202.npz": "c5c1d37f7d67d19867aeb544b49e061e8399b5fe88a5ff8f1c539ac5deba1ae3",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_Wong2020Fast.npz": "a5980c060b8b34ee46c564305c14ce290b6cea2124e200ef1ef1cc892a5d4122",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_Engstrom2019Robustness.npz": "095bdb8107c5e288a84a9e29eee3ca9df336bfac8b74cdf955de5f1200373bac",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_Carmon2019Unlabeled.npz": "dfbe30fc385fb21083ce0b4faaf4f90186a8f80f2a8614111f06182f603ea89f",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_Gowal2020Uncovering_28_10_extra.npz": "0c178fb0ec251e3bf75cbf220fe658a2ba15281a416ebed96a852d481a211432",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_Sehwag2021Proxy_R18.npz": "9ca75fc21667d3ed3037bcd94cbb06e025aaf192295d3d57cb2261fb5e9935d0",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_Addepalli2022Efficient_RN18.npz": "4594666ee8cba9641f14393b3cc8d568666aa5ebff0f80fa0214f2bcd03d72d7",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_Rade2021Helper_R18_ddpm.npz": "81f2f535840196d5f72bf694b13dd09734106444475034898a816fbfb354fcbf",
+   "results/q1/curutme_2026-11-08/B109_e16/per_sample_Debenedetti2022Light_XCiT-S12_to_Debenedetti2022Light_XCiT-S12.npz": "d91c80d8ca991661933c4401cda0574aed05cf6b458f95a97585cf0e503cc3a9"
+  }
+ },
+ "panel": {
+  "birincil": [
+   "Wong2020Fast",
+   "Engstrom2019Robustness",
+   "Carmon2019Unlabeled",
+   "Gowal2020Uncovering_28_10_extra",
+   "Sehwag2021Proxy_R18",
+   "Addepalli2022Efficient_RN18",
+   "Rade2021Helper_R18_ddpm"
+  ],
+  "birincil_eksik": [],
+  "ikincil": [
+   "Debenedetti2022Light_XCiT-S12"
+  ]
+ },
+ "b4": {
+  "hucreler": {
+   "V-scr": [
+    "ViT_Tiny_AT_s2001",
+    "ViT_Tiny_AT_s2002",
+    "ViT_Tiny_AT_s2003"
+   ],
+   "V-IN": [
+    "V_IN_s2101",
+    "V_IN_s2102"
+   ],
+   "R224-scr": [
+    "R224_scr_s1201",
+    "R224_scr_s1202"
+   ],
+   "R224-IN": [
+    "R224_IN_s1301",
+    "R224_IN_s1302"
+   ]
+  },
+  "model_tablosu": {
+   "Addepalli2022Efficient_RN18": {
+    "yari_log": {
+     "sigma": -0.2885563043049173,
+     "rho": 0.022780365880654314,
+     "S": 3.922840469461045,
+     "omega": 4.231907602146377,
+     "panel_n": 6
+    },
+    "tam_log": {
+     "sigma": -0.2885093178485271,
+     "rho": 0.02270670384896049,
+     "S": 3.922932560418234,
+     "omega": 4.231907602146377,
+     "panel_n": 6
+    },
+    "yari_logit": {
+     "sigma": -0.740870894064261,
+     "rho": 0.07685243141288309,
+     "S": 0.03722205810572472,
+     "omega": 0.793043355662874,
+     "panel_n": 6
+    },
+    "yari_oran": {
+     "sigma": -17.175413627302515,
+     "rho": 1.1647654209395573,
+     "S": 50.912702678969296,
+     "omega": 68.84844242212111,
+     "panel_n": 6
+    }
+   },
+   "Carmon2019Unlabeled": {
+    "yari_log": {
+     "sigma": -0.3161936531605103,
+     "rho": 0.04451134270487363,
+     "S": 3.895473805614883,
+     "omega": 4.16510740044275,
+     "panel_n": 6
+    },
+    "tam_log": {
+     "sigma": -0.31610176180129607,
+     "rho": 0.0446149947224758,
+     "S": 3.895519337979312,
+     "omega": 4.16510740044275,
+     "panel_n": 6
+    },
+    "yari_logit": {
+     "sigma": -0.7731790696403831,
+     "rho": 0.21585359503341633,
+     "S": -0.031198785159686188,
+     "omega": 0.5927504878578802,
+     "panel_n": 6
+    },
+    "yari_oran": {
+     "sigma": -18.189703746097468,
+     "rho": 4.002082445730889,
+     "S": 49.221377168959776,
+     "omega": 64.39959861746014,
+     "panel_n": 6
+    }
+   },
+   "Debenedetti2022Light_XCiT-S12": {
+    "yari_log": {
+     "sigma": -0.3999219151480967,
+     "rho": 0.004044270883062077,
+     "S": 3.822146232977891,
+     "omega": 4.257150296393982,
+     "panel_n": 7
+    },
+    "tam_log": {
+     "sigma": -0.3998192210289854,
+     "rho": 0.004058510200002553,
+     "S": 3.822248521484416,
+     "omega": 4.257150296393982,
+     "panel_n": 7
+    },
+    "yari_logit": {
+     "sigma": -0.9788615207442262,
+     "rho": 0.0032339495879099844,
+     "S": -0.1673105013442645,
+     "omega": 0.8764442090403064,
+     "panel_n": 7
+    },
+    "yari_oran": {
+     "sigma": -22.978697201703156,
+     "rho": -0.26448546369472786,
+     "S": 45.84950365833555,
+     "omega": 70.60848323339995,
+     "panel_n": 7
+    }
+   },
+   "Engstrom2019Robustness": {
+    "yari_log": {
+     "sigma": -0.332735311525903,
+     "rho": 0.001058039987464306,
+     "S": 3.8705349825465083,
+     "omega": 4.345846222155916,
+     "panel_n": 6
+    },
+    "tam_log": {
+     "sigma": -0.33267543938456273,
+     "rho": 0.0009905057053680721,
+     "S": 3.870634767952405,
+     "omega": 4.345846222155916,
+     "panel_n": 6
+    },
+    "yari_logit": {
+     "sigma": -0.9062876976270021,
+     "rho": -0.18350246432882952,
+     "S": -0.06871802253440519,
+     "omega": 1.2172147217408185,
+     "panel_n": 6
+    },
+    "yari_oran": {
+     "sigma": -20.354345858166937,
+     "rho": -2.7286619318234617,
+     "S": 48.29576688429403,
+     "omega": 77.15730207974262,
+     "panel_n": 6
+    }
+   },
+   "Gowal2020Uncovering_28_10_extra": {
+    "yari_log": {
+     "sigma": -0.3392397671340354,
+     "rho": 0.02915658048272237,
+     "S": 3.8941743896192884,
+     "omega": 4.0806919609949155,
+     "panel_n": 6
+    },
+    "tam_log": {
+     "sigma": -0.33914756411846353,
+     "rho": 0.029257553775407768,
+     "S": 3.8942214960436505,
+     "omega": 4.0806919609949155,
+     "panel_n": 6
+    },
+    "yari_logit": {
+     "sigma": -0.7872678655515815,
+     "rho": 0.26509031778446285,
+     "S": -0.033060531255086505,
+     "omega": 0.3716768559019853,
+     "panel_n": 6
+    },
+    "yari_oran": {
+     "sigma": -18.625859633079628,
+     "rho": 4.959258880580647,
+     "S": 49.17548258383498,
+     "omega": 59.186410371032636,
+     "panel_n": 6
+    }
+   },
+   "R224_IN_s1301": {
+    "yari_log": {
+     "sigma": -0.42575760597700313,
+     "rho": 0.04835776245809674,
+     "S": 3.7741537963614666,
+     "omega": 4.470438713214206,
+     "panel_n": 7
+    },
+    "tam_log": {
+     "sigma": -0.4257096464065051,
+     "rho": 0.048281325531282046,
+     "S": 3.774246688441257,
+     "omega": 4.470438713214206,
+     "panel_n": 7
+    },
+    "yari_logit": {
+     "sigma": -1.3197345292249714,
+     "rho": -0.5336924147904155,
+     "S": -0.23972032763584694,
+     "omega": 1.9363495928974892,
+     "panel_n": 7
+    },
+    "yari_oran": {
+     "sigma": -26.664861506740092,
+     "rho": -4.232919777641422,
+     "S": 44.147556510271954,
+     "omega": 87.39505597014924,
+     "panel_n": 7
+    }
+   },
+   "R224_IN_s1302": {
+    "yari_log": {
+     "sigma": -0.42339779487586693,
+     "rho": 0.05210782657065957,
+     "S": 3.774638575406321,
+     "omega": 4.462738015057053,
+     "panel_n": 7
+    },
+    "tam_log": {
+     "sigma": -0.4233380280263418,
+     "rho": 0.05200811880048712,
+     "S": 3.7747549101868185,
+     "omega": 4.462738015057053,
+     "panel_n": 7
+    },
+    "yari_logit": {
+     "sigma": -1.293858097169784,
+     "rho": -0.4838553594794322,
+     "S": -0.23876242323615135,
+     "omega": 1.876828154980183,
+     "panel_n": 7
+    },
+    "yari_oran": {
+     "sigma": -26.422477942945015,
+     "rho": -3.794385259746268,
+     "S": 44.17067281511945,
+     "omega": 86.72463768115942,
+     "panel_n": 7
+    }
+   },
+   "R224_scr_s1201": {
+    "yari_log": {
+     "sigma": -0.4209633599468514,
+     "rho": 0.05631477917844942,
+     "S": 3.7749695340314418,
+     "omega": 4.479466460736575,
+     "panel_n": 7
+    },
+    "tam_log": {
+     "sigma": -0.4209347079129828,
+     "rho": 0.05627796271161069,
+     "S": 3.7750233083446147,
+     "omega": 4.479466460736575,
+     "panel_n": 7
+    },
+    "yari_logit": {
+     "sigma": -1.332948985095576,
+     "rho": -0.5667506297194135,
+     "S": -0.23640567604195267,
+     "omega": 2.010317359050947,
+     "panel_n": 7
+    },
+    "yari_oran": {
+     "sigma": -26.485238813846046,
+     "rho": -4.059800591744476,
+     "S": 44.240619610217536,
+     "omega": 88.18760856977418,
+     "panel_n": 7
+    }
+   },
+   "R224_scr_s1202": {
+    "yari_log": {
+     "sigma": -0.43817749502537573,
+     "rho": 0.05165362041831946,
+     "S": 3.7600859783329827,
+     "omega": 4.457830551119108,
+     "panel_n": 7
+    },
+    "tam_log": {
+     "sigma": -0.4380845647930811,
+     "rho": 0.051713237465604224,
+     "S": 3.7601558140875206,
+     "omega": 4.457830551119108,
+     "panel_n": 7
+    },
+    "yari_logit": {
+     "sigma": -1.3134401288586588,
+     "rho": -0.4671415423962507,
+     "S": -0.2667013634666168,
+     "omega": 1.8404407216975402,
+     "panel_n": 7
+    },
+    "yari_oran": {
+     "sigma": -27.124951944943575,
+     "rho": -3.8452667287792455,
+     "S": 43.493639547637386,
+     "omega": 86.30008224650453,
+     "panel_n": 7
+    }
+   },
+   "Rade2021Helper_R18_ddpm": {
+    "yari_log": {
+     "sigma": -0.2676185212670601,
+     "rho": -0.04411175478205005,
+     "S": 3.9886787276602567,
+     "omega": 4.163183918203685,
+     "panel_n": 6
+    },
+    "tam_log": {
+     "sigma": -0.267555434199525,
+     "rho": -0.0440511340044251,
+     "S": 3.9887193103177108,
+     "omega": 4.163183918203685,
+     "panel_n": 6
+    },
+    "yari_logit": {
+     "sigma": -0.6719416816286281,
+     "rho": 0.024768503904051466,
+     "S": 0.16647730435185784,
+     "omega": 0.5873568808619808,
+     "panel_n": 6
+    },
+    "yari_oran": {
+     "sigma": -15.687853116451752,
+     "rho": -0.7726506084598768,
+     "S": 54.1311171546981,
+     "omega": 64.2758461892701,
+     "panel_n": 6
+    }
+   },
+   "ResNet18_AT_s1001": {
+    "yari_log": {
+     "sigma": -0.4491526414445304,
+     "rho": 0.07198925766159012,
+     "S": 3.7389430132921926,
+     "omega": 4.485085687081091,
+     "panel_n": 7
+    },
+    "tam_log": {
+     "sigma": -0.44907465957347703,
+     "rho": 0.07187011746648178,
+     "S": 3.7390872793066863,
+     "omega": 4.485085687081091,
+     "panel_n": 7
+    },
+    "yari_logit": {
+     "sigma": -1.4049278698685326,
+     "rho": -0.5862483791874866,
+     "S": -0.29863568608087254,
+     "omega": 2.05891660389079,
+     "panel_n": 7
+    },
+    "yari_oran": {
+     "sigma": -27.883230915533733,
+     "rho": -3.8791022700555233,
+     "S": 42.75227834768536,
+     "omega": 88.6845496075905,
+     "panel_n": 7
+    }
+   },
+   "ResNet18_AT_s1002": {
+    "yari_log": {
+     "sigma": -0.4327885261222122,
+     "rho": 0.07024190432237461,
+     "S": 3.7561808052841186,
+     "omega": 4.481859333156372,
+     "panel_n": 7
+    },
+    "tam_log": {
+     "sigma": -0.43268485565252685,
+     "rho": 0.07005774071332864,
+     "S": 3.756383271604212,
+     "omega": 4.481859333156372,
+     "panel_n": 7
+    },
+    "yari_logit": {
+     "sigma": -1.3606327272357888,
+     "rho": -0.5581812129905723,
+     "S": -0.26837412654658616,
+     "omega": 2.030757941541382,
+     "panel_n": 7
+    },
+    "yari_oran": {
+     "sigma": -27.015339896569493,
+     "rho": -3.5996496473113835,
+     "S": 43.48044305527753,
+     "omega": 88.39888294158715,
+     "panel_n": 7
+    }
+   },
+   "ResNet18_AT_s1003": {
+    "yari_log": {
+     "sigma": -0.4381651922416828,
+     "rho": 0.08271785566915918,
+     "S": 3.7445661634912555,
+     "omega": 4.481895632339753,
+     "panel_n": 7
+    },
+    "tam_log": {
+     "sigma": -0.4381034865965053,
+     "rho": 0.08267844984642693,
+     "S": 3.744654286093685,
+     "omega": 4.481895632339753,
+     "panel_n": 7
+    },
+    "yari_logit": {
+     "sigma": -1.3705072632162016,
+     "rho": -0.5368455485357607,
+     "S": -0.2889164947544045,
+     "omega": 2.031070878685836,
+     "panel_n": 7
+    },
+    "yari_oran": {
+     "sigma": -27.25003709024822,
+     "rho": -3.079844391045427,
+     "S": 42.98584323346583,
+     "omega": 88.4020918070889,
+     "panel_n": 7
+    }
+   },
+   "Sehwag2021Proxy_R18": {
+    "yari_log": {
+     "sigma": -0.28244445059691486,
+     "rho": -0.07025493013113793,
+     "S": 3.9844333193221892,
+     "omega": 4.178135907123578,
+     "panel_n": 6
+    },
+    "tam_log": {
+     "sigma": -0.28239268207656715,
+     "rho": -0.07030258988587941,
+     "S": 3.9845157922280805,
+     "omega": 4.178135907123578,
+     "panel_n": 6
+    },
+    "yari_logit": {
+     "sigma": -0.7046453478294137,
+     "rho": -0.04546935364633912,
+     "S": 0.16181990302998567,
+     "omega": 0.6297871031067743,
+     "panel_n": 6
+    },
+    "yari_oran": {
+     "sigma": -16.47352499154793,
+     "rho": -2.4079649768437523,
+     "S": 54.00174052647849,
+     "omega": 65.2441186901525,
+     "panel_n": 6
+    }
+   },
+   "V_IN_s2101": {
+    "yari_log": {
+     "sigma": -0.4997292164909408,
+     "rho": -0.0034743191004157504,
+     "S": 3.7260982266267852,
+     "omega": 4.4708675917075364,
+     "panel_n": 7
+    },
+    "tam_log": {
+     "sigma": -0.49967060369066024,
+     "rho": -0.0035607240419340664,
+     "S": 3.72620675594371,
+     "omega": 4.4708675917075364,
+     "panel_n": 7
+    },
+    "yari_logit": {
+     "sigma": -1.479858069730712,
+     "rho": -0.6758251639808807,
+     "S": -0.3287774935463549,
+     "omega": 1.9397571249254435,
+     "panel_n": 7
+    },
+    "yari_oran": {
+     "sigma": -30.55910212436091,
+     "rho": -7.673909783042172,
+     "S": 41.97381089535152,
+     "omega": 87.43254586880921,
+     "panel_n": 7
+    }
+   },
+   "V_IN_s2102": {
+    "yari_log": {
+     "sigma": -0.5491416622569347,
+     "rho": 0.020760427014008518,
+     "S": 3.6645684078035794,
+     "omega": 4.490138841964492,
+     "panel_n": 7
+    },
+    "tam_log": {
+     "sigma": -0.549043467802024,
+     "rho": 0.020708831809326384,
+     "S": 3.6646991139067167,
+     "omega": 4.490138841964492,
+     "panel_n": 7
+    },
+    "yari_logit": {
+     "sigma": -1.633383523689139,
+     "rho": -0.7742721344011261,
+     "S": -0.4330794622946591,
+     "omega": 2.1044836777120004,
+     "panel_n": 7
+    },
+    "yari_oran": {
+     "sigma": -33.1206468072632,
+     "rho": -7.842472296019011,
+     "S": 39.49654746893765,
+     "omega": 89.1338205343237,
+     "panel_n": 7
+    }
+   },
+   "ViT_Tiny_AT_s2001": {
+    "yari_log": {
+     "sigma": -0.7888540676635953,
+     "rho": 0.14904292082645665,
+     "S": 3.360714755490694,
+     "omega": 4.52600428678809,
+     "panel_n": 7
+    },
+    "tam_log": {
+     "sigma": -0.788761850274409,
+     "rho": 0.14891591363915055,
+     "S": 3.3608771905194197,
+     "omega": 4.52600428678809,
+     "panel_n": 7
+    },
+    "yari_logit": {
+     "sigma": -2.1965742534941324,
+     "rho": -0.9740866454664823,
+     "S": -0.8963629365669743,
+     "omega": 2.4963655675920724,
+     "panel_n": 7
+    },
+    "yari_oran": {
+     "sigma": -43.25158902479217,
+     "rho": -7.554814002131612,
+     "S": 29.221776104464972,
+     "omega": 92.38866396761134,
+     "panel_n": 7
+    }
+   },
+   "ViT_Tiny_AT_s2002": {
+    "yari_log": {
+     "sigma": -0.763509308294483,
+     "rho": 0.1488579798720318,
+     "S": 3.386151985337019,
+     "omega": 4.521161090762113,
+     "panel_n": 7
+    },
+    "tam_log": {
+     "sigma": -0.7633814093320591,
+     "rho": 0.1487642786394481,
+     "S": 3.38633344896162,
+     "omega": 4.521161090762113,
+     "panel_n": 7
+    },
+    "yari_logit": {
+     "sigma": -2.1301989766876677,
+     "rho": -0.9126518732742261,
+     "S": -0.8607050458566379,
+     "omega": 2.4345316155102927,
+     "panel_n": 7
+    },
+    "yari_oran": {
+     "sigma": -42.20804610852066,
+     "rho": -6.910945191154273,
+     "S": 29.943384615247812,
+     "omega": 91.94228936981081,
+     "panel_n": 7
+    }
+   },
+   "ViT_Tiny_AT_s2003": {
+    "yari_log": {
+     "sigma": -0.7794042922704062,
+     "rho": 0.15302757518097415,
+     "S": 3.3681722037066253,
+     "omega": 4.523288139957612,
+     "panel_n": 7
+    },
+    "tam_log": {
+     "sigma": -0.7793032944542484,
+     "rho": 0.1528856629799482,
+     "S": 3.3683508716691812,
+     "omega": 4.523288139957612,
+     "panel_n": 7
+    },
+    "yari_logit": {
+     "sigma": -2.1662533414973297,
+     "rho": -0.9349879624971893,
+     "S": -0.8855913660548185,
+     "omega": 2.46125516170604,
+     "panel_n": 7
+    },
+    "yari_oran": {
+     "sigma": -42.81503515263637,
+     "rho": -7.131874078887852,
+     "S": 29.446860014998894,
+     "omega": 92.13806327900288,
+     "panel_n": 7
+    }
+   },
+   "Wong2020Fast": {
+    "yari_log": {
+     "sigma": -0.39261621507626476,
+     "rho": 0.016860355857473214,
+     "S": 3.7930920676828497,
+     "omega": 4.403805972226604,
+     "panel_n": 6
+    },
+    "tam_log": {
+     "sigma": -0.39253751237030626,
+     "rho": 0.01678396583809268,
+     "S": 3.793216006555184,
+     "omega": 4.403805972226604,
+     "panel_n": 6
+    },
+    "yari_logit": {
+     "sigma": -1.0855881816468993,
+     "rho": -0.35359303015964505,
+     "S": -0.21014670516914283,
+     "omega": 1.5002689843805896,
+     "panel_n": 6
+    },
+    "yari_oran": {
+     "sigma": -23.774857029845023,
+     "rho": -4.216829230123996,
+     "S": 44.85196189761342,
+     "omega": 81.76145908327334,
+     "panel_n": 6
+    }
+   }
+  },
+  "F_B4": {
+   "degerler": {
+    "sigma": {
+     "V-scr": [
+      -0.7888540676635953,
+      -0.763509308294483,
+      -0.7794042922704062
+     ],
+     "V-IN": [
+      -0.4997292164909408,
+      -0.5491416622569347
+     ],
+     "R224-scr": [
+      -0.4209633599468514,
+      -0.43817749502537573
+     ],
+     "R224-IN": [
+      -0.42575760597700313,
+      -0.42339779487586693
+     ]
+    },
+    "rho": {
+     "V-scr": [
+      0.14904292082645665,
+      0.1488579798720318,
+      0.15302757518097415
+     ],
+     "V-IN": [
+      -0.0034743191004157504,
+      0.020760427014008518
+     ],
+     "R224-scr": [
+      0.05631477917844942,
+      0.05165362041831946
+     ],
+     "R224-IN": [
+      0.04835776245809674,
+      0.05210782657065957
+     ]
+    },
+    "omega": {
+     "V-scr": [
+      4.52600428678809,
+      4.521161090762113,
+      4.523288139957612
+     ],
+     "V-IN": [
+      4.4708675917075364,
+      4.490138841964492
+     ],
+     "R224-scr": [
+      4.479466460736575,
+      4.457830551119108
+     ],
+     "R224-IN": [
+      4.470438713214206,
+      4.462738015057053
+     ]
+    }
+   },
+   "karsitliklar": {
+    "H1": {
+     "kestirim": -0.3476854619233813,
+     "hucre_ort": {
+      "V-scr": -0.7772558894094949,
+      "R224-scr": -0.42957042748611357
+     },
+     "hucre_n": {
+      "V-scr": 3,
+      "R224-scr": 2
+     },
+     "katsayi": {
+      "V-scr": 1.0,
+      "R224-scr": -1.0
+     },
+     "sp_birlesik": 0.01843824472000667,
+     "se": 0.016831737589913628,
+     "df": 5,
+     "carpan": 0.9128709291752768,
+     "t": -20.656540067005967,
+     "ci90": [
+      -0.38160222737430505,
+      -0.31376869647245753
+     ],
+     "ci95": [
+      -0.39095282083421024,
+      -0.30441810301255234
+     ],
+     "p_tek_kucuk": 2.4611732798592704e-06,
+     "p_tek_buyuk": 0.9999975388267202,
+     "p_iki": 4.922346559718541e-06,
+     "tost_p": 0.9999869032284874,
+     "tost_p_alt": 0.9999869032284874,
+     "tost_p_ust": 7.022610658706171e-07,
+     "welch": {
+      "se": 0.011347477955995205,
+      "df": 2.3743278832681614,
+      "ci90": [
+       -0.3775183628977523,
+       -0.31785256094901027
+      ],
+      "ci95": [
+       -0.38982689390742253,
+       -0.30554402993934004
+      ]
+     }
+    },
+    "H2": {
+     "kestirim": 0.24782772297587857,
+     "hucre_ort": {
+      "V-IN": -0.5244354393739378,
+      "V-scr": -0.7772558894094949,
+      "R224-IN": -0.42457770042643506,
+      "R224-scr": -0.42957042748611357
+     },
+     "hucre_n": {
+      "V-IN": 2,
+      "V-scr": 3,
+      "R224-IN": 2,
+      "R224-scr": 2
+     },
+     "katsayi": {
+      "V-IN": 1.0,
+      "V-scr": -1.0,
+      "R224-IN": -1.0,
+      "R224-scr": 1.0
+     },
+     "sp_birlesik": 0.01843824472000667,
+     "se": 0.024965501369901732,
+     "df": 5,
+     "carpan": 1.35400640077266,
+     "t": 9.926807369254691,
+     "ci90": [
+      0.19752103005101473,
+      0.2981344159007424
+     ],
+     "ci95": [
+      0.18365185863685568,
+      0.31200358731490146
+     ],
+     "p_tek_kucuk": 0.9999114622926324,
+     "p_tek_buyuk": 8.853770736760858e-05,
+     "p_iki": 0.00017707541473521715,
+     "tost_p": 0.9990208100406006,
+     "tost_p_alt": 1.7118928444470605e-05,
+     "tost_p_ust": 0.9990208100406006,
+     "welch": {
+      "se": 0.02721313804423115,
+      "df": 1.4448486868877777,
+      "ci90": [
+       0.14307406170452286,
+       0.3525813842472343
+      ],
+      "ci95": [
+       0.07504951029576881,
+       0.42060593565598836
+      ]
+     }
+    },
+    "H3": {
+     "kestirim": 0.027367775801927334,
+     "hucre_ort": {
+      "V-scr": 0.15030949195982088,
+      "R224-scr": 0.05398419979838444,
+      "V-IN": 0.008643053956796383,
+      "R224-IN": 0.050232794514378155
+     },
+     "hucre_n": {
+      "V-scr": 3,
+      "R224-scr": 2,
+      "V-IN": 2,
+      "R224-IN": 2
+     },
+     "katsayi": {
+      "V-scr": 0.5,
+      "R224-scr": -0.5,
+      "V-IN": 0.5,
+      "R224-IN": -0.5
+     },
+     "sp_birlesik": 0.008033121643632932,
+     "se": 0.005438449061832191,
+     "df": 5,
+     "carpan": 0.67700320038633,
+     "t": 5.032275836506087,
+     "ci90": [
+      0.01640903786642787,
+      0.0383265137374268
+     ],
+     "ci95": [
+      0.01338779742954815,
+      0.041347754174306514
+     ],
+     "p_tek_kucuk": 0.9980034604653261,
+     "p_tek_buyuk": 0.0019965395346739356,
+     "p_iki": 0.003993079069347871,
+     "tost_p": 2.105049110726864e-05,
+     "tost_p_alt": 1.321006689591897e-06,
+     "tost_p_ust": 2.105049110726864e-05,
+     "welch": {
+      "se": 0.006277497901808655,
+      "df": 1.1501526921870693,
+      "ci90": [
+       -0.004543535150160961,
+       0.05927908675401563
+      ],
+      "ci95": [
+       -0.03154672021439564,
+       0.08628227181825031
+      ]
+     }
+    }
+   },
+   "p_ham": [
+    2.4611732798592704e-06,
+    0.00017707541473521715,
+    2.105049110726864e-05
+   ],
+   "p_holm": [
+    7.383519839577811e-06,
+    0.00017707541473521715,
+    4.210098221453728e-05
+   ],
+   "p_1_sayilan_hesaplanamayan": [],
+   "karar": {
+    "delta": 0.1,
+    "p_holm": [
+     7.383519839577811e-06,
+     0.00017707541473521715,
+     4.210098221453728e-05
+    ],
+    "H1": "destek",
+    "H1_ongoru_buyuklugu_tuttu (A <= -0,20)": true,
+    "H1_esdeger": false,
+    "H2": "destek",
+    "H2_ongoru_buyuklugu_tuttu (I >= +0,10)": true,
+    "H2_esdeger": false,
+    "H2_negatif_anlamli_holm": false,
+    "H2_logit_kestirim": 0.5913231500700447,
+    "H3": "destek (esdeger, Holm sonrasi TOST p < 0,05)",
+    "H3_ham_ci90_delta_icinde": true,
+    "sonuc_bolgesi": "O1",
+    "O4_niteleme": false,
+    "sonuc_kurali": "sira: O2 > O5 > O1 > O3 > O3-varyant > O5a; O4 ek niteleme"
+   },
+   "not": "H1 tek yonlu (H0: A >= 0), H2 iki yonlu, H3 TOST +-0,10; birlesik varyans dort hucre. Omega tam orneklem w'den (ON_KAYIT §2).",
+   "maskeleme_kurali": {
+    "isaretli": [],
+    "uygulanan_bolge": "O1",
+    "not": "B6'da isaretli model verilmedi (--maskeleme-isaretli)"
+   }
+  },
+  "duyarlilik": {
+   "delta_0.06": {
+    "delta": 0.06,
+    "p_holm": [
+     7.383519839577811e-06,
+     0.0003541508294704343,
+     0.0009228754999489808
+    ],
+    "H1": "destek",
+    "H1_ongoru_buyuklugu_tuttu (A <= -0,20)": true,
+    "H1_esdeger": false,
+    "H2": "destek",
+    "H2_ongoru_buyuklugu_tuttu (I >= +0,10)": true,
+    "H2_esdeger": false,
+    "H2_negatif_anlamli_holm": false,
+    "H2_logit_kestirim": 0.5913231500700447,
+    "H3": "destek (esdeger, Holm sonrasi TOST p < 0,05)",
+    "H3_ham_ci90_delta_icinde": true,
+    "sonuc_bolgesi": "O1",
+    "O4_niteleme": false,
+    "sonuc_kurali": "sira: O2 > O5 > O1 > O3 > O3-varyant > O5a; O4 ek niteleme"
+   },
+   "tam_log": {
+    "H1": {
+     "kestirim": -0.3476392150005402,
+     "ci90": [
+      -0.3815351474987747,
+      -0.31374328250230565
+     ],
+     "ci95": [
+      -0.39087999747257274,
+      -0.3043984325285076
+     ]
+    },
+    "H2": {
+     "kestirim": 0.24780601647062156,
+     "ci90": [
+      0.19753022380820082,
+      0.2980818091330423
+     ],
+     "ci95": [
+      0.18366957136063744,
+      0.3119424615806057
+     ]
+    },
+    "H3": {
+     "kestirim": 0.02731117502435986,
+     "ci90": [
+      0.016350129855019026,
+      0.0382722201937007
+     ],
+     "ci95": [
+      0.013328253331372754,
+      0.04129409671734697
+     ]
+    }
+   },
+   "yari_logit": {
+    "H1": {
+     "kestirim": -0.8411476335825925,
+     "ci90": [
+      -0.940269590196864,
+      -0.742025676968321
+     ],
+     "ci95": [
+      -0.967596757364132,
+      -0.714698509801053
+     ]
+    },
+    "H2": {
+     "kestirim": 0.5913231500700447,
+     "ci90": [
+      0.4443015291339002,
+      0.7383447710061891
+     ],
+     "ci95": [
+      0.4037687899733997,
+      0.7788775101666896
+     ]
+    },
+    "H3": {
+     "kestirim": -0.3199520848721066,
+     "ci90": [
+      -0.3894663147667464,
+      -0.25043785497746673
+     ],
+     "ci95": [
+      -0.4086308575756321,
+      -0.23127331216858107
+     ]
+    }
+   },
+   "yari_oran": {
+    "H1": {
+     "kestirim": -15.953128049254918,
+     "ci90": [
+      -17.611534322659242,
+      -14.294721775850592
+     ],
+     "ci95": [
+      -18.0687442790862,
+      -13.837511819423636
+     ]
+    },
+    "H2": {
+     "kestirim": 10.656923308285418,
+     "ci90": [
+      8.197109289123194,
+      13.116737327447641
+     ],
+     "ci95": [
+      7.518957331695459,
+      13.794889284875376
+     ]
+    },
+    "H3": {
+     "kestirim": -3.4956079756497314,
+     "ci90": [
+      -3.855227908762453,
+      -3.1359880425370097
+     ],
+     "ci95": [
+      -3.9543723805276336,
+      -3.036843570771829
+     ]
+    }
+   },
+   "welch": {
+    "H1": {
+     "se": 0.011347477955995205,
+     "df": 2.3743278832681614,
+     "ci90": [
+      -0.3775183628977523,
+      -0.31785256094901027
+     ],
+     "ci95": [
+      -0.38982689390742253,
+      -0.30554402993934004
+     ]
+    },
+    "H2": {
+     "se": 0.02721313804423115,
+     "df": 1.4448486868877777,
+     "ci90": [
+      0.14307406170452286,
+      0.3525813842472343
+     ],
+     "ci95": [
+      0.07504951029576881,
+      0.42060593565598836
+     ]
+    },
+    "H3": {
+     "se": 0.006277497901808655,
+     "df": 1.1501526921870693,
+     "ci90": [
+      -0.004543535150160961,
+      0.05927908675401563
+     ],
+     "ci95": [
+      -0.03154672021439564,
+      0.08628227181825031
+     ]
+    }
+   },
+   "panel_jackknife": {
+    "Wong2020Fast": {
+     "H1": -0.3484642475672495,
+     "H2": 0.2524717303021998,
+     "H3": 0.0336534597911209
+    },
+    "Engstrom2019Robustness": {
+     "H1": -0.3286377931198504,
+     "H2": 0.2367728983461903,
+     "H3": 0.028955818009967195
+    },
+    "Carmon2019Unlabeled": {
+     "H1": -0.34110993345315177,
+     "H2": 0.24241563419041146,
+     "H3": 0.01897999763143323
+    },
+    "Gowal2020Uncovering_28_10_extra": {
+     "H1": -0.35232573286431335,
+     "H2": 0.2479983709185523,
+     "H3": 0.02200922922629543
+    },
+    "Sehwag2021Proxy_R18": {
+     "H1": -0.35824483008253555,
+     "H2": 0.25307740730950185,
+     "H3": 0.033862672342393735
+    },
+    "Addepalli2022Efficient_RN18": {
+     "H1": -0.348985816485123,
+     "H2": 0.2507325459698115,
+     "H3": 0.02674520264792534
+    },
+    "Rade2021Helper_R18_ddpm": {
+     "H1": -0.3560298798914452,
+     "H2": 0.25132547379448233,
+     "H3": 0.02736805096435546
+    }
+   },
+   "hiyerarsik_bootstrap": {
+    "H1": {
+     "B": 2000,
+     "ci90": [
+      -0.36506649702787397,
+      -0.32929912209510803
+     ],
+     "ci95": [
+      -0.36779414862394333,
+      -0.32643173187971114
+     ]
+    },
+    "H2": {
+     "B": 2000,
+     "ci90": [
+      0.21286647766828537,
+      0.28293918669223783
+     ],
+     "ci95": [
+      0.2081994190812111,
+      0.28797287195920945
+     ]
+    },
+    "H3": {
+     "B": 2000,
+     "ci90": [
+      0.013737809960730374,
+      0.040916917473077775
+     ],
+     "ci95": [
+      0.010654075827915221,
+      0.0438738088356331
+     ]
+    }
+   }
+  },
+  "ikincil": {
+   "S1": {
+    "sigma": {
+     "kestirim": 0.010465025783361503,
+     "hucre_ort": {
+      "R224-scr": -0.42957042748611357,
+      "C1-R32": -0.4400354532694751
+     },
+     "hucre_n": {
+      "R224-scr": 2,
+      "C1-R32": 3
+     },
+     "katsayi": {
+      "R224-scr": 1.0,
+      "C1-R32": -1.0
+     },
+     "sp_birlesik": 0.009786081491247713,
+     "se": 0.008933429303900278,
+     "df": 3,
+     "carpan": 0.9128709291752768,
+     "t": 1.1714455252690632,
+     "ci90": [
+      -0.010558580087824544,
+      0.03148863165454755
+     ],
+     "ci95": [
+      -0.0179651332983541,
+      0.038895184865077106
+     ],
+     "p_tek_kucuk": 0.8370029485825129,
+     "p_tek_buyuk": 0.1629970514174871,
+     "p_iki": 0.3259941028349742,
+     "tost_p": 0.0010572254909195307,
+     "tost_p_alt": 0.00056975628178213,
+     "tost_p_ust": 0.0010572254909195307,
+     "welch": {
+      "se": 0.0098626282785211,
+      "df": 1.6435266698513193,
+      "ci90": [
+       -0.02308024080020365,
+       0.044010292366926655
+      ],
+      "ci95": [
+       -0.04213450950860867,
+       0.06306456107533168
+      ]
+     }
+    },
+    "rho": {
+     "kestirim": -0.020998806085990196,
+     "hucre_ort": {
+      "R224-scr": 0.05398419979838444,
+      "C1-R32": 0.07498300588437463
+     },
+     "hucre_n": {
+      "R224-scr": 2,
+      "C1-R32": 3
+     },
+     "katsayi": {
+      "R224-scr": 1.0,
+      "C1-R32": -1.0
+     },
+     "sp_birlesik": 0.005834714335463054,
+     "se": 0.005326341096886466,
+     "df": 3,
+     "carpan": 0.9128709291752768,
+     "t": -3.942444861119603,
+     "ci90": [
+      -0.03353362246468505,
+      -0.008463989707295335
+     ],
+     "ci95": [
+      -0.03794960063046025,
+      -0.004048011541520135
+     ],
+     "p_tek_kucuk": 0.014544660021849402,
+     "p_tek_buyuk": 0.9854553399781506,
+     "p_iki": 0.029089320043698803,
+     "tost_p": 0.0003324797086047271,
+     "tost_p_alt": 0.0003324797086047271,
+     "tost_p_ust": 9.340349144104037e-05,
+     "welch": {
+      "se": 0.004543458211474868,
+      "df": 2.9348915602408074,
+      "ci90": [
+       -0.03178861380835217,
+       -0.010208998363628225
+      ],
+      "ci95": [
+       -0.035641288626465685,
+       -0.006356323545514705
+      ]
+     }
+    },
+    "ongoru_ikisi_de_esdeger": true,
+    "not": "birlesik varyans iki hucre (df = n1 + n2 - 2)"
+   },
+   "S2": {
+    "kestirim": -0.1416664380030245,
+    "hucre_ort": {
+     "V-IN": 0.008643053956796383,
+     "V-scr": 0.15030949195982088
+    },
+    "hucre_n": {
+     "V-IN": 2,
+     "V-scr": 3
+    },
+    "katsayi": {
+     "V-IN": 1.0,
+     "V-scr": -1.0
+    },
+    "sp_birlesik": 0.008033121643632932,
+    "se": 0.007333203219001222,
+    "df": 5,
+    "carpan": 0.9128709291752768,
+    "t": -19.318493402166943,
+    "ci90": [
+     -0.15644319722079342,
+     -0.1268896787852556
+    ],
+    "ci95": [
+     -0.16051703699481878,
+     -0.12281583901123022
+    ],
+    "p_tek_kucuk": 3.4278328662014177e-06,
+    "p_tek_buyuk": 0.9999965721671338,
+    "p_iki": 6.855665732402835e-06,
+    "tost_p": 0.9988237570470163,
+    "tost_p_alt": 0.9988237570470163,
+    "tost_p_ust": 2.417607326518133e-07,
+    "welch": {
+     "se": 0.012193464403933004,
+     "df": 1.0252743198469856,
+     "ci90": [
+      -0.21551367760512347,
+      -0.06781919840092555
+     ],
+     "ci95": [
+      -0.2878588490489288,
+      0.0045259730428797995
+     ]
+    },
+    "ongoru_negatif": true
+   },
+   "S3": {
+    "V_baslatma": {
+     "kestirim": -0.042981288999923706,
+     "hucre_ort": {
+      "V-IN": 4.480503216836015,
+      "V-scr": 4.523484505835938
+     },
+     "hucre_n": {
+      "V-IN": 2,
+      "V-scr": 3
+     },
+     "katsayi": {
+      "V-IN": 1.0,
+      "V-scr": -1.0
+     },
+     "sp_birlesik": 0.009603992138530238,
+     "se": 0.008767205227292152,
+     "df": 5,
+     "carpan": 0.9128709291752768,
+     "t": -4.902507456552257,
+     "ci90": [
+      -0.060647631631855534,
+      -0.025314946367991874
+     ],
+     "ci95": [
+      -0.06551810750649666,
+      -0.020444470493350755
+     ],
+     "p_tek_kucuk": 0.002232364448896108,
+     "p_tek_buyuk": 0.9977676355511039,
+     "p_iki": 0.004464728897792216,
+     "tost_p": 0.0006416934847521816,
+     "tost_p_alt": 0.0006416934847521816,
+     "tost_p_ust": 7.903984339532126e-06,
+     "welch": {
+      "se": 0.009737023355125718,
+      "df": 1.0425288303938465,
+      "ci90": [
+       -0.10037553229496815,
+       0.014412954295120739
+      ],
+      "ci95": [
+       -0.1553899471240278,
+       0.06942736912418038
+      ]
+     }
+    },
+    "R224_baslatma": {
+     "kestirim": -0.0020601417922119225,
+     "hucre_ort": {
+      "R224-IN": 4.46658836413563,
+      "R224-scr": 4.468648505927842
+     },
+     "hucre_n": {
+      "R224-IN": 2,
+      "R224-scr": 2
+     },
+     "katsayi": {
+      "R224-IN": 1.0,
+      "R224-scr": -1.0
+     },
+     "sp_birlesik": 0.009603992138530238,
+     "se": 0.009603992138530238,
+     "df": 5,
+     "carpan": 1.0,
+     "t": -0.21450890030895,
+     "ci90": [
+      -0.021412650528460423,
+      0.017292366944036578
+     ],
+     "ci95": [
+      -0.02674798953311171,
+      0.022627705948687866
+     ],
+     "p_tek_kucuk": 0.41931217651573277,
+     "p_tek_buyuk": 0.5806878234842672,
+     "p_iki": 0.8386243530314655,
+     "tost_p": 7.780391028600064e-05,
+     "tost_p_alt": 7.780391028600064e-05,
+     "tost_p_ust": 6.381258812690913e-05,
+     "welch": {
+      "se": 0.01148274071250795,
+      "df": 1.2493593590211012,
+      "ci90": [
+       -0.05431754163658416,
+       0.05019725805216031
+      ],
+      "ci95": [
+       -0.0943270726200116,
+       0.09020678903558775
+      ]
+     }
+    },
+    "etkilesim": {
+     "kestirim": -0.04092114720771178,
+     "hucre_ort": {
+      "V-IN": 4.480503216836015,
+      "V-scr": 4.523484505835938,
+      "R224-IN": 4.46658836413563,
+      "R224-scr": 4.468648505927842
+     },
+     "hucre_n": {
+      "V-IN": 2,
+      "V-scr": 3,
+      "R224-IN": 2,
+      "R224-scr": 2
+     },
+     "katsayi": {
+      "V-IN": 1.0,
+      "V-scr": -1.0,
+      "R224-IN": -1.0,
+      "R224-scr": 1.0
+     },
+     "sp_birlesik": 0.009603992138530238,
+     "se": 0.01300386682854025,
+     "df": 5,
+     "carpan": 1.35400640077266,
+     "t": -3.1468445307283566,
+     "ci90": [
+      -0.06712456790760107,
+      -0.014717726507822493
+     ],
+     "ci95": [
+      -0.07434865107019095,
+      -0.0074936433452326145
+     ],
+     "p_tek_kucuk": 0.012734623026617292,
+     "p_tek_buyuk": 0.9872653769733827,
+     "p_iki": 0.025469246053234584,
+     "tost_p": 0.003075393403144333,
+     "tost_p_alt": 0.003075393403144333,
+     "tost_p_ust": 5.8066782060043525e-05,
+     "welch": {
+      "se": 0.015055329889741748,
+      "df": 2.2795780098111558,
+      "ci90": [
+       -0.08141749744500594,
+       -0.0004247969704176263
+      ],
+      "ci95": [
+       -0.09865085128321732,
+       0.016808556867793756
+      ]
+     }
+    },
+    "ongoru_omega_VIN_lt_Vscr": true
+   },
+   "S4": [
+    {
+     "cift": [
+      "R224_scr_s1201",
+      "ViT_Tiny_AT_s2001"
+     ],
+     "tam": {
+      "T_ij": 41.17408906882591,
+      "T_ji": 37.3364215402432,
+      "w_i": 88.18760856977418,
+      "w_j": 92.38866396761134,
+      "asimetri_puan": 3.837667528582706,
+      "log_oran": 0.09783985338079693,
+      "log_w_potansiyel": 0.046537826051514686,
+      "r": 0.05130202732928224,
+      "log_tau": -0.8338461480381021,
+      "potansiyel_payi": 0.47565306409840435
+     },
+     "bolunmus_yari": {
+      "r": 0.05147562879442619,
+      "log_tau": -0.8339404902381644,
+      "log_w_potansiyel": 0.046538995477787684,
+      "log_oran": 0.09801462427221387
+     },
+     "potansiyel_payi_yari": 0.47481685333543644
+    },
+    {
+     "cift": [
+      "R224_scr_s1202",
+      "ViT_Tiny_AT_s2002"
+     ],
+     "tam": {
+      "T_ij": 42.28936981080713,
+      "T_ji": 37.37516155563389,
+      "w_i": 86.30008224650453,
+      "w_j": 91.94228936981081,
+      "asimetri_puan": 4.914208255173243,
+      "log_oran": 0.12352939550058686,
+      "log_w_potansiyel": 0.06333053964300508,
+      "r": 0.06019885585758178,
+      "log_tau": -0.8067247689300427,
+      "potansiyel_payi": 0.5126758646099278
+     },
+     "bolunmus_yari": {
+      "r": 0.060512693261393365,
+      "log_tau": -0.8069139619103332,
+      "log_w_potansiyel": 0.06335621544000933,
+      "log_oran": 0.1238689087014027
+     },
+     "potansiyel_payi_yari": 0.5114779495856806
+    },
+    {
+     "cift": [
+      "R224_IN_s1301",
+      "V_IN_s2101"
+     ],
+     "tam": {
+      "T_ij": 51.90070751888716,
+      "T_ji": 55.44542910447762,
+      "w_i": 87.39505597014924,
+      "w_j": 87.43254586880921,
+      "asimetri_puan": -3.544721585590459,
+      "log_oran": -0.06606685522957542,
+      "log_w_potansiyel": 0.00042887849333016225,
+      "r": -0.06649573372290558,
+      "log_tau": -0.48828730241866003,
+      "potansiyel_payi": -0.0064915832884712655
+     },
+     "bolunmus_yari": {
+      "r": -0.06652449758882341,
+      "log_tau": -0.48835052784967425,
+      "log_w_potansiyel": 0.0004284147002732401,
+      "log_oran": -0.06609608288855016
+     },
+     "potansiyel_payi_yari": -0.006481695760936757
+    },
+    {
+     "cift": [
+      "R224_IN_s1302",
+      "V_IN_s2102"
+     ],
+     "tam": {
+      "T_ij": 50.24559722055828,
+      "T_ji": 51.8840579710145,
+      "w_i": 86.72463768115942,
+      "w_j": 89.1338205343237,
+      "asimetri_puan": -1.6384607504562183,
+      "log_oran": -0.03208864919826683,
+      "log_w_potansiyel": 0.027400826907438426,
+      "r": -0.059489476105705257,
+      "log_tau": -0.5434711783124193,
+      "potansiyel_payi": -0.8539102639732931
+     },
+     "bolunmus_yari": {
+      "r": -0.05953217678863092,
+      "log_tau": -0.5434944080829556,
+      "log_w_potansiyel": 0.0274019725708881,
+      "log_oran": -0.03213020421774282
+     },
+     "potansiyel_payi_yari": -0.8528415314508424
+    }
+   ],
+   "S5": {
+    "ciftler": [
+     {
+      "cift": [
+       "R224_scr_s1201",
+       "ViT_Tiny_AT_s2001"
+      ],
+      "asimetriler": {
+       "raw": 10.530000000000001,
+       "target_correct": 3.837667528582706,
+       "both_correct": 8.99224806201551
+      },
+      "yayilim_uc": 6.692332471417295,
+      "temiz_fark_mutlak": 12.250000000000014,
+      "ongoru": 9.741000000000012,
+      "sapma": -3.048667528582717
+     },
+     {
+      "cift": [
+       "R224_scr_s1202",
+       "ViT_Tiny_AT_s2002"
+      ],
+      "asimetriler": {
+       "raw": 10.960000000000008,
+       "target_correct": 4.914208255173243,
+       "both_correct": 9.90566037735849
+      },
+      "yayilim_uc": 6.045791744826765,
+      "temiz_fark_mutlak": 11.64,
+      "ongoru": 9.255440000000002,
+      "sapma": -3.209648255173237
+     },
+     {
+      "cift": [
+       "R224_IN_s1301",
+       "V_IN_s2101"
+      ],
+      "asimetriler": {
+       "raw": -1.8800000000000026,
+       "target_correct": -3.544721585590459,
+       "both_correct": -2.376715810879517
+      },
+      "yayilim_uc": 1.6647215855904562,
+      "temiz_fark_mutlak": 2.3700000000000045,
+      "ongoru": 1.8765200000000037,
+      "sapma": -0.2117984144095475
+     },
+     {
+      "cift": [
+       "R224_IN_s1302",
+       "V_IN_s2102"
+      ],
+      "asimetriler": {
+       "raw": 0.0,
+       "target_correct": -1.6384607504562183,
+       "both_correct": -0.604381767816669
+      },
+      "yayilim_uc": 1.6384607504562183,
+      "temiz_fark_mutlak": 2.780000000000001,
+      "ongoru": 2.2028800000000013,
+      "sapma": -0.564419249543783
+     }
+    ],
+    "ozet": {
+     "degerler": [
+      -3.048667528582717,
+      -3.209648255173237,
+      -0.2117984144095475,
+      -0.564419249543783
+     ],
+     "n": 4,
+     "ort": -1.7586333619273211,
+     "sd": 1.5904378928079372,
+     "se": 0.7952189464039686,
+     "df": 3,
+     "ci90": [
+      -3.6300725530560545,
+      0.11280582920141202
+     ],
+     "ci95": [
+      -4.289374959802675,
+      0.7721082359480329
+     ],
+     "ongoru_ort_sapma_bant_icinde": false,
+     "curutme_ci90_bant_disinda": false
+    },
+    "egim_kesisim": [
+     0.796,
+     -0.01
+    ]
+   },
+   "S6": {
+    "panel": [
+     "Debenedetti2022Light_XCiT-S12"
+    ],
+    "A_sigma_scr": -0.2598534472006452,
+    "I_sigma": 0.2363560103646003,
+    "isaret_ayni_A": true,
+    "isaret_ayni_I": true
+   },
+   "S7": {
+    "modeller": [
+     "Addepalli2022Efficient_RN18",
+     "Carmon2019Unlabeled",
+     "Debenedetti2022Light_XCiT-S12",
+     "Engstrom2019Robustness",
+     "Gowal2020Uncovering_28_10_extra",
+     "R224_IN_s1301",
+     "R224_IN_s1302",
+     "R224_scr_s1201",
+     "R224_scr_s1202",
+     "Rade2021Helper_R18_ddpm",
+     "ResNet18_AT_s1001",
+     "ResNet18_AT_s1002",
+     "ResNet18_AT_s1003",
+     "Sehwag2021Proxy_R18",
+     "V_IN_s2101",
+     "V_IN_s2102",
+     "ViT_Tiny_AT_s2001",
+     "ViT_Tiny_AT_s2002",
+     "ViT_Tiny_AT_s2003",
+     "Wong2020Fast"
+    ],
+    "K": 20,
+    "delta_potansiyel": {
+     "Addepalli2022Efficient_RN18": 0.026191485838988983,
+     "Carmon2019Unlabeled": 0.026895630044302378,
+     "Debenedetti2022Light_XCiT-S12": 0.0531984047422339,
+     "Engstrom2019Robustness": 0.032638376828103485,
+     "Gowal2020Uncovering_28_10_extra": 0.04678008961750078,
+     "R224_IN_s1301": -0.012886351905299964,
+     "R224_IN_s1302": -0.01605482245728307,
+     "R224_scr_s1201": -0.02274399982640065,
+     "R224_scr_s1202": -0.011421929214697068,
+     "Rade2021Helper_R18_ddpm": 0.08194568042259767,
+     "ResNet18_AT_s1001": -0.026684847655137213,
+     "ResNet18_AT_s1002": -0.03217439138409486,
+     "ResNet18_AT_s1003": -0.041227662654727014,
+     "Sehwag2021Proxy_R18": 0.09048777799341964,
+     "V_IN_s2101": 0.037773092288604745,
+     "V_IN_s2102": 0.0212469063680228,
+     "ViT_Tiny_AT_s2001": -0.08630353725388946,
+     "ViT_Tiny_AT_s2002": -0.08679055984841719,
+     "ViT_Tiny_AT_s2003": -0.09290495253308326,
+     "Wong2020Fast": 0.012035610589255308
+    },
+    "G_potansiyel_payi": 0.9006935672291666,
+    "G_rastgele_beklenti_2_bolu_K": 0.1,
+    "dolasim_rms": 0.024695914508673256,
+    "r_rms": 0.07836757752728435,
+    "r_matrisi": [
+     [
+      0.0,
+      0.010071144279193422,
+      -0.015084483216860178,
+      -0.011740414018549306,
+      -0.008888634962365582,
+      0.030756322071525677,
+      0.03388070155050249,
+      0.03399768209199161,
+      0.034390212980263346,
+      -0.04800878137345821,
+      0.04588459028011105,
+      0.050398439786323745,
+      0.05172373695450139,
+      -0.07875472988693355,
+      -0.0174934873723811,
+      0.0006774010358063798,
+      0.13040605294963736,
+      0.1324249319672952,
+      0.14854981098498943,
+      0.0006392206781864473
+     ],
+     [
+      -0.010071144279193867,
+      0.0,
+      -0.018555941011880073,
+      -0.05024950034025233,
+      -0.0023793934199520805,
+      0.02002103982201353,
+      0.024897025041702214,
+      0.01572800178708489,
+      0.01990412119944107,
+      -0.07909112482803904,
+      0.05109154648345893,
+      0.042960156636099534,
+      0.07040086200530427,
+      -0.10743767932809956,
+      -0.012153400221935673,
+      0.02906961136723263,
+      0.18384906808409718,
+      0.1769510714022231,
+      0.20081749452044817,
+      -0.017839214033705364
+     ],
+     [
+      0.015084483216859734,
+      0.018555941011880517,
+      0.0,
+      0.009214279102800038,
+      0.014233724175059415,
+      0.05291799514581719,
+      0.044477611445568055,
+      0.05393897576268847,
+      0.058913454444595725,
+      -0.03584200422971717,
+      0.06854862420129892,
+      0.08946708906007039,
+      0.09333858769748327,
+      -0.06228731850387437,
+      -0.013926554377977407,
+      0.025655003742314886,
+      0.21035279652783734,
+      0.20862559206812703,
+      0.19996881530828903,
+      0.012730999045556857
+     ],
+     [
+      0.01174041401854975,
+      0.05024950034025233,
+      -0.009214279102800038,
+      0.0,
+      0.028840337175471742,
+      0.038392525964465296,
+      0.03883709994934881,
+      0.036030737679724645,
+      0.03043282285500659,
+      -0.0394564702062854,
+      0.06337119045529116,
+      0.058854156034783944,
+      0.07075849081604613,
+      -0.06136615398346601,
+      -0.020009526796877175,
+      0.0018572931167937234,
+      0.11657677520765874,
+      0.11664762296403142,
+      0.11658086734338191,
+      0.0036441327306921956
+     ],
+     [
+      0.008888634962365138,
+      0.0023793934199525246,
+      -0.014233724175059415,
+      -0.028840337175471742,
+      0.0,
+      0.045247319885858506,
+      0.05040710814390126,
+      0.0672893698963537,
+      0.056187754732977435,
+      -0.0634556504819983,
+      0.07462682834915557,
+      0.07714947679614914,
+      0.10016456966447951,
+      -0.10065205463063753,
+      0.014988544328250253,
+      0.04922963281257875,
+      0.19773287050699984,
+      0.2019384603615788,
+      0.1898130639431268,
+      0.006740531009455264
+     ],
+     [
+      -0.030756322071525677,
+      -0.020021039822013975,
+      -0.05291799514581674,
+      -0.03839252596446485,
+      -0.04524731988585895,
+      0.0,
+      0.0020075161557375765,
+      -0.004460796098991526,
+      -0.0046060546061665875,
+      -0.07678870362329171,
+      0.01736387147872387,
+      0.016938335381362357,
+      0.025219818051301246,
+      -0.11055239909280656,
+      -0.06652449758882328,
+      -0.05390285198707634,
+      0.05820094125632158,
+      0.06994110064137216,
+      0.07351791156273402,
+      -0.01674602674671588
+     ],
+     [
+      -0.033880701550502934,
+      -0.024897025041702214,
+      -0.044477611445568055,
+      -0.03883709994934881,
+      -0.05040710814390126,
+      -0.0020075161557375765,
+      0.0,
+      0.0029666274437603057,
+      -0.008190545523694137,
+      -0.08584855032018313,
+      0.011855590314485909,
+      0.008918164452454747,
+      0.010160330423600428,
+      -0.10266330769406773,
+      -0.0691331348945261,
+      -0.05953217678863121,
+      0.06285838912353503,
+      0.06930149431073307,
+      0.060938725588544074,
+      -0.02822099329491179
+     ],
+     [
+      -0.033997682091992054,
+      -0.01572800178708489,
+      -0.05393897576268847,
+      -0.036030737679724645,
+      -0.06728936989635415,
+      0.004460796098991526,
+      -0.0029666274437603057,
+      0.0,
+      -0.01648376777621907,
+      -0.09584535824817308,
+      0.0027722434727119882,
+      0.009567150811370606,
+      0.0093148791922264,
+      -0.11746734651206658,
+      -0.09371353057088738,
+      -0.07417833652269401,
+      0.05147562879442669,
+      0.04976985060809058,
+      0.05324414681956524,
+      -0.02784495803375142
+     ],
+     [
+      -0.034390212980263346,
+      -0.019904121199440628,
+      -0.05891345444459617,
+      -0.030432822855006147,
+      -0.05618775473297655,
+      0.0046060546061665875,
+      0.008190545523694137,
+      0.01648376777621907,
+      0.0,
+      -0.08589154253483278,
+      0.029023789176447767,
+      0.02572995397177813,
+      0.03361890618719521,
+      -0.10602302129797181,
+      -0.05463406248326752,
+      -0.04859569882508774,
+      0.04981846128584033,
+      0.060512693261393746,
+      0.06729580259851042,
+      -0.02874586732774409
+     ],
+     [
+      0.048008781373457765,
+      0.0790911248280386,
+      0.03584200422971673,
+      0.0394564702062854,
+      0.0634556504819983,
+      0.07678870362329171,
+      0.08584855032018313,
+      0.09584535824817308,
+      0.08589154253483233,
+      0.0,
+      0.11624471977696071,
+      0.11051408856232925,
+      0.12420849698706382,
+      -0.01610604362603052,
+      0.029921307411003184,
+      0.04547542374253499,
+      0.18603048110056175,
+      0.18779510833487256,
+      0.19383729488813017,
+      0.050764545428550356
+     ],
+     [
+      -0.04588459028011105,
+      -0.051091546483459815,
+      -0.06854862420129848,
+      -0.0633711904552916,
+      -0.0746268283491549,
+      -0.01736387147872387,
+      -0.011855590314485909,
+      -0.0027722434727119882,
+      -0.029023789176447767,
+      -0.11624471977696071,
+      0.0,
+      -0.002595969369840745,
+      0.009654117510575322,
+      -0.11036246002287653,
+      -0.0732025731925301,
+      -0.07281822959212825,
+      0.06613438283121686,
+      0.07476177445877141,
+      0.09785846652599073,
+      -0.04234346826327684
+     ],
+     [
+      -0.050398439786323745,
+      -0.042960156636099534,
+      -0.08946708906007039,
+      -0.058854156034783944,
+      -0.07714947679614959,
+      -0.016938335381362357,
+      -0.008918164452454747,
+      -0.009567150811370606,
+      -0.02572995397177813,
+      -0.11051408856232925,
+      0.002595969369840745,
+      0.0,
+      0.006711891005928727,
+      -0.11308553741489824,
+      -0.08024208427992718,
+      -0.08295250162974055,
+      0.0557519360309775,
+      0.04442125001376862,
+      0.05253973574091342,
+      -0.03873147502603791
+     ],
+     [
+      -0.05172373695450094,
+      -0.07040086200530427,
+      -0.09333858769748371,
+      -0.07075849081604613,
+      -0.10016456966447951,
+      -0.025219818051301246,
+      -0.010160330423600428,
+      -0.0093148791922264,
+      -0.03361890618719521,
+      -0.12420849698706382,
+      -0.009654117510575322,
+      -0.006711891005928727,
+      0.0,
+      -0.11725702890826195,
+      -0.09166479938762562,
+      -0.09508688495751194,
+      0.0458952846884948,
+      0.031248396780916288,
+      0.052098269533610964,
+      -0.04451180434845714
+     ],
+     [
+      0.07875472988693355,
+      0.10743767932809956,
+      0.06228731850387437,
+      0.06136615398346601,
+      0.10065205463063709,
+      0.11055239909280656,
+      0.10266330769406729,
+      0.11746734651206658,
+      0.10602302129797181,
+      0.016106043626030964,
+      0.11036246002287653,
+      0.11308553741489868,
+      0.11725702890826195,
+      0.0,
+      0.030103383404034734,
+      0.0437404798267651,
+      0.1616307148275853,
+      0.15459933873401743,
+      0.15845364284233887,
+      0.057212919331660395
+     ],
+     [
+      0.017493487372381544,
+      0.012153400221935673,
+      0.013926554377977407,
+      0.020009526796877175,
+      -0.014988544328250697,
+      0.06652449758882373,
+      0.0691331348945261,
+      0.09371353057088738,
+      0.05463406248326752,
+      -0.02992130741100274,
+      0.07320257319252921,
+      0.0802420842799263,
+      0.09166479938762562,
+      -0.03010338340403429,
+      0.0,
+      0.01003933008605884,
+      0.05414171149803071,
+      0.04624837181613062,
+      0.07767096189340084,
+      0.04967705445500403
+     ],
+     [
+      -0.0006774010358059357,
+      -0.029069611367232184,
+      -0.025655003742314886,
+      -0.0018572931167937234,
+      -0.04922963281257875,
+      0.05390285198707634,
+      0.05953217678863121,
+      0.07417833652269357,
+      0.04859569882508774,
+      -0.04547542374253455,
+      0.07281822959212825,
+      0.08295250162974055,
+      0.09508688495751194,
+      -0.0437404798267651,
+      -0.01003933008605884,
+      0.0,
+      0.034671316149828435,
+      0.038053617358566605,
+      0.04616383647562339,
+      0.024726852803651944
+     ],
+     [
+      -0.13040605294963736,
+      -0.18384906808409696,
+      -0.21035279652783734,
+      -0.11657677520765919,
+      -0.19773287050700006,
+      -0.05820094125632158,
+      -0.06285838912353547,
+      -0.05147562879442624,
+      -0.04981846128584033,
+      -0.1860304811005613,
+      -0.06613438283121642,
+      -0.0557519360309775,
+      -0.04589528468849435,
+      -0.1616307148275853,
+      -0.05414171149803071,
+      -0.03467131614982799,
+      0.0,
+      0.0033975511929944524,
+      0.003132997700920903,
+      -0.06707448310865649
+     ],
+     [
+      -0.1324249319672952,
+      -0.1769510714022231,
+      -0.20862559206812747,
+      -0.11664762296403142,
+      -0.2019384603615788,
+      -0.06994110064137216,
+      -0.06930149431073307,
+      -0.049769850608091026,
+      -0.060512693261393746,
+      -0.18779510833487256,
+      -0.07476177445877186,
+      -0.044421250013769065,
+      -0.031248396780916288,
+      -0.15459933873401743,
+      -0.04624837181613062,
+      -0.03805361735856616,
+      -0.0033975511929944524,
+      0.0,
+      0.0024763546467441166,
+      -0.07164932534020352
+     ],
+     [
+      -0.14854981098498943,
+      -0.20081749452044795,
+      -0.19996881530828858,
+      -0.11658086734338191,
+      -0.1898130639431268,
+      -0.07351791156273402,
+      -0.060938725588544074,
+      -0.05324414681956524,
+      -0.06729580259851042,
+      -0.19383729488813062,
+      -0.09785846652599028,
+      -0.05253973574091342,
+      -0.05209826953361052,
+      -0.1584536428423391,
+      -0.07767096189340128,
+      -0.04616383647562339,
+      -0.003132997700920903,
+      -0.0024763546467441166,
+      0.0,
+      -0.0631408517444032
+     ],
+     [
+      -0.0006392206781864473,
+      0.017839214033705364,
+      -0.012730999045556857,
+      -0.0036441327306921956,
+      -0.006740531009455264,
+      0.01674602674671588,
+      0.02822099329491179,
+      0.02784495803375142,
+      0.028745867327743646,
+      -0.050764545428550356,
+      0.04234346826327684,
+      0.03873147502603791,
+      0.04451180434845714,
+      -0.057212919331660395,
+      -0.04967705445500448,
+      -0.024726852803651944,
+      0.06707448310865649,
+      0.07164932534020396,
+      0.06314085174440365,
+      0.0
+     ]
+    ],
+    "dolasim_matrisi": [
+     [
+      0.0,
+      0.010775288484506818,
+      0.011922435686384736,
+      -0.005293523029434803,
+      0.011699968816146211,
+      -0.00832151567276327,
+      -0.008365606745769562,
+      -0.014937803573398023,
+      -0.003223202073422707,
+      0.00774541321015048,
+      -0.0069917432140151475,
+      -0.007967437436760094,
+      -0.01569541153921461,
+      -0.014458437732502882,
+      -0.005911880922765338,
+      -0.004267178435159804,
+      0.01791102985675891,
+      0.01944288627988905,
+      0.029453372612917195,
+      -0.013516654571547227
+     ],
+     [
+      -0.010775288484507262,
+      0.0,
+      0.007746833686051446,
+      -0.04450675355645122,
+      0.017505066153246318,
+      -0.01976094212758881,
+      -0.018053427459883233,
+      -0.03391162808361814,
+      -0.018413438059558376,
+      -0.024041074449743745,
+      -0.0024889312159806637,
+      -0.0161098647922977,
+      0.0022775693062748736,
+      -0.04384553137898228,
+      -0.0012759379776333055,
+      0.02342088769095305,
+      0.07064990078590533,
+      0.06326488150950355,
+      0.08101691194306254,
+      -0.032699233488752436
+     ],
+     [
+      -0.01192243568638518,
+      -0.007746833686051002,
+      0.0,
+      -0.011345748811330374,
+      0.007815409050326294,
+      -0.013166761501716667,
+      -0.024775615753948904,
+      -0.02200342880594608,
+      -0.005706879512335242,
+      -0.007094728549353398,
+      -0.011334628196072186,
+      0.004094292933741639,
+      -0.0010874796994776448,
+      -0.02499794525268862,
+      -0.02935186683160656,
+      -0.006296494631896216,
+      0.07085085453171397,
+      0.06863662747747595,
+      0.05386545803297188,
+      -0.028431795107421734
+     ],
+     [
+      0.005293523029435247,
+      0.04450675355645122,
+      0.011345748811330374,
+      0.0,
+      0.04298204996486903,
+      -0.007132202768938153,
+      -0.009856099336037746,
+      -0.01935163897477949,
+      -0.013627483187793964,
+      0.009850833388208788,
+      0.0040479659720504615,
+      -0.005958612177414391,
+      -0.0031075486667843655,
+      -0.0035167528181498514,
+      -0.014874811336375915,
+      -0.009534177343286963,
+      -0.002365138874334205,
+      -0.0027813137124892556,
+      -0.008962462017804818,
+      -0.016958633508155983
+     ],
+     [
+      -0.011699968816146655,
+      -0.017505066153245874,
+      -0.007815409050326294,
+      -0.04298204996486903,
+      0.0,
+      -0.014419121636942235,
+      -0.01242780393088258,
+      -0.0022347195475477255,
+      -0.0020142640992204114,
+      -0.02829005967690141,
+      0.0011618910765175822,
+      -0.001805004205446492,
+      0.012156817392251718,
+      -0.056944366254718666,
+      0.005981546999354222,
+      0.023696449563100772,
+      0.06464924363560959,
+      0.06836781089566085,
+      0.050128021792542776,
+      -0.028003948018790206
+     ],
+     [
+      0.00832151567276327,
+      0.019760942127588367,
+      0.013166761501717111,
+      0.0071322027689385975,
+      0.014419121636941791,
+      0.0,
+      -0.0011609543962455282,
+      -0.014318444020092212,
+      -0.0031416319155636915,
+      0.018043328704605927,
+      0.0035653757288866203,
+      -0.0023497040974325353,
+      -0.0031214926981258037,
+      -0.007178269194086956,
+      -0.015865053394918574,
+      -0.019769593713753572,
+      -0.01521624409226792,
+      -0.003963107301745067,
+      -0.0065006890650492755,
+      0.00817593574783939
+     ],
+     [
+      0.008365606745769118,
+      0.018053427459883233,
+      0.024775615753948904,
+      0.009856099336037746,
+      0.01242780393088258,
+      0.0011609543962455282,
+      0.0,
+      -0.0037225499253572755,
+      -0.0035576522811081365,
+      0.012151952559697615,
+      0.0012255651166317647,
+      -0.007201404474357041,
+      -0.015012509773843517,
+      0.0038792927566349833,
+      -0.01530522014863829,
+      -0.022230447963325337,
+      -0.007390325673071366,
+      -0.0014342430804010486,
+      -0.015911404487256114,
+      -0.0001305602483734139
+     ],
+     [
+      0.014937803573397579,
+      0.03391162808361814,
+      0.02200342880594608,
+      0.01935163897477949,
+      0.0022347195475472814,
+      0.014318444020092212,
+      0.0037225499253572755,
+      0.0,
+      -0.00516169716451549,
+      0.008844322000825244,
+      -0.0011686043560245746,
+      0.00013675925367639952,
+      -0.009168783636099964,
+      -0.004235568692246283,
+      -0.03319643845588199,
+      -0.030187430328270565,
+      -0.012083908633062135,
+      -0.014276709413925948,
+      -0.01691680588711736,
+      0.006934652381904535
+     ],
+     [
+      0.003223202073422707,
+      0.01841343805955882,
+      0.005706879512334798,
+      0.013627483187794408,
+      0.0020142640992212996,
+      0.0031416319155636915,
+      0.0035576522811081365,
+      0.00516169716451549,
+      0.0,
+      0.0074760671024619585,
+      0.013760870736007623,
+      0.004977491802380343,
+      0.0038131727471652638,
+      -0.004113314089855102,
+      -0.005439040979965705,
+      -0.015926863242367875,
+      -0.02506314675335207,
+      -0.014855937372326378,
+      -0.01418722071987577,
+      -0.005288327523791714
+     ],
+     [
+      -0.007745413210150924,
+      0.0240410744497433,
+      0.0070947285493529536,
+      -0.009850833388208788,
+      0.02829005967690141,
+      -0.018043328704605927,
+      -0.012151952559697615,
+      -0.008844322000825244,
+      -0.007476067102462403,
+      0.0,
+      0.007614191699225836,
+      -0.0036059832443632867,
+      0.0010351539097391282,
+      -0.007563946055208548,
+      -0.014251280722989743,
+      -0.015223350312039877,
+      0.0177812634240746,
+      0.019058868063857703,
+      0.018986661932449245,
+      -0.019145524404792003
+     ],
+     [
+      0.0069917432140151475,
+      0.0024889312159797755,
+      0.01133462819607263,
+      -0.004047965972050906,
+      -0.001161891076516916,
+      -0.0035653757288866203,
+      -0.0012255651166317647,
+      0.0011686043560245746,
+      -0.013760870736007623,
+      -0.007614191699225836,
+      0.0,
+      -0.008085513098798389,
+      -0.004888697489014479,
+      0.00681016562568032,
+      -0.00874463324878813,
+      -0.02488647556896824,
+      0.006515693232464613,
+      0.014656062265491439,
+      0.03163836164804468,
+      -0.0036230100188843206
+     ],
+     [
+      0.007967437436760094,
+      0.0161098647922977,
+      -0.004094292933741639,
+      0.005958612177414391,
+      0.001805004205446048,
+      0.0023497040974325353,
+      0.007201404474357041,
+      -0.00013675925367639952,
+      -0.004977491802380343,
+      0.0036059832443632867,
+      0.008085513098798389,
+      0.0,
+      -0.00234138026470343,
+      0.009576631962616267,
+      -0.010294600607227589,
+      -0.029531203877622897,
+      0.0016227901611828924,
+      -0.01019491845055371,
+      -0.008190825408074982,
+      0.005478526947312254
+     ],
+     [
+      0.015695411539215054,
+      -0.0022775693062748736,
+      0.0010874796994772007,
+      0.0031075486667843655,
+      -0.012156817392251718,
+      0.0031214926981258037,
+      0.015012509773843517,
+      0.009168783636099964,
+      -0.0038131727471652638,
+      -0.0010351539097391282,
+      0.004888697489014479,
+      0.00234138026470343,
+      0.0,
+      0.014458411739884713,
+      -0.012664044444293865,
+      -0.03261231593476213,
+      0.0008194100893323467,
+      -0.014314500412773885,
+      0.0004209796552547204,
+      0.00875146889552518
+     ],
+     [
+      0.014458437732502882,
+      0.04384553137898228,
+      0.02499794525268862,
+      0.0035167528181498514,
+      0.05694436625471822,
+      0.007178269194086956,
+      -0.0038792927566354274,
+      0.004235568692246283,
+      0.004113314089855102,
+      0.007563946055208992,
+      -0.00681016562568032,
+      -0.009576631962615823,
+      -0.014458411739884713,
+      0.0,
+      -0.022611302300780164,
+      -0.02550039179863174,
+      -0.015160600419723835,
+      -0.022678999107819398,
+      -0.02493908768416403,
+      -0.021239248072503936
+     ],
+     [
+      0.005911880922765782,
+      0.0012759379776333055,
+      0.02935186683160656,
+      0.014874811336375915,
+      -0.005981546999354666,
+      0.015865053394919018,
+      0.01530522014863829,
+      0.03319643845588199,
+      0.005439040979965705,
+      0.014251280722990187,
+      0.008744633248787242,
+      0.0102946006072267,
+      0.012664044444293865,
+      0.02261130230078061,
+      0.0,
+      -0.006486855834523107,
+      -0.0699349180444635,
+      -0.07831528032089131,
+      -0.05300708292828715,
+      0.023939572755654594
+     ],
+     [
+      0.004267178435160248,
+      -0.023420887690952606,
+      0.006296494631896216,
+      0.009534177343286963,
+      -0.023696449563100772,
+      0.019769593713753572,
+      0.022230447963325337,
+      0.03018743032827012,
+      0.015926863242367875,
+      0.01522335031204032,
+      0.02488647556896824,
+      0.029531203877622897,
+      0.03261231593476213,
+      0.02550039179863174,
+      0.006486855834523107,
+      0.0,
+      -0.07287912747208383,
+      -0.06998384885787338,
+      -0.06798802242548267,
+      0.015515557024884453
+     ],
+     [
+      -0.01791102985675891,
+      -0.0706499007859051,
+      -0.07085085453171397,
+      0.002365138874333761,
+      -0.06464924363560981,
+      0.01521624409226792,
+      0.007390325673070922,
+      0.012083908633062579,
+      0.02506314675335207,
+      -0.017781263424074156,
+      -0.006515693232464169,
+      -0.0016227901611828924,
+      -0.0008194100893319026,
+      0.015160600419723835,
+      0.0699349180444635,
+      0.07287912747208428,
+      0.0,
+      0.00291052859846673,
+      -0.0034684175782728893,
+      0.03126466473448829
+     ],
+     [
+      -0.01944288627988905,
+      -0.06326488150950355,
+      -0.0686366274774764,
+      0.0027813137124892556,
+      -0.06836781089566085,
+      0.003963107301745067,
+      0.0014342430804010486,
+      0.014276709413925504,
+      0.014855937372326378,
+      -0.019058868063857703,
+      -0.014656062265491883,
+      0.010194918450553266,
+      0.014314500412773885,
+      0.022678999107819398,
+      0.07831528032089131,
+      0.06998384885787383,
+      -0.00291052859846673,
+      0.0,
+      -0.0036380380379219535,
+      0.027176845097468982
+     ],
+     [
+      -0.029453372612917195,
+      -0.08101691194306232,
+      -0.053865458032971436,
+      0.008962462017804818,
+      -0.050128021792542776,
+      0.0065006890650492755,
+      0.015911404487256114,
+      0.01691680588711736,
+      0.01418722071987577,
+      -0.01898666193244969,
+      -0.03163836164804423,
+      0.008190825408074982,
+      -0.00042097965525427633,
+      0.024939087684163808,
+      0.05300708292828671,
+      0.06798802242548267,
+      0.0034684175782728893,
+      0.0036380380379219535,
+      0.0,
+      0.04179971137793537
+     ],
+     [
+      0.013516654571547227,
+      0.032699233488752436,
+      0.028431795107421734,
+      0.016958633508155983,
+      0.028003948018790206,
+      -0.00817593574783939,
+      0.0001305602483734139,
+      -0.006934652381904535,
+      0.00528832752379127,
+      0.019145524404792003,
+      0.0036230100188843206,
+      -0.005478526947312254,
+      -0.00875146889552518,
+      0.021239248072503936,
+      -0.023939572755655038,
+      -0.015515557024884453,
+      -0.03126466473448829,
+      -0.02717684509746854,
+      -0.04179971137793492,
+      0.0
+     ]
+    ]
+   }
+  }
+ }
+}

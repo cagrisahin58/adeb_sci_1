@@ -1,0 +1,203 @@
+[2026-11-08T14:51:46Z] ZINCIR BASLADI (kok /workspace, pid 3230)
+== indirme_denetimi
+[2026-11-08T14:51:46Z] BLOK BASLADI indirme_denetimi
+/mnt/d/adeb_sci_1_veri/onbellek/torch/hub/checkpoints/debenedetti2022light-xcit-s-cifar10-linf.pth.tar: OK
+/mnt/d/adeb_sci_1_veri/onbellek/torch/hub/checkpoints/debenedetti2022light-xcit-m-cifar10-linf.pth.tar: OK
+/mnt/d/adeb_sci_1_veri/onbellek/torch/hub/checkpoints/debenedetti2022light-xcit-l-cifar10-linf.pth.tar: OK
+/mnt/d/adeb_sci_1_veri/models/timm_agirliklar/vit_tiny_patch16_224.augreg_in21k_ft_in1k/model.safetensors: OK
+/mnt/d/adeb_sci_1_veri/models/timm_agirliklar/resnet18.fb_swsl_ig1b_ft_in1k/model.safetensors: OK
+[2026-11-08T14:52:09Z] test -L models/q1/curutme && test -d /mnt/d/adeb_sci_1_veri/models/curutme_2026-11-08 && test -f models/timm_agirliklar/vit_tiny_patch16_224.augreg_in21k_ft_in1k/model.safetensors && test -f models/timm_agirliklar/resnet18.fb_swsl_ig1b_ft_in1k/model.safetensors
+[2026-11-08T14:52:09Z] BLOK BITTI indirme_denetimi
+== A
+[2026-11-08T14:52:09Z] BLOK BASLADI A
+[2026-11-08T14:52:49Z] A kopya: 400 npz, 20 onbellek
+[2026-11-08T14:52:49Z] bekci: A:matris icin bos bellek 874 MiB < 20480 MiB, bekleniyor (gecen 0 s)
+[2026-11-08T15:03:09Z] bekci: A:matris icin bos bellek 816 MiB < 20480 MiB, bekleniyor (gecen 620 s)
+[2026-11-08T15:13:17Z] bekci: A:matris icin bos bellek 7535 MiB < 20480 MiB, bekleniyor (gecen 1228 s)
+[2026-11-08T15:23:19Z] BASLA A:matris (timeout 3600s, log logs/curutme_2026-11-08/A.log): python experiments/q1_curutme_transfer_matrix.py --model-seti a22 --dataset cifar10 --n-samples 10000 --seed 42 --cache-adv /mnt/d/adeb_sci_1_veri/onbellek/curutme_adv --skip-existing --out-dir results/q1/curutme_2026-11-08/A_matris --zaman-asimi-s 3540
+[2026-11-08T16:23:19Z] BITTI A:matris rc=124
+[2026-11-08T16:23:19Z] SAPMA A:matris: zaman asimi (rc=124); on kayit sapma politikasi geregi bir kez yineleniyor
+[2026-11-08T16:23:19Z] bekci: A:matris icin bos bellek 8842 MiB < 20480 MiB, bekleniyor (gecen 0 s)
+[2026-11-08T16:33:20Z] bekci: A:matris icin bos bellek 4125 MiB < 20480 MiB, bekleniyor (gecen 601 s)
+[2026-11-08T16:43:21Z] bekci: A:matris icin bos bellek 9600 MiB < 20480 MiB, bekleniyor (gecen 1202 s)
+[2026-11-08T16:53:21Z] bekci: A:matris icin bos bellek 6350 MiB < 20480 MiB, bekleniyor (gecen 1802 s)
+[2026-11-08T17:03:21Z] BASLA A:matris(yineleme) (timeout 3600s, log logs/curutme_2026-11-08/A.log): python experiments/q1_curutme_transfer_matrix.py --model-seti a22 --dataset cifar10 --n-samples 10000 --seed 42 --cache-adv /mnt/d/adeb_sci_1_veri/onbellek/curutme_adv --skip-existing --out-dir results/q1/curutme_2026-11-08/A_matris --zaman-asimi-s 3540
+[2026-11-08T17:07:50Z] BITTI A:matris(yineleme) rc=0
+[2026-11-08T17:07:50Z] BASLA A:cozumleme (timeout 1800s, log logs/curutme_2026-11-08/A.log): python experiments/q1_curutme_cozumleme.py --blok A --matris-dizini results/q1/curutme_2026-11-08/A_matris --cikti results/q1/curutme_2026-11-08/cozumleme_A.json
+[2026-11-08T17:07:52Z] BITTI A:cozumleme rc=0
+[2026-11-08T17:07:52Z] BLOK BITTI A
+== B
+[2026-11-08T17:07:52Z] BLOK BASLADI B
+[2026-11-08T17:07:52Z] B manipulasyon esigi: 88.0 (results/q1/curutme_2026-11-08/B_esik.json)
+[2026-11-08T17:08:00Z] BASLA B:pilot (timeout 3600s, log logs/curutme_2026-11-08/B_pilot.log): python -m cli.main train clean -m vit_tiny --optimizer adamw --lr-schedule cosine -e 200 --stop-epoch 2 --lr 0.001 -b 128 --seed 2401 --val-indices data/val_split_indices.json --trivial-augment --random-erasing 0.25 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --lr-warmup 10 -o models/q1/curutme/_pilot_B_s2401
+[2026-11-08T17:08:48Z] BITTI B:pilot rc=0
+[2026-11-08T17:08:48Z] B E_temiz = 200 (results/q1/curutme_2026-11-08/B_pilot.json)
+[2026-11-08T17:08:48Z] BASLA B:V_scrp_s2401:temiz (timeout 18000s, log logs/curutme_2026-11-08/B_V_scrp_s2401_temiz.log): python -m cli.main train clean -m vit_tiny --optimizer adamw --lr-schedule cosine -e 200 --lr 0.001 -b 128 --seed 2401 --val-indices data/val_split_indices.json --trivial-augment --random-erasing 0.25 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --lr-warmup 10 -o models/q1/curutme/V_scrp_s2401 --resume
+[2026-11-08T19:29:43Z] YENIDEN BASLATMA (ana oturum, PC yeniden baslatildi; konteyner 17:09:35Z kod 137 ile durmustu)
+[2026-11-08T19:29:46Z] ZINCIR BASLADI (kok /workspace, pid 131)
+== indirme_denetimi
+[2026-11-08T19:29:46Z] ATLA indirme_denetimi (bitis isareti results/q1/curutme_2026-11-08/isaret/indirme_denetimi.tamam)
+== A
+[2026-11-08T19:29:46Z] ATLA A (bitis isareti results/q1/curutme_2026-11-08/isaret/A.tamam)
+== B
+[2026-11-08T19:29:46Z] BLOK BASLADI B
+[2026-11-08T19:29:46Z] B manipulasyon esigi: 88.0 (results/q1/curutme_2026-11-08/B_esik.json)
+[2026-11-08T19:29:46Z] B E_temiz = 200 (results/q1/curutme_2026-11-08/B_pilot.json)
+[2026-11-08T19:29:46Z] B:V_scrp_s2401 tohum siniri baslangici dosyadan: 1794157728 (models/q1/curutme/V_scrp_s2401/_baslangic_epoch.txt)
+[2026-11-08T19:29:46Z] bekci: B:V_scrp_s2401:temiz icin bos bellek 3393 MiB < 20480 MiB, bekleniyor (gecen 0 s)
+[2026-11-08T19:39:47Z] bekci: B:V_scrp_s2401:temiz icin bos bellek 10481 MiB < 20480 MiB, bekleniyor (gecen 601 s)
+[2026-11-08T19:49:47Z] bekci: B:V_scrp_s2401:temiz icin bos bellek 10477 MiB < 20480 MiB, bekleniyor (gecen 1201 s)
+[2026-11-08T19:59:47Z] bekci: B:V_scrp_s2401:temiz icin bos bellek 10388 MiB < 20480 MiB, bekleniyor (gecen 1801 s)
+[2026-11-08T20:00:47Z] BASLA B:V_scrp_s2401:temiz (timeout 18000s, log logs/curutme_2026-11-08/B_V_scrp_s2401_temiz.log): python -m cli.main train clean -m vit_tiny --optimizer adamw --lr-schedule cosine -e 200 --lr 0.001 -b 128 --seed 2401 --val-indices data/val_split_indices.json --trivial-augment --random-erasing 0.25 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --lr-warmup 10 -o models/q1/curutme/V_scrp_s2401 --resume
+[2026-11-08T21:59:29Z] BITTI B:V_scrp_s2401:temiz rc=0
+{"durum": "GECTI", "temiz_dogrulama_en_iyi": 91.45, "esik": 88.0, "epochs_run": 200, "kaynak": "models/q1/curutme/V_scrp_s2401/vit_tiny/clean/TRAINING_COMPLETE"}
+[2026-11-08T21:59:29Z] bekci: B:V_scrp_s2401:at icin bos bellek 10483 MiB < 20480 MiB, bekleniyor (gecen 0 s)
+[2026-11-08T22:09:29Z] bekci: B:V_scrp_s2401:at icin bos bellek 10448 MiB < 20480 MiB, bekleniyor (gecen 600 s)
+[2026-11-08T22:19:29Z] bekci: B:V_scrp_s2401:at icin bos bellek 10440 MiB < 20480 MiB, bekleniyor (gecen 1200 s)
+[2026-11-08T22:20:29Z] BASLA B:V_scrp_s2401:at (timeout 600s, log logs/curutme_2026-11-08/B_V_scrp_s2401_at.log): python -m cli.main train adversarial -m vit_tiny -d adversarial_training -p models/q1/curutme/V_scrp_s2401/vit_tiny/clean/best.pth --optimizer adamw -e 100 --stop-epoch 80 --lr 0.001 -b 64 --patience 20 --val-indices data/val_split_indices.json --save-every 10 --seed 2401 -o models/q1/curutme/V_scrp_s2401 --resume
+[2026-11-08T22:30:29Z] BITTI B:V_scrp_s2401:at rc=124
+{"takma": "V_scrp_s2401", "durum": "SURE_SINIRI", "sinir_s": 18000.0, "secilen_epok": 2, "son_biten_epok": 2, "kirpilmis_olabilir": true, "zaman_utc": "2026-11-08T22:30:30.964501+00:00"}
+[2026-11-08T22:30:31Z] bekci: B:V_scrp_s2402:temiz icin bos bellek 10434 MiB < 20480 MiB, bekleniyor (gecen 0 s)
+[2026-11-08T22:40:31Z] bekci: B:V_scrp_s2402:temiz icin bos bellek 10444 MiB < 20480 MiB, bekleniyor (gecen 600 s)
+[2026-11-08T22:50:31Z] bekci: B:V_scrp_s2402:temiz icin bos bellek 10449 MiB < 20480 MiB, bekleniyor (gecen 1200 s)
+[2026-11-08T23:00:31Z] bekci: B:V_scrp_s2402:temiz icin bos bellek 10450 MiB < 20480 MiB, bekleniyor (gecen 1800 s)
+[2026-11-08T23:10:31Z] bekci: B:V_scrp_s2402:temiz icin bos bellek 10449 MiB < 20480 MiB, bekleniyor (gecen 2400 s)
+[2026-11-08T23:12:31Z] BASLA B:V_scrp_s2402:temiz (timeout 18000s, log logs/curutme_2026-11-08/B_V_scrp_s2402_temiz.log): python -m cli.main train clean -m vit_tiny --optimizer adamw --lr-schedule cosine -e 200 --lr 0.001 -b 128 --seed 2402 --val-indices data/val_split_indices.json --trivial-augment --random-erasing 0.25 --mixup 0.8 --cutmix 1.0 --label-smoothing 0.1 --lr-warmup 10 -o models/q1/curutme/V_scrp_s2402 --resume
+[2026-11-09T00:49:38Z] BITTI B:V_scrp_s2402:temiz rc=0
+{"durum": "GECTI", "temiz_dogrulama_en_iyi": 91.1, "esik": 88.0, "epochs_run": 200, "kaynak": "models/q1/curutme/V_scrp_s2402/vit_tiny/clean/TRAINING_COMPLETE"}
+[2026-11-09T00:49:38Z] bekci: B:V_scrp_s2402:at icin bos bellek 10449 MiB < 20480 MiB, bekleniyor (gecen 0 s)
+[2026-11-09T00:50:37Z] bekci: B:V_scrp_s2402:at icin bos bellek 10449 MiB < 20480 MiB, bekleniyor (gecen 59 s)
+[2026-11-09T01:00:27Z] bekci: B:V_scrp_s2402:at icin bos bellek 10455 MiB < 20480 MiB, bekleniyor (gecen 649 s)
+[2026-11-09T01:10:17Z] bekci: B:V_scrp_s2402:at icin bos bellek 10455 MiB < 20480 MiB, bekleniyor (gecen 1239 s)
+[2026-11-09T01:20:06Z] bekci: B:V_scrp_s2402:at icin bos bellek 10438 MiB < 20480 MiB, bekleniyor (gecen 1828 s)
+[2026-11-09T01:22:04Z] BASLA B:V_scrp_s2402:at (timeout 9653s, log logs/curutme_2026-11-08/B_V_scrp_s2402_at.log): python -m cli.main train adversarial -m vit_tiny -d adversarial_training -p models/q1/curutme/V_scrp_s2402/vit_tiny/clean/best.pth --optimizer adamw -e 100 --stop-epoch 80 --lr 0.001 -b 64 --patience 20 --val-indices data/val_split_indices.json --save-every 10 --seed 2402 -o models/q1/curutme/V_scrp_s2402 --resume
+[2026-11-09T03:59:33Z] BITTI B:V_scrp_s2402:at rc=124
+{"takma": "V_scrp_s2402", "durum": "SURE_SINIRI", "sinir_s": 18000.0, "secilen_epok": 31, "son_biten_epok": 34, "kirpilmis_olabilir": true, "zaman_utc": "2026-11-09T03:59:34.847060+00:00"}
+[2026-11-09T03:59:34Z] BLOK BITTI B
+== C1
+[2026-11-09T03:59:34Z] BLOK BASLADI C1
+[2026-11-09T03:59:35Z] bekci: C1:V_IN21k_s2501:temiz icin bos bellek 10430 MiB < 20480 MiB, bekleniyor (gecen 1 s)
+[2026-11-09T04:02:31Z] BASLA C1:V_IN21k_s2501:temiz (timeout 13320s, log logs/curutme_2026-11-08/C1_V_IN21k_s2501_temiz.log): python -m cli.main train clean -m vit_tiny_in21k --init-weights augreg_in21k_ft_in1k --optimizer adamw --lr-schedule cosine -e 30 --lr 0.0001 -b 128 --seed 2501 --val-indices data/val_split_indices.json -o models/q1/curutme/V_IN21k_s2501 --resume
+[2026-11-09T04:16:36Z] BITTI C1:V_IN21k_s2501:temiz rc=0
+{"durum": "GECTI", "log_satiri": "logs/curutme_2026-11-08/C1_V_IN21k_s2501_temiz.log:4", "source_sha256": "fecf81b492bd13ee7a5297cb74d1d417aac8bf7e1b7d96aed89c4691984587ed", "beklenen_sha256": "fecf81b492bd13ee7a5297cb74d1d417aac8bf7e1b7d96aed89c4691984587ed", "hf_lfs_ile_dogrulandi": true, "norm_matches_cfg": true, "pretrained_cfg_mean": [0.5, 0.5, 0.5], "pretrained_cfg_std": [0.5, 0.5, 0.5], "in1k_agirligindan_fark_normu": 258.4638615822658}
+[2026-11-09T04:16:36Z] bekci: C1:V_IN21k_s2501:at icin bos bellek 10430 MiB < 20480 MiB, bekleniyor (gecen 0 s)
+[2026-11-09T04:17:35Z] bekci: C1:V_IN21k_s2501:at icin bos bellek 10438 MiB < 20480 MiB, bekleniyor (gecen 59 s)
+[2026-11-09T04:27:21Z] bekci: C1:V_IN21k_s2501:at icin bos bellek 10372 MiB < 20480 MiB, bekleniyor (gecen 645 s)
+[2026-11-09T04:37:08Z] bekci: C1:V_IN21k_s2501:at icin bos bellek 10372 MiB < 20480 MiB, bekleniyor (gecen 1232 s)
+[2026-11-09T04:46:55Z] bekci: C1:V_IN21k_s2501:at icin bos bellek 10372 MiB < 20480 MiB, bekleniyor (gecen 1819 s)
+[2026-11-09T04:56:40Z] bekci: C1:V_IN21k_s2501:at icin bos bellek 10430 MiB < 20480 MiB, bekleniyor (gecen 2404 s)
+[2026-11-09T05:07:25Z] bekci: C1:V_IN21k_s2501:at icin bos bellek 10430 MiB < 20480 MiB, bekleniyor (gecen 3049 s)
+[2026-11-09T05:10:20Z] BASLA C1:V_IN21k_s2501:at (timeout 12298s, log logs/curutme_2026-11-08/C1_V_IN21k_s2501_at.log): python -m cli.main train adversarial -m vit_tiny_in21k -d adversarial_training -p models/q1/curutme/V_IN21k_s2501/vit_tiny_in21k/clean/best.pth --optimizer adamw -e 100 --stop-epoch 80 --lr 0.001 -b 64 --patience 20 --val-indices data/val_split_indices.json --save-every 10 --seed 2501 -o models/q1/curutme/V_IN21k_s2501 --resume
+[2026-11-09T08:01:48Z] BITTI C1:V_IN21k_s2501:at rc=0
+[2026-11-09T08:01:48Z] BASLA C1:V_IN21k_s2502:temiz (timeout 13320s, log logs/curutme_2026-11-08/C1_V_IN21k_s2502_temiz.log): python -m cli.main train clean -m vit_tiny_in21k --init-weights augreg_in21k_ft_in1k --optimizer adamw --lr-schedule cosine -e 30 --lr 0.0001 -b 128 --seed 2502 --val-indices data/val_split_indices.json -o models/q1/curutme/V_IN21k_s2502 --resume
+[2026-11-09T08:12:53Z] BITTI C1:V_IN21k_s2502:temiz rc=0
+{"durum": "GECTI", "log_satiri": "logs/curutme_2026-11-08/C1_V_IN21k_s2502_temiz.log:4", "source_sha256": "fecf81b492bd13ee7a5297cb74d1d417aac8bf7e1b7d96aed89c4691984587ed", "beklenen_sha256": "fecf81b492bd13ee7a5297cb74d1d417aac8bf7e1b7d96aed89c4691984587ed", "hf_lfs_ile_dogrulandi": true, "norm_matches_cfg": true, "pretrained_cfg_mean": [0.5, 0.5, 0.5], "pretrained_cfg_std": [0.5, 0.5, 0.5], "in1k_agirligindan_fark_normu": 258.4638615822658}
+[2026-11-09T08:12:53Z] bekci: C1:V_IN21k_s2502:at icin bos bellek 19097 MiB < 20480 MiB, bekleniyor (gecen 0 s)
+[2026-11-09T08:13:52Z] bekci: C1:V_IN21k_s2502:at icin bos bellek 19097 MiB < 20480 MiB, bekleniyor (gecen 59 s)
+[2026-11-09T08:23:33Z] bekci: C1:V_IN21k_s2502:at icin bos bellek 19146 MiB < 20480 MiB, bekleniyor (gecen 640 s)
+[2026-11-09T08:33:14Z] bekci: C1:V_IN21k_s2502:at icin bos bellek 19073 MiB < 20480 MiB, bekleniyor (gecen 1221 s)
+[2026-11-09T08:42:56Z] bekci: C1:V_IN21k_s2502:at icin bos bellek 19073 MiB < 20480 MiB, bekleniyor (gecen 1803 s)
+[2026-11-09T08:53:34Z] bekci: C1:V_IN21k_s2502:at icin bos bellek 19094 MiB < 20480 MiB, bekleniyor (gecen 2441 s)
+[2026-11-09T09:03:15Z] bekci: C1:V_IN21k_s2502:at icin bos bellek 19094 MiB < 20480 MiB, bekleniyor (gecen 3022 s)
+[2026-11-09T09:12:55Z] bekci: C1:V_IN21k_s2502:at icin bos bellek 19094 MiB < 20480 MiB, bekleniyor (gecen 3602 s)
+[2026-11-09T09:16:48Z] BASLA C1:V_IN21k_s2502:at (timeout 12655s, log logs/curutme_2026-11-08/C1_V_IN21k_s2502_at.log): python -m cli.main train adversarial -m vit_tiny_in21k -d adversarial_training -p models/q1/curutme/V_IN21k_s2502/vit_tiny_in21k/clean/best.pth --optimizer adamw -e 100 --stop-epoch 80 --lr 0.001 -b 64 --patience 20 --val-indices data/val_split_indices.json --save-every 10 --seed 2502 -o models/q1/curutme/V_IN21k_s2502 --resume
+[2026-11-09T11:20:14Z] BITTI C1:V_IN21k_s2502:at rc=0
+[2026-11-09T11:20:14Z] BLOK BITTI C1
+== C2
+[2026-11-09T11:20:14Z] BLOK BASLADI C2
+[2026-11-09T11:20:14Z] BASLA C2:R224_SWSL_s1501:temiz (timeout 9000s, log logs/curutme_2026-11-08/C2_R224_SWSL_s1501_temiz.log): python -m cli.main train clean -m resnet18_224_swsl --init-weights fb_swsl_ig1b_ft_in1k --optimizer adamw --lr-schedule cosine -e 30 --lr 0.0001 -b 128 --seed 1501 --val-indices data/val_split_indices.json -o models/q1/curutme/R224_SWSL_s1501 --resume
+[2026-11-09T11:29:56Z] BITTI C2:R224_SWSL_s1501:temiz rc=0
+{"durum": "GECTI", "log_satiri": "logs/curutme_2026-11-08/C2_R224_SWSL_s1501_temiz.log:4", "source_sha256": "69834a6388a8f9a929176775935920a8b1925c1a9b834ea4208b6e749b9bc20f", "beklenen_sha256": "69834a6388a8f9a929176775935920a8b1925c1a9b834ea4208b6e749b9bc20f", "hf_lfs_ile_dogrulandi": true, "norm_matches_cfg": true, "pretrained_cfg_mean": [0.485, 0.456, 0.406], "pretrained_cfg_std": [0.229, 0.224, 0.225], "in1k_agirligindan_fark_normu": 1678471.134371486}
+[2026-11-09T11:29:56Z] BASLA C2:R224_SWSL_s1501:at (timeout 8418s, log logs/curutme_2026-11-08/C2_R224_SWSL_s1501_at.log): python -m cli.main train adversarial -m resnet18_224_swsl -d adversarial_training -p models/q1/curutme/R224_SWSL_s1501/resnet18_224_swsl/clean/best.pth --optimizer adamw -e 100 --stop-epoch 80 --lr 0.001 -b 64 --patience 20 --val-indices data/val_split_indices.json --save-every 10 --seed 1501 -o models/q1/curutme/R224_SWSL_s1501 --resume
+[2026-11-09T13:30:31Z] BITTI C2:R224_SWSL_s1501:at rc=0
+[2026-11-09T13:30:31Z] BASLA C2:R224_SWSL_s1502:temiz (timeout 9000s, log logs/curutme_2026-11-08/C2_R224_SWSL_s1502_temiz.log): python -m cli.main train clean -m resnet18_224_swsl --init-weights fb_swsl_ig1b_ft_in1k --optimizer adamw --lr-schedule cosine -e 30 --lr 0.0001 -b 128 --seed 1502 --val-indices data/val_split_indices.json -o models/q1/curutme/R224_SWSL_s1502 --resume
+[2026-11-09T13:39:43Z] BITTI C2:R224_SWSL_s1502:temiz rc=0
+{"durum": "GECTI", "log_satiri": "logs/curutme_2026-11-08/C2_R224_SWSL_s1502_temiz.log:4", "source_sha256": "69834a6388a8f9a929176775935920a8b1925c1a9b834ea4208b6e749b9bc20f", "beklenen_sha256": "69834a6388a8f9a929176775935920a8b1925c1a9b834ea4208b6e749b9bc20f", "hf_lfs_ile_dogrulandi": true, "norm_matches_cfg": true, "pretrained_cfg_mean": [0.485, 0.456, 0.406], "pretrained_cfg_std": [0.229, 0.224, 0.225], "in1k_agirligindan_fark_normu": 1678471.134371486}
+[2026-11-09T13:39:43Z] BASLA C2:R224_SWSL_s1502:at (timeout 8448s, log logs/curutme_2026-11-08/C2_R224_SWSL_s1502_at.log): python -m cli.main train adversarial -m resnet18_224_swsl -d adversarial_training -p models/q1/curutme/R224_SWSL_s1502/resnet18_224_swsl/clean/best.pth --optimizer adamw -e 100 --stop-epoch 80 --lr 0.001 -b 64 --patience 20 --val-indices data/val_split_indices.json --save-every 10 --seed 1502 -o models/q1/curutme/R224_SWSL_s1502 --resume
+[2026-11-09T15:14:13Z] BITTI C2:R224_SWSL_s1502:at rc=0
+[2026-11-09T15:14:13Z] BLOK BITTI C2
+== D
+[2026-11-09T15:14:13Z] BLOK BASLADI D
+[2026-11-09T15:14:14Z] BASLA D:matris (timeout 4200s, log logs/curutme_2026-11-08/D.log): python experiments/q1_curutme_transfer_matrix.py --model-seti d28 --eksik-atla --dataset cifar10 --n-samples 10000 --seed 42 --cache-adv /mnt/d/adeb_sci_1_veri/onbellek/curutme_adv --skip-existing --out-dir results/q1/curutme_2026-11-08/D_matris --zaman-asimi-s 4140
+[2026-11-09T15:24:05Z] BITTI D:matris rc=0
+[2026-11-09T15:24:05Z] BASLA D:aa (timeout 3600s, log logs/curutme_2026-11-08/D.log): python experiments/run_autoattack_run2.py --n-samples 1000 --seed 42 --model V_scrp_s2401:vit_tiny:models/q1/curutme/V_scrp_s2401/vit_tiny/adv/adversarial_training/best.pth --model V_scrp_s2402:vit_tiny:models/q1/curutme/V_scrp_s2402/vit_tiny/adv/adversarial_training/best.pth --model V_IN21k_s2501:vit_tiny_in21k:models/q1/curutme/V_IN21k_s2501/vit_tiny_in21k/adv/adversarial_training/best.pth --model V_IN21k_s2502:vit_tiny_in21k:models/q1/curutme/V_IN21k_s2502/vit_tiny_in21k/adv/adversarial_training/best.pth --model R224_SWSL_s1501:resnet18_224_swsl:models/q1/curutme/R224_SWSL_s1501/resnet18_224_swsl/adv/adversarial_training/best.pth --model R224_SWSL_s1502:resnet18_224_swsl:models/q1/curutme/R224_SWSL_s1502/resnet18_224_swsl/adv/adversarial_training/best.pth --output-dir results/q1/curutme_2026-11-08/D_aa
+[2026-11-09T16:04:43Z] BITTI D:aa rc=0
+[2026-11-09T16:04:43Z] BASLA D:maskeleme (timeout 1800s, log logs/curutme_2026-11-08/D.log): python scripts/konsey_b6_maskeleme.py --aa-dizini results/q1/curutme_2026-11-08/D_aa --matris-dizini results/q1/curutme_2026-11-08/D_matris --n 1000 --cikti results/q1/curutme_2026-11-08/D_maskeleme.json
+[2026-11-09T16:04:43Z] BITTI D:maskeleme rc=0
+[2026-11-09T16:04:43Z] BASLA D:b10 (timeout 900s, log logs/curutme_2026-11-08/D.log): python experiments/q1_ek_gradyan_kosinus.py gradyan --dataset cifar10 --n-samples 10000 --model ResNet18_AT_s1001:resnet18:models/c1/resnet18_s1001/resnet18/adv/adversarial_training/best.pth --model ResNet18_AT_s1002:resnet18:models/c1/resnet18_s1002/resnet18/adv/adversarial_training/best.pth --model ResNet18_AT_s1003:resnet18:models/c1/resnet18_s1003/resnet18/adv/adversarial_training/best.pth --model ViT_Tiny_AT_s2001:vit_tiny:models/c1/vit_tiny_s2001/vit_tiny/adv/adversarial_training/best.pth --model ViT_Tiny_AT_s2002:vit_tiny:models/c1/vit_tiny_s2002/vit_tiny/adv/adversarial_training/best.pth --model ViT_Tiny_AT_s2003:vit_tiny:models/c1/vit_tiny_s2003/vit_tiny/adv/adversarial_training/best.pth --model V_IN_s2101:vit_tiny_in1k:models/q1/konsey/V_IN_s2101/vit_tiny_in1k/adv/adversarial_training/best.pth --model V_IN_s2102:vit_tiny_in1k:models/q1/konsey/V_IN_s2102/vit_tiny_in1k/adv/adversarial_training/best.pth --model R224_IN_s1301:resnet18_224_in1k:models/q1/konsey/R224_IN_s1301/resnet18_224_in1k/adv/adversarial_training/best.pth --model R224_IN_s1302:resnet18_224_in1k:models/q1/konsey/R224_IN_s1302/resnet18_224_in1k/adv/adversarial_training/best.pth --model R224_scr_s1201:resnet18_224:models/q1/konsey/R224_scr_s1201/resnet18_224/adv/adversarial_training/best.pth --model R224_scr_s1202:resnet18_224:models/q1/konsey/R224_scr_s1202/resnet18_224/adv/adversarial_training/best.pth --model V_scrp_s2401:vit_tiny:models/q1/curutme/V_scrp_s2401/vit_tiny/adv/adversarial_training/best.pth --model V_scrp_s2402:vit_tiny:models/q1/curutme/V_scrp_s2402/vit_tiny/adv/adversarial_training/best.pth --model V_IN21k_s2501:vit_tiny_in21k:models/q1/curutme/V_IN21k_s2501/vit_tiny_in21k/adv/adversarial_training/best.pth --model V_IN21k_s2502:vit_tiny_in21k:models/q1/curutme/V_IN21k_s2502/vit_tiny_in21k/adv/adversarial_training/best.pth --model R224_SWSL_s1501:resnet18_224_swsl:models/q1/curutme/R224_SWSL_s1501/resnet18_224_swsl/adv/adversarial_training/best.pth --model R224_SWSL_s1502:resnet18_224_swsl:models/q1/curutme/R224_SWSL_s1502/resnet18_224_swsl/adv/adversarial_training/best.pth --rb-model Wong2020Fast --rb-model Engstrom2019Robustness --rb-model Carmon2019Unlabeled --rb-model Gowal2020Uncovering_28_10_extra --rb-model Sehwag2021Proxy_R18 --rb-model Addepalli2022Efficient_RN18 --rb-model Rade2021Helper_R18_ddpm --rb-model Debenedetti2022Light_XCiT-S12 --rb-model Debenedetti2022Light_XCiT-M12 --rb-model Debenedetti2022Light_XCiT-L12 --cikti results/q1/curutme_2026-11-08/D_b10
+[2026-11-09T16:06:39Z] BITTI D:b10 rc=0
+[2026-11-09T16:06:39Z] BASLA D:b10_mantel (timeout 1800s, log logs/curutme_2026-11-08/D.log): python experiments/q1_ek_gradyan_kosinus.py mantel --kosinus results/q1/curutme_2026-11-08/D_b10/kosinus_ozet.json --matris-dizini results/q1/curutme_2026-11-08/D_matris --veri-kumesi cifar10 --perm 9999 --cikti results/q1/curutme_2026-11-08/D_b10/mantel_cifar10.json
+[2026-11-09T16:06:45Z] BITTI D:b10_mantel rc=0
+[2026-11-09T16:06:45Z] D dislanan: ''
+[2026-11-09T16:06:45Z] BASLA D:cozumleme_B (timeout 1800s, log logs/curutme_2026-11-08/D.log): python experiments/q1_curutme_cozumleme.py --blok B --matris-dizini results/q1/curutme_2026-11-08/D_matris  --cikti results/q1/curutme_2026-11-08/cozumleme_B.json
+[2026-11-09T16:06:47Z] BITTI D:cozumleme_B rc=0
+[2026-11-09T16:06:47Z] BASLA D:cozumleme_C1 (timeout 1800s, log logs/curutme_2026-11-08/D.log): python experiments/q1_curutme_cozumleme.py --blok C1 --matris-dizini results/q1/curutme_2026-11-08/D_matris  --cikti results/q1/curutme_2026-11-08/cozumleme_C1.json
+[2026-11-09T16:06:49Z] BITTI D:cozumleme_C1 rc=0
+[2026-11-09T16:06:49Z] BASLA D:cozumleme_C2 (timeout 1800s, log logs/curutme_2026-11-08/D.log): python experiments/q1_curutme_cozumleme.py --blok C2 --matris-dizini results/q1/curutme_2026-11-08/D_matris  --cikti results/q1/curutme_2026-11-08/cozumleme_C2.json
+[2026-11-09T16:06:51Z] BITTI D:cozumleme_C2 rc=0
+[2026-11-09T16:06:51Z] BASLA D:cozumleme_A28 (timeout 1800s, log logs/curutme_2026-11-08/D.log): python experiments/q1_curutme_cozumleme.py --blok A --matris-dizini results/q1/curutme_2026-11-08/D_matris  --cikti results/q1/curutme_2026-11-08/cozumleme_A_d28.json
+[2026-11-09T16:06:53Z] BITTI D:cozumleme_A28 rc=0
+[2026-11-09T16:06:53Z] BLOK BITTI D
+== G
+[2026-11-09T16:06:53Z] BLOK BASLADI G
+[2026-11-09T16:06:53Z] BASLA G:cka (timeout 1080s, log logs/curutme_2026-11-08/G.log): python experiments/q1_curutme_cka.py --model-seti d28 --eksik-atla --n 5000 --n-pgd 1000 --onbellek /mnt/d/adeb_sci_1_veri/onbellek/curutme_adv --cikti results/q1/curutme_2026-11-08/G --zaman-asimi-s 1020
+[2026-11-09T16:08:42Z] BITTI G:cka rc=0
+[2026-11-09T16:08:42Z] BASLA G:mantel_temiz (timeout 1800s, log logs/curutme_2026-11-08/G.log): python experiments/q1_ek_gradyan_kosinus.py mantel --kosinus results/q1/curutme_2026-11-08/G/cka_temiz_ozet.json --matris-dizini results/q1/curutme_2026-11-08/D_matris --veri-kumesi cifar10 --perm 9999 --cikti results/q1/curutme_2026-11-08/G/mantel_cka_temiz.json
+[2026-11-09T16:08:46Z] BITTI G:mantel_temiz rc=0
+[2026-11-09T16:08:46Z] BASLA G:mantel_pgd (timeout 1800s, log logs/curutme_2026-11-08/G.log): python experiments/q1_ek_gradyan_kosinus.py mantel --kosinus results/q1/curutme_2026-11-08/G/cka_pgd_ozet.json --matris-dizini results/q1/curutme_2026-11-08/D_matris --veri-kumesi cifar10 --perm 9999 --cikti results/q1/curutme_2026-11-08/G/mantel_cka_pgd.json
+[2026-11-09T16:08:51Z] BITTI G:mantel_pgd rc=0
+[2026-11-09T16:08:51Z] BASLA G:cozumleme (timeout 1800s, log logs/curutme_2026-11-08/G.log): python experiments/q1_curutme_cozumleme.py --blok G --matris-dizini results/q1/curutme_2026-11-08/D_matris  --mantel results/q1/curutme_2026-11-08/G/mantel_cka_temiz.json --cikti results/q1/curutme_2026-11-08/cozumleme_G.json
+[2026-11-09T16:08:54Z] BITTI G:cozumleme rc=0
+[2026-11-09T16:08:54Z] BASLA G:cozumleme_pgd (timeout 1800s, log logs/curutme_2026-11-08/G.log): python experiments/q1_curutme_cozumleme.py --blok G --matris-dizini results/q1/curutme_2026-11-08/D_matris  --mantel results/q1/curutme_2026-11-08/G/mantel_cka_pgd.json --cikti results/q1/curutme_2026-11-08/cozumleme_G_pgdcka.json
+[2026-11-09T16:08:56Z] BITTI G:cozumleme_pgd rc=0
+[2026-11-09T16:08:56Z] BLOK BITTI G
+== B1-09
+[2026-11-09T16:08:56Z] BLOK BASLADI B1-09
+[2026-11-09T16:08:56Z] BASLA B1-09:e4 (timeout 3600s, log logs/curutme_2026-11-08/B1-09.log): python experiments/q1_curutme_transfer_matrix.py --model-seti b4_20 --dataset cifar10 --n-samples 10000 --seed 42 --eps 4 --alpha 1 --cache-adv /mnt/d/adeb_sci_1_veri/onbellek/curutme_adv --skip-existing --out-dir results/q1/curutme_2026-11-08/B109_e4 --zaman-asimi-s 3540
+[2026-11-09T16:24:47Z] BITTI B1-09:e4 rc=0
+[2026-11-09T16:24:47Z] BASLA B1-09:e16 (timeout 3600s, log logs/curutme_2026-11-08/B1-09.log): python experiments/q1_curutme_transfer_matrix.py --model-seti b4_20 --dataset cifar10 --n-samples 10000 --seed 42 --eps 16 --alpha 4 --cache-adv /mnt/d/adeb_sci_1_veri/onbellek/curutme_adv --skip-existing --out-dir results/q1/curutme_2026-11-08/B109_e16 --zaman-asimi-s 3540
+[2026-11-09T16:40:40Z] BITTI B1-09:e16 rc=0
+[2026-11-09T16:40:40Z] BASLA B1-09:pgd50 (timeout 7200s, log logs/curutme_2026-11-08/B1-09.log): python experiments/q1_curutme_transfer_matrix.py --model-seti b4_20 --dataset cifar10 --n-samples 10000 --seed 42 --steps 50 --cache-adv /mnt/d/adeb_sci_1_veri/onbellek/curutme_adv --skip-existing --out-dir results/q1/curutme_2026-11-08/B109_pgd50 --zaman-asimi-s 7140
+[2026-11-09T22:30:00Z] YENIDEN BASLATMA (ana oturum; PC 09.11 aksami kapatildi, zincir B1-09:pgd50 adimindayken kesildi)
+[2026-11-09T22:30:05Z] ZINCIR BASLADI (kok /workspace, pid 124)
+== indirme_denetimi
+[2026-11-09T22:30:05Z] ATLA indirme_denetimi (bitis isareti results/q1/curutme_2026-11-08/isaret/indirme_denetimi.tamam)
+== A
+[2026-11-09T22:30:05Z] ATLA A (bitis isareti results/q1/curutme_2026-11-08/isaret/A.tamam)
+== B
+[2026-11-09T22:30:05Z] ATLA B (bitis isareti results/q1/curutme_2026-11-08/isaret/B.tamam)
+== C1
+[2026-11-09T22:30:05Z] ATLA C1 (bitis isareti results/q1/curutme_2026-11-08/isaret/C1.tamam)
+== C2
+[2026-11-09T22:30:05Z] ATLA C2 (bitis isareti results/q1/curutme_2026-11-08/isaret/C2.tamam)
+== D
+[2026-11-09T22:30:05Z] ATLA D (bitis isareti results/q1/curutme_2026-11-08/isaret/D.tamam)
+== G
+[2026-11-09T22:30:05Z] ATLA G (bitis isareti results/q1/curutme_2026-11-08/isaret/G.tamam)
+== B1-09
+[2026-11-09T22:30:05Z] BLOK BASLADI B1-09
+[2026-11-09T22:30:05Z] BASLA B1-09:e4 (timeout 3600s, log logs/curutme_2026-11-08/B1-09.log): python experiments/q1_curutme_transfer_matrix.py --model-seti b4_20 --dataset cifar10 --n-samples 10000 --seed 42 --eps 4 --alpha 1 --cache-adv /mnt/d/adeb_sci_1_veri/onbellek/curutme_adv --skip-existing --out-dir results/q1/curutme_2026-11-08/B109_e4 --zaman-asimi-s 3540
+[2026-11-09T22:30:56Z] BITTI B1-09:e4 rc=0
+[2026-11-09T22:30:57Z] BASLA B1-09:e16 (timeout 3600s, log logs/curutme_2026-11-08/B1-09.log): python experiments/q1_curutme_transfer_matrix.py --model-seti b4_20 --dataset cifar10 --n-samples 10000 --seed 42 --eps 16 --alpha 4 --cache-adv /mnt/d/adeb_sci_1_veri/onbellek/curutme_adv --skip-existing --out-dir results/q1/curutme_2026-11-08/B109_e16 --zaman-asimi-s 3540
+[2026-11-09T22:31:43Z] BITTI B1-09:e16 rc=0
+[2026-11-09T22:31:43Z] BASLA B1-09:pgd50 (timeout 7200s, log logs/curutme_2026-11-08/B1-09.log): python experiments/q1_curutme_transfer_matrix.py --model-seti b4_20 --dataset cifar10 --n-samples 10000 --seed 42 --steps 50 --cache-adv /mnt/d/adeb_sci_1_veri/onbellek/curutme_adv --skip-existing --out-dir results/q1/curutme_2026-11-08/B109_pgd50 --zaman-asimi-s 7140
+[2026-11-09T23:25:47Z] BITTI B1-09:pgd50 rc=0
+[2026-11-09T23:25:47Z] BASLA B1-09:ayrisim_e4 (timeout 1800s, log logs/curutme_2026-11-08/B1-09.log): python experiments/q1_konsey_ayrisim.py --mod b4 --matris-dizini results/q1/curutme_2026-11-08/B109_e4 --hucre-tablosu raporlar/konsey_2026-10-29/hucre_tablosu.json --cikti results/q1/curutme_2026-11-08/B109_ayrisim_e4.json
+[2026-11-09T23:25:49Z] BITTI B1-09:ayrisim_e4 rc=0
+[2026-11-09T23:25:49Z] BASLA B1-09:ayrisim_e16 (timeout 1800s, log logs/curutme_2026-11-08/B1-09.log): python experiments/q1_konsey_ayrisim.py --mod b4 --matris-dizini results/q1/curutme_2026-11-08/B109_e16 --hucre-tablosu raporlar/konsey_2026-10-29/hucre_tablosu.json --cikti results/q1/curutme_2026-11-08/B109_ayrisim_e16.json
+[2026-11-09T23:25:54Z] BITTI B1-09:ayrisim_e16 rc=0
+[2026-11-09T23:25:54Z] BASLA B1-09:ayrisim_pgd50 (timeout 1800s, log logs/curutme_2026-11-08/B1-09.log): python experiments/q1_konsey_ayrisim.py --mod b4 --matris-dizini results/q1/curutme_2026-11-08/B109_pgd50 --hucre-tablosu raporlar/konsey_2026-10-29/hucre_tablosu.json --cikti results/q1/curutme_2026-11-08/B109_ayrisim_pgd50.json
+[2026-11-09T23:25:58Z] BITTI B1-09:ayrisim_pgd50 rc=0
+[2026-11-09T23:25:58Z] BLOK BITTI B1-09
+== B1-18
+[2026-11-09T23:25:58Z] BLOK BASLADI B1-18
+[2026-11-09T23:26:07Z] BASLA B1-18:son (timeout 3600s, log logs/curutme_2026-11-08/B1-18.log): python experiments/q1_curutme_transfer_matrix.py --model-seti b118_son_tum --dataset cifar10 --n-samples 10000 --seed 42 --cache-adv /mnt/d/adeb_sci_1_veri/onbellek/curutme_adv_b118_son --skip-existing --out-dir results/q1/curutme_2026-11-08/B118_son --zaman-asimi-s 3540
+[2026-11-09T23:48:16Z] BITTI B1-18:son rc=0
+[2026-11-09T23:48:16Z] BASLA B1-18:ayrisim_son (timeout 1800s, log logs/curutme_2026-11-08/B1-18.log): python experiments/q1_konsey_ayrisim.py --mod b4 --matris-dizini results/q1/curutme_2026-11-08/B118_son --hucre-tablosu raporlar/konsey_2026-10-29/hucre_tablosu.json --cikti results/q1/curutme_2026-11-08/B118_ayrisim_son.json
+[2026-11-09T23:48:17Z] BITTI B1-18:ayrisim_son rc=0
+[2026-11-09T23:48:17Z] BASLA B1-18:ara (timeout 5400s, log logs/curutme_2026-11-08/B1-18.log): python experiments/q1_curutme_transfer_matrix.py --model-seti b118_ara --dataset cifar10 --n-samples 10000 --seed 42 --cache-adv /mnt/d/adeb_sci_1_veri/onbellek/curutme_adv --skip-existing --out-dir results/q1/curutme_2026-11-08/B118_ara --zaman-asimi-s 5340
+[2026-11-10T00:39:50Z] BITTI B1-18:ara rc=0
+[2026-11-10T00:39:50Z] BASLA B1-18:cozumleme_ara (timeout 1800s, log logs/curutme_2026-11-08/B1-18.log): python experiments/q1_curutme_cozumleme.py --blok B118 --matris-dizini results/q1/curutme_2026-11-08/B118_ara --cikti results/q1/curutme_2026-11-08/cozumleme_B118.json
+[2026-11-10T00:39:54Z] BITTI B1-18:cozumleme_ara rc=0
+[2026-11-10T00:39:54Z] BLOK BITTI B1-18
+[2026-11-10T00:39:54Z] ZINCIR TAMAM
