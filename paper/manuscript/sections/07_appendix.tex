@@ -29,8 +29,8 @@ The CNN's margin over the ViT is widest at small perturbation budgets ($77.30$ a
 % FOY:Epsilon taramasi:371,373 (Tablo I ile fark, 8/255)
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig16_epsilon_sweep.pdf}
-\caption{\textbf{Robust accuracy under PGD-10.} Accuracy against the budget $\eps$ on the CIFAR-10 test set, mean$\pm$SD over three seed pairs with bars narrower than the markers; clean is $\eps = 0$, and WRN-28-10 is a single robust RobustBench model. This separate evaluation differs from Table~\ref{tab:main_results} by at most $0.08$ points at $8/255$.}
+\includegraphics[width=\columnwidth]{../figures_v3/fig16_epsilon_sweep.pdf}
+\caption{\textbf{Robust accuracy under PGD-10.} Lines give accuracy against the budget $\eps$ on the CIFAR-10 test set, mean and SD over three seed pairs with bars narrower than most marks; clean is zero budget and WRN-28-10 is a single robust RobustBench model. This evaluation differs from Table~\ref{tab:main_results} by at most $0.08$ points at $8/255$.}
 \label{fig:epsilon_sweep}
 \end{figure}
 
@@ -81,13 +81,13 @@ Moran's $I$ & 0.4141$\pm$0.0132 & 0.3941$\pm$0.0024 & $+$0.0200$\pm$0.0156 & 0.4
 % KAYNAK: eski 03_methodology.tex (Token Aggregation, Attention Metrics, Feature Degradation Metrics)
 % FOY:C4:110,111,113,120,122,123 ; Tablo 10:288-323 ; Dikkat entropisi:348,350
 % FOY:Dikkat entropisi TOST:1113,1138,1139
-Feature drift is the clean-to-adversarial cosine at each residual block output under the model's own PGD-10 attack ($n = 1{,}000$ per run). In the ViT it is gradual and leaves feature norms within $0.45\%$; in the CNN it concentrates in the first block of the last stage, with a cosine of $0.8777$ against $0.9607$ one block earlier and $0.9108$ one block later, and a $-13.14\pm1.89\%$ norm change. The CLS token drifts about three times as far as the patch-token mean at their minima, which lie at blocks 11 and 9. The entropy of the head-averaged CLS attention does not change: the largest per-layer change is $0.0045$ nats against clean values of $4.61$ to $5.11$, and run-level TOST at $\pm0.05$ nats accepts equivalence in all $12$ layers (top card of Figure~\ref{fig:feature_degradation}). Attention displacement grows from $0.028$ to $0.084$ with depth, so the attack redirects attention without broadening it. Last-block drift does not separate flipped from unflipped images (run-level $p = 0.20$ for the ViT, $0.080$ for the CNN).
+Feature drift is the clean-to-adversarial cosine at each residual block output under the model's own PGD-10 attack ($n = 1{,}000$ per run). In the ViT it is gradual and leaves feature norms within $0.45\%$; in the CNN it concentrates in the first block of the last stage, with a cosine of $0.8777$ against $0.9607$ one block earlier and $0.9108$ one block later, and a $-13.14\pm1.89\%$ norm change. The CLS token drifts about three times as far as the patch-token mean at their minima, which lie at blocks 11 and 9. The entropy of the head-averaged CLS attention does not change: the largest per-layer change is $0.0045$ nats against clean values of $4.61$ to $5.11$, and run-level TOST at $\pm0.05$ nats accepts equivalence in all $12$ layers (top panel of Figure~\ref{fig:feature_degradation}). Attention displacement grows from $0.028$ to $0.084$ with depth, so the attack redirects attention without broadening it. Last-block drift does not separate flipped from unflipped images (run-level $p = 0.20$ for the ViT, $0.080$ for the CNN).
 
 % FOY:Dikkat entropisi TOST:1113 ; Dikkat entropisi:334-345,350
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig17_feature_degradation.pdf}
-\caption{\textbf{Feature degradation of ViT-Tiny under attack.} Per layer over three runs: CLS attention entropy change, with 90\% intervals of the run-level TOST inside the shaded $\pm0.05$-nat margin (top); CLS attention displacement (TV) (middle); Block-output cosine under attack for the CLS token, the patch-token mean and all tokens (bottom), both mean$\pm$SD. The ViT is attacked with its own PGD-10.}
+\includegraphics[width=\columnwidth]{../figures_v3/fig17_feature_degradation.pdf}
+\caption{\textbf{Feature degradation of ViT-Tiny under its own PGD-10.} Panels share the block axis, means over three runs. Entropy change: CLS attention entropy with 90\% intervals of the run-level TOST inside the shaded $\pm0.05$-nat margin; Attention displacement: total variation of CLS attention. Block-output cosine: CLS token, patch-token mean and all tokens; the last two panels show SD.}
 \label{fig:feature_degradation}
 \end{figure}
 

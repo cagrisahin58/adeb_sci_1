@@ -37,39 +37,43 @@
 
 ## 2. Length
 
-- [x] Page count: **30 pages** in `ieeeaccess.cls` (`main.pdf`, 2026-12-24, after the second addendum; 26 on 2026-10-31; decision K3 is open). IEEE Access is a flat-APC journal without a hard page limit; the length follows from the registered design (panel tests, two-by-two design, attack side, three external panels).
+- [x] Page count: **32 pages** in `ieeeaccess.cls` (`main.pdf`, 2026-12-24, after the second addendum and the new figure set; 26 on 2026-10-31). Decision K3: the limit was raised to 32 (user, 2026-12-24; gate 8), the decision on shortening is open. IEEE Access is a flat-APC journal without a hard page limit; the length follows from the registered design (panel tests, two-by-two design, attack side, three external panels).
 - [ ] Reviewer panel B18: the methodology section is above its word budget; repetitions are to be trimmed in the next manuscript round.
 
 ## 3. Figures and Tables
 
-- [x] 17 figures, all vector PDF; 15 table environments on 2026-12-24, two of them new with the second addendum (2026-10-31 visio-cizici round: five new figures, Figures 2, 4, 5, 6 and 13; the design, conditioning-mask, registry, protocol-by-setting and block-output cosine tables were replaced by Figures 2, 14, 5, 13 and 17)
-- [ ] **Flat figure paths for upload** (reviewer panel A13). The manuscript reads all 17 figures from `../figures/` (installed files `fig1_study_overview.pdf` to `fig17_feature_degradation.pdf`); for the source ZIP they must be copied next to `main.tex` and the paths flattened.
-- [ ] Font size at least 6.5 pt in every figure and the arrow from (c) to (d) in the study overview (reviewer panel A12, visio-cizici round). Font size: all 17 redrawn figures passed the printed-PDF check at an 8.0 pt floor (`raporlar/visio_2026-10-31/05_visio_cizim.md`, `06_kart_cizim.md`); the arrow item is to be re-read against the new Figure 1, whose flow arrow runs from (c) to (e)
+- [x] 19 figures, all vector PDF, from the figure set v3 installed on 2026-12-24 (two new figures, 13 and 14, for the second addendum; the former Figures 13 to 17 are now 15 to 19); 15 table environments on 2026-12-24, two of them new with the second addendum (figure numbers of that round: 2026-10-31 visio-cizici round: five new figures, Figures 2, 4, 5, 6 and 13; the design, conditioning-mask, registry, protocol-by-setting and block-output cosine tables were replaced by Figures 2, 14, 5, 13 and 17)
+- [ ] **Flat figure paths for upload** (reviewer panel A13). The manuscript reads all 19 figures from `../figures_v3/` (file names in the table below; the file numbers follow the earlier order); for the source ZIP they must be copied next to `main.tex` and the paths flattened.
+- [ ] Font size at least 6.5 pt in every figure and the arrow from (c) to (d) in the study overview (reviewer panel A12, visio-cizici round). Font size: all 19 figures of the v3 set passed the printed-PDF check (`raporlar/sekil_v3_2026-12-24/02_cizim.md`); the arrow item is to be re-read against the new Figure 1, whose flow arrow runs from (c) to (e)
 - [ ] Grayscale readability check
 
-Figures used by the manuscript (2026-10-31, after the visio-cizici round; installation map `paper/figures/qc/ESLEME.md`):
+Drawing drafts package for the submission: `paper/submission/Drawing_drafts_v3` (the packages `Drawing_drafts` and `Drawing_drafts_v2` belong to earlier figure sets and stay in place).
+
+Figures used by the manuscript (2026-12-24, figure set v3):
 
 | Figure | Folder | File |
 |---|---|---|
-| 1 | figures | fig1_study_overview.pdf |
-| 2 | figures | fig2_design_recipe.pdf |
-| 3 | figures | fig3_decomposition_schematic.pdf |
-| 4 | figures | fig4_panel_members.pdf |
-| 5 | figures | fig5_registry_map.pdf |
-| 6 | figures | fig6_prereg_chain.pdf |
-| 7 | figures | fig7_source_gap_split.pdf |
-| 8 | figures | fig8_similarity_matrix.pdf |
-| 9 | figures | fig9_cells_interaction.pdf |
-| 10 | figures | fig10_attack_side.pdf |
-| 11 | figures | fig11_gradient_alignment.pdf |
-| 12 | figures | fig12_estimates_forest.pdf |
-| 13 | figures | fig13_protocol_settings.pdf |
-| 14 | figures | fig14_protocol_sets.pdf |
-| 15 | figures | fig15_spread_clean_gap.pdf |
-| 16 | figures | fig16_epsilon_sweep.pdf |
-| 17 | figures | fig17_feature_degradation.pdf |
+| 1 | figures_v3 | fig1_study_overview.pdf |
+| 2 | figures_v3 | fig2_design_recipe.pdf |
+| 3 | figures_v3 | fig3_decomposition_schematic.pdf |
+| 4 | figures_v3 | fig4_panel_members.pdf |
+| 5 | figures_v3 | fig5_registry_map.pdf |
+| 6 | figures_v3 | fig6_prereg_chain.pdf |
+| 7 | figures_v3 | fig7_source_gap_split.pdf |
+| 8 | figures_v3 | fig8_similarity_matrix.pdf |
+| 9 | figures_v3 | fig9_cells_interaction.pdf |
+| 10 | figures_v3 | fig10_attack_side.pdf |
+| 11 | figures_v3 | fig11_gradient_alignment.pdf |
+| 12 | figures_v3 | fig12_estimates_forest.pdf |
+| 13 | figures_v3 | addendum_sigma_omega.pdf |
+| 14 | figures_v3 | addendum_sensitivity.pdf |
+| 15 | figures_v3 | fig13_protocol_settings.pdf |
+| 16 | figures_v3 | fig14_protocol_sets.pdf |
+| 17 | figures_v3 | fig15_spread_clean_gap.pdf |
+| 18 | figures_v3 | fig16_epsilon_sweep.pdf |
+| 19 | figures_v3 | fig17_feature_degradation.pdf |
 
-The Turkish mirror (`paper/manuscript_tr`) uses the same 17 figure files with English labels and Turkish captions; Turkish-labelled figures follow in the second round (plan 12.6).
+The Turkish mirror (`paper/manuscript_tr`) uses the same 19 figure files with English labels and Turkish captions; Turkish-labelled figures follow in the second round (plan 12.6).
 
 ## 4. References
 

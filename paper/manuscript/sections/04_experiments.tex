@@ -192,21 +192,21 @@ Secondary panel & \multicolumn{5}{l}{XCiT-S12: $q_s$ 0.899, 0.825, 0.842; $\rho$
 \end{tabular}
 \end{table*}
 
-% Sekil 7: paper/figures/fig7_source_gap_split.pdf (visio-cizici kart, Uslup 7; kanit fig7_source_gap_split.kanit.json).
+% Sekil 7: paper/figures_v3/fig7_source_gap_split.pdf (visio-cizici Uslup H, 2026-12-24; kanit fig7_source_gap_split.kanit.json).
 % FOY:M9.5:1593 ; M10.2:1848 ; M10.4:1930,1931,1932
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig7_source_gap_split.pdf}
-\caption{\textbf{Source gap split into symmetric and directional parts.} Per seed pair on CIFAR-10 and CIFAR-100 and per same-recipe pair on ImageNetV2 (descriptive, open markers): green symmetric part, orange directional part, black diamond total $G$, share $q$ at the right. A dashed open part narrows the gap, so $q$ exceeds one; the third ImageNetV2 pair falls below the registered $0.10$ threshold.}
+\includegraphics[width=\textwidth]{../figures_v3/fig7_source_gap_split.pdf}
+\caption{\textbf{Source gap split into its two parts.} Bar length gives the symmetric part and the directional part of the gap $G$ per pair on CIFAR-10, CIFAR-100 and ImageNetV2 (descriptive); the upright line is $G$, the right column the symmetric share $q$. A negative directional part, drawn light over the end of the symmetric part, narrows the gap, so $q$ exceeds one; below the registered floor $q$ is not set.}
 \label{fig:source_gap_split}
 \end{figure*}
 
-% Sekil 8: paper/figures/fig8_similarity_matrix.pdf (visio-cizici kart, Uslup 7; kanit fig8_similarity_matrix.kanit.json).
+% Sekil 8: paper/figures_v3/fig8_similarity_matrix.pdf (visio-cizici Uslup H, 2026-12-24; kanit fig8_similarity_matrix.kanit.json).
 % FOY:M9.5:1595 ; M10.2:1850
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig8_similarity_matrix.pdf}
-\caption{\textbf{Pairwise symmetric similarity.} $\log\simt_{ij}$ (split-half, log scale) for the models of the matrices registered in October on CIFAR-10, CIFAR-100 and ImageNetV2, ordered by family; five shades at joint quintiles, the blue ramp not coding the ResNet (R224), dark grey diagonal cells undefined. Seeds of the scratch-trained ViT-Tiny form a block of high mutual similarity, dissimilar to the CNN panel.}
+\includegraphics[width=\textwidth]{../figures_v3/fig8_similarity_matrix.pdf}
+\caption{\textbf{Pairwise symmetric similarity.} Cell shade gives $\log\simt$ (split-half) for every model pair of the matrices registered in October on CIFAR-10, CIFAR-100 and ImageNetV2, in five steps near the joint quintiles, bounds rounded; the diagonal is undefined and left white. Edge strips color the model family. Seeds of the scratch-trained ViT-Tiny form a dark block, pale against the CNN panel.}
 \label{fig:similarity_matrix}
 \end{figure*}
 
@@ -314,14 +314,14 @@ $\delta = 0.06$, Holm $p$ & $4.09\times10^{-5}$ & $1.80\times10^{-3}$ & $2.13\ti
 \end{tabular}
 \end{table}
 
-% Sekil 9: paper/figures/fig9_cells_interaction.pdf (visio-cizici kart, Uslup 7; kanit fig9_cells_interaction.kanit.json).
+% Sekil 9: paper/figures_v3/fig9_cells_interaction.pdf (visio-cizici Uslup H, 2026-12-24; kanit fig9_cells_interaction.kanit.json).
 % FOY:M9.3:1526,1527
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig9_cells_interaction.pdf}
-\caption{\textbf{Two-by-two cells on CIFAR-10.} Cell means (lines) and runs (markers), split-half, log scale. Panel similarity $\sigma$ (green title) gives $A(\sigma, \mathrm{scr}) = \Asig{scr}$ (H1) and $I(\sigma) = \Isig$ (H2); Direction $\rho$ (orange title) has the $\pm0.10$ equivalence band; Vulnerability $\omega = \log w$ has a grey title. R32 bridge runs sit on their own tick, and open markers are single runs.}
+\includegraphics[width=\textwidth]{../figures_v3/fig9_cells_interaction.pdf}
+\caption{\textbf{Two-by-two cells on CIFAR-10.} Marks are single runs (open from scratch, filled ImageNet), upright rules cell means and joined rules one architecture, split-half on the log scale. (a) Panel similarity $\sigma$ with $A(\sigma, \mathrm{scr})$ (H1) and $I(\sigma)$ (H2), the difference of the two shifts; (b) Direction $\rho$ with the equivalence band; (c) Vulnerability $\omega$, without R32, which lies outside the design.}
 \label{fig:cells_interaction}
-\end{figure}
+\end{figure*}
 
 % ----------------------------------------------------------------------------
 % E. Attack side and masking
@@ -364,12 +364,12 @@ Full-sample selection, ratio & 0.960 \\
 \end{tabular}
 \end{table}
 
-% Sekil 10: paper/figures/fig10_attack_side.pdf (visio-cizici kart, Uslup 7; kanit fig10_attack_side.kanit.json).
+% Sekil 10: paper/figures_v3/fig10_attack_side.pdf (visio-cizici Uslup H, 2026-12-24; kanit fig10_attack_side.kanit.json).
 % FOY:M9.6:1635-1646
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig10_attack_side.pdf}
-\caption{\textbf{Transfer by attack, per source.} Panel-mean log transfer $L(m)$ from each source under PGD-10, momentum PGD and, for ViT sources, token gradient regularization (TGR); filled markers are the attacks chosen by cross-fitted selection, and TGR is never chosen (Table~\ref{tab:attack_side}).}
+\includegraphics[width=\columnwidth]{../figures_v3/fig10_attack_side.pdf}
+\caption{\textbf{Transfer by attack, per source.} Position gives the panel-mean log transfer $L(m)$ of each source under PGD-10, momentum PGD and, for ViT sources, token gradient regularization (TGR); color gives the model family. Rings mark the attack kept by cross-fitted selection, and TGR is never kept.}
 \label{fig:attack_side}
 \end{figure}
 
@@ -484,12 +484,12 @@ ImageNetV2 & 0.218 & \multicolumn{2}{c}{0.187 (36)} & \multicolumn{2}{c}{0.318 (
 \end{tabular}
 \end{table}
 
-% Sekil 11: paper/figures/fig11_gradient_alignment.pdf (visio-cizici kart, Uslup 7; kanit fig11_gradient_alignment.kanit.json).
+% Sekil 11: paper/figures_v3/fig11_gradient_alignment.pdf (visio-cizici Uslup H, 2026-12-24; kanit fig11_gradient_alignment.kanit.json).
 % FOY:M10.5:1970-1975
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig11_gradient_alignment.pdf}
-\caption{\textbf{Input-gradient alignment against similarity.} Cosine $c$ between input gradients on clean images against $\log\simt$ for every model pair of the matrices registered in October on CIFAR-10, CIFAR-100 and ImageNetV2; top row, raw; bottom row, residual, with additive model main effects removed from both matrices. Each panel prints the Spearman $r$ and the number of pairs $n$, and every permutation $p$ is at its floor (Table~\ref{tab:mantel}).}
+\includegraphics[width=\textwidth]{../figures_v3/fig11_gradient_alignment.pdf}
+\caption{\textbf{Input-gradient alignment against similarity.} Each point is a model pair of the matrices registered in October: cosine $c$ between input gradients on clean images against $\log\simt$ on CIFAR-10, CIFAR-100 and ImageNetV2; the lower row removes additive model main effects from both. Panels print the Spearman $r$; every permutation $p$ is at its floor (Table~\ref{tab:mantel}).}
 \label{fig:gradient_alignment}
 \end{figure*}
 
@@ -516,14 +516,14 @@ The directional term also depends on the panel. Leaving out any one panel member
 
 For this scratch-trained ViT-Tiny, then, the measured symmetric dissimilarity keeps its sign on both CIFAR datasets and on every scale, protocol and panel tested, although block G finds it largely explained by the robustness level (Section~\ref{sec:addendum_blocks}). Its directional term is small only under the target-correct protocol, on the log scale, against a CNN panel and on CIFAR-10 at $\eps = 8/255$ and, in an exploratory reading, at $4/255$.
 
-% Sekil 12: paper/figures/fig12_estimates_forest.pdf (visio-cizici kart, Uslup 7; kanit fig12_estimates_forest.kanit.json).
+% Sekil 12: paper/figures_v3/fig12_estimates_forest.pdf (visio-cizici Uslup H, 2026-12-24; kanit fig12_estimates_forest.kanit.json).
 % FOY:M9.3:1526,1527,1528 ; M9.4:1551 ; M9.5:1588,1603 ; M10.2:1839,1857 ; M10.4:1930-1939
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig12_estimates_forest.pdf}
-\caption{\textbf{Registered estimates on two scales.} Upper card, Contrasts on panel similarity $\sigma$: H1, H2 and descriptive ImageNetV2 rows ($\bar{A}(\sigma, \mathrm{IN}) = \AbarIN$); lower card, Directional terms: K-b and H3 ($A(\rho) = \Arho$). Circles log, diamonds logit, open markers descriptive; thick and thin bars are 90\% and 95\% confidence intervals, over images only on ImageNetV2. The $\pm0.10$ band applies to log rows only.}
+\includegraphics[width=\textwidth]{../figures_v3/fig12_estimates_forest.pdf}
+\caption{\textbf{Registered estimates on two scales.} Position gives the estimate; thick and thin rules are 90\% and 95\% intervals, over images only on ImageNetV2 (grey marks). Contrasts on panel similarity $\sigma$ holds H1, H2 and the descriptive ImageNetV2 rows; Directional terms holds K-b and H3. The band applies to log rows only.}
 \label{fig:estimates_forest}
-\end{figure}
+\end{figure*}
 
 % ----------------------------------------------------------------------------
 % Second addendum (2026-11-08): blocks A, B, C1, C2, D, G, B1-09, B1-18
@@ -534,31 +534,6 @@ For this scratch-trained ViT-Tiny, then, the measured symmetric dissimilarity ke
 \label{sec:addendum_blocks}
 
 An internal review of the results above listed the objections most likely to overturn their reading, and eight blocks registered on 8 November 2026 put them to the test (Section~\ref{subsec:prereg}). Table~\ref{tab:addendum_blocks} sets each estimate against the regions written down for its hypothesis and against it. The blocks belong to no Holm family and leave the earlier decisions as they were, but they change how far those decisions can be read.
-
-% FOY:M14.5:2791,2792,2794,2798 (artik farki -0.0210 ; ham fark -0.251 ; esikler -0.15 ve -0.05)
-% KAYNAK: ON_KAYIT_EK_CURUTME_2026-11-08.md (CKA icin temiz testin ilk 5000 goruntusu; esikler -0.15 ve -0.05)
-The most consequential result limits our own headline. Block G asked whether panel similarity survives once each model's vulnerability is accounted for. Over the $15$ trained models that read 224-pixel inputs, $\sigma$ was regressed on $\omega = \log w$, and the mean residual of the ViTs was compared with that of the ResNets. The raw difference in $\sigma$ is $-0.251$ (descriptive); the registered residual difference is $-0.0210$, and its 90\% interval, $[-0.0352, -0.0108]$, excludes zero. Because the estimate lies above the registered bound of $-0.05$, the verdict is that the dissimilarity is largely explained by the robustness level; $-0.15$ or less would have counted against that reading. The second part of the block, a partial Mantel test between $\log\simt$ and the linear centered kernel alignment (CKA)~\cite{kornblith2019similarity} of penultimate features on the first 5{,}000 clean test images, is positive given $\omega$ ($0.231$, one-sided $p = 0.0058$), but the rule needs only one of its two conditions and the residual difference meets it.
-
-% FOY:M14.5:2791,2792,2796,2798 (V-scr+ dislanmis -0.0220, r 0.171, p 0.0621) ; M14.8:2871,2876,2877,2878,2879,2880,2881 (kesifsel: omega araliklari, egimler, yalniz R dogrusuna gore artik, alti cift)
-Exploratory readings qualify that verdict. Vulnerability and family are entangled in this set of models: seven of the nine ViTs lie outside the $\omega$ range of the ResNets ($3.876$ to $4.065$ against $3.806$ to $3.899$), and the common slope of $-2.073$ is close to the slope within the ViTs ($-2.096$) and far from that within the ResNets ($-0.626$), so the regression cannot say how much of the adjustment belongs to either. The choice of slope matters: measured from the line through the ResNets alone, extrapolated beyond their range, the ViTs lie $-0.182$ off. Part of the slope is also arithmetic, as $\sigma$ contains $-\omega/2$ by definition. The set also contains the two \cellname{V-scr+} runs, whose adversarial training was cut short. Without them the residual difference is $-0.0220$ ($[-0.0375, -0.0105]$) and stays in the same region, while the partial Mantel correlation falls to $0.171$ ($p = 0.0621$). A difference remains, finally, in the four cell pairs that meet both matching conditions of block B, \cellname{V-IN} and \cellname{V-IN21k} against \cellname{R224-scr} and \cellname{R224-IN}: $\sigma$ differs by $-0.104$ to $-0.081$, where the common slope predicts $-0.069$ to $-0.024$. The two pairs with \cellname{R224-SWSL}, which miss the condition on $w$, differ by less than predicted ($-0.142$ and $-0.128$ against predictions of $-0.184$ and $-0.177$). None of the six pairs contains a scratch-trained ViT, so they leave the confound of H1 in place.
-
-% FOY:M14.2:2714,2718,2720,2724,2725 (betimsel; tohum bazinda fark turetilmis)
-% KAYNAK: ON_KAYIT_SAPMALAR_CURUTME_2026-11-08.md (kesinti ve paylasimli GPU; sayisiz)
-Block B was meant to remove that confound with \cellname{V-scr+}, a scratch-trained ViT-Tiny whose stronger clean recipe should have matched \cellname{R224-scr} within $6$ points of clean accuracy and $2$ points of $w$. Neither condition held, with differences of $-11.48$ points in clean accuracy and $+7.47$ points in $w$. By rule the block is then descriptive and carries no verdict, so its contrast, $\sigma(\cellname{V-scr+}) - \sigma(\cellname{R224-scr}) = -0.323$ ($[-0.337, -0.308]$), supports neither reading, and block G becomes the primary reading of the accuracy confound. Both adversarial stages ended at the wall-clock limit. One seed, after an interruption of the machine, kept the checkpoint of epoch $2$; the other, slowed by a shared GPU, kept epoch $31$ of $34$. The interruption alone does not explain the mismatch, since the uninterrupted seed also misses both conditions ($-6.92$ and $+5.61$ points), and the effect of the time limit is unknown.
-
-% FOY:M14.1:2688,2689,2690,2702,2703,2704 ; M14.8:2887 (kesifsel: kosular uzerinden t)
-% KAYNAK: ON_KAYIT_EK_CURUTME_2026-11-08.md (tek XCiT'li panelde sigma isareti kayittan once biliniyordu; sayisiz)
-Block A replaced the single transformer reference with three XCiT models. Against them the ImageNet-initialized ViT has $\rho_T = +0.026$ ($[-0.004, +0.056]$), equivalent to zero, so by the registered rule the title stands. The similarity contrast went against the hypothesis. $\sigma_T(\cellname{V-IN}) - \sigma_T(\cellname{R224-IN}) = -0.034$ ($[-0.048, -0.019]$) is negative: the ViT is farther than the ResNet from a panel of transformers as well, and the results cannot be read as one family set against the other. That sign was known for the one-member panel before registration, and it is fragile across runs, resting on one of the two \cellname{V-IN} seeds ($-0.808$ and $-0.883$ against $-0.817$ and $-0.806$ for \cellname{R224-IN}); an exploratory $t$ interval over runs, $[-0.145, +0.078]$, includes zero. For the scratch-trained ViT, descriptively, $\rho_T$ is $+0.213$ ($[+0.173, +0.255]$), but the ResNet cells are also positive against this panel ($+0.097$ and $+0.095$), so close to half of that value is not specific to the ViT.
-
-% FOY:M14.3:2742,2743,2744,2745 ; M14.8:2889,2893 (kesifsel: kosular uzerinden t, tohumlar arasi fark)
-% KAYNAK: ON_KAYIT_EK_CURUTME_2026-11-08.md (0.05 esigi)
-Blocks C1 and C2 asked whether the initialization effect grows with the scale of pre-training and whether it is specific to the ViT. For the ViT-Tiny it does not grow: ImageNet-21k weights change $\sigma$ by $+0.014$ ($[+0.002, +0.026]$) and $\rho$ by $-0.011$ ($[-0.035, +0.013]$) relative to ImageNet-1k weights, both below the registered $0.05$, and the verdict is no effect. Billion-scale weights move the ResNet by $+0.038$ ($[+0.026, +0.048]$), and the interaction at this scale is $-0.024$ ($[-0.039, -0.007]$), negative where ViT specificity required a positive value. The verdict is intermediate, and the reading that initialization helps the ViT more, which H2 supports for ImageNet-1k weights, does not extend to larger pre-training. Nor is the reverse shown, because the interaction is smaller than the $0.074$ that separates the two \cellname{V-IN} seeds and an exploratory $t$ interval over runs, $[-0.116, +0.068]$, includes zero. Each cell has two runs, and the pre-training recipes differ along with the amount of data.
-
-% FOY:M14.4:2763-2768,2770,2774,2775,2776 ; M10.5:1996 (20 modelde 0.936)
-Block D repeated the masking check on the six runs of the addendum. PGD-10 exceeds AutoAttack accuracy by $2.80$ to $6.60$ points, below the $10$-point flag, so every block keeps all of its models. With these runs the CIFAR-10 matrix holds $28$ models, and input-gradient cosine still tracks similarity in it: the correlation with $\log\simt$ is $0.905$ raw, $0.947$ after additive main effects are removed and $0.844$ given both models' log vulnerability. The last value was $0.936$ with $20$ models, so the association stays high but is weaker in the larger set.
-
-% FOY:M14.6:2807-2818,2822,2826,2827,2828 (son eksi secilen +0.020; ortak epok farklari) ; M14.7:2841,2845,2846,2847,2849,2850,2851,2852,2853,2857 (kesifsel: rho(V-scr) +0.012, -0.021, +0.150 ; 4/255'te V-IN -0.136, R224-scr -0.125)
-The last two blocks varied the attack and the checkpoint (Table~\ref{tab:addendum_sensitivity}). At $\eps = 4/255$, at $16/255$ and under PGD-50 all nine estimates of H1 to H3 fall in the registered regions, as do the three at the last checkpoint, where H1 moves by $+0.020$. At the epochs shared by the checkpointed runs ($10$, $20$ and $30$) the ImageNet-initialized ViT stays below its ResNet counterpart in $\sigma$ (differences of $-0.131$, $-0.063$ and $-0.098$). The conditional wording registered for these blocks was therefore not triggered. A cell-level look, exploratory and outside the rules, is less favorable. At $\eps = 16/255$ the scratch-trained ViT has $\rho = +0.150$ ($[+0.146, +0.154]$ over three seeds), entirely outside $\pm0.10$, whereas the other cells lie between $+0.009$ and $+0.054$. At $4/255$ it is $-0.021$, but two other cells leave the band, \cellname{V-IN} at $-0.136$ and \cellname{R224-scr} at $-0.125$. H3 shows neither, because it contrasts cells and averages over the two initialization rows. A small directional term for the scratch-trained ViT is thus a statement about $\eps = 8/255$ and $4/255$, the two smaller of the three budgets measured.
 
 % FOY:M14:2669 (B 2000) ; M14.1:2688,2689 ; M14.2:2714 ; M14.3:2742,2743,2744,2745 ; M14.4:2767 ; M14.5:2791 ; M14.6:2807,2810,2813,2816
 % KAYNAK: ON_KAYIT_EK_CURUTME_2026-11-08.md (esikler: +0.10, +0.15, -0.05, +0.05, 0.05, -0.15, -0.20, 0.10 ; eps 16/255 ; isaret esigi 10 puan)
@@ -609,6 +584,41 @@ B1-18 & H1 at the last checkpoint & $-$0.345 & [$-$0.426, $-$0.264]
 \end{tabular}
 \end{table*}
 
+% Sekil 13: paper/figures_v3/addendum_sigma_omega.pdf (visio-cizici Uslup H; 2026-12-24; kanit addendum_sigma_omega.kanit.json).
+% FOY:M14.5:2791,2798 ; M14.8:2871,2876,2877,2878,2879,2880,2881 (n 15 ; kayitli artik farki ; kesifsel aile terimi -0.043, omega araliklari ve alti cift)
+% YON: [-0.0352; -0.0108] FOY:M14.5:2791
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures_v3/addendum_sigma_omega.pdf}
+\caption{\textbf{Similarity against robustness level (block G).} (a) Similarity against vulnerability: $\sigma$ and $\omega$ of $15$ CIFAR-10 models with the common line; V-scr+ is slashed (truncated AT). By the registered rule the dissimilarity is largely explained by the robustness level; the interval of the residual gap excludes zero, and families barely overlap in $\omega$ (exploratory). The exploratory family term, $-0.043$, is the V minus R coefficient when $\sigma$ is fitted on $\omega$ and family together. (b) ViT minus ResNet cells: exploratory differences with 90\% image-bootstrap intervals.}
+\label{fig:addendum_sigma_omega}
+\end{figure*}
+
+% FOY:M14.5:2791,2792,2794,2798 (artik farki -0.0210 ; ham fark -0.251 ; esikler -0.15 ve -0.05)
+% KAYNAK: ON_KAYIT_EK_CURUTME_2026-11-08.md (CKA icin temiz testin ilk 5000 goruntusu; esikler -0.15 ve -0.05)
+The most consequential result limits our own headline. Block G asked whether panel similarity survives once each model's vulnerability is accounted for. Over the $15$ trained models that read 224-pixel inputs, $\sigma$ was regressed on $\omega = \log w$, and the mean residual of the ViTs was compared with that of the ResNets. Figure~\ref{fig:addendum_sigma_omega} shows the fit model by model. The raw difference in $\sigma$ is $-0.251$ (descriptive); the registered residual difference is $-0.0210$, and its 90\% interval, $[-0.0352, -0.0108]$, excludes zero. Because the estimate lies above the registered bound of $-0.05$, the verdict is that the dissimilarity is largely explained by the robustness level; $-0.15$ or less would have counted against that reading. The second part of the block, a partial Mantel test between $\log\simt$ and the linear centered kernel alignment (CKA)~\cite{kornblith2019similarity} of penultimate features on the first 5{,}000 clean test images, is positive given $\omega$ ($0.231$, one-sided $p = 0.0058$), but the rule needs only one of its two conditions and the residual difference meets it.
+
+% FOY:M14.5:2791,2792,2796,2798 (V-scr+ dislanmis -0.0220, r 0.171, p 0.0621) ; M14.8:2871,2876,2877,2878,2879,2880,2881 (kesifsel: omega araliklari, egimler, yalniz R dogrusuna gore artik, alti cift)
+Exploratory readings qualify that verdict. Vulnerability and family are entangled in this set of models: seven of the nine ViTs lie outside the $\omega$ range of the ResNets ($3.876$ to $4.065$ against $3.806$ to $3.899$), and the common slope of $-2.073$ is close to the slope within the ViTs ($-2.096$) and far from that within the ResNets ($-0.626$), so the regression cannot say how much of the adjustment belongs to either. The choice of slope matters: measured from the line through the ResNets alone, extrapolated beyond their range, the ViTs lie $-0.182$ off. Part of the slope is also arithmetic, as $\sigma$ contains $-\omega/2$ by definition. The set also contains the two \cellname{V-scr+} runs, whose adversarial training was cut short. Without them the residual difference is $-0.0220$ ($[-0.0375, -0.0105]$) and stays in the same region, while the partial Mantel correlation falls to $0.171$ ($p = 0.0621$). A difference remains, finally, in the four cell pairs that meet both matching conditions of block B, \cellname{V-IN} and \cellname{V-IN21k} against \cellname{R224-scr} and \cellname{R224-IN}: $\sigma$ differs by $-0.104$ to $-0.081$, where the common slope predicts $-0.069$ to $-0.024$. The two pairs with \cellname{R224-SWSL}, which miss the condition on $w$, differ by less than predicted ($-0.142$ and $-0.128$ against predictions of $-0.184$ and $-0.177$). None of the six pairs contains a scratch-trained ViT, so they leave the confound of H1 in place.
+
+% FOY:M14.2:2714,2718,2720,2724,2725 (betimsel; tohum bazinda fark turetilmis)
+% KAYNAK: ON_KAYIT_SAPMALAR_CURUTME_2026-11-08.md (kesinti ve paylasimli GPU; sayisiz)
+Block B was meant to remove that confound with \cellname{V-scr+}, a scratch-trained ViT-Tiny whose stronger clean recipe should have matched \cellname{R224-scr} within $6$ points of clean accuracy and $2$ points of $w$. Neither condition held, with differences of $-11.48$ points in clean accuracy and $+7.47$ points in $w$. By rule the block is then descriptive and carries no verdict, so its contrast, $\sigma(\cellname{V-scr+}) - \sigma(\cellname{R224-scr}) = -0.323$ ($[-0.337, -0.308]$), supports neither reading, and block G becomes the primary reading of the accuracy confound. Both adversarial stages ended at the wall-clock limit. One seed, after an interruption of the machine, kept the checkpoint of epoch $2$; the other, slowed by a shared GPU, kept epoch $31$ of $34$. The interruption alone does not explain the mismatch, since the uninterrupted seed also misses both conditions ($-6.92$ and $+5.61$ points), and the effect of the time limit is unknown.
+
+% FOY:M14.1:2688,2689,2690,2702,2703,2704 ; M14.8:2887 (kesifsel: kosular uzerinden t)
+% KAYNAK: ON_KAYIT_EK_CURUTME_2026-11-08.md (tek XCiT'li panelde sigma isareti kayittan once biliniyordu; sayisiz)
+Block A replaced the single transformer reference with three XCiT models. Against them the ImageNet-initialized ViT has $\rho_T = +0.026$ ($[-0.004, +0.056]$), equivalent to zero, so by the registered rule the title stands. The similarity contrast went against the hypothesis. $\sigma_T(\cellname{V-IN}) - \sigma_T(\cellname{R224-IN}) = -0.034$ ($[-0.048, -0.019]$) is negative: the ViT is farther than the ResNet from a panel of transformers as well, and the results cannot be read as one family set against the other. That sign was known for the one-member panel before registration, and it is fragile across runs, resting on one of the two \cellname{V-IN} seeds ($-0.808$ and $-0.883$ against $-0.817$ and $-0.806$ for \cellname{R224-IN}); an exploratory $t$ interval over runs, $[-0.145, +0.078]$, includes zero. For the scratch-trained ViT, descriptively, $\rho_T$ is $+0.213$ ($[+0.173, +0.255]$), but the ResNet cells are also positive against this panel ($+0.097$ and $+0.095$), so close to half of that value is not specific to the ViT.
+
+% FOY:M14.3:2742,2743,2744,2745 ; M14.8:2889,2893 (kesifsel: kosular uzerinden t, tohumlar arasi fark)
+% KAYNAK: ON_KAYIT_EK_CURUTME_2026-11-08.md (0.05 esigi)
+Blocks C1 and C2 asked whether the initialization effect grows with the scale of pre-training and whether it is specific to the ViT. For the ViT-Tiny it does not grow: ImageNet-21k weights change $\sigma$ by $+0.014$ ($[+0.002, +0.026]$) and $\rho$ by $-0.011$ ($[-0.035, +0.013]$) relative to ImageNet-1k weights, both below the registered $0.05$, and the verdict is no effect. Billion-scale weights move the ResNet by $+0.038$ ($[+0.026, +0.048]$), and the interaction at this scale is $-0.024$ ($[-0.039, -0.007]$), negative where ViT specificity required a positive value. The verdict is intermediate, and the reading that initialization helps the ViT more, which H2 supports for ImageNet-1k weights, does not extend to larger pre-training. Nor is the reverse shown, because the interaction is smaller than the $0.074$ that separates the two \cellname{V-IN} seeds and an exploratory $t$ interval over runs, $[-0.116, +0.068]$, includes zero. Each cell has two runs, and the pre-training recipes differ along with the amount of data.
+
+% FOY:M14.4:2763-2768,2770,2774,2775,2776 ; M10.5:1996 (20 modelde 0.936)
+Block D repeated the masking check on the six runs of the addendum. PGD-10 exceeds AutoAttack accuracy by $2.80$ to $6.60$ points, below the $10$-point flag, so every block keeps all of its models. With these runs the CIFAR-10 matrix holds $28$ models, and input-gradient cosine still tracks similarity in it: the correlation with $\log\simt$ is $0.905$ raw, $0.947$ after additive main effects are removed and $0.844$ given both models' log vulnerability. The last value was $0.936$ with $20$ models, so the association stays high but is weaker in the larger set.
+
+% FOY:M14.6:2807-2818,2822,2826,2827,2828 (son eksi secilen +0.020; ortak epok farklari) ; M14.7:2841,2845,2846,2847,2849,2850,2851,2852,2853,2857 (kesifsel: rho(V-scr) +0.012, -0.021, +0.150 ; 4/255'te V-IN -0.136, R224-scr -0.125)
+The last two blocks varied the attack and the checkpoint (Table~\ref{tab:addendum_sensitivity}). Figure~\ref{fig:addendum_sensitivity} sets their estimates against the registered regions. At $\eps = 4/255$, at $16/255$ and under PGD-50 all nine estimates of H1 to H3 fall in the registered regions, as do the three at the last checkpoint, where H1 moves by $+0.020$. At the epochs shared by the checkpointed runs ($10$, $20$ and $30$) the ImageNet-initialized ViT stays below its ResNet counterpart in $\sigma$ (differences of $-0.131$, $-0.063$ and $-0.098$). The conditional wording registered for these blocks was therefore not triggered. A cell-level look, exploratory and outside the rules, is less favorable. At $\eps = 16/255$ the scratch-trained ViT has $\rho = +0.150$ ($[+0.146, +0.154]$ over three seeds), entirely outside $\pm0.10$, whereas the other cells lie between $+0.009$ and $+0.054$. At $4/255$ it is $-0.021$, but two other cells leave the band, \cellname{V-IN} at $-0.136$ and \cellname{R224-scr} at $-0.125$. H3 shows neither, because it contrasts cells and averages over the two initialization rows. A small directional term for the scratch-trained ViT is thus a statement about $\eps = 8/255$ and $4/255$, the two smaller of the three budgets measured.
+
 % FOY:M9.3:1526,1527,1528 ; M14.6:2807,2808,2809,2810,2811,2812,2813,2814,2815,2816,2817,2818 ; M14.7:2841,2845,2849,2853,2857 (rho(V-scr) +0.012, -0.021, +0.150, +0.064, +0.028; son kontrol noktasi alt ucu -0.012; kesifsel)
 \begin{table*}[!t]
 \centering
@@ -636,6 +646,15 @@ $\rho(\cellname{V-scr})$, exploratory & $+$0.012 & $-$0.021 & $+$0.150 & $+$0.06
 \bottomrule
 \end{tabular}
 \end{table*}
+
+% Sekil 14: paper/figures_v3/addendum_sensitivity.pdf (visio-cizici Uslup H; 2026-12-24; kanit addendum_sensitivity.kanit.json).
+% FOY:M9.3:1526,1527,1528 ; M9.5:1588 ; M14.6:2807-2818 ; M14.7:2841,2845,2849,2853,2857 (K-b kayitli ; oteki dort rho satiri kesifsel)
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures_v3/addendum_sensitivity.pdf}
+\caption{\textbf{Sensitivity to budget, attack steps and checkpoint (B1-09, B1-18).} Upper row: estimates with 90\% intervals of H1, H2 and H3 in five conditions against the registered regions. Lower panel, Direction $\rho$ of the scratch-trained ViT (V-scr): seeds as triangles; the first row is the registered test K-b, the others are exploratory, and $\rho$ at $\eps = 16/255$ lies outside $\pm0.10$.}
+\label{fig:addendum_sensitivity}
+\end{figure*}
 
 % ----------------------------------------------------------------------------
 % I. The conditioning-protocol layer
@@ -667,31 +686,31 @@ Figure~\ref{fig:spread_clean_gap} places every measured pair on the clean-accura
 % FOY:TabloIII:159,160,161,162,163 ; 185 ; 199 ; Turetilmis:229,230 (SVHN)
 SVHN shows what happens when the pair is matched in clean accuracy. With clean gaps of $1.94$ and $1.74$ points in the two seed pairs, the sign of the asymmetry becomes a property of the protocol: target-correct gives $-1.16$ and $-0.85$ points and successful-source $+2.98$ and $+2.41$, while under both-correct the sign-flip permutation $p$ is $0.105$ and TOST accepts equivalence at margins of $\pm1$ to $\pm3$ points. Two seed pairs cannot bound run-to-run variation, so the equivalence rests on the within-run comparison and on the agreement of the two runs. Reported under one protocol only, this pair could crown either architecture as the stronger source.
 
-% Sekil 13: paper/figures/fig13_protocol_settings.pdf (visio-cizici kart, Uslup 7; eski Tablo tab:protocol_settings yerine;
+% Sekil 15: paper/figures_v3/fig13_protocol_settings.pdf (visio-cizici Uslup H, 2026-12-24; eski Tablo tab:protocol_settings yerine;
 % kanit fig13_protocol_settings.kanit.json, foy Tablo III satir 159-165). Altyazida sayi yok.
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig13_protocol_settings.pdf}
-\caption{\textbf{Protocol by setting.} Transfer asymmetry (CNN$\rightarrow$ViT minus ViT$\rightarrow$CNN, points) of the ResNet-18 and ViT-Tiny pair under the four conditioning protocols (PGD-10, full test sets), mean$\pm$SD over three seed pairs with the pairs as small markers; SVHN has two pairs and no mean. The spread column is the per-pair range over the four protocols, averaged over pairs.}
+\includegraphics[width=\textwidth]{../figures_v3/fig13_protocol_settings.pdf}
+\caption{\textbf{Protocol by setting.} Position gives the transfer asymmetry (CNN$\rightarrow$ViT minus ViT$\rightarrow$CNN, points) of the ResNet-18 and ViT-Tiny pair under four conditioning protocols (PGD-10, full test sets): squares are means over three seed pairs with SD, ticks single pairs. Spread over the protocols is computed per pair and averaged over three pairs; SVHN has two pairs, drawn as ticks only, no mean.}
 \label{fig:protocol_settings}
-\end{figure}
+\end{figure*}
 
-% Sekil 14: paper/figures/fig14_protocol_sets.pdf (visio-cizici kart, Uslup 7; eski Tablo tab:protocol_masks maskeleri ust kartta; kanit fig14_protocol_sets.kanit.json).
+% Sekil 16: paper/figures_v3/fig14_protocol_sets.pdf (visio-cizici Uslup H, 2026-12-24; eski Tablo tab:protocol_masks kosullari sol panelde; kanit fig14_protocol_sets.kanit.json).
 % REF: Tablo III: transfer protokolleri (N degerleri)
 % FOY:TabloIII:53,54,55,56 (N) ; 163 (15.01)
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig14_protocol_sets.pdf}
-\caption{\textbf{Conditioning sets and measured asymmetry.} Conditioning sets: nested evaluation sets in the CNN$\rightarrow$ViT direction (schematic, not area-proportional) with masks and $N$ averaged over seed pairs. Measured asymmetry: mean$\pm$SD of the within-pair difference, pairs as open markers; steps are the identity term of Equation~\eqref{eq:raw_identity}, the marginal subsets both-correct removes and the source robustness successful-source selects on.}
+\includegraphics[width=\textwidth]{../figures_v3/fig14_protocol_sets.pdf}
+\caption{\textbf{Conditioning sets and measured asymmetry.} (a) Bars give the images each protocol keeps, averaged over seed pairs (upper CNN$\rightarrow$ViT, lower ViT$\rightarrow$CNN where they differ); each set lies inside the one above. (b) Squares give the asymmetry with SD, ticks single pairs, joining rules the steps between protocols, the first being the identity term of Equation~\eqref{eq:raw_identity}.}
 \label{fig:protocol_sets}
-\end{figure}
+\end{figure*}
 
-% Sekil 15: paper/figures/fig15_spread_clean_gap.pdf (visio-cizici kart, Uslup 7; veri results/q1/fig_yayilim_temiz_fark_veri.json, kanit fig15_spread_clean_gap.kanit.json).
+% Sekil 17: paper/figures_v3/fig15_spread_clean_gap.pdf (visio-cizici Uslup H, 2026-12-24; veri results/q1/fig_yayilim_temiz_fark_veri.json, kanit fig15_spread_clean_gap.kanit.json).
 % REF: Yayilim - temiz fark iliskisi (tum ciftler): 60 nokta, 8 grup
 % FOY:Yayilim-temiz fark:1016,1030
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig15_spread_clean_gap.pdf}
-\caption{\textbf{Protocol spread against the clean-accuracy gap.} All $60$ model pairs. Three-protocol spread (top): unconditioned, target-correct and both-correct, open rings for the identity prediction of Equation~\eqref{eq:raw_identity} at $p = 1$; Successful-source minus both-correct (bottom): the term the top card leaves out. Markers separate settings, last-checkpoint and standard-trained pairs and the RobustBench pool; no line is fitted, as pairs share models.}
+\includegraphics[width=\textwidth]{../figures_v3/fig15_spread_clean_gap.pdf}
+\caption{\textbf{Protocol spread against the clean-accuracy gap.} Each mark is one of $60$ model pairs. Three-protocol spread: unconditioned, target-correct and both-correct, with the identity prediction of Equation~\eqref{eq:raw_identity} joined to its pair. Successful-source minus both-correct: the term the first panel leaves out; no line is fitted, as pairs share models.}
 \label{fig:spread_clean_gap}
-\end{figure}
+\end{figure*}

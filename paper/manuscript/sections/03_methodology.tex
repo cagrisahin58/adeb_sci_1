@@ -27,15 +27,16 @@
 
 The study centers on one adversarially trained pair, a ResNet-18 and a ViT-Tiny with three seeds each, whose transfer rates are factored against a fixed panel of robust CNNs that contains neither model. A two-by-two design crosses architecture with ImageNet initialization, and every decision rule was registered before the runs it concerns (Figure~\ref{fig:study_overview}).
 
-% Sekil 1: paper/figures/fig1_study_overview.pdf (visio-cizici Uslup 8; kanit fig1_study_overview.kanit.json; yapim paper/figures/visio/study_overview).
-% 2026-10-31 visio-cizici Faz C: panel adlari sekildekiyle harfiyen ayni; harf (a)-(e) metinde 3.1, 3.5, 3.6 ve 3.9'da ayri anilir (plan 04 bolum 8).
+% Sekil 1: paper/figures_v3/fig1_study_overview.pdf (visio-cizici Uslup H, 2026-12-24; kanit fig1_study_overview.kanit.json; yapim paper/figures_v3/yapim/study_overview).
+% 2026-10-31 visio-cizici Faz C: panel adlari sekildekiyle harfiyen ayni; harf (a)-(d) metinde 3.1, 3.6 ve 3.9'da ayri anilir (plan 04 bolum 8); 2026-12-24'ten beri 3.5 (e) yerine sekildeki 2. adima gonderir.
 % FOY:M9.4:1569 (CIFAR-10 matrisi K = 20); FOY:M10.1:1826,1827 (CIFAR-100
 % 15 model, ImageNetV2 14 model); panel uyesi sayilari ON_KAYIT Sec. 2 ve
 % EK Sec. 4.1, 5.3 tasarim sabitleri.
+% FOY:M13.3:2580,2592 ; M14:2669 (dondurma tarihleri 2026; ikinci ek M14 basligi)
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig1_study_overview.pdf}
-\caption{\textbf{Study overview.} (a) Trained models, (b) Reference panels and (c) Matrices: the pair and the two-by-two design are attacked with PGD-10 against fixed panels of robust CNNs (members in Figure~\ref{fig:panel_members}). (d) Registered before measurement gives the test families; (e) Exact split and contrasts factors each matrix, split-half on the log scale. Colors: ViT-Tiny, both ResNet-18 pipelines, panel.}
+\includegraphics[width=\textwidth]{../figures_v3/fig1_study_overview.pdf}
+\caption{\textbf{Study overview.} (a) Trained models: open marks from scratch, filled ImageNet; (b) Reference panels: robust CNNs per data set. (c) Matrices: measured CIFAR-10 similarity, edge strips color the family; (d) Registered before measurement: tests by freeze date, October and November 2026. (e) Exact split and contrasts: from pairs to panel means to contrasts, compared with input gradients.}
 \label{fig:study_overview}
 \end{figure*}
 
@@ -96,14 +97,14 @@ An earlier pair of checkpoints, selected on a validation split that clean pre-tr
 % (denetimler); FOY:M9:1443 (hucre tanimlari).
 A ViT-Tiny trained from scratch differs from R32 in architecture, in input pipeline and possibly in training adequacy, since adversarial training of ViTs is known to depend on pre-training~\cite{mo2022adversarial}. The design of Figure~\ref{fig:design_recipe} separates these factors. \cellname{R224-scr} shares the input pipeline and clean-phase command of the ViT-Tiny runs (\cellname{V-scr}), so the scratch row differs in the architecture package and, for \cellname{V-scr}, in training campaign and adversarial-epoch cap, and the ImageNet row starts both architectures from ImageNet weights. Initialization bundles the weights, a shorter AdamW clean phase and in-model normalization. The bundle has the same components for both architectures, but the ImageNet recipes behind the two sets of weights differ (DeiT for the ViT, A1 for the ResNet). It therefore cancels from the interaction contrast only if its effect depends neither on architecture nor on that difference in recipe, and the separate effect of normalization is not identified.
 
-% Sekil 2: paper/figures/fig2_design_recipe.pdf (visio-cizici Uslup 8; eski Tablo 1 tab:design yerine; sayilar
+% Sekil 2: paper/figures_v3/fig2_design_recipe.pdf (visio-cizici Uslup H, 2026-12-24; eski Tablo 1 tab:design yerine; sayilar
 % results/q1/konsey_b3_tarif.json ve foy M13, kanit fig2_design_recipe.kanit.json). Altyazida sayi yok.
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig2_design_recipe.pdf}
-\caption{\textbf{Architecture-by-initialization design.} On CIFAR-10 the row strips ViT-Tiny and ResNet-18 cross the column strips scratch (random init.) and ImageNet init.; each cell gives its clean stage (epochs, learning rate) and seeds, existing runs from the original pair, new ones from block B3. The R32 bridge keeps its own recipe; the AT strip is the adversarial recipe of the four cells.}
+\includegraphics[width=\textwidth]{../figures_v3/fig2_design_recipe.pdf}
+\caption{\textbf{Architecture-by-initialization design.} On CIFAR-10 the rows ViT-Tiny and ResNet-18 cross the columns from scratch and ImageNet init.; bar length gives the epochs of the clean stage, marks are the runs (open from scratch, filled ImageNet). The R32 bridge keeps its own recipe; the card on the right lists the adversarial training shared by the four cells.}
 \label{fig:design_recipe}
-\end{figure}
+\end{figure*}
 
 % KAYNAK: ON_KAYIT Sec. 4 (denetim esigi 5 puan, cokus esigi 15 yuzde, kirpilma, dislama).
 Each ImageNet-initialized run had to beat, after its first clean epoch, the mean first-epoch validation accuracy of the random-initialized runs of its architecture by 5 points, a check on loading and normalization. A validation PGD accuracy below 15\% at the fifth adversarial epoch would have lowered the learning rate of the ImageNet row, a run selected within five epochs of the cap is flagged as possibly truncated, and no run is excluded on its results. The registered contrasts use the cell means of $\sigma$ and $\rho$ (Equation~\eqref{eq:panel_def}):
@@ -146,13 +147,13 @@ Then, exactly,
 \end{equation}
 where the similarity $\simt_{ij} = \simt_{ji}$ is shared by both directions and the directional residual $r_{ij} = -r_{ji}$ is the log asymmetry left after the vulnerability ratio is removed. Equation~\eqref{eq:decomp} is an accounting identity; its content lies in the measured sizes of the terms and in how they respond to the design. Without $r$, $T_{ij} = w_j\simt_{ij}$ is the quasi-symmetry model of Caussinus~\cite{caussinus1965contribution} (Section~\ref{subsec:rw_decomposition}) with the column effect fixed at a measured value, close to two of the three factors of Demontis et al.~\cite{demontis2019adversarial}, target vulnerability and gradient alignment; their third, surrogate complexity, is absorbed as Proposition~\ref{prop:identifiability}(d) describes (Figure~\ref{fig:decomposition_schematic}).
 
-% Sekil 3: paper/figures/fig3_decomposition_schematic.pdf (visio-cizici Uslup 8; kanit fig3_decomposition_schematic.kanit.json); manifest gosterim.altyazi_notu: T(i, j) = T_ij.
-\begin{figure}[!t]
+% Sekil 3: paper/figures_v3/fig3_decomposition_schematic.pdf (visio-cizici Uslup H, 2026-12-24; kanit fig3_decomposition_schematic.kanit.json); manifest gosterim.altyazi_notu: T(i, j) = T_ij.
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig3_decomposition_schematic.pdf}
-\caption{\textbf{Decomposition used throughout.} Top to bottom, the chevrons per pair $(i, j)$, panel mean and R minus V mark three steps: the log target-correct rate splits exactly into vulnerability, similarity and half a directional residual; panel averages give $\sigma$ and $\rho$; the source gap $G$ splits into symmetric and directional parts. $T(i, j)$ stands for $T_{ij}$, likewise for $w$, $\simt$, $r$.}
+\includegraphics[width=\textwidth]{../figures_v3/fig3_decomposition_schematic.pdf}
+\caption{\textbf{Decomposition used throughout.} Cell shade gives the measured CIFAR-10 rates. Numbered steps: (1) per pair, the marked cells and diagonal rates $w$ split $\log T$ exactly into vulnerability, similarity and direction; (2) panel means give $\sigma$ and $\rho$; (3) R minus V splits the source gap $G$, bar length its measured CIFAR-10 share. The seven boxes stand for panel members, and $T(i, j)$ is $T_{ij}$.}
 \label{fig:decomposition_schematic}
-\end{figure}
+\end{figure*}
 
 % KAYNAK: ON_KAYIT Sec. 2 (oranlar yuzde olarak; logit tanimi x/100, dolayisiyla sabit log 100; deger 100).
 Model-level quantities average over a fixed panel $P$ of external models,
@@ -176,7 +177,7 @@ Let $\ell_{ij} = \log T_{ij}$ for $i \neq j$. (a) With two models, the antisymme
 
 Part (a) is the degree-of-freedom count of the Hodge decomposition, $K-1$ potential and $(K-1)(K-2)/2$ circulation degrees of freedom for $K$ models~\cite{jiang2011statistical}; (b) follows from $\mathbf{1}[i,j\in C] = 1 - \mathbf{1}[i=V] - \mathbf{1}[j=V]$ for $i\neq j$, and (c) from substitution into Equations~\eqref{eq:tau_def} and~\eqref{eq:r_def}; (d) follows by the same substitution. With one ViT, an additive source effect of the ViT is thus indistinguishable from its dissimilarity to the CNNs, which the decomposition assigns to $\sigma$.
 
-Estimates are split-half (Figure~\ref{fig:study_overview}(e)): $w$ comes from the even-indexed test images and $T$ from the odd-indexed ones and vice versa, and the halves are averaged, so a diagonal and an off-diagonal cell never share images; $\omega$ uses the full-sample $w$. A panel member's own $\sigma$ and $\rho$ leave that member out. The natural logarithm is primary; as sensitivities, the logit scale replaces $\log x$ by $\log[x/(1-x)]$, and the ratio scale uses the rates themselves.
+Estimates are split-half (step 2 of Figure~\ref{fig:study_overview}): $w$ comes from the even-indexed test images and $T$ from the odd-indexed ones and vice versa, and the halves are averaged, so a diagonal and an off-diagonal cell never share images; $\omega$ uses the full-sample $w$. A panel member's own $\sigma$ and $\rho$ leave that member out. The natural logarithm is primary; as sensitivities, the logit scale replaces $\log x$ by $\log[x/(1-x)]$, and the ratio scale uses the rates themselves.
 
 % ----------------------------------------------------------------------------
 % 3.6 Panels
@@ -201,13 +202,13 @@ The CIFAR-100 panel is as close to $P$ as RobustBench allows: seven CNNs, with X
 % en az 25 yuzde ve RobustBench degerinin 0.6 kati; degerler 256, 224, 1000, 25, 0.6).
 On ImageNet the panel holds six CNNs~\cite{salman2020adversarially, engstrom2019robustness, chen2024data, peng2023robust}. Two CNN-transformer pairs adversarially trained with a shared recipe from clean-trained models, ConvNeXt-T with ViT-S and ConvNeXt-B with ViT-B, all with convolutional stems~\cite{singh2023revisiting}, form the ImageNet-initialized row. For pair $k$ we write $\Ak{\sigma}{k}$, $\Ak{\rho}{k}$ and $\Ak{\omega}{k}$ for the transformer-minus-CNN differences in $\sigma$, $\rho$ and $\omega$, and $\AbarIN$ for the mean of $\Ak{\sigma}{k}$ over these two pairs. ConvNeXt-B and Swin-B of Liu et al.~\cite{liu2023comprehensive} give the scratch row, though only indirectly, since their shared configuration lacks a pre-training flag; their contrast is written $\Asig{scr,Liu}$ to keep it apart from the CIFAR-10 contrast $\Asig{scr}$. Mo et al.'s ViT-B~\cite{mo2022adversarial} enters unpaired and XCiT-S12 as a secondary member, for 14 models, evaluated on 2{,}000 ImageNetV2 MatchedFrequency images~\cite{recht2019imagenet}, the first two files of each class. One preprocessing pipeline (bicubic resize to 256, center crop to 224) serves all models, so a source's adversarial tensor reaches every target in the same pixel space; normalization stays as each RobustBench model applies it, and scoring uses all 1{,}000 logits. Each model's clean accuracy on its own pipeline had to reach 25\% and 0.6 times its RobustBench value, within 5 points of the common pipeline. This panel is descriptive and does not replicate the two-by-two design: initialization there means clean pre-training on the same dataset, and the architectures differ.
 
-% Sekil 4: paper/figures/fig4_panel_members.pdf (visio-cizici Uslup 8; yeni sekil Y2; kaynak hucre_tablosu.json, _b9, _b8 birincil/ikincil panel alanlari).
-\begin{figure}[!t]
+% Sekil 4: paper/figures_v3/fig4_panel_members.pdf (visio-cizici Uslup H, 2026-12-24; yeni sekil Y2; kaynak hucre_tablosu.json, _b9, _b8 birincil/ikincil panel alanlari).
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig4_panel_members.pdf}
-\caption{\textbf{Reference panel members.} The top block, CIFAR-10 and CIFAR-100, gives each RobustBench identifier its role in the C10 and C100 columns and marks ResNet-18 variants in the R18 column. The bottom block, ImageNetV2, lists the CNN panel and the secondary XCiT-S12 on the left, and the transformer pairs and the unpaired ViT-B of Mo et al. on the right.}
+\includegraphics[width=\textwidth]{../figures_v3/fig4_panel_members.pdf}
+\caption{\textbf{Reference panel members.} CIFAR-10 and CIFAR-100: RobustBench identifiers with their role in the C10 and C100 columns; bold names with a dot in R18 are ResNet-18 variants. ImageNetV2, descriptive: the CNN panel with XCiT-S12 as secondary, the same-recipe pairs of a CNN and a transformer, and the unpaired ViT-B of Mo et al.; filled pair marks are ImageNet-initialized, open ones from scratch.}
 \label{fig:panel_members}
-\end{figure}
+\end{figure*}
 
 % ----------------------------------------------------------------------------
 % 3.7 Conditioning protocols (2026-10-31 hakem konseyi B16: ayrisim ve panellerin ardina alindi;
@@ -217,7 +218,7 @@ On ImageNet the panel holds six CNNs~\cite{salman2020adversarially, engstrom2019
 \label{subsec:metrics}
 
 % KAYNAK: scripts/q1_e2_conditional.py (ornek bazli bootstrap, --n-boot 10000; tam test kumesi).
-The decomposition uses the target-correct rate throughout, because its diagonal is conditioned in the same way. Conditioning on correctly classified images is established practice (Section~\ref{subsec:rw_protocols}), yet the conditioning set is a protocol choice, and the protocol layer of Section~\ref{subsec:transfer} scores three alternatives on the same per-sample records, with masks drawn there in the top card of Figure~\ref{fig:protocol_sets}: the unconditioned rate, the \emph{both-correct} rate~\cite{mahmood2021robustness, ravikumar2023trend} and the \emph{successful-source} rate of Ravikumar et al.~\cite{ravikumar2023trend}, read strictly so that white-box success presupposes a clean-correct source; a loose reading without that condition is a sensitivity analysis only. The unconditioned and both-correct masks use the same samples in both directions of a pair, and the target-correct and successful-source masks do not. Rates use full test sets with per-sample outcomes logged; intervals for fixed checkpoints come from a percentile bootstrap over images with 10{,}000 resamples.
+The decomposition uses the target-correct rate throughout, because its diagonal is conditioned in the same way. Conditioning on correctly classified images is established practice (Section~\ref{subsec:rw_protocols}), yet the conditioning set is a protocol choice, and the protocol layer of Section~\ref{subsec:transfer} scores three alternatives on the same per-sample records, with masks drawn there in the left panel of Figure~\ref{fig:protocol_sets}: the unconditioned rate, the \emph{both-correct} rate~\cite{mahmood2021robustness, ravikumar2023trend} and the \emph{successful-source} rate of Ravikumar et al.~\cite{ravikumar2023trend}, read strictly so that white-box success presupposes a clean-correct source; a loose reading without that condition is a sensitivity analysis only. The unconditioned and both-correct masks use the same samples in both directions of a pair, and the target-correct and successful-source masks do not. Rates use full test sets with per-sample outcomes logged; intervals for fixed checkpoints come from a percentile bootstrap over images with 10{,}000 resamples.
 
 Write $e$ for the target's clean error, $r_{\text{raw}}$ and $r_{\text{cond}}$ for the unconditioned and target-correct rates of a direction ($r_{\text{cond}} = T_{ij}$), and $p$ for the probability that a sample the target misclassifies on clean input is also misclassified on the source-crafted input. By the law of total probability,
 \begin{equation}
@@ -273,12 +274,13 @@ The unit of inference is the training run, with images as repeated measurements 
 % FOY:M13:2528,2535,2547
 Support is read from Holm-adjusted $p < 0.05$; refutation, and the equivalence arms of H1 and H2, from raw intervals; equivalence support for K-b and H3 from Holm-adjusted TOST $p$, with refutation checked first, so a significant effect whose interval lies within $\pm\delta$ counts as negligible. K-a is undecided if any seed pair has $G_s \leq \delta$; the retained fraction is undecided if $\Gk{PGD} \leq \delta$, supported if its 90\% lower bound reaches $0.5$ and refuted if its upper bound falls below it; H2 support also needs a positive logit estimate. A test that cannot be computed counts as $p = 1$, and predicted sizes are reported without being criteria. A headline was written in advance for every combination of H1 to H3 outcomes, and the masking rule applies after the region is chosen. In region O1, where H1 and H2 are supported and H3 is equivalent, the registered headline attributes the ViT's weak-source appearance to a symmetric, architectural dissimilarity that ImageNet initialization reduces more for the ViT, with the asymmetry carried by target vulnerability and a small directional term independent of architecture. The results below narrow it. The design does not separate architecture from convergence in the scratch row, and by the rule of the second addendum the dissimilarity is largely explained by the robustness level (Section~\ref{sec:addendum_blocks}). Secondary analyses S1 to S7 are exploratory and uncorrected, and protocol equivalence is tested by TOST at $\pm1$ and $\pm3$ points.
 
-% Sekil 5: paper/figures/fig5_registry_map.pdf (visio-cizici Uslup 8; eski Tablo 3 tab:registry yerine; esikler
-% results/q1/konsey_kayit_kurallari.json ve foy M13, kanit fig5_registry_map.kanit.json). Altyazida sayi yok.
+% Sekil 5: paper/figures_v3/fig5_registry_map.pdf (visio-cizici Uslup H, 2026-12-24; eski Tablo 3 tab:registry yerine; esikler
+% results/q1/konsey_kayit_kurallari.json ve foy M13, kanit fig5_registry_map.kanit.json). Altyazidaki tek sayi takvim yili (October and November 2026).
+% FOY:M13.3:2580,2592 ; M14:2669 (dondurma tarihleri 2026; ikinci ek M14 basligi)
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig5_registry_map.pdf}
-\caption{\textbf{Registered tests and decision rules.} Rows are grouped by Family; Test and quantity names each test, Pre-registered values places the predicted size and falsification threshold on the row's own scale with the equivalence band, and Falsified if states the refutation rule. Holm correction is per family; ImageNetV2 rows are descriptive. B5, B6 and B8 are registration block labels.}
+\includegraphics[width=\textwidth]{../figures_v3/fig5_registry_map.pdf}
+\caption{\textbf{Registered tests and decision rules.} Rows give the test, its quantity, the predicted size (diamond) and the refuting value (upright line) on a common axis in the row's own units, and the refutation rule; shaded stretches are equivalence bands; unnamed rows belong to the test above. Main registration, Addendum and Second addendum follow the freeze dates, October and November 2026; ImageNetV2 rows are descriptive.}
 \label{fig:registry_map}
 \end{figure*}
 
@@ -310,11 +312,12 @@ Three deviations from the second addendum are on record. A matrix step of block 
 
 Several analyses of the first two registrations were not produced, among them the Hodge analysis of CIFAR-100, part of the ImageNetV2 and gradient analyses, and the both-correct Mantel test; the both-correct analysis of CIFAR-100 was computed only after the results, as an exploratory one and in two variants (Section~\ref{subsec:scale}). The ImageNet top-1 accuracy of the two initialization checkpoints was not recorded.
 
-% Sekil 6: paper/figures/fig6_prereg_chain.pdf (visio-cizici Uslup 8; yeni sekil Y5; results/q1/konsey_zaman_cizelgesi.json,
-% foy M13 ve M9.8:1680-1686, kanit fig6_prereg_chain.kanit.json). Altyazidaki tek sayi takvim yili (October 2026).
+% Sekil 6: paper/figures_v3/fig6_prereg_chain.pdf (visio-cizici Uslup H, 2026-12-24; yeni sekil Y5; results/q1/konsey_zaman_cizelgesi.json,
+% foy M13 ve M9.8:1680-1686, kanit fig6_prereg_chain.kanit.json). Altyazidaki sayilar takvim yili (October to November 2026) ve saat dilimi (UTC+3).
+% FOY:M13.3:2580,2592 ; M14:2669 (dondurma tarihleri 2026; ikinci ek M14 basligi)
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig6_prereg_chain.pdf}
-\caption{\textbf{Pre-registration chain.} Seen beforehand lists the data looked at before registration; Main registration: B2-B6 and Supplement: B8-B10, the first addendum of the text (the second, frozen in November, is not drawn), give each block's models, images and cells. Arrows carry the freeze dates (October 2026), commits and registration digest prefix; the strip Added after the fact names the two analyses produced after the results.}
+\includegraphics[width=\textwidth]{../figures_v3/fig6_prereg_chain.pdf}
+\caption{\textbf{Pre-registration chain.} The time axis (October to November 2026, UTC+3) sets three freezes, numbered with their commits, against the runs that followed; every freeze precedes its own full runs; smoke runs and a pipeline test preceded the third. The cards list what was seen beforehand and what each freeze fixed. Added after the fact and Deviations of the second addendum name analyses and departures outside the registrations.}
 \label{fig:prereg_chain}
 \end{figure*}

@@ -22,15 +22,16 @@
 
 Çalışmanın merkezinde, her biri üç tohumla eğitilmiş bir ResNet-18 ve bir ViT-Tiny'den oluşan çekişmeli eğitilmiş tek bir çift bulunmaktadır. Bu çiftin transfer oranları, iki modeli de içermeyen gürbüz CNN'lerden kurulmuş sabit bir panele karşı bileşenlerine ayrılmaktadır. Bir $2\times2$ tasarımda mimari ve ImageNet başlatması iki etken olarak birlikte ele alınmış, bütün karar kuralları da ilgili koşulardan önce kayda geçirilmiştir (Şekil~\ref{fig:study_overview}).
 
-% Sekil 1: paper/figures/fig1_study_overview.pdf (visio-cizici Uslup 8; kanit fig1_study_overview.kanit.json; yapim paper/figures/visio/study_overview).
-% 2026-10-31 visio-cizici Faz C: panel adlari sekildekiyle harfiyen ayni; harf (a)-(e) metinde 3.1, 3.5, 3.6 ve 3.9'da ayri anilir (plan 04 bolum 8).
+% Sekil 1: paper/figures_v3/fig1_study_overview.pdf (visio-cizici Uslup H, 2026-12-24; kanit fig1_study_overview.kanit.json; yapim paper/figures_v3/yapim/study_overview).
+% 2026-10-31 visio-cizici Faz C: panel adlari sekildekiyle harfiyen ayni; harf (a)-(d) metinde 3.1, 3.6 ve 3.9'da ayri anilir (plan 04 bolum 8); 2026-12-24'ten beri 3.5 (e) yerine sekildeki 2. adima gonderir.
 % FOY:M9.4:1569 (CIFAR-10 matrisi K = 20); FOY:M10.1:1826,1827 (CIFAR-100
 % 15 model, ImageNetV2 14 model); panel uyesi sayilari ON_KAYIT Sec. 2 ve
 % EK Sec. 4.1, 5.3 tasarim sabitleri.
+% FOY:M13.3:2580,2592 ; M14:2669 (dondurma tarihleri 2026; ikinci ek M14 basligi)
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig1_study_overview.pdf}
-\caption{\textbf{Çalışmanın genel görünümü.} (a) Trained models, (b) Reference panels ve (c) Matrices panellerinde çift ve $2\times2$ tasarım, gürbüz CNN'lerden oluşan sabit panellere karşı PGD-10 saldırısıyla değerlendirilmektedir (panel üyeleri Şekil~\ref{fig:panel_members} içinde). (d) Registered before measurement paneli test ailelerini, (e) Exact split and contrasts paneli ise her matrisin log ölçeğinde bölünmüş yarı kestirimlerle ayrıştırılmasını vermektedir. Renkler ViT-Tiny'yi, iki ResNet-18 hattını ve paneli birbirinden ayırmaktadır.}
+\includegraphics[width=\textwidth]{../figures_v3/fig1_study_overview.pdf}
+\caption{\textbf{Çalışmanın genel görünümü.} (a) Trained models panelinde içi boş işaretçiler sıfırdan, dolu işaretçiler ImageNet ağırlıklarıyla başlatılan koşuları göstermekte, (b) Reference panels paneli her veri kümesinin gürbüz CNN'lerini vermektedir. (c) Matrices panelinde CIFAR-10'da ölçülen benzerlik yer almakta, kenar şeritlerinin rengi model ailesini belirtmektedir. (d) Registered before measurement panelinde testler Ekim ve Kasım 2026'daki dondurma tarihlerine göre sıralanmıştır. (e) Exact split and contrasts paneli ise çiftlerden panel ortalamalarına ve karşıtlıklara uzanan hesabı ve bunun girdi gradyanlarıyla karşılaştırılmasını özetlemektedir.}
 \label{fig:study_overview}
 \end{figure*}
 
@@ -91,14 +92,14 @@ Temiz ön eğitimin zaten gördüğü bir doğrulama bölmesiyle seçilmiş daha
 % (denetimler); FOY:M9:1443 (hucre tanimlari).
 Sıfırdan eğitilmiş bir ViT-Tiny, R32'den mimari, girdi hattı ve belki de eğitimin yeterliliği bakımından ayrılmaktadır. ViT'lerin çekişmeli eğitiminin ön eğitime bağlı olduğu da bilinmektedir~\cite{mo2022adversarial}. Şekil~\ref{fig:design_recipe} ile verilen tasarım bu etkenleri birbirinden ayırmak için kurulmuştur. \cellname{R224-scr}, ViT-Tiny koşularının (\cellname{V-scr}) girdi hattını ve temiz aşama komutunu paylaşmaktadır. Böylece sıfırdan satırındaki iki hücre mimari paketinde, \cellname{V-scr} için ayrıca eğitim kampanyasında ve çekişmeli epok tavanında ayrışmakta, ImageNet satırı ise iki mimariyi de ImageNet ağırlıklarından başlatmaktadır. Başlatma etkeni ağırlıkları, daha kısa bir AdamW temiz aşamasını ve model içi normalizasyonu bir demet hâlinde taşımaktadır. Bu demetin bileşenleri iki mimaride aynıdır, ancak ağırlıkların elde edildiği ImageNet tarifleri farklıdır (ViT için DeiT, ResNet için A1). Bu nedenle demet etkileşim karşıtlığından ancak etkisi mimariye ve bu tarif farkına bağlı değilse düşmekte, normalizasyonun ayrı etkisi ise tanımlanamamaktadır.
 
-% Sekil 2: paper/figures/fig2_design_recipe.pdf (visio-cizici Uslup 8; eski Tablo 1 tab:design yerine; sayilar
+% Sekil 2: paper/figures_v3/fig2_design_recipe.pdf (visio-cizici Uslup H, 2026-12-24; eski Tablo 1 tab:design yerine; sayilar
 % results/q1/konsey_b3_tarif.json ve foy M13, kanit fig2_design_recipe.kanit.json). Altyazida sayi yok.
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig2_design_recipe.pdf}
-\caption{\textbf{Mimari $\times$ başlatma tasarımı.} CIFAR-10'da ViT-Tiny ve ResNet-18 satır şeritleri, scratch (random init.) ve ImageNet init. sütun şeritleriyle kesişmektedir. Her hücre temiz aşamasını (epok, öğrenme oranı) ve tohumlarını vermekte, var olan koşular özgün çiftten, yenileri ise B3 bloğundan gelmektedir. R32 köprüsü kendi tarifini korumakta, AT şeridi de dört hücrenin çekişmeli tarifini göstermektedir.}
+\includegraphics[width=\textwidth]{../figures_v3/fig2_design_recipe.pdf}
+\caption{\textbf{Mimari $\times$ başlatma tasarımı.} CIFAR-10'da ViT-Tiny ve ResNet-18 satırları from scratch ve ImageNet init. sütunlarıyla kesişmektedir. Çubuk uzunluğu temiz aşamanın epok sayısını göstermekte, her işaretçi bir koşuya karşılık gelmektedir (içi boş olanlar sıfırdan, dolu olanlar ImageNet ile başlatılmıştır). R32 köprüsü kendi tarifini korumakta, sağdaki Adversarial training kartı ise dört hücrenin ortak çekişmeli eğitim tarifini vermektedir.}
 \label{fig:design_recipe}
-\end{figure}
+\end{figure*}
 
 % KAYNAK: ON_KAYIT Sec. 4 (denetim esigi 5 puan, cokus esigi 15 yuzde, kirpilma, dislama).
 ImageNet ile başlatılan her koşunun, ilk temiz epoğundan sonra, kendi mimarisindeki rastgele başlatılmış koşuların ilk epok doğrulama doğruluğu ortalamasını 5 puan aşması gerekmiştir. Bu koşul, yüklemenin ve normalizasyonun bir denetimi olarak konmuştur. Beşinci çekişmeli epokta doğrulama PGD doğruluğunun \%15'in altında kalması durumunda ImageNet satırının öğrenme oranının düşürülmesi öngörülmüştür. Tavana beş epoktan daha yakın bir noktada seçilen koşu kesilmiş olabileceği gerekçesiyle işaretlenmekte, hiçbir koşu sonuçlarına bakılarak dışlanmamaktadır. Kayıtlı karşıtlıklar $\sigma$ ve $\rho$'nun hücre ortalamalarını kullanmaktadır (Denklem~\eqref{eq:panel_def}):
@@ -141,13 +142,13 @@ tanımlandığında
 \end{equation}
 eşitliği birebir sağlanır. Burada benzerlik $\simt_{ij} = \simt_{ji}$ iki yön tarafından paylaşılmakta, yönlü artık $r_{ij} = -r_{ji}$ ise kırılganlık oranı çıkarıldıktan sonra kalan log asimetrisini vermektedir. Denklem~\eqref{eq:decomp} bir muhasebe özdeşliğidir. Bu özdeşliğin içeriği terimlerin ölçülen büyüklüklerinde ve bu büyüklüklerin tasarıma verdiği yanıtta yatmaktadır. $r$ olmadan yazılan $T_{ij} = w_j\simt_{ij}$, sütun etkisi ölçülmüş bir değere sabitlenmiş hâliyle Caussinus'un~\cite{caussinus1965contribution} yarı simetri modelidir (Bölüm~\ref{subsec:rw_decomposition}). Bu biçimiyle Demontis vd.'nin~\cite{demontis2019adversarial} üç etkeninden ikisine, hedef kırılganlığına ve gradyan hizalanmasına yakın durmaktadır. Üçüncü etken olan vekil modelin karmaşıklığına ayrı bir terim ayrılmamış, bu etken Önerme~\ref{prop:identifiability}(d)'nin anlattığı biçimde öteki terimlere katılmıştır (Şekil~\ref{fig:decomposition_schematic}).
 
-% Sekil 3: paper/figures/fig3_decomposition_schematic.pdf (visio-cizici Uslup 8; kanit fig3_decomposition_schematic.kanit.json); manifest gosterim.altyazi_notu: T(i, j) = T_ij.
-\begin{figure}[!t]
+% Sekil 3: paper/figures_v3/fig3_decomposition_schematic.pdf (visio-cizici Uslup H, 2026-12-24; kanit fig3_decomposition_schematic.kanit.json); manifest gosterim.altyazi_notu: T(i, j) = T_ij.
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig3_decomposition_schematic.pdf}
-\caption{\textbf{Çalışma boyunca kullanılan ayrışım.} Yukarıdan aşağıya per pair $(i, j)$, panel mean ve R minus V köşeli okları üç adımı işaretlemektedir. Log hedef doğru oranı kırılganlığa, benzerliğe ve yönlü artığın yarısına birebir ayrışmakta, panel ortalamaları $\sigma$ ile $\rho$'yu vermekte, kaynak açığı $G$ ise simetrik ve yönlü parçalara bölünmektedir. Şekildeki $T(i, j)$ gösterimi $T_{ij}$ anlamındadır; $w$, $\simt$ ve $r$ için de aynı gösterim kullanılmıştır.}
+\includegraphics[width=\textwidth]{../figures_v3/fig3_decomposition_schematic.pdf}
+\caption{\textbf{Çalışma boyunca kullanılan ayrışım.} Matristeki hücre tonu CIFAR-10'da ölçülen oranları göstermektedir. Numaralı adımların ilkinde $\log T$, işaretli hücreler ve köşegendeki $w$ oranları kullanılarak kırılganlığa, benzerliğe ve yöne birebir ayrılmakta, ikincisinde panel ortalamaları $\sigma$ ile $\rho$'yu vermekte, üçüncüsünde R eksi V farkıyla kaynak açığı $G$ parçalarına bölünmektedir. Çubuk uzunluğu bu parçaların CIFAR-10'da ölçülen payını, yedi kutu ise panel üyelerini temsil etmekte, $T(i, j)$ gösterimi $T_{ij}$ anlamına gelmektedir.}
 \label{fig:decomposition_schematic}
-\end{figure}
+\end{figure*}
 
 % KAYNAK: ON_KAYIT Sec. 2 (oranlar yuzde olarak; logit tanimi x/100, dolayisiyla sabit log 100; deger 100).
 Model düzeyindeki nicelikler dış modellerden oluşan sabit bir $P$ paneli üzerinden ortalanmaktadır:
@@ -171,7 +172,7 @@ Aşağıda $i \neq j$ için $\ell_{ij} = \log T_{ij}$ yazılmaktadır. (a) İki 
 
 (a) şıkkı, $K$ model için $K-1$ potansiyel ve $(K-1)(K-2)/2$ dolaşım serbestlik derecesi veren Hodge ayrışımının~\cite{jiang2011statistical} serbestlik derecesi sayımından gelmektedir. (b) şıkkı $i\neq j$ için $\mathbf{1}[i,j\in C] = 1 - \mathbf{1}[i=V] - \mathbf{1}[j=V]$ eşitliğinden, (c) ve (d) şıkları ise Denklem~\eqref{eq:tau_def} ve~\eqref{eq:r_def} içinde yerine koymadan çıkmaktadır. Dolayısıyla tek bir ViT bulunan bir tasarımda ViT'in toplamsal bir kaynak etkisi CNN'lerden farklılığından ayırt edilemez ve ayrışım bu farklılığı $\sigma$'ya yüklemektedir.
 
-Kestirimler bölünmüş yarı düzeniyle yapılmaktadır (Şekil~\ref{fig:study_overview}(e)). $w$ çift indisli test görüntülerinden, $T$ tek indisli görüntülerden alınmış, ardından roller değiştirilip iki yarının ortalaması hesaplanmış ve böylece bir köşegen hücresi ile bir köşegen dışı hücre hiçbir zaman aynı görüntüleri paylaşmaz. $\omega$ ise tam örneklemden hesaplanan $w$'yi kullanmaktadır. Bir panel üyesinin kendi $\sigma$ ve $\rho$ değerleri o üye dışarıda bırakılarak hesaplanmıştır. Doğal logaritma birincil ölçektir. Duyarlılık analizi olarak logit ölçeği $\log x$ yerine $\log[x/(1-x)]$ kullanmakta, oran ölçeği ise oranların kendisiyle çalışmaktadır.
+Kestirimler bölünmüş yarı düzeniyle yapılmaktadır (Şekil~\ref{fig:study_overview}, 2. adım). $w$ çift indisli test görüntülerinden, $T$ tek indisli görüntülerden alınmış, ardından roller değiştirilip iki yarının ortalaması hesaplanmış ve böylece bir köşegen hücresi ile bir köşegen dışı hücre hiçbir zaman aynı görüntüleri paylaşmaz. $\omega$ ise tam örneklemden hesaplanan $w$'yi kullanmaktadır. Bir panel üyesinin kendi $\sigma$ ve $\rho$ değerleri o üye dışarıda bırakılarak hesaplanmıştır. Doğal logaritma birincil ölçektir. Duyarlılık analizi olarak logit ölçeği $\log x$ yerine $\log[x/(1-x)]$ kullanmakta, oran ölçeği ise oranların kendisiyle çalışmaktadır.
 
 % ----------------------------------------------------------------------------
 % 3.6 Paneller
@@ -196,13 +197,13 @@ CIFAR-100 paneli, RobustBench'in elverdiği ölçüde $P$'ye yakın tutulmuş ve
 % en az 25 yuzde ve RobustBench degerinin 0.6 kati; degerler 256, 224, 1000, 25, 0.6).
 ImageNet paneli altı CNN'den oluşmaktadır~\cite{salman2020adversarially, engstrom2019robustness, chen2024data, peng2023robust}. Temiz eğitilmiş modellerden ortak bir tarifle çekişmeli olarak eğitilmiş ve hepsi evrişimli giriş katmanı taşıyan iki CNN-dönüştürücü çifti, yani ConvNeXt-T ile ViT-S ve ConvNeXt-B ile ViT-B~\cite{singh2023revisiting}, ImageNet ile başlatılmış satırı oluşturmaktadır. $k$ çifti için dönüştürücü eksi CNN farkları $\sigma$, $\rho$ ve $\omega$'da sırasıyla $\Ak{\sigma}{k}$, $\Ak{\rho}{k}$ ve $\Ak{\omega}{k}$ ile, $\Ak{\sigma}{k}$'nin bu iki çift üzerinden ortalaması ise $\AbarIN$ ile gösterilmektedir. Liu vd.'nin~\cite{liu2023comprehensive} ConvNeXt-B ve Swin-B modelleri sıfırdan satırını vermektedir. Ancak ortak yapılandırmalarında bir ön eğitim bayrağı bulunmadığından bu dayanak dolaylıdır. Bu çiftin karşıtlığı, CIFAR-10 karşıtlığı $\Asig{scr}$ ile karışmaması için $\Asig{scr,Liu}$ ile yazılmaktadır. Mo vd.'nin ViT-B modeli~\cite{mo2022adversarial} eşi olmadan, XCiT-S12 ise ikincil üye olarak matrise girmekte ve toplam 14 model, ImageNetV2 MatchedFrequency kümesinin~\cite{recht2019imagenet} 2.000 görüntüsü üzerinde değerlendirilmektedir. Bu görüntüler her sınıfın sözlük sırasındaki ilk iki dosyasından oluşmaktadır. Bütün modellere tek bir ön işleme hattı (256 piksele bikübik yeniden boyutlandırma, 224 piksele merkez kırpma) uygulandığından bir kaynağın çekişmeli tensörü her hedefe aynı piksel uzayında ulaşmaktadır. Normalizasyon her RobustBench modelinin uyguladığı biçimde bırakılmış, puanlamada 1.000 logitin tamamı kullanılmıştır. Her modelin kendi hattındaki temiz doğruluğunun \%25'e ve RobustBench değerinin 0{,}6 katına ulaşması, ortak hattaki doğruluktan da en çok 5 puan ayrılması gerekmiştir. Bu panel betimseldir ve $2\times2$ tasarımı yinelememektedir. Panelde başlatma aynı veri kümesinde yapılmış temiz ön eğitim anlamına gelmekte, mimariler de farklı bulunmaktadır.
 
-% Sekil 4: paper/figures/fig4_panel_members.pdf (visio-cizici Uslup 8; yeni sekil Y2; kaynak hucre_tablosu.json, _b9, _b8 birincil/ikincil panel alanlari).
-\begin{figure}[!t]
+% Sekil 4: paper/figures_v3/fig4_panel_members.pdf (visio-cizici Uslup H, 2026-12-24; yeni sekil Y2; kaynak hucre_tablosu.json, _b9, _b8 birincil/ikincil panel alanlari).
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig4_panel_members.pdf}
-\caption{\textbf{Referans paneli üyeleri.} CIFAR-10 and CIFAR-100 başlıklı üst blok, her RobustBench tanımlayıcısının rolünü C10 ve C100 sütunlarında vermekte, ResNet-18 türevlerini de R18 sütununda işaretlemektedir. ImageNetV2 başlıklı alt blok solda CNN panelini ve ikincil XCiT-S12'yi, sağda ise dönüştürücü çiftlerini ve Mo vd.'nin eşi olmayan ViT-B modelini listelemektedir.}
+\includegraphics[width=\textwidth]{../figures_v3/fig4_panel_members.pdf}
+\caption{\textbf{Referans paneli üyeleri.} CIFAR-10 and CIFAR-100 panelinde RobustBench tanımlayıcıları C10 ve C100 sütunlarındaki rolleriyle verilmiş, ResNet-18 türevleri koyu yazılıp R18 sütununda noktayla işaretlenmiştir. ImageNetV2, descriptive panelinde ise CNN paneli, ikincil XCiT-S12, aynı tarifle eğitilmiş CNN ile dönüştürücü çiftleri ve Mo vd.'nin eşi olmayan ViT-B modeli yer almaktadır. Çiftlerin dolu işaretçileri ImageNet ile başlatılan, içi boş işaretçileri sıfırdan eğitilen modelleri göstermektedir.}
 \label{fig:panel_members}
-\end{figure}
+\end{figure*}
 
 % ----------------------------------------------------------------------------
 % 3.7 Kosullama protokolleri (2026-10-31 hakem konseyi B16: ayrisim ve panellerin ardina alindi;
@@ -212,7 +213,7 @@ ImageNet paneli altı CNN'den oluşmaktadır~\cite{salman2020adversarially, engs
 \label{subsec:metrics}
 
 % KAYNAK: scripts/q1_e2_conditional.py (ornek bazli bootstrap, --n-boot 10000; tam test kumesi).
-Köşegeni de aynı biçimde koşullandığı için ayrışımda baştan sona hedef doğru oranı kullanılmaktadır. Doğru sınıflandırılan görüntülerle koşullama yerleşik bir uygulamadır (Bölüm~\ref{subsec:rw_protocols}). Ne var ki koşullama kümesi bir protokol seçimidir ve protokol katmanı (Bölüm~\ref{subsec:transfer}) aynı örnek bazındaki kayıtlar üzerinde üç alternatifi puanlamaktadır. Bunlar koşulsuz oran, \emph{her ikisi doğru} oranı~\cite{mahmood2021robustness, ravikumar2023trend} ve Ravikumar vd.'nin~\cite{ravikumar2023trend} \emph{başarılı kaynak} oranıdır ve bunların maskeleri o bölümdeki Şekil~\ref{fig:protocol_sets} üst kartında gösterilmiştir. Sonuncusu, beyaz kutu başarısının temizde doğru sınıflandıran bir kaynağı varsaydığı sıkı okumayla uygulanmakta, bu koşulu aramayan gevşek okuma ise yalnız duyarlılık analizi olarak kullanılmaktadır. Koşulsuz ve her ikisi doğru maskeleri bir çiftin iki yönünde aynı örnekleri kullanırken hedef doğru ve başarılı kaynak maskelerinde iki yönün örnekleri farklıdır. Oranlar örnek bazındaki sonuçları kaydedilmiş tam test kümelerinde hesaplanmakta, sabit kontrol noktalarının aralıkları ise görüntüler üzerinde 10.000 yeniden örneklemeli yüzdelik bootstrap ile elde edilmektedir.
+Köşegeni de aynı biçimde koşullandığı için ayrışımda baştan sona hedef doğru oranı kullanılmaktadır. Doğru sınıflandırılan görüntülerle koşullama yerleşik bir uygulamadır (Bölüm~\ref{subsec:rw_protocols}). Ne var ki koşullama kümesi bir protokol seçimidir ve protokol katmanı (Bölüm~\ref{subsec:transfer}) aynı örnek bazındaki kayıtlar üzerinde üç alternatifi puanlamaktadır. Bunlar koşulsuz oran, \emph{her ikisi doğru} oranı~\cite{mahmood2021robustness, ravikumar2023trend} ve Ravikumar vd.'nin~\cite{ravikumar2023trend} \emph{başarılı kaynak} oranıdır ve bunların maskeleri o bölümdeki Şekil~\ref{fig:protocol_sets} sol panelinde gösterilmiştir. Sonuncusu, beyaz kutu başarısının temizde doğru sınıflandıran bir kaynağı varsaydığı sıkı okumayla uygulanmakta, bu koşulu aramayan gevşek okuma ise yalnız duyarlılık analizi olarak kullanılmaktadır. Koşulsuz ve her ikisi doğru maskeleri bir çiftin iki yönünde aynı örnekleri kullanırken hedef doğru ve başarılı kaynak maskelerinde iki yönün örnekleri farklıdır. Oranlar örnek bazındaki sonuçları kaydedilmiş tam test kümelerinde hesaplanmakta, sabit kontrol noktalarının aralıkları ise görüntüler üzerinde 10.000 yeniden örneklemeli yüzdelik bootstrap ile elde edilmektedir.
 
 Hedefin temiz hatası $e$, bir yönün koşulsuz ve hedef doğru oranları $r_{\text{ham}}$ ve $r_{\text{koş}}$ ($r_{\text{koş}} = T_{ij}$), hedefin temiz girdide yanlış sınıflandırdığı bir örneğin kaynakta üretilmiş girdide de yanlış sınıflandırılma olasılığı ise $p$ ile gösterilsin. Toplam olasılık yasasına göre
 \begin{equation}
@@ -268,12 +269,13 @@ Ham istatistik, sırasız çiftler üzerinde $c_{ij}$ ile $\log\simt_{ij}$ aras�
 % FOY:M13:2528,2535,2547
 Destek Holm düzeltmeli $p < 0{,}05$ değerinden okunmaktadır. Çürütme ile H1 ve H2'nin eşdeğerlik kolları ham aralıklardan, K-b ve H3 için eşdeğerlik desteği ise önce çürütme denetlenmek koşuluyla Holm düzeltmeli TOST $p$ değerinden okunmaktadır. Böylece aralığı $\pm\delta$ içinde kalan anlamlı bir etki ihmal edilebilir sayılmaktadır. Herhangi bir tohum çiftinde $G_s$ açığı $\delta$ değerini aşmıyorsa K-a kararsız sayılmaktadır. Korunan oran $\Gk{best}/\Gk{PGD}$ ise $\Gk{PGD} \leq \delta$ olduğunda kararsız sayılmakta, \%90 aralığının alt sınırı en az $0{,}5$ olduğunda desteklenmekte, üst sınırı $0{,}5$ değerinin altında kaldığında ise çürütülmektedir. H2'nin desteklenmesi için logit ölçeğindeki kestirimin de pozitif olması gerekmektedir. Hesaplanamayan bir test $p = 1$ sayılmakta, öngörülen büyüklükler ise ölçüt yapılmadan raporlanmaktadır. H1, H2 ve H3 sonuçlarının her bileşimi için önceden bir manşet yazılmış, maskeleme kuralı da bölge seçildikten sonra uygulanmıştır. H1 ve H2'nin desteklendiği, H3'ün eşdeğer çıktığı O1 bölgesinde kayıtlı manşet, ViT'in zayıf kaynak görünümünü ImageNet başlatmasının ViT için daha çok azalttığı simetrik ve mimariye bağlı bir farklılığa bağlamaktadır. Aynı manşet asimetriyi ise hedef kırılganlığına ve mimariden bağımsız küçük bir yönlü terime yüklemektedir. Aşağıdaki sonuçlar bu manşeti daraltmaktadır. Sıfırdan satırında tasarım mimariyi yakınsamadan ayıramamakta, ikinci ön kayıt ekinin kuralına göre de benzemezlik büyük ölçüde gürbüzlük düzeyiyle açıklanmaktadır (Bölüm~\ref{sec:addendum_blocks}). S1-S7 ikincil analizleri keşifseldir ve düzeltme uygulanmamıştır. Protokol eşdeğerliği ise $\pm1$ ve $\pm3$ puanda TOST ile sınanmaktadır.
 
-% Sekil 5: paper/figures/fig5_registry_map.pdf (visio-cizici Uslup 8; eski Tablo 3 tab:registry yerine; esikler
-% results/q1/konsey_kayit_kurallari.json ve foy M13, kanit fig5_registry_map.kanit.json). Altyazida sayi yok.
+% Sekil 5: paper/figures_v3/fig5_registry_map.pdf (visio-cizici Uslup H, 2026-12-24; eski Tablo 3 tab:registry yerine; esikler
+% results/q1/konsey_kayit_kurallari.json ve foy M13, kanit fig5_registry_map.kanit.json). Altyazidaki tek sayi takvim yili (Ekim ve Kasim 2026).
+% FOY:M13.3:2580,2592 ; M14:2669 (dondurma tarihleri 2026; ikinci ek M14 basligi)
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig5_registry_map.pdf}
-\caption{\textbf{Kayıtlı testler ve karar kuralları.} Satırlar Family sütununa göre gruplanmıştır. Test and quantity sütunu her testi adlandırmakta, Pre-registered values sütunu öngörülen büyüklüğü ve çürütme eşiğini eşdeğerlik bandıyla birlikte satırın kendi ölçeğine yerleştirmekte, Falsified if sütunu ise çürütme kuralını vermektedir. Holm düzeltmesi her aile içinde uygulanmış, ImageNetV2 satırları betimsel bırakılmıştır. B5, B6 ve B8 ön kayıt bloklarının etiketleridir.}
+\includegraphics[width=\textwidth]{../figures_v3/fig5_registry_map.pdf}
+\caption{\textbf{Kayıtlı testler ve karar kuralları.} Her satırda test, testin niceliği ve çürütme kuralı verilmiş, öngörülen büyüklük (eşkenar dörtgen) ile çürütme değeri (dikey çizgi) ortak eksen üzerinde satırın kendi biriminde gösterilmiştir. Gölgeli aralıklar eşdeğerlik bantlarıdır ve adı yazılmayan satırlar üstlerindeki teste aittir. Main registration, Addendum ve Second addendum kartları Ekim ve Kasım 2026'daki dondurma tarihlerini izlemekte, ImageNetV2 satırları betimsel kalmaktadır.}
 \label{fig:registry_map}
 \end{figure*}
 
@@ -305,11 +307,12 @@ Ana ön kayıt (panel testleri, $2\times2$ tasarım, saldırı tarafı, maskelem
 
 İlk iki kaydın bazı analizleri üretilmemiştir. Bunlar arasında CIFAR-100'ün Hodge analizi, ImageNetV2 ve gradyan analizlerinin bir kısmı ve her ikisi doğru Mantel testi bulunmaktadır. CIFAR-100'ün her ikisi doğru analizi ise ancak sonuçlardan sonra, keşifsel olarak ve iki ayrı tanımla hesaplanmıştır (Bölüm~\ref{subsec:scale}). İki başlatma kontrol noktasının ImageNet top-1 doğruluğu kaydedilmemiştir.
 
-% Sekil 6: paper/figures/fig6_prereg_chain.pdf (visio-cizici Uslup 8; yeni sekil Y5; results/q1/konsey_zaman_cizelgesi.json,
-% foy M13 ve M9.8:1680-1686, kanit fig6_prereg_chain.kanit.json). Altyazidaki tek sayi takvim yili (Ekim 2026).
+% Sekil 6: paper/figures_v3/fig6_prereg_chain.pdf (visio-cizici Uslup H, 2026-12-24; yeni sekil Y5; results/q1/konsey_zaman_cizelgesi.json,
+% foy M13 ve M9.8:1680-1686, kanit fig6_prereg_chain.kanit.json). Altyazidaki sayilar takvim yili (Ekim ve Kasim 2026) ve saat dilimi (UTC+3).
+% FOY:M13.3:2580,2592 ; M14:2669 (dondurma tarihleri 2026; ikinci ek M14 basligi)
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig6_prereg_chain.pdf}
-\caption{\textbf{Ön kayıt zinciri.} Seen beforehand şeridi ön kayıttan önce bakılan verileri listelemektedir. Main registration: B2-B6 şeridi ile metindeki ilk ön kayıt ekine karşılık gelen Supplement: B8-B10 şeridi (kasım ayında dondurulan ikinci ek şekilde yer almamaktadır) her bloğun modellerini, görüntülerini ve hücrelerini vermektedir. Oklar dondurma tarihlerini (Ekim 2026), sürüm kayıtlarını (commit) ve ön kayıt özetinin önekini taşımakta, Added after the fact şeridi ise sonuçlardan sonra üretilen iki analizi adlandırmaktadır.}
+\includegraphics[width=\textwidth]{../figures_v3/fig6_prereg_chain.pdf}
+\caption{\textbf{Ön kayıt zinciri.} Zaman ekseni (Ekim ve Kasım 2026, UTC+3), sürüm kayıtlarıyla (commit) birlikte numaralanan üç dondurmayı ve ardından gelen koşuları göstermekte, her dondurma kendi tam koşularından önce gelmektedir. Üçüncü dondurmadan önce ise kısa duman testleri ve bir hat sınaması yapılmıştır. Kartlarda önceden nelerin görüldüğü ve her dondurmayla nelerin sabitlendiği listelenmiştir. Added after the fact ve Deviations of the second addendum kartları ise ön kayıtların dışında kalan analizleri ve sapmaları adlandırmaktadır.}
 \label{fig:prereg_chain}
 \end{figure*}

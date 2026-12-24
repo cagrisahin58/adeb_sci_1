@@ -193,21 +193,21 @@ Panel jackknife & \multicolumn{5}{l}{$q$ 0,931 ile 0,941; $\rho$ $+$0,001 ile $+
 \end{tabular}
 \end{table*}
 
-% Sekil 7: paper/figures/fig7_source_gap_split.pdf (visio-cizici kart, Uslup 7; kanit fig7_source_gap_split.kanit.json).
+% Sekil 7: paper/figures_v3/fig7_source_gap_split.pdf (visio-cizici Uslup H, 2026-12-24; kanit fig7_source_gap_split.kanit.json).
 % FOY:M9.5:1593 ; M10.2:1848 ; M10.4:1930,1931,1932
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig7_source_gap_split.pdf}
-\caption{\textbf{Kaynak açığının simetrik ve yönlü parçalara bölünmesi.} Çubuklar CIFAR-10 ve CIFAR-100'de tohum çifti başına, ImageNetV2'de aynı tarifle eğitilmiş çift başına (betimsel, içi boş işaretçiler) çizilmiştir. Yeşil kısım simetrik parçayı, turuncu kısım yönlü parçayı, siyah eşkenar dörtgen toplam $G$'yi gösterirken simetrik pay $q$ sağda yazılıdır. Kesikli çizgili içi boş parça açığı daralttığında $q$ biri aşmaktadır. ImageNetV2'deki üçüncü çiftin açığı kayıtlı $0{,}10$ eşiğinin altında kalmaktadır.}
+\includegraphics[width=\textwidth]{../figures_v3/fig7_source_gap_split.pdf}
+\caption{\textbf{Kaynak açığının iki parçasına bölünmesi.} Çubuklar CIFAR-10, CIFAR-100 ve ImageNetV2'de (betimsel) her çift için $G$ açığının simetrik ve yönlü parçalarını göstermekte, dikey çizgi $G$'yi, sağdaki sütun simetrik pay $q$'yu vermektedir. Simetrik parçanın ucunun üstüne açık renkle çizilen negatif yönlü parça (negative directional part) açığı daralttığından $q$ biri aşmaktadır. Açığı kayıtlı alt sınırın altında kalan çift için $q$ verilmemiştir.}
 \label{fig:source_gap_split}
 \end{figure*}
 
-% Sekil 8: paper/figures/fig8_similarity_matrix.pdf (visio-cizici kart, Uslup 7; kanit fig8_similarity_matrix.kanit.json).
+% Sekil 8: paper/figures_v3/fig8_similarity_matrix.pdf (visio-cizici Uslup H, 2026-12-24; kanit fig8_similarity_matrix.kanit.json).
 % FOY:M9.5:1595 ; M10.2:1850
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig8_similarity_matrix.pdf}
-\caption{\textbf{İkili simetrik benzerlik.} CIFAR-10, CIFAR-100 ve ImageNetV2 için ekim ayında kayda alınan matrislerin modellerinde, aileye göre sıralanmış $\log\simt_{ij}$ değerleri (bölünmüş yarı, log ölçeği). Renk skalası ortak beşte birlik dilimlere göre belirlenmiş beş tondan oluşmakta, mavi ton geçişi ResNet (R224) rengini kodlamamaktadır; koyu gri köşegen hücreleri tanımsızdır. Sıfırdan eğitilmiş ViT-Tiny tohumları, karşılıklı benzerliği yüksek ve CNN panelinden ayrışan bir blok oluşturmaktadır.}
+\includegraphics[width=\textwidth]{../figures_v3/fig8_similarity_matrix.pdf}
+\caption{\textbf{İkili simetrik benzerlik.} Hücre tonu, CIFAR-10, CIFAR-100 ve ImageNetV2 için ekim ayında kayda alınan matrislerin her model çiftindeki $\log\simt$ değerini (bölünmüş yarı) göstermektedir. Renk skalası ortak beşte birlik dilimlere yakın, sınırları yuvarlanmış beş basamaktan oluşmakta, tanımsız köşegen beyaz bırakılmaktadır. Kenar şeritlerinin rengi model ailesini belirtmektedir. Sıfırdan eğitilmiş ViT-Tiny tohumları koyu bir blok oluşturmakta, bu tohumların CNN paneliyle kesiştiği hücreler ise açık tonda kalmaktadır.}
 \label{fig:similarity_matrix}
 \end{figure*}
 
@@ -316,14 +316,14 @@ $\delta = 0{,}06$, Holm $p$ & $4{,}09\times10^{-5}$ & $1{,}80\times10^{-3}$ & $2
 \end{tabular}
 \end{table}
 
-% Sekil 9: paper/figures/fig9_cells_interaction.pdf (visio-cizici kart, Uslup 7; kanit fig9_cells_interaction.kanit.json).
+% Sekil 9: paper/figures_v3/fig9_cells_interaction.pdf (visio-cizici Uslup H, 2026-12-24; kanit fig9_cells_interaction.kanit.json).
 % FOY:M9.3:1526,1527
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig9_cells_interaction.pdf}
-\caption{\textbf{CIFAR-10'da $2\times2$ tasarımın hücreleri.} Hücre ortalamaları (çizgiler) ve koşular (işaretçiler); log ölçeğinde bölünmüş yarı kestirimleri. Yeşil başlıklı Panel similarity $\sigma$ paneli $A(\sigma, \mathrm{scr}) = \Asig{scr}$ (H1) ve $I(\sigma) = \Isig$ (H2) karşıtlıklarını vermekte, turuncu başlıklı Direction $\rho$ paneli $\pm0{,}10$ eşdeğerlik bandını taşımaktadır. Vulnerability $\omega = \log w$ panelinin başlığı gridir. R32 köprü koşuları kendi eksen çentiğinde yer almakta, içi boş işaretçiler tek koşuları göstermektedir.}
+\includegraphics[width=\textwidth]{../figures_v3/fig9_cells_interaction.pdf}
+\caption{\textbf{CIFAR-10'da $2\times2$ tasarımın hücreleri.} İşaretçiler tek koşuları (içi boş olanlar sıfırdan, dolu olanlar ImageNet ile başlatılmış), dikey çizgiler hücre ortalamalarını, birleştirme çizgileri aynı mimariyi göstermektedir (bölünmüş yarı, log ölçeği). (a) Panel similarity $\sigma$ paneli $A(\sigma, \mathrm{scr})$ (H1) ile iki kaymanın farkı olan $I(\sigma)$ (H2) karşıtlıklarını, (b) Direction $\rho$ paneli eşdeğerlik bandını vermektedir. (c) Vulnerability $\omega$ panelinde, tasarımın dışında kalan R32 yer almamaktadır.}
 \label{fig:cells_interaction}
-\end{figure}
+\end{figure*}
 
 % ----------------------------------------------------------------------------
 % E. Saldiri tarafi ve maskeleme
@@ -366,12 +366,12 @@ Tam örneklemle seçim, oran & 0,960 \\
 \end{tabular}
 \end{table}
 
-% Sekil 10: paper/figures/fig10_attack_side.pdf (visio-cizici kart, Uslup 7; kanit fig10_attack_side.kanit.json).
+% Sekil 10: paper/figures_v3/fig10_attack_side.pdf (visio-cizici Uslup H, 2026-12-24; kanit fig10_attack_side.kanit.json).
 % FOY:M9.6:1635-1646
 \begin{figure}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig10_attack_side.pdf}
-\caption{\textbf{Kaynak başına saldırıya göre transfer.} Her kaynaktan PGD-10, momentumlu PGD ve ViT kaynakları için jeton gradyanı düzenlileştirme (TGR) altında panel ortalamalı log transfer $L(m)$. Dolu işaretçiler çapraz uydurmalı seçimin belirlediği saldırılardır ve TGR hiçbir kaynakta seçilmemiştir (Tablo~\ref{tab:attack_side}).}
+\includegraphics[width=\columnwidth]{../figures_v3/fig10_attack_side.pdf}
+\caption{\textbf{Kaynak başına saldırıya göre transfer.} Yatay konum her kaynağın PGD-10, momentumlu PGD ve ViT kaynakları için jeton gradyanı düzenlileştirme (TGR) altındaki panel ortalamalı log transferini $L(m)$, renk ise model ailesini göstermektedir. Halkalar çapraz uydurmalı seçimin belirlediği saldırıyı işaretlemekte olup TGR hiçbir kaynakta seçilmemiştir.}
 \label{fig:attack_side}
 \end{figure}
 
@@ -486,12 +486,12 @@ ImageNetV2 & 0,218 & \multicolumn{2}{c}{0,187 (36)} & \multicolumn{2}{c}{0,318 (
 \end{tabular}
 \end{table}
 
-% Sekil 11: paper/figures/fig11_gradient_alignment.pdf (visio-cizici kart, Uslup 7; kanit fig11_gradient_alignment.kanit.json).
+% Sekil 11: paper/figures_v3/fig11_gradient_alignment.pdf (visio-cizici Uslup H, 2026-12-24; kanit fig11_gradient_alignment.kanit.json).
 % FOY:M10.5:1970-1975
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig11_gradient_alignment.pdf}
-\caption{\textbf{Benzerliğe karşı girdi gradyanı hizalanması.} CIFAR-10, CIFAR-100 ve ImageNetV2 için ekim ayında kayda alınan matrislerin her model çiftinde temiz görüntülerdeki girdi gradyanları arasındaki kosinüs $c$'nin $\log\simt$'ye karşı grafiği. Üst satır ham değerleri, alt satır ise iki matristen toplamsal model ana etkileri çıkarıldıktan sonraki artıkları göstermektedir. Her panelde Spearman $r$ ve çift sayısı $n$ yazılıdır; bütün permütasyon $p$ değerleri alt sınırdadır (Tablo~\ref{tab:mantel}).}
+\includegraphics[width=\textwidth]{../figures_v3/fig11_gradient_alignment.pdf}
+\caption{\textbf{Benzerliğe karşı girdi gradyanı hizalanması.} Her nokta ekim ayında kayda alınan matrislerdeki bir model çiftidir ve temiz görüntülerdeki girdi gradyanları arasındaki $c$ kosinüsünü CIFAR-10, CIFAR-100 ve ImageNetV2'de $\log\simt$ değerine karşı göstermektedir. Alt satırda iki nicelikten de toplamsal model ana etkileri çıkarılmıştır. Panellerde Spearman $r$ değeri yazılıdır ve bütün permütasyon $p$ değerleri alt sınırdadır (Tablo~\ref{tab:mantel}).}
 \label{fig:gradient_alignment}
 \end{figure*}
 
@@ -518,14 +518,14 @@ Yönlü terim panele de bağlıdır. Herhangi bir panel üyesinin dışarıda b�
 
 Sıfırdan eğitilen bu ViT-Tiny için ölçülen simetrik farklılık böylece iki CIFAR veri kümesinde ve sınanan her ölçek, protokol ve panelde işaretini korumaktadır. Bununla birlikte G bloğu bu farklılığın büyük ölçüde gürbüzlük düzeyiyle açıklandığını göstermiştir (Bölüm~\ref{sec:addendum_blocks}). Yönlü terim ise yalnız hedef doğru protokolünde, log ölçeğinde, bir CNN paneline karşı ve CIFAR-10'da $\eps = 8/255$ ile, keşifsel bir okumada, $4/255$ için küçük kalmaktadır.
 
-% Sekil 12: paper/figures/fig12_estimates_forest.pdf (visio-cizici kart, Uslup 7; kanit fig12_estimates_forest.kanit.json).
+% Sekil 12: paper/figures_v3/fig12_estimates_forest.pdf (visio-cizici Uslup H, 2026-12-24; kanit fig12_estimates_forest.kanit.json).
 % FOY:M9.3:1526,1527,1528 ; M9.4:1551 ; M9.5:1588,1603 ; M10.2:1839,1857 ; M10.4:1930-1939
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig12_estimates_forest.pdf}
-\caption{\textbf{İki ölçekte kayıtlı kestirimler.} Contrasts on panel similarity $\sigma$ başlıklı üst kart H1, H2 ve betimsel ImageNetV2 satırlarını ($\bar{A}(\sigma, \mathrm{IN}) = \AbarIN$), Directional terms başlıklı alt kart ise K-b ve H3'ü ($A(\rho) = \Arho$) vermektedir. Daireler log, eşkenar dörtgenler logit ölçeğini, içi boş işaretçiler betimsel kestirimleri göstermektedir. Kalın ve ince çubuklar \%90 ve \%95 güven aralıklarıdır ve ImageNetV2'de yalnız görüntüler üzerinden hesaplanmıştır. $\pm0{,}10$ bandı yalnız log satırlarına uygulanmaktadır.}
+\includegraphics[width=\textwidth]{../figures_v3/fig12_estimates_forest.pdf}
+\caption{\textbf{İki ölçekte kayıtlı kestirimler.} Yatay konum kestirimi, kalın ve ince çizgiler \%90 ve \%95 aralıklarını göstermektedir. ImageNetV2'nin gri işaretçili satırlarında bu aralıklar yalnız görüntüler üzerinden hesaplanmıştır. Contrasts on panel similarity $\sigma$ paneli H1, H2 ve betimsel ImageNetV2 satırlarını, Directional terms paneli ise K-b ve H3'ü içermekte, bant yalnız log satırlarına uygulanmaktadır.}
 \label{fig:estimates_forest}
-\end{figure}
+\end{figure*}
 
 % ----------------------------------------------------------------------------
 % Ikinci on kayit eki (2026-11-08): A, B, C1, C2, D, G, B1-09, B1-18 bloklari
@@ -536,31 +536,6 @@ Sıfırdan eğitilen bu ViT-Tiny için ölçülen simetrik farklılık böylece 
 \label{sec:addendum_blocks}
 
 Yukarıdaki sonuçlar üzerinde yapılan bir iç değerlendirmede bu sonuçların yorumunu değiştirme olasılığı en yüksek itirazlar listelenmiş, 8 Kasım 2026'da kayda alınan sekiz blok bu itirazları sınamıştır (Bölüm~\ref{subsec:prereg}). Tablo~\ref{tab:addendum_blocks} her kestirimi, bloğun hipotezi lehine ve aleyhine önceden yazılmış bölgelerle birlikte vermektedir. Bu bloklar hiçbir Holm ailesine girmemekte ve önceki kararları değiştirmemekte, ancak o kararların ne ölçüde yorumlanabileceğini değiştirmektedir.
-
-% FOY:M14.5:2791,2792,2794,2798 (artik farki -0.0210 ; ham fark -0.251 ; esikler -0.15 ve -0.05)
-% KAYNAK: ON_KAYIT_EK_CURUTME_2026-11-08.md (CKA icin temiz testin ilk 5000 goruntusu; esikler -0.15 ve -0.05)
-En önemli sonuç bu çalışmanın kendi manşetini sınırlamaktadır. G bloğunda, her modelin kırılganlığı hesaba katıldığında panel benzerliğindeki farkın sürüp sürmediği sorulmuştur. 224 piksellik girdi okuyan $15$ eğitilmiş model üzerinde $\sigma$, $\omega = \log w$ üzerine regrese edilmiş ve ViT'lerin ortalama artığı ResNet'lerinkiyle karşılaştırılmıştır. $\sigma$'daki ham fark $-0{,}251$ (betimsel), kayıtlı artık farkı ise $-0{,}0210$ olarak bulunmuştur. Artık farkının \%90 aralığı $[-0{,}0352;\ -0{,}0108]$ olup sıfırı dışarıda bırakmaktadır. Kestirim kayıtlı $-0{,}05$ sınırının üstünde kaldığından bloğun hükmü, benzemezliğin büyük ölçüde gürbüzlük düzeyiyle açıklandığı yönündedir. Bu okumanın aleyhine sayılacak değer $-0{,}15$ ya da altı olarak kaydedilmiştir. Bloğun ikinci parçasında, ilk 5.000 temiz test görüntüsünde sınıflandırma katmanı öncesi özniteliklerden hesaplanan doğrusal merkezlenmiş çekirdek hizalanması (CKA)~\cite{kornblith2019similarity} ile $\log\simt$ arasındaki kısmi Mantel testi, $\omega$ kontrol edildiğinde pozitif çıkmıştır ($0{,}231$, tek yönlü $p = 0{,}0058$). Ancak kural iki koşuldan yalnız birini aramakta ve artık farkı bu koşulu sağlamaktadır.
-
-% FOY:M14.5:2791,2792,2796,2798 (V-scr+ dislanmis -0.0220, r 0.171, p 0.0621) ; M14.8:2871,2876,2877,2878,2879,2880,2881 (kesifsel: omega araliklari, egimler, yalniz R dogrusuna gore artik, alti cift)
-Bu hükmün kapsamı keşifsel okumalarla daralmaktadır. İncelenen model kümesinde kırılganlık ile aile iç içe geçmiştir. Dokuz ViT'in yedisi ResNet'lerin $\omega$ aralığının dışındadır ($3{,}806$ ile $3{,}899$ arasındaki değerlere karşı $3{,}876$ ile $4{,}065$). Ortak eğim olan $-2{,}073$, ViT'ler içindeki eğime ($-2{,}096$) yakın, ResNet'ler içindeki eğimden ($-0{,}626$) ise uzaktır. Bu nedenle regresyon, düzeltmenin ne kadarının kırılganlığa, ne kadarının aileye ait olduğunu gösterememektedir. Sonuç eğim seçimine de duyarlıdır. Yalnız ResNet'lerden geçen ve bu modellerin aralığının dışına uzatılan doğruya göre ViT'lerin artığı $-0{,}182$'dir. $\sigma$ tanım gereği $-\omega/2$ terimini içerdiğinden eğimin bir kısmı da aritmetiktir. Kümede ayrıca çekişmeli eğitimi yarıda kesilmiş iki \cellname{V-scr+} koşusu bulunmaktadır. Bu koşular çıkarıldığında artık farkı $-0{,}0220$ ($[-0{,}0375;\ -0{,}0105]$) olmakta ve aynı bölgede kalmakta, kısmi Mantel korelasyonu ise $0{,}171$ düzeyine inmektedir ($p = 0{,}0621$). B bloğunun iki eşleme koşulunu da sağlayan dört hücre çiftinde ise bir fark kalmaktadır. \cellname{V-IN} ve \cellname{V-IN21k} hücrelerinin \cellname{R224-scr} ve \cellname{R224-IN} hücrelerinden $\sigma$ farkı $-0{,}104$ ile $-0{,}081$ arasında bulunmuş, ortak eğimin öngördüğü fark ise $-0{,}069$ ile $-0{,}024$ arasında kalmıştır. $w$ koşulunu sağlamayan iki \cellname{R224-SWSL} çifti öngörülenden küçük bir fark vermektedir ($-0{,}184$ ve $-0{,}177$ öngörülerine karşı $-0{,}142$ ve $-0{,}128$). Altı çiftin hiçbiri sıfırdan eğitilmiş bir ViT içermediğinden H1'in karıştırıcısı yerinde durmaktadır.
-
-% FOY:M14.2:2714,2718,2720,2724,2725 (betimsel; tohum bazinda fark turetilmis)
-% KAYNAK: ON_KAYIT_SAPMALAR_CURUTME_2026-11-08.md (kesinti ve paylasimli GPU; sayisiz)
-B bloğu bu karıştırıcıyı \cellname{V-scr+} hücresiyle ortadan kaldırmak için kurulmuştur. Bu hücredeki sıfırdan eğitilmiş ViT-Tiny'nin, daha güçlü bir temiz tarifle \cellname{R224-scr} hücresine temiz doğrulukta $6$ puan, $w$'de $2$ puan içinde eşlenmesi amaçlanmıştır. İki koşul da sağlanmamış, fark temiz doğrulukta $-11{,}48$, $w$'de $+7{,}47$ puan olmuştur. Kural gereği blok bu durumda betimseldir ve hüküm taşımamaktadır. Dolayısıyla $\sigma(\cellname{V-scr+}) - \sigma(\cellname{R224-scr}) = -0{,}323$ ($[-0{,}337;\ -0{,}308]$) karşıtlığı iki okumadan hiçbirini desteklememekte, doğruluk karıştırıcısı sorusunun birincil okuması G bloğuna geçmektedir. İki koşunun çekişmeli aşaması da duvar saati sınırında sona ermiştir. Koşulardan biri, makinedeki bir kesintinin ardından $2$. epoğun kontrol noktasıyla, paylaşımlı GPU'nun yavaşlattığı öteki koşu ise $34$ epoğun $31$.'siyle kalmıştır. Kesintiye uğramayan koşu da iki koşulu sağlamadığından ($-6{,}92$ ve $+5{,}61$ puan) kesinti bu uyumsuzluğu tek başına açıklamamaktadır. Süre sınırının etkisi ise bilinmemektedir.
-
-% FOY:M14.1:2688,2689,2690,2702,2703,2704 ; M14.8:2887 (kesifsel: kosular uzerinden t)
-% KAYNAK: ON_KAYIT_EK_CURUTME_2026-11-08.md (tek XCiT'li panelde sigma isareti kayittan once biliniyordu; sayisiz)
-A bloğunda tek dönüştürücü referansın yerine üç XCiT modeli konmuştur. Bu panele karşı ImageNet ile başlatılan ViT'in yönlü terimi $\rho_T = +0{,}026$ ($[-0{,}004;\ +0{,}056]$) ile sıfıra eşdeğer bulunmuş, kayıtlı kurala göre başlık korunmuştur. Benzerlik karşıtlığı ise hipotezin aleyhine çıkmış, $\sigma_T(\cellname{V-IN}) - \sigma_T(\cellname{R224-IN}) = -0{,}034$ ($[-0{,}048;\ -0{,}019]$) farkı negatif bulunmuştur. Başka bir deyişle ViT, dönüştürücülerden oluşan bir panele de ResNet'ten daha uzaktır ve sonuçlar bir ailenin öteki aileden ayrılması olarak yorumlanamaz. Bu işaret tek üyeli panelde ön kayıttan önce görülmüştür. Koşular arasında da kırılgan olan işaret, iki \cellname{V-IN} tohumundan birine dayanmaktadır (\cellname{R224-IN} için $-0{,}817$ ve $-0{,}806$ değerlerine karşı $-0{,}808$ ve $-0{,}883$). Koşular üzerinden hesaplanan keşifsel $t$ aralığı $[-0{,}145;\ +0{,}078]$ sıfırı içermektedir. Sıfırdan eğitilmiş ViT için $\rho_T$ betimsel olarak $+0{,}213$ ($[+0{,}173;\ +0{,}255]$) bulunmuştur. Ancak ResNet hücreleri de bu panele karşı pozitiftir ($+0{,}097$ ve $+0{,}095$) ve söz konusu değerin yarıya yakını ViT'e özgü değildir.
-
-% FOY:M14.3:2742,2743,2744,2745 ; M14.8:2889,2893 (kesifsel: kosular uzerinden t, tohumlar arasi fark)
-% KAYNAK: ON_KAYIT_EK_CURUTME_2026-11-08.md (0.05 esigi)
-C1 ve C2 bloklarında başlatma etkisinin ön eğitimin ölçeğiyle büyüyüp büyümediği ve ViT'e özgü olup olmadığı sorulmuştur. ViT-Tiny'de etkinin ölçekle büyümediği görülmüştür. ImageNet-21k ağırlıkları ImageNet-1k ağırlıklarına göre $\sigma$'yı $+0{,}014$ ($[+0{,}002;\ +0{,}026]$), $\rho$'yu $-0{,}011$ ($[-0{,}035;\ +0{,}013]$) değiştirmiş, iki fark da kayıtlı $0{,}05$ eşiğinin altında kaldığından hüküm etkisiz olmuştur. Milyar ölçekli ağırlıklar ResNet'i $+0{,}038$ ($[+0{,}026;\ +0{,}048]$) kaydırmıştır. Bu ölçekteki etkileşim $-0{,}024$ ($[-0{,}039;\ -0{,}007]$) olup ViT'e özgülüğün pozitif bir değer gerektirdiği yerde negatiftir. Bloğun hükmü bu nedenle aradır ve H2'nin ImageNet-1k ağırlıkları için desteklediği, başlatmanın ViT'e daha çok yaradığı okuması daha büyük ön eğitime genellenememektedir. Bununla birlikte tersi de gösterilmiş değildir. Etkileşim, iki \cellname{V-IN} tohumu arasındaki $0{,}074$'lük farktan küçüktür ve koşular üzerinden hesaplanan keşifsel $t$ aralığı $[-0{,}116;\ +0{,}068]$ sıfırı içermektedir. Her hücrede iki koşu bulunmakta, ön eğitim tarifleri de veri miktarıyla birlikte değişmektedir.
-
-% FOY:M14.4:2763-2768,2770,2774,2775,2776 ; M10.5:1996 (20 modelde 0.936)
-D bloğunda maskeleme denetimi ekin altı koşusunda yinelenmiştir. PGD-10 doğruluğu AutoAttack doğruluğunu $2{,}80$ ile $6{,}60$ puan aşmış, fark $10$ puanlık işaret eşiğinin altında kaldığından bütün bloklar modellerinin tamamını korumuştur. Bu koşularla CIFAR-10 matrisi $28$ modele çıkmakta ve girdi gradyanı kosinüsü bu matriste de benzerliği izlemektedir. Kosinüsün $\log\simt$ ile korelasyonu ham hâliyle $0{,}905$, toplamsal ana etkiler çıkarıldıktan sonra $0{,}947$, iki modelin log kırılganlığı kontrol edildiğinde ise $0{,}844$ olarak bulunmuştur. Bu son nicelik $20$ modelle $0{,}936$ olarak hesaplanmıştır. Dolayısıyla ilişki yüksek kalmakta, ancak büyüyen kümede zayıflamaktadır.
-
-% FOY:M14.6:2807-2818,2822,2826,2827,2828 (son eksi secilen +0.020; ortak epok farklari) ; M14.7:2841,2845,2846,2847,2849,2850,2851,2852,2853,2857 (kesifsel: rho(V-scr) +0.012, -0.021, +0.150 ; 4/255'te V-IN -0.136, R224-scr -0.125)
-Son iki blokta saldırı ve kontrol noktası değiştirilmiştir (Tablo~\ref{tab:addendum_sensitivity}). H1, H2 ve H3'ün $\eps = 4/255$, $\eps = 16/255$ ve PGD-50 koşullarındaki dokuz kestiriminin hepsi ve son kontrol noktasındaki üç kestirim kayıtlı bölgelerde kalmış, H1 son kontrol noktasında $+0{,}020$ kaymıştır. Ara kontrol noktaları kaydedilen koşuların ortak epoklarında ($10$, $20$ ve $30$) ImageNet ile başlatılan ViT'in $\sigma$ değeri ResNet karşılığının altındadır (farklar $-0{,}131$, $-0{,}063$ ve $-0{,}098$). Bu nedenle bu bloklar için koşullu olarak kaydedilen ek ifadeler tetiklenmemiştir. Kuralların dışında kalan keşifsel bir hücre düzeyi okuması ise daha olumsuzdur. $\eps = 16/255$'te sıfırdan eğitilmiş ViT'in yönlü terimi $\rho = +0{,}150$ (üç tohum üzerinden $[+0{,}146;\ +0{,}154]$) ile $\pm0{,}10$ bandının tümüyle dışındadır, öteki hücreler ise $+0{,}009$ ile $+0{,}054$ arasında kalmaktadır. $4/255$'te aynı terim $-0{,}021$'dir, ancak bu bütçede \cellname{V-IN} $-0{,}136$, \cellname{R224-scr} ise $-0{,}125$ ile bandın dışına çıkmaktadır. H3 hücre farklarına dayandığı ve iki başlatma satırı üzerinden ortalandığı için bu durumları göstermemektedir. Dolayısıyla sıfırdan eğitilmiş ViT'in yönlü teriminin küçük olduğu yargısı, ölçülen üç bütçenin küçük olan ikisi, yani $\eps = 8/255$ ve $4/255$ için geçerlidir.
 
 % FOY:M14:2669 (B 2000) ; M14.1:2688,2689 ; M14.2:2714 ; M14.3:2742,2743,2744,2745 ; M14.4:2767 ; M14.5:2791 ; M14.6:2807,2810,2813,2816
 % KAYNAK: ON_KAYIT_EK_CURUTME_2026-11-08.md (esikler: +0.10, +0.15, -0.05, +0.05, 0.05, -0.15, -0.20, 0.10 ; eps 16/255 ; isaret esigi 10 puan ; %90 araliklar)
@@ -611,6 +586,41 @@ B1-18 & H1, son kontrol noktası & $-$0,345 & [$-$0,426; $-$0,264]
 \end{tabular}
 \end{table*}
 
+% Sekil 13: paper/figures_v3/addendum_sigma_omega.pdf (visio-cizici Uslup H; 2026-12-24; kanit addendum_sigma_omega.kanit.json).
+% FOY:M14.5:2791,2798 ; M14.8:2871,2876,2877,2878,2879,2880,2881 (n 15 ; kayitli artik farki ; kesifsel aile terimi -0.043, omega araliklari ve alti cift)
+% YON: [-0.0352; -0.0108] FOY:M14.5:2791
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures_v3/addendum_sigma_omega.pdf}
+\caption{\textbf{Gürbüzlük düzeyine karşı benzerlik (G bloğu).} (a) Similarity against vulnerability paneli CIFAR-10'daki $15$ modelin $\sigma$ ve $\omega$ değerlerini ortak doğruyla birlikte vermekte, çekişmeli eğitimi yarıda kesilen V-scr+ üzeri çizili işaretçiyle gösterilmektedir. Kayıtlı kurala göre benzemezlik büyük ölçüde gürbüzlük düzeyiyle açıklanmakta, bununla birlikte artık farkının aralığı sıfırı dışarıda bırakmaktadır. Keşifsel okumalarda iki aile $\omega$ ekseninde çok az örtüşmekte, exploratory family term adıyla verilen $-0{,}043$ ise $\sigma$'nın $\omega$ ve aile ile birlikte açıklandığı modeldeki aile katsayısını (V eksi R) göstermektedir. (b) ViT minus ResNet cells paneli keşifsel farkları görüntü bootstrap'inden gelen \%90 aralıklarıyla vermektedir.}
+\label{fig:addendum_sigma_omega}
+\end{figure*}
+
+% FOY:M14.5:2791,2792,2794,2798 (artik farki -0.0210 ; ham fark -0.251 ; esikler -0.15 ve -0.05)
+% KAYNAK: ON_KAYIT_EK_CURUTME_2026-11-08.md (CKA icin temiz testin ilk 5000 goruntusu; esikler -0.15 ve -0.05)
+En önemli sonuç bu çalışmanın kendi manşetini sınırlamaktadır. G bloğunda, her modelin kırılganlığı hesaba katıldığında panel benzerliğindeki farkın sürüp sürmediği sorulmuştur. 224 piksellik girdi okuyan $15$ eğitilmiş model üzerinde $\sigma$, $\omega = \log w$ üzerine regrese edilmiş ve ViT'lerin ortalama artığı ResNet'lerinkiyle karşılaştırılmıştır. Modellerin tek tek konumu ve ortak doğru Şekil~\ref{fig:addendum_sigma_omega} içinde gösterilmiştir. $\sigma$'daki ham fark $-0{,}251$ (betimsel), kayıtlı artık farkı ise $-0{,}0210$ olarak bulunmuştur. Artık farkının \%90 aralığı $[-0{,}0352;\ -0{,}0108]$ olup sıfırı dışarıda bırakmaktadır. Kestirim kayıtlı $-0{,}05$ sınırının üstünde kaldığından bloğun hükmü, benzemezliğin büyük ölçüde gürbüzlük düzeyiyle açıklandığı yönündedir. Bu okumanın aleyhine sayılacak değer $-0{,}15$ ya da altı olarak kaydedilmiştir. Bloğun ikinci parçasında, ilk 5.000 temiz test görüntüsünde sınıflandırma katmanı öncesi özniteliklerden hesaplanan doğrusal merkezlenmiş çekirdek hizalanması (CKA)~\cite{kornblith2019similarity} ile $\log\simt$ arasındaki kısmi Mantel testi, $\omega$ kontrol edildiğinde pozitif çıkmıştır ($0{,}231$, tek yönlü $p = 0{,}0058$). Ancak kural iki koşuldan yalnız birini aramakta ve artık farkı bu koşulu sağlamaktadır.
+
+% FOY:M14.5:2791,2792,2796,2798 (V-scr+ dislanmis -0.0220, r 0.171, p 0.0621) ; M14.8:2871,2876,2877,2878,2879,2880,2881 (kesifsel: omega araliklari, egimler, yalniz R dogrusuna gore artik, alti cift)
+Bu hükmün kapsamı keşifsel okumalarla daralmaktadır. İncelenen model kümesinde kırılganlık ile aile iç içe geçmiştir. Dokuz ViT'in yedisi ResNet'lerin $\omega$ aralığının dışındadır ($3{,}806$ ile $3{,}899$ arasındaki değerlere karşı $3{,}876$ ile $4{,}065$). Ortak eğim olan $-2{,}073$, ViT'ler içindeki eğime ($-2{,}096$) yakın, ResNet'ler içindeki eğimden ($-0{,}626$) ise uzaktır. Bu nedenle regresyon, düzeltmenin ne kadarının kırılganlığa, ne kadarının aileye ait olduğunu gösterememektedir. Sonuç eğim seçimine de duyarlıdır. Yalnız ResNet'lerden geçen ve bu modellerin aralığının dışına uzatılan doğruya göre ViT'lerin artığı $-0{,}182$'dir. $\sigma$ tanım gereği $-\omega/2$ terimini içerdiğinden eğimin bir kısmı da aritmetiktir. Kümede ayrıca çekişmeli eğitimi yarıda kesilmiş iki \cellname{V-scr+} koşusu bulunmaktadır. Bu koşular çıkarıldığında artık farkı $-0{,}0220$ ($[-0{,}0375;\ -0{,}0105]$) olmakta ve aynı bölgede kalmakta, kısmi Mantel korelasyonu ise $0{,}171$ düzeyine inmektedir ($p = 0{,}0621$). B bloğunun iki eşleme koşulunu da sağlayan dört hücre çiftinde ise bir fark kalmaktadır. \cellname{V-IN} ve \cellname{V-IN21k} hücrelerinin \cellname{R224-scr} ve \cellname{R224-IN} hücrelerinden $\sigma$ farkı $-0{,}104$ ile $-0{,}081$ arasında bulunmuş, ortak eğimin öngördüğü fark ise $-0{,}069$ ile $-0{,}024$ arasında kalmıştır. $w$ koşulunu sağlamayan iki \cellname{R224-SWSL} çifti öngörülenden küçük bir fark vermektedir ($-0{,}184$ ve $-0{,}177$ öngörülerine karşı $-0{,}142$ ve $-0{,}128$). Altı çiftin hiçbiri sıfırdan eğitilmiş bir ViT içermediğinden H1'in karıştırıcısı yerinde durmaktadır.
+
+% FOY:M14.2:2714,2718,2720,2724,2725 (betimsel; tohum bazinda fark turetilmis)
+% KAYNAK: ON_KAYIT_SAPMALAR_CURUTME_2026-11-08.md (kesinti ve paylasimli GPU; sayisiz)
+B bloğu bu karıştırıcıyı \cellname{V-scr+} hücresiyle ortadan kaldırmak için kurulmuştur. Bu hücredeki sıfırdan eğitilmiş ViT-Tiny'nin, daha güçlü bir temiz tarifle \cellname{R224-scr} hücresine temiz doğrulukta $6$ puan, $w$'de $2$ puan içinde eşlenmesi amaçlanmıştır. İki koşul da sağlanmamış, fark temiz doğrulukta $-11{,}48$, $w$'de $+7{,}47$ puan olmuştur. Kural gereği blok bu durumda betimseldir ve hüküm taşımamaktadır. Dolayısıyla $\sigma(\cellname{V-scr+}) - \sigma(\cellname{R224-scr}) = -0{,}323$ ($[-0{,}337;\ -0{,}308]$) karşıtlığı iki okumadan hiçbirini desteklememekte, doğruluk karıştırıcısı sorusunun birincil okuması G bloğuna geçmektedir. İki koşunun çekişmeli aşaması da duvar saati sınırında sona ermiştir. Koşulardan biri, makinedeki bir kesintinin ardından $2$. epoğun kontrol noktasıyla, paylaşımlı GPU'nun yavaşlattığı öteki koşu ise $34$ epoğun $31$.'siyle kalmıştır. Kesintiye uğramayan koşu da iki koşulu sağlamadığından ($-6{,}92$ ve $+5{,}61$ puan) kesinti bu uyumsuzluğu tek başına açıklamamaktadır. Süre sınırının etkisi ise bilinmemektedir.
+
+% FOY:M14.1:2688,2689,2690,2702,2703,2704 ; M14.8:2887 (kesifsel: kosular uzerinden t)
+% KAYNAK: ON_KAYIT_EK_CURUTME_2026-11-08.md (tek XCiT'li panelde sigma isareti kayittan once biliniyordu; sayisiz)
+A bloğunda tek dönüştürücü referansın yerine üç XCiT modeli konmuştur. Bu panele karşı ImageNet ile başlatılan ViT'in yönlü terimi $\rho_T = +0{,}026$ ($[-0{,}004;\ +0{,}056]$) ile sıfıra eşdeğer bulunmuş, kayıtlı kurala göre başlık korunmuştur. Benzerlik karşıtlığı ise hipotezin aleyhine çıkmış, $\sigma_T(\cellname{V-IN}) - \sigma_T(\cellname{R224-IN}) = -0{,}034$ ($[-0{,}048;\ -0{,}019]$) farkı negatif bulunmuştur. Başka bir deyişle ViT, dönüştürücülerden oluşan bir panele de ResNet'ten daha uzaktır ve sonuçlar bir ailenin öteki aileden ayrılması olarak yorumlanamaz. Bu işaret tek üyeli panelde ön kayıttan önce görülmüştür. Koşular arasında da kırılgan olan işaret, iki \cellname{V-IN} tohumundan birine dayanmaktadır (\cellname{R224-IN} için $-0{,}817$ ve $-0{,}806$ değerlerine karşı $-0{,}808$ ve $-0{,}883$). Koşular üzerinden hesaplanan keşifsel $t$ aralığı $[-0{,}145;\ +0{,}078]$ sıfırı içermektedir. Sıfırdan eğitilmiş ViT için $\rho_T$ betimsel olarak $+0{,}213$ ($[+0{,}173;\ +0{,}255]$) bulunmuştur. Ancak ResNet hücreleri de bu panele karşı pozitiftir ($+0{,}097$ ve $+0{,}095$) ve söz konusu değerin yarıya yakını ViT'e özgü değildir.
+
+% FOY:M14.3:2742,2743,2744,2745 ; M14.8:2889,2893 (kesifsel: kosular uzerinden t, tohumlar arasi fark)
+% KAYNAK: ON_KAYIT_EK_CURUTME_2026-11-08.md (0.05 esigi)
+C1 ve C2 bloklarında başlatma etkisinin ön eğitimin ölçeğiyle büyüyüp büyümediği ve ViT'e özgü olup olmadığı sorulmuştur. ViT-Tiny'de etkinin ölçekle büyümediği görülmüştür. ImageNet-21k ağırlıkları ImageNet-1k ağırlıklarına göre $\sigma$'yı $+0{,}014$ ($[+0{,}002;\ +0{,}026]$), $\rho$'yu $-0{,}011$ ($[-0{,}035;\ +0{,}013]$) değiştirmiş, iki fark da kayıtlı $0{,}05$ eşiğinin altında kaldığından hüküm etkisiz olmuştur. Milyar ölçekli ağırlıklar ResNet'i $+0{,}038$ ($[+0{,}026;\ +0{,}048]$) kaydırmıştır. Bu ölçekteki etkileşim $-0{,}024$ ($[-0{,}039;\ -0{,}007]$) olup ViT'e özgülüğün pozitif bir değer gerektirdiği yerde negatiftir. Bloğun hükmü bu nedenle aradır ve H2'nin ImageNet-1k ağırlıkları için desteklediği, başlatmanın ViT'e daha çok yaradığı okuması daha büyük ön eğitime genellenememektedir. Bununla birlikte tersi de gösterilmiş değildir. Etkileşim, iki \cellname{V-IN} tohumu arasındaki $0{,}074$'lük farktan küçüktür ve koşular üzerinden hesaplanan keşifsel $t$ aralığı $[-0{,}116;\ +0{,}068]$ sıfırı içermektedir. Her hücrede iki koşu bulunmakta, ön eğitim tarifleri de veri miktarıyla birlikte değişmektedir.
+
+% FOY:M14.4:2763-2768,2770,2774,2775,2776 ; M10.5:1996 (20 modelde 0.936)
+D bloğunda maskeleme denetimi ekin altı koşusunda yinelenmiştir. PGD-10 doğruluğu AutoAttack doğruluğunu $2{,}80$ ile $6{,}60$ puan aşmış, fark $10$ puanlık işaret eşiğinin altında kaldığından bütün bloklar modellerinin tamamını korumuştur. Bu koşularla CIFAR-10 matrisi $28$ modele çıkmakta ve girdi gradyanı kosinüsü bu matriste de benzerliği izlemektedir. Kosinüsün $\log\simt$ ile korelasyonu ham hâliyle $0{,}905$, toplamsal ana etkiler çıkarıldıktan sonra $0{,}947$, iki modelin log kırılganlığı kontrol edildiğinde ise $0{,}844$ olarak bulunmuştur. Bu son nicelik $20$ modelle $0{,}936$ olarak hesaplanmıştır. Dolayısıyla ilişki yüksek kalmakta, ancak büyüyen kümede zayıflamaktadır.
+
+% FOY:M14.6:2807-2818,2822,2826,2827,2828 (son eksi secilen +0.020; ortak epok farklari) ; M14.7:2841,2845,2846,2847,2849,2850,2851,2852,2853,2857 (kesifsel: rho(V-scr) +0.012, -0.021, +0.150 ; 4/255'te V-IN -0.136, R224-scr -0.125)
+Son iki blokta saldırı ve kontrol noktası değiştirilmiştir (Tablo~\ref{tab:addendum_sensitivity}). Bu blokların kestirimleri Şekil~\ref{fig:addendum_sensitivity} içinde kayıtlı bölgelerle birlikte verilmiştir. H1, H2 ve H3'ün $\eps = 4/255$, $\eps = 16/255$ ve PGD-50 koşullarındaki dokuz kestiriminin hepsi ve son kontrol noktasındaki üç kestirim kayıtlı bölgelerde kalmış, H1 son kontrol noktasında $+0{,}020$ kaymıştır. Ara kontrol noktaları kaydedilen koşuların ortak epoklarında ($10$, $20$ ve $30$) ImageNet ile başlatılan ViT'in $\sigma$ değeri ResNet karşılığının altındadır (farklar $-0{,}131$, $-0{,}063$ ve $-0{,}098$). Bu nedenle bu bloklar için koşullu olarak kaydedilen ek ifadeler tetiklenmemiştir. Kuralların dışında kalan keşifsel bir hücre düzeyi okuması ise daha olumsuzdur. $\eps = 16/255$'te sıfırdan eğitilmiş ViT'in yönlü terimi $\rho = +0{,}150$ (üç tohum üzerinden $[+0{,}146;\ +0{,}154]$) ile $\pm0{,}10$ bandının tümüyle dışındadır, öteki hücreler ise $+0{,}009$ ile $+0{,}054$ arasında kalmaktadır. $4/255$'te aynı terim $-0{,}021$'dir, ancak bu bütçede \cellname{V-IN} $-0{,}136$, \cellname{R224-scr} ise $-0{,}125$ ile bandın dışına çıkmaktadır. H3 hücre farklarına dayandığı ve iki başlatma satırı üzerinden ortalandığı için bu durumları göstermemektedir. Dolayısıyla sıfırdan eğitilmiş ViT'in yönlü teriminin küçük olduğu yargısı, ölçülen üç bütçenin küçük olan ikisi, yani $\eps = 8/255$ ve $4/255$ için geçerlidir.
+
 % FOY:M9.3:1526,1527,1528 ; M14.6:2807,2808,2809,2810,2811,2812,2813,2814,2815,2816,2817,2818 ; M14.7:2841,2845,2849,2853,2857 (rho(V-scr) +0.012, -0.021, +0.150, +0.064, +0.028; son kontrol noktasi alt ucu -0.012; kesifsel)
 \begin{table*}[!t]
 \centering
@@ -638,6 +648,15 @@ $\rho(\cellname{V-scr})$, keşifsel & $+$0,012 & $-$0,021 & $+$0,150 & $+$0,064 
 \bottomrule
 \end{tabular}
 \end{table*}
+
+% Sekil 14: paper/figures_v3/addendum_sensitivity.pdf (visio-cizici Uslup H; 2026-12-24; kanit addendum_sensitivity.kanit.json).
+% FOY:M9.3:1526,1527,1528 ; M9.5:1588 ; M14.6:2807-2818 ; M14.7:2841,2845,2849,2853,2857 (K-b kayitli ; oteki dort rho satiri kesifsel)
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures_v3/addendum_sensitivity.pdf}
+\caption{\textbf{Bütçeye, saldırı adımına ve kontrol noktasına duyarlılık (B1-09, B1-18).} Üst satırda H1, H2 ve H3'ün beş koşuldaki kestirimleri \%90 aralıklarıyla ve kayıtlı bölgelerle birlikte verilmiştir. Alttaki Direction $\rho$ of the scratch-trained ViT (V-scr) panelinde üçgenler tohumları göstermekte, ilk satır kayıtlı K-b sınamasına karşılık gelmekte, öteki satırlar ise keşifsel kalmaktadır. $\eps = 16/255$ bütçesinde $\rho$, $\pm0{,}10$ bandının dışındadır.}
+\label{fig:addendum_sensitivity}
+\end{figure*}
 
 % ----------------------------------------------------------------------------
 % I. Kosullama protokolu katmani
@@ -669,31 +688,31 @@ Bu aralığın büyük kısmı aritmetikten kaynaklanmaktadır. Denklem~\eqref{e
 % FOY:TabloIII:159,160,161,162,163 ; 185 ; 199 ; Turetilmis:229,230 (SVHN)
 SVHN, çift temiz doğrulukta eşleştiğinde ne olduğunu göstermektedir. İki tohum çiftinde temiz farklar $1{,}94$ ve $1{,}74$ puan iken asimetrinin işareti protokolün bir özelliğine dönüşmüştür. Hedef doğru protokolü $-1{,}16$ ve $-0{,}85$ puan, başarılı kaynak $+2{,}98$ ve $+2{,}41$ puan vermekte, her ikisi doğru protokolünde ise işaret çevirme permütasyon $p$ değeri $0{,}105$ olmakta ve TOST $\pm1$ ile $\pm3$ puan arasındaki marjlarda eşdeğerliği kabul etmiştir. İki tohum çifti koşudan koşuya değişimi sınırlayamadığı için eşdeğerlik koşu içi karşılaştırmaya ve iki koşunun uyumuna dayanmaktadır. Yalnız tek bir protokol altında raporlanması durumunda bu çift, iki mimariden herhangi birini daha güçlü kaynak olarak gösterebilecek niteliktedir.
 
-% Sekil 13: paper/figures/fig13_protocol_settings.pdf (visio-cizici kart, Uslup 7; eski Tablo tab:protocol_settings yerine;
+% Sekil 15: paper/figures_v3/fig13_protocol_settings.pdf (visio-cizici Uslup H, 2026-12-24; eski Tablo tab:protocol_settings yerine;
 % kanit fig13_protocol_settings.kanit.json, foy Tablo III satir 159-165). Altyazida sayi yok.
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig13_protocol_settings.pdf}
-\caption{\textbf{Ayara göre protokol.} ResNet-18 ve ViT-Tiny çiftinin dört koşullama protokolü altındaki transfer asimetrisi (CNN$\rightarrow$ViT eksi ViT$\rightarrow$CNN, puan; PGD-10, tam test kümeleri). Değerler üç tohum çifti üzerinden ortalama$\pm$SS olarak verilmiş, çiftler küçük işaretçilerle gösterilmiştir; SVHN'de iki çift bulunduğundan ortalama verilmemiştir. Yayılım sütunu, dört protokol üzerindeki çift başına açıklığın çiftler üzerinden ortalamasıdır.}
+\includegraphics[width=\textwidth]{../figures_v3/fig13_protocol_settings.pdf}
+\caption{\textbf{Ayara göre protokol.} Yatay konum, ResNet-18 ve ViT-Tiny çiftinin dört koşullama protokolü altındaki transfer asimetrisini göstermektedir (CNN$\rightarrow$ViT eksi ViT$\rightarrow$CNN, puan; PGD-10, tam test kümeleri). Kareler üç tohum çiftinin ortalamasını standart sapmasıyla (SS), kısa çizgiler tek çiftleri vermektedir. Spread over the protocols panelindeki yayılım çift başına hesaplanıp üç çift üzerinden ortalanmıştır. İki çifti bulunan SVHN'de yalnız kısa çizgiler yer almakta, ortalama verilmemektedir.}
 \label{fig:protocol_settings}
-\end{figure}
+\end{figure*}
 
-% Sekil 14: paper/figures/fig14_protocol_sets.pdf (visio-cizici kart, Uslup 7; eski Tablo tab:protocol_masks maskeleri ust kartta; kanit fig14_protocol_sets.kanit.json).
+% Sekil 16: paper/figures_v3/fig14_protocol_sets.pdf (visio-cizici Uslup H, 2026-12-24; eski Tablo tab:protocol_masks kosullari sol panelde; kanit fig14_protocol_sets.kanit.json).
 % REF: Tablo III: transfer protokolleri (N degerleri)
 % FOY:TabloIII:53,54,55,56 (N) ; 163 (15.01)
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig14_protocol_sets.pdf}
-\caption{\textbf{Koşullama kümeleri ve ölçülen asimetri.} Conditioning sets kartı CNN$\rightarrow$ViT yönündeki iç içe değerlendirme kümelerini (şematik, alanla orantılı değil) maskeleriyle ve tohum çiftleri üzerinden ortalanmış $N$ değerleriyle vermektedir. Measured asymmetry kartı çift içi farkın ortalama$\pm$SS değerini, çiftleri ise içi boş işaretçilerle göstermektedir. Adımlar Denklem~\eqref{eq:raw_identity} ile verilen özdeşlik terimine, her ikisi doğru protokolünün dışarıda bıraktığı marjinal altkümelere ve başarılı kaynak protokolünün seçim yaptığı kaynak gürbüzlüğüne karşılık gelmektedir.}
+\includegraphics[width=\textwidth]{../figures_v3/fig14_protocol_sets.pdf}
+\caption{\textbf{Koşullama kümeleri ve ölçülen asimetri.} (a) Çubuklar her protokolün tuttuğu görüntü sayısının tohum çiftleri üzerinden ortalamasını göstermekte (iki yönün ayrıldığı satırlarda üstteki CNN$\rightarrow$ViT, alttaki ViT$\rightarrow$CNN) ve her küme bir üsttekinin içinde kalmaktadır. (b) Kareler asimetriyi standart sapmasıyla, kısa çizgiler tek çiftleri, birleştirme çizgileri ise protokoller arasındaki adımları vermektedir. Bu adımların ilki Denklem~\eqref{eq:raw_identity} ile verilen özdeşlik terimidir.}
 \label{fig:protocol_sets}
-\end{figure}
+\end{figure*}
 
-% Sekil 15: paper/figures/fig15_spread_clean_gap.pdf (visio-cizici kart, Uslup 7; veri results/q1/fig_yayilim_temiz_fark_veri.json, kanit fig15_spread_clean_gap.kanit.json).
+% Sekil 17: paper/figures_v3/fig15_spread_clean_gap.pdf (visio-cizici Uslup H, 2026-12-24; veri results/q1/fig_yayilim_temiz_fark_veri.json, kanit fig15_spread_clean_gap.kanit.json).
 % REF: Yayilim - temiz fark iliskisi (tum ciftler): 60 nokta, 8 grup
 % FOY:Yayilim-temiz fark:1016,1030
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=\columnwidth]{../figures/fig15_spread_clean_gap.pdf}
-\caption{\textbf{Temiz doğruluk farkına göre protokol yayılımı.} Ölçülen $60$ model çiftinin tamamı gösterilmiştir. Üstteki Three-protocol spread kartı koşulsuz, hedef doğru ve her ikisi doğru protokolleri üzerindeki yayılımı vermekte, içi boş halkalar Denklem~\eqref{eq:raw_identity} ile $p = 1$ için yapılan öngörüyü işaretlemektedir. Alttaki Successful-source minus both-correct kartı üst kartın dışarıda bıraktığı terimi göstermektedir. İşaretçiler ayarları, son kontrol noktası ve standart eğitilmiş çiftleri ve RobustBench havuzunu ayırmakta, çiftler model paylaştığından uydurulmuş çizgi çizilmemektedir.}
+\includegraphics[width=\textwidth]{../figures_v3/fig15_spread_clean_gap.pdf}
+\caption{\textbf{Temiz doğruluk farkına göre protokol yayılımı.} Her işaretçi $60$ model çiftinden birini göstermektedir. Three-protocol spread paneli koşulsuz, hedef doğru ve her ikisi doğru protokolleri üzerindeki yayılımı vermekte, Denklem~\eqref{eq:raw_identity} ile yapılan özdeşlik öngörüsü her çiftin işaretçisine bağlanarak gösterilmektedir. Successful-source minus both-correct paneli ilk panelin dışarıda bıraktığı terimi içermekte, çiftler model paylaştığından uydurulmuş çizgi çizilmemektedir.}
 \label{fig:spread_clean_gap}
-\end{figure}
+\end{figure*}
