@@ -7,8 +7,9 @@ Architecture-by-Initialization Design
 
 Target: IEEE Access (Regular Article)
 
-Date: 2026-10-31 (revised; the 2026-10-04 version carried the previous
-title and is kept in raporlar/hakem_konsey_2026-10-31/_gonderim_eski_2026-10-04/)
+Date: 2026-12-24 (statements 1 to 3 revised for the second addendum; the
+2026-10-04 version carried the previous title and is kept in
+raporlar/hakem_konsey_2026-10-31/_gonderim_eski_2026-10-04/)
 
 The scope of statements 1 and 2 is the same as the "Data and Code
 Availability" section of the manuscript (main.tex).
@@ -23,15 +24,20 @@ datasets. The panel checkpoints for CIFAR-10, CIFAR-100 and ImageNet come
 from the RobustBench benchmark [Croce et al., 2021]. The ImageNet
 initializations of the two-by-two design are the public DeiT-Tiny
 [Touvron et al., 2021] and ResNet-18 A1 [Wightman et al., 2021] weights
-distributed with the timm library.
+distributed with the timm library. Two further cells use the public AugReg
+ViT-Tiny [Steiner et al., 2022] and semi-weakly supervised ResNet-18
+[Yalniz et al., 2019] weights from the same library. The latter carry a
+non-commercial license (CC BY-NC 4.0), and checkpoints initialized from
+them are not distributed.
 
 ---
 
 2. CODE AVAILABILITY STATEMENT
 
-The analysis pipeline, the scripts behind every table and figure, the
-per-sample evaluation records, the validation-split indices and the seed
-lists are available in the public repository at
+For the main registration, the first addendum and the analyses that
+precede them, the analysis pipeline, the scripts behind the tables and
+figures, the per-sample evaluation records, the validation-split indices
+and the seed lists are available in the public repository at
 https://github.com/cagrisahin58/cnn-vit-robustness-protocols
 (MIT license for the code, CC BY 4.0 for the records).
 The repository also holds the pre-registration documents with their
@@ -40,10 +46,14 @@ digests the analysis outputs record, and a machine-read copy of Tables 1
 and 2 of Mahmood et al. (ICCV 2021) with the scripts that re-score them.
 The registration documents, the frozen analysis script and the cell
 tables are also time-stamped in the development repository (commits
-e32f2ce and 7325419). Since every protocol and decomposition term is
-computed from these records, all reported numbers can be reproduced
-without retraining. Trained checkpoints are available from the authors on
-request.
+e32f2ce and 7325419, and a65507f for the second addendum). Since every
+protocol and decomposition term is computed from the released records,
+the numbers reported for these stages can be reproduced without
+retraining, and their trained checkpoints are available from the authors
+on request.
+The registration text, records, scripts and checkpoints of the second
+addendum and the exploratory analyses of 7 November 2026 are not part of
+that release.
 
 ---
 
@@ -52,19 +62,34 @@ request.
 Predictions, tests and decision rules for the panel tests, the
 architecture-by-initialization design, the attack-side test and the
 masking check were frozen on 29 October 2026 before any of the
-corresponding runs; an addendum covering CIFAR-100, ImageNetV2 and
+corresponding runs; a first addendum covering CIFAR-100, ImageNetV2 and
 gradient alignment was frozen on 30 October 2026 before any of its
-matrices or gradients was computed. The registered tests ran through the
-frozen analysis script or, for the addendum, through a wrapper around it
-and a gradient script whose digests were recorded before their first run;
-every analysis output stores the digests of the scripts that produced it.
-Both registration documents and their SHA-256 freeze records are
-released in the public repository and are also time-stamped in the
-development repository (commits e32f2ce and 7325419). The manuscript (Section III,
-"Pre-Registration") lists the data seen before registration, the two
-rules changed after data had been seen, and the one registered
-sensitivity analysis computed after the results had been seen; analyses
-outside the registration are labelled exploratory.
+matrices or gradients was computed. The registered tests of these two
+stages ran through the frozen analysis script or, for the first addendum,
+through a wrapper around it and a gradient script whose digests were
+recorded before their first run; the analysis outputs store the digests
+of the scripts that produced them. Both registration documents and their
+SHA-256 freeze records are released in the public repository and are also
+time-stamped in the development repository (commits e32f2ce and 7325419).
+
+A second addendum with eight blocks was frozen on 8 November 2026 (commit
+a65507f in the development repository), after the results of the first two
+stages and an internal review of them were known and before any of its
+full runs; short smoke runs of the new code had been made. Two of its
+blocks were not blind: a pipeline test before the freeze had shown
+preliminary values for the transformer panel (block A) and for similarity
+adjusted for vulnerability (block G). Three deviations are on record: a
+matrix step repeated after a time-out, an interruption of the machine that
+cut the adversarial training of one run, and three runs that exceeded
+their wall-clock limits. The adversarial training of both runs of block B
+was cut at the time limit; the block missed its matching conditions and
+is reported as descriptive, without a verdict.
+
+The manuscript (Section III, "Pre-Registration") lists the data seen
+before each registration, the two rules changed after data had been seen,
+the registered sensitivity analysis computed after the results had been
+seen, the deviations and the registered analyses that were not produced;
+analyses outside the registrations are labelled exploratory.
 
 ---
 

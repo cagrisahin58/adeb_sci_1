@@ -26,23 +26,23 @@
 
 - [x] IEEE Access LaTeX template (`ieeeaccess.cls`, mandatory)
 - [x] Title matches across manuscript, cover letter, highlights, declarations and this list (gate 7)
-- [x] Abstract within the 250-word limit: 249 words (EN), checked by `scripts/check_abstract_body.py` on 2026-10-31
+- [x] Abstract within the 250-word limit: 248 words (EN), checked by `scripts/check_abstract_body.py` on 2026-12-24
 - [x] Abstract and Index Terms render in the PDF (gate 8, `check_pdf_render.py`)
 - [x] Index terms: 7 (adversarial robustness, transfer attacks, transferability, Vision Transformer, convolutional neural networks, pre-registration, evaluation methodology)
 - [x] Sections: Introduction, Related Work, Methodology, Experiments, Computational Details, Discussion, Conclusion, Appendix; Data and Code Availability; Acknowledgment
 - [x] Generative AI use disclosed in the Acknowledgment and in the cover letter
 - [ ] **Author biographies complete.** Two `IEEEbiographynophoto` blocks are present; the second author's degrees and years are missing (reviewer panel A13). Photos and the `IEEEbiography` environment are added after acceptance.
 - [ ] **ORCID iDs for all authors** (the submitting author must have ORCID linked to the IEEE account)
-- [x] References in IEEE style (`IEEEtran.bst`): 77 entries in `main.bbl`
+- [x] References in IEEE style (`IEEEtran.bst`): 80 entries in `main.bbl` (2026-12-24)
 
 ## 2. Length
 
-- [x] Page count: **26 pages** in `ieeeaccess.cls` (`main.pdf`, 2026-10-31; the last page carries only the second author biography). IEEE Access is a flat-APC journal without a hard page limit; the length follows from the registered design (panel tests, two-by-two design, attack side, three external panels).
+- [x] Page count: **30 pages** in `ieeeaccess.cls` (`main.pdf`, 2026-12-24, after the second addendum; 26 on 2026-10-31; decision K3 is open). IEEE Access is a flat-APC journal without a hard page limit; the length follows from the registered design (panel tests, two-by-two design, attack side, three external panels).
 - [ ] Reviewer panel B18: the methodology section is above its word budget; repetitions are to be trimmed in the next manuscript round.
 
 ## 3. Figures and Tables
 
-- [x] 17 figures, all vector PDF; 13 table environments (2026-10-31 visio-cizici round: five new figures, Figures 2, 4, 5, 6 and 13; the design, conditioning-mask, registry, protocol-by-setting and block-output cosine tables were replaced by Figures 2, 14, 5, 13 and 17)
+- [x] 17 figures, all vector PDF; 15 table environments on 2026-12-24, two of them new with the second addendum (2026-10-31 visio-cizici round: five new figures, Figures 2, 4, 5, 6 and 13; the design, conditioning-mask, registry, protocol-by-setting and block-output cosine tables were replaced by Figures 2, 14, 5, 13 and 17)
 - [ ] **Flat figure paths for upload** (reviewer panel A13). The manuscript reads all 17 figures from `../figures/` (installed files `fig1_study_overview.pdf` to `fig17_feature_degradation.pdf`); for the source ZIP they must be copied next to `main.tex` and the paths flattened.
 - [ ] Font size at least 6.5 pt in every figure and the arrow from (c) to (d) in the study overview (reviewer panel A12, visio-cizici round). Font size: all 17 redrawn figures passed the printed-PDF check at an 8.0 pt floor (`raporlar/visio_2026-10-31/05_visio_cizim.md`, `06_kart_cizim.md`); the arrow item is to be re-read against the new Figure 1, whose flow arrow runs from (c) to (e)
 - [ ] Grayscale readability check
@@ -81,7 +81,7 @@ The Turkish mirror (`paper/manuscript_tr`) uses the same 17 figure files with En
 ## 5. Declarations and Statements
 
 - [x] Data availability: manuscript (Data and Code Availability) and `declarations.txt` §1, same scope (CIFAR-10, CIFAR-100, SVHN, ImageNetV2; RobustBench checkpoints; timm initializations)
-- [x] **Code availability.** Published on 2026-11-07: https://github.com/cagrisahin58/cnn-vit-robustness-protocols (initial release f1bcb81 built from development commit dc12ef2 with `scripts/acik_depo_kur.sh`; 1,127 files, 36 MB; HTTPS 200). The manuscript (`main.tex`, EN and TR), the cover letter and `declarations.txt` §2-3 now say "are available at" and keep the time-stamped development commits e32f2ce and 7325419 as a second anchor.
+- [x] **Code availability.** Published on 2026-11-07: https://github.com/cagrisahin58/cnn-vit-robustness-protocols (initial release f1bcb81 built from development commit dc12ef2 with `scripts/acik_depo_kur.sh`; 1,127 files, 36 MB; HTTPS 200). The manuscript (`main.tex`, EN and TR), the cover letter and `declarations.txt` §2-3 now say "are available at" and keep the time-stamped development commits e32f2ce and 7325419 as a second anchor. Since 2026-12-24 all three limit this to the main registration, the first addendum and earlier analyses; the second addendum (a65507f) is not in the public release.
   - [ ] Repository created on GitHub under `cagrisahin58` and published (user)
   - [ ] `bash scripts/acik_depo_kur.sh --dry-run` read, then `bash scripts/acik_depo_kur.sh` run and the printed `git push` lines executed (user)
   - [ ] The URL returns 200 (`curl -s -o /dev/null -w '%{http_code}' https://github.com/cagrisahin58/cnn-vit-robustness-protocols`)
@@ -114,11 +114,11 @@ The Turkish mirror (`paper/manuscript_tr`) uses the same 17 figure files with En
 
 | File | Format | Status |
 |---|---|---|
-| Manuscript PDF | PDF | [x] compiled 2026-10-31 |
+| Manuscript PDF | PDF | [x] compiled 2026-12-24 |
 | LaTeX source | ZIP (main.tex, macros_konsey.tex, sections/, references.bib, class files, figures) | [ ] figure paths to be flattened (A13) |
-| Cover letter | PDF from `cover_letter.tex` | [x] rewritten 2026-10-31 |
-| Highlights | TXT | [x] rewritten 2026-10-31 (optional for IEEE Access) |
-| Declarations | TXT | [x] rewritten 2026-10-31 |
+| Cover letter | PDF from `cover_letter.tex` | [x] revised 2026-12-24 |
+| Highlights | TXT | [x] revised 2026-12-24 (optional for IEEE Access) |
+| Declarations | TXT | [x] revised 2026-12-24 (statements 1 to 3) |
 | Suggested reviewers | portal entry | [ ] re-check contact data |
 
 ## 10. Final Review Before Submit

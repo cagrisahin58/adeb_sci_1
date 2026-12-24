@@ -7,26 +7,28 @@ Architecture-by-Initialization Design
 Log-scale quantities; brackets are 90% intervals over training runs,
 conditional on the test images and the panel.
 
-1. Against a fixed panel of seven robust CNNs, a share of 0.936
-   [0.925, 0.948] of ViT-Tiny's CIFAR-10 source gap relative to ResNet-18
-   lies in symmetric dissimilarity, and the ViT's directional term
-   (+0.012) is equivalent to zero within the registered bound of +/-0.10.
+1. Against a fixed panel of seven robust CNNs, with target-correct rates on
+   CIFAR-10 at eps = 8/255, a share of 0.936 [0.925, 0.948] of ViT-Tiny's
+   source gap to ResNet-18 lies in symmetric dissimilarity, and the ViT's
+   directional term (+0.012) is equivalent to zero within +/-0.10.
 
-2. In a pre-registered architecture-by-initialization design, the
-   scratch-trained ViT is less similar to the panel than a ResNet-18 on
-   the same input pipeline (-0.364 [-0.415, -0.314]), a contrast that
-   moves with the ViT's lower clean accuracy; ImageNet initialization
-   narrows it more for the ViT (+0.260).
+2. Trained from scratch, the ViT is less similar to the panel than
+   ResNet-18 (-0.364 [-0.415, -0.314]), but less accurate and more
+   vulnerable. Over all 224-pixel models the vulnerability-adjusted
+   difference is only -0.021: by the registered rule, the dissimilarity
+   is largely explained by robustness level.
 
-3. On CIFAR-100 the symmetric share replicates (0.840), but equivalence of
-   the ViT's directional term is refuted (+0.143). On the logit scale the
-   directional term is strongly negative, so a small directional term is
-   limited to CIFAR-10, the log scale and a CNN panel.
+3. Equivalence of the ViT's directional term is limited to target-correct
+   rates on the log scale, a CNN panel and CIFAR-10 at eps = 8/255: it is
+   refuted on CIFAR-100 (+0.143), where the symmetric share replicates
+   (0.840); exploratory readings at eps = 16/255 (+0.150) and on commonly
+   solved images (+0.188) leave the bound; on the logit scale it is
+   strongly negative.
 
-4. The gap is retained under the best of PGD-10, momentum PGD and an
-   adapted token gradient regularization (0.960), AutoAttack flags none
-   of the new models for masking, and on ImageNetV2 transformers are less
-   similar to the panel in a descriptive, untested comparison (-0.142).
+4. The registered two-by-two contrasts, among them the larger effect of
+   ImageNet-1k initialization on the ViT (+0.260), hold at two other
+   budgets, under a longer attack and at the last checkpoint. The gap is
+   retained (0.960) under each source's best permitted attack.
 
 5. On the same models the conditioning protocol moves the transfer
    asymmetry from +4.36 to +19.37 points (mean per-pair spread
@@ -36,10 +38,15 @@ conditional on the test images and the panel.
 
 ----------------------------------------------------------------------
 Source notes (internal; not part of the portal text)
-  Revised 2026-10-31. Every number comes from results/C1_REFERANS_FOYU.md
-  (31.10.2026 version); the source line of each highlight is below.
+  Revised 2026-12-24. Every number comes from results/C1_REFERANS_FOYU.md
+  (24.12.2026 version, with M14 and M15); the source line of each
+  highlight is below.
   1: FOY M9.5 lines 1587, 1588; panel and delta from ON_KAYIT Sec. 2-3, 5
-  2: FOY M9.3 lines 1526, 1527; clean accuracy M9.2 lines 1496, 1498
-  3: FOY M10.2 lines 1838, 1839; logit M9.5 line 1603, M10.2 line 1857
-  4: FOY M9.6 line 1624; M9.7 line 1673; M10.4 line 1938
+  2: FOY M9.3 line 1526; clean accuracy and w M9.2 lines 1496, 1498;
+     adjusted difference and verdict M14.5 lines 2791, 2794
+  3: FOY M10.2 lines 1838, 1839; eps = 16/255 M14.7 line 2849 and
+     both-correct M15.1 line 2911 (both exploratory, not registered);
+     logit M9.5 line 1603, M10.2 line 1857
+  4: FOY M9.3 line 1527; M14.6 lines 2807-2818 (blocks B1-09, B1-18);
+     M9.6 line 1624
   5: FOY Table III lines 159-163; Table I lines 16, 17
