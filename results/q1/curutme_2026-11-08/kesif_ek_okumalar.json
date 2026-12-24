@@ -1,0 +1,849 @@
+{
+ "KESIFSEL_ON_KAYITLI_DEGIL": true,
+ "aciklama": "Çürütme zinciri karar tablosunun çelişik doğrulamasından doğan ek okumalar. Kural dışıdır, hiçbir hükmü değiştirmez.",
+ "uretildi_tarih": "2026-12-24",
+ "betik": "experiments/q1_curutme_kesif_ek.py",
+ "a_hucre_duzeyi": {
+  "eps8_secilen": {
+   "etiket": "ε = 8/255, PGD-10, seçilen kontrol noktası",
+   "hucreler": {
+    "V-scr": {
+     "rho": {
+      "kestirim": 0.011885915600693684,
+      "tohumlar": [
+       0.024812601580214998,
+       0.007095290278063691,
+       0.0037498549438023596
+      ],
+      "kaynak_dosya": "results/q1/konsey_ayrisim_b4.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.V-scr",
+      "ci90": [
+       -0.007196466986688703,
+       0.030968298188076074
+      ],
+      "df": 2,
+      "aralik_turu": "tohumlar üzerinden t aralığı",
+      "bant_disinda": false
+     },
+     "sigma": {
+      "kestirim": -1.0087889528473282,
+      "tohumlar": [
+       -1.0150580240524838,
+       -1.0004924765143077,
+       -1.0108163579751928
+      ],
+      "kaynak_dosya": "results/q1/konsey_ayrisim_b4.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.V-scr",
+      "ci90": [
+       -1.0214184190433908,
+       -0.9961594866512654
+      ],
+      "df": 2,
+      "aralik_turu": "tohumlar üzerinden t aralığı"
+     }
+    },
+    "V-IN": {
+     "rho": {
+      "kestirim": -0.11792657662124897,
+      "tohumlar": [
+       -0.13073090180645353,
+       -0.10512225143604444
+      ],
+      "kaynak_dosya": "results/q1/konsey_ayrisim_b4.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.V-IN",
+      "bant_disinda": true
+     },
+     "sigma": {
+      "kestirim": -0.7392475750161311,
+      "tohumlar": [
+       -0.702052768656602,
+       -0.7764423813756602
+      ],
+      "kaynak_dosya": "results/q1/konsey_ayrisim_b4.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.V-IN"
+     }
+    },
+    "R224-scr": {
+     "rho": {
+      "kestirim": -0.05848880979438009,
+      "tohumlar": [
+       -0.03808729220919917,
+       -0.07889032737956102
+      ],
+      "kaynak_dosya": "results/q1/konsey_ayrisim_b4.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.R224-scr",
+      "bant_disinda": false
+     },
+     "sigma": {
+      "kestirim": -0.6445333374558988,
+      "tohumlar": [
+       -0.6250989478626934,
+       -0.6639677270491042
+      ],
+      "kaynak_dosya": "results/q1/konsey_ayrisim_b4.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.R224-scr"
+     }
+    },
+    "R224-IN": {
+     "rho": {
+      "kestirim": -0.05427914346454996,
+      "tohumlar": [
+       -0.05609125974575761,
+       -0.05246702718334231
+      ],
+      "kaynak_dosya": "results/q1/konsey_ayrisim_b4.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.R224-IN",
+      "bant_disinda": false
+     },
+     "sigma": {
+      "kestirim": -0.6350825698654585,
+      "tohumlar": [
+       -0.6421798909162,
+       -0.6279852488147172
+      ],
+      "kaynak_dosya": "results/q1/konsey_ayrisim_b4.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.R224-IN"
+     }
+    }
+   }
+  },
+  "eps4": {
+   "etiket": "ε = 4/255",
+   "hucreler": {
+    "V-scr": {
+     "rho": {
+      "kestirim": -0.021207909211786946,
+      "tohumlar": [
+       -0.036587768650747234,
+       -0.027782700906436798,
+       0.0007467419218231963
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_e4.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.V-scr",
+      "ci90": [
+       -0.0541096097372847,
+       0.01169379131371081
+      ],
+      "df": 2,
+      "aralik_turu": "tohumlar üzerinden t aralığı",
+      "bant_disinda": false
+     },
+     "sigma": {
+      "kestirim": -1.0175479071927789,
+      "tohumlar": [
+       -1.0363894575982977,
+       -1.0098732678154505,
+       -1.0063809961645882
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_e4.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.V-scr",
+      "ci90": [
+       -1.045213493221115,
+       -0.9898823211644426
+      ],
+      "df": 2,
+      "aralik_turu": "tohumlar üzerinden t aralığı"
+     }
+    },
+    "V-IN": {
+     "rho": {
+      "kestirim": -0.13633253476812224,
+      "tohumlar": [
+       -0.11004992366972347,
+       -0.16261514586652098
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_e4.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.V-IN",
+      "bant_disinda": true
+     },
+     "sigma": {
+      "kestirim": -0.7454028045415599,
+      "tohumlar": [
+       -0.695246097931377,
+       -0.7955595111517428
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_e4.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.V-IN"
+     }
+    },
+    "R224-scr": {
+     "rho": {
+      "kestirim": -0.12503928157551136,
+      "tohumlar": [
+       -0.12375223375677252,
+       -0.1263263293942502
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_e4.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.R224-scr",
+      "bant_disinda": true
+     },
+     "sigma": {
+      "kestirim": -0.6943139099351843,
+      "tohumlar": [
+       -0.6809563478479671,
+       -0.7076714720224013
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_e4.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.R224-scr"
+     }
+    },
+    "R224-IN": {
+     "rho": {
+      "kestirim": -0.09576883837691663,
+      "tohumlar": [
+       -0.12007184848660071,
+       -0.07146582826723254
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_e4.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.R224-IN",
+      "bant_disinda": false
+     },
+     "sigma": {
+      "kestirim": -0.6716424440582437,
+      "tohumlar": [
+       -0.683646833530382,
+       -0.6596380545861054
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_e4.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.R224-IN"
+     }
+    }
+   }
+  },
+  "eps16": {
+   "etiket": "ε = 16/255",
+   "hucreler": {
+    "V-scr": {
+     "rho": {
+      "kestirim": 0.15030949195982088,
+      "tohumlar": [
+       0.14904292082645665,
+       0.1488579798720318,
+       0.15302757518097415
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_e16.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.V-scr",
+      "ci90": [
+       0.14633804925034757,
+       0.15428093466929418
+      ],
+      "df": 2,
+      "aralik_turu": "tohumlar üzerinden t aralığı",
+      "bant_disinda": true
+     },
+     "sigma": {
+      "kestirim": -0.7772558894094949,
+      "tohumlar": [
+       -0.7888540676635953,
+       -0.763509308294483,
+       -0.7794042922704062
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_e16.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.V-scr",
+      "ci90": [
+       -0.7988487127573525,
+       -0.7556630660616372
+      ],
+      "df": 2,
+      "aralik_turu": "tohumlar üzerinden t aralığı"
+     }
+    },
+    "V-IN": {
+     "rho": {
+      "kestirim": 0.008643053956796383,
+      "tohumlar": [
+       -0.0034743191004157504,
+       0.020760427014008518
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_e16.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.V-IN",
+      "bant_disinda": false
+     },
+     "sigma": {
+      "kestirim": -0.5244354393739378,
+      "tohumlar": [
+       -0.4997292164909408,
+       -0.5491416622569347
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_e16.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.V-IN"
+     }
+    },
+    "R224-scr": {
+     "rho": {
+      "kestirim": 0.05398419979838444,
+      "tohumlar": [
+       0.05631477917844942,
+       0.05165362041831946
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_e16.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.R224-scr",
+      "bant_disinda": false
+     },
+     "sigma": {
+      "kestirim": -0.42957042748611357,
+      "tohumlar": [
+       -0.4209633599468514,
+       -0.43817749502537573
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_e16.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.R224-scr"
+     }
+    },
+    "R224-IN": {
+     "rho": {
+      "kestirim": 0.050232794514378155,
+      "tohumlar": [
+       0.04835776245809674,
+       0.05210782657065957
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_e16.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.R224-IN",
+      "bant_disinda": false
+     },
+     "sigma": {
+      "kestirim": -0.42457770042643506,
+      "tohumlar": [
+       -0.42575760597700313,
+       -0.42339779487586693
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_e16.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.R224-IN"
+     }
+    }
+   }
+  },
+  "pgd50": {
+   "etiket": "PGD-50",
+   "hucreler": {
+    "V-scr": {
+     "rho": {
+      "kestirim": 0.06447640411841561,
+      "tohumlar": [
+       0.07331221318536188,
+       0.057561550612201105,
+       0.06255544855768386
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_pgd50.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.V-scr",
+      "ci90": [
+       0.05090675268405112,
+       0.0780460555527801
+      ],
+      "df": 2,
+      "aralik_turu": "tohumlar üzerinden t aralığı",
+      "bant_disinda": false
+     },
+     "sigma": {
+      "kestirim": -1.0388630284015308,
+      "tohumlar": [
+       -1.0471853614311268,
+       -1.0259679016296588,
+       -1.043435822143807
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_pgd50.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.V-scr",
+      "ci90": [
+       -1.0579532725777592,
+       -1.0197727842253024
+      ],
+      "df": 2,
+      "aralik_turu": "tohumlar üzerinden t aralığı"
+     }
+    },
+    "V-IN": {
+     "rho": {
+      "kestirim": -0.0849501112019192,
+      "tohumlar": [
+       -0.10273300696055587,
+       -0.06716721544328252
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_pgd50.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.V-IN",
+      "bant_disinda": false
+     },
+     "sigma": {
+      "kestirim": -0.7679394883879664,
+      "tohumlar": [
+       -0.7300222984512156,
+       -0.8058566783247174
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_pgd50.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.V-IN"
+     }
+    },
+    "R224-scr": {
+     "rho": {
+      "kestirim": -0.04199992173411313,
+      "tohumlar": [
+       -0.023009509920160598,
+       -0.06099033354806565
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_pgd50.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.R224-scr",
+      "bant_disinda": false
+     },
+     "sigma": {
+      "kestirim": -0.6700560168782423,
+      "tohumlar": [
+       -0.6517024172472354,
+       -0.6884096165092491
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_pgd50.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.R224-scr"
+     }
+    },
+    "R224-IN": {
+     "rho": {
+      "kestirim": -0.035282394477933035,
+      "tohumlar": [
+       -0.03783278548277358,
+       -0.0327320034730925
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_pgd50.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.R224-IN",
+      "bant_disinda": false
+     },
+     "sigma": {
+      "kestirim": -0.6613603949203833,
+      "tohumlar": [
+       -0.6693069703472331,
+       -0.6534138194935336
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B109_ayrisim_pgd50.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.R224-IN"
+     }
+    }
+   }
+  },
+  "son": {
+   "etiket": "son kontrol noktası",
+   "hucreler": {
+    "V-scr": {
+     "rho": {
+      "kestirim": 0.028082859189993873,
+      "tohumlar": [
+       0.043280268233615846,
+       0.0009575908620241026,
+       0.04001071847434168
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B118_ayrisim_son.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.V-scr",
+      "ci90": [
+       -0.011615617359408994,
+       0.06778133573939674
+      ],
+      "df": 2,
+      "aralik_turu": "tohumlar üzerinden t aralığı",
+      "bant_disinda": false
+     },
+     "sigma": {
+      "kestirim": -1.0454915436038232,
+      "tohumlar": [
+       -1.084835152031594,
+       -1.0031153138943383,
+       -1.0485241648855372
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B118_ayrisim_son.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.V-scr",
+      "ci90": [
+       -1.1145175689510496,
+       -0.976465518256597
+      ],
+      "df": 2,
+      "aralik_turu": "tohumlar üzerinden t aralığı"
+     }
+    },
+    "V-IN": {
+     "rho": {
+      "kestirim": -0.0772285750641919,
+      "tohumlar": [
+       -0.08786915770766648,
+       -0.0665879924207173
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B118_ayrisim_son.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.V-IN",
+      "bant_disinda": false
+     },
+     "sigma": {
+      "kestirim": -0.8442983642433486,
+      "tohumlar": [
+       -0.7941548677749897,
+       -0.8944418607117075
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B118_ayrisim_son.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.V-IN"
+     }
+    },
+    "R224-scr": {
+     "rho": {
+      "kestirim": -0.05344929452029308,
+      "tohumlar": [
+       -0.060299284013677124,
+       -0.04659930502690903
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B118_ayrisim_son.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.R224-scr",
+      "bant_disinda": false
+     },
+     "sigma": {
+      "kestirim": -0.7007977483619005,
+      "tohumlar": [
+       -0.6755113239829595,
+       -0.7260841727408414
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B118_ayrisim_son.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.R224-scr"
+     }
+    },
+    "R224-IN": {
+     "rho": {
+      "kestirim": -0.0780271460125553,
+      "tohumlar": [
+       -0.07407146932595712,
+       -0.08198282269915347
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B118_ayrisim_son.json",
+      "anahtar_yolu": "b4.F_B4.degerler.rho.R224-IN",
+      "bant_disinda": false
+     },
+     "sigma": {
+      "kestirim": -0.7118270242294863,
+      "tohumlar": [
+       -0.7065335865557467,
+       -0.7171204619032259
+      ],
+      "kaynak_dosya": "results/q1/curutme_2026-11-08/B118_ayrisim_son.json",
+      "anahtar_yolu": "b4.F_B4.degerler.sigma.R224-IN"
+     }
+    }
+   }
+  }
+ },
+ "b_G_kumesi": {
+  "kaynak_dosya": "results/q1/curutme_2026-11-08/cozumleme_G.json",
+  "anahtar_yolu": "sonuc.tum_modeller.hucreler.<hucre>.model.<model>.{omega,sigma}",
+  "ortak_egim": -2.073384408799093,
+  "artik_fark_on_kayitli": -0.020977885989926108,
+  "artik_fark_ci90": [
+   -0.03520264535688532,
+   -0.010769831662906817
+  ],
+  "artik_fark_ci95": [
+   -0.03779969530725353,
+   -0.008313174465538573
+  ],
+  "tum_15_model": {
+   "n_V": 9,
+   "n_R": 6,
+   "omega_araligi_V": [
+    3.876254773850894,
+    4.064532187841513
+   ],
+   "omega_araligi_R": [
+    3.8057416188244972,
+    3.8986156346707284
+   ],
+   "egim_V": -2.0958399302190864,
+   "egim_R": -0.6259623327031536,
+   "ortak_aile_ici_egim": -1.8778463671226142,
+   "V_artigi_yalniz_R_dogrusuna_gore": -0.18154660215590118,
+   "R_omega_araligi_disinda_kalan_V_modeli": 7,
+   "not": "V modellerinin çoğu R modellerinin ω aralığının dışındadır; R doğrusuna göre artık bir uzatmadır."
+  },
+  "vscrp_haric_13_model": {
+   "n_V": 7,
+   "n_R": 6,
+   "omega_araligi_V": [
+    3.876254773850894,
+    4.023759909775361
+   ],
+   "omega_araligi_R": [
+    3.8057416188244972,
+    3.8986156346707284
+   ],
+   "egim_V": -2.3041193942664107,
+   "egim_R": -0.6259623327031536,
+   "ortak_aile_ici_egim": -1.960314487485578,
+   "V_artigi_yalniz_R_dogrusuna_gore": -0.1666202043055446,
+   "R_omega_araligi_disinda_kalan_V_modeli": 5,
+   "not": "V modellerinin çoğu R modellerinin ω aralığının dışındadır; R doğrusuna göre artık bir uzatmadır."
+  }
+ },
+ "c_yakin_ciftler": {
+  "esikler": {
+   "temiz_puan": 6.0,
+   "w_puan": 2.0,
+   "kaynak": "ön kayıt eki §6"
+  },
+  "not": "Bütün ImageNet başlatmalı V hücreleri ile bütün R224 hücreleri verilmiştir; seçme yapılmamıştır. Aralıklar dondurulmuş bootstrap işleviyle, on kayitli bloklarla ayni tohum ve agirlikla uretilmistir. Eşleşen hücreler sıfırdan ViT'yi içermez.",
+  "ciftler": {
+   "V-IN - R224-scr": {
+    "sigma_farki": -0.09471423756023234,
+    "ci90": [
+     -0.10718576312065124,
+     -0.08283663392066956
+    ],
+    "ci95": [
+     -0.10947672873735428,
+     -0.08038673624396325
+    ],
+    "aralik_turu": "görüntü bootstrap (B = 2000); tohum değişkenliğini taşımaz",
+    "temiz_fark_puan": -2.299999999999997,
+    "w_fark_puan": 0.7752908287461509,
+    "omega_farki": 0.01535349553445231,
+    "ortak_egimle_beklenen_sigma_farki": -0.03183369826169992,
+    "temiz_esigi_tutuyor": true,
+    "w_esigi_tutuyor": true,
+    "iki_esik_tutuyor": true,
+    "kaynak_dosya": "results/q1/curutme_2026-11-08/cozumleme_B.json",
+    "anahtar_yolu": "sonuc.tum_modeller.hucreler.{V-IN,R224-scr}.{sigma,temiz,w,omega}"
+   },
+   "V-IN - R224-IN": {
+    "sigma_farki": -0.10416500515067262,
+    "ci90": [
+     -0.11673905551433564,
+     -0.09254528135061264
+    ],
+    "ci95": [
+     -0.11921765431761741,
+     -0.089705278724432
+    ],
+    "aralik_turu": "görüntü bootstrap (B = 2000); tohum değişkenliğini taşımaz",
+    "temiz_fark_puan": -2.5749999999999886,
+    "w_fark_puan": 1.6369137284886364,
+    "omega_farki": 0.03311141274393803,
+    "ortak_egimle_beklenen_sigma_farki": -0.06865268693659271,
+    "temiz_esigi_tutuyor": true,
+    "w_esigi_tutuyor": true,
+    "iki_esik_tutuyor": true,
+    "kaynak_dosya": "results/q1/curutme_2026-11-08/cozumleme_B.json",
+    "anahtar_yolu": "sonuc.tum_modeller.hucreler.{V-IN,R224-IN}.{sigma,temiz,w,omega}"
+   },
+   "V-IN - R224-SWSL": {
+    "sigma_farki": -0.14181972075198834,
+    "ci90": [
+     -0.15517404675483704,
+     -0.12954475730657578
+    ],
+    "ci95": [
+     -0.15726472213864326,
+     -0.12712823748588561
+    ],
+    "aralik_turu": "görüntü bootstrap (B = 2000); tohum değişkenliğini taşımaz",
+    "temiz_fark_puan": -0.6349999999999909,
+    "w_fark_puan": 4.244108815141502,
+    "omega_farki": 0.08894644029384224,
+    "ortak_egimle_beklenen_sigma_farki": -0.18442016252343194,
+    "temiz_esigi_tutuyor": true,
+    "w_esigi_tutuyor": false,
+    "iki_esik_tutuyor": false,
+    "kaynak_dosya": "results/q1/curutme_2026-11-08/cozumleme_B.json",
+    "anahtar_yolu": "sonuc.tum_modeller.hucreler.{V-IN,R224-SWSL}.{sigma,temiz,w,omega}"
+   },
+   "V-IN21k - R224-scr": {
+    "sigma_farki": -0.08080183668491236,
+    "ci90": [
+     -0.09269483089447021,
+     -0.06919884085655213
+    ],
+    "ci95": [
+     -0.09519744962453842,
+     -0.06713159382343292
+    ],
+    "aralik_turu": "görüntü bootstrap (B = 2000); tohum değişkenliğini taşımaz",
+    "temiz_fark_puan": -2.200000000000003,
+    "w_fark_puan": 0.5741698813937361,
+    "omega_farki": 0.011706255102759577,
+    "ortak_egimle_beklenen_sigma_farki": -0.024271566815486534,
+    "temiz_esigi_tutuyor": true,
+    "w_esigi_tutuyor": true,
+    "iki_esik_tutuyor": true,
+    "kaynak_dosya": "results/q1/curutme_2026-11-08/cozumleme_B.json",
+    "anahtar_yolu": "sonuc.tum_modeller.hucreler.{V-IN21k,R224-scr}.{sigma,temiz,w,omega}"
+   },
+   "V-IN21k - R224-IN": {
+    "sigma_farki": -0.09025260427535264,
+    "ci90": [
+     -0.10197076499462128,
+     -0.07859564870595932
+    ],
+    "ci95": [
+     -0.10440395325422287,
+     -0.07634390145540237
+    ],
+    "aralik_turu": "görüntü bootstrap (B = 2000); tohum değişkenliğini taşımaz",
+    "temiz_fark_puan": -2.4749999999999943,
+    "w_fark_puan": 1.4357927811362217,
+    "omega_farki": 0.029464172312245296,
+    "ortak_egimle_beklenen_sigma_farki": -0.061090555490379325,
+    "temiz_esigi_tutuyor": true,
+    "w_esigi_tutuyor": true,
+    "iki_esik_tutuyor": true,
+    "kaynak_dosya": "results/q1/curutme_2026-11-08/cozumleme_B.json",
+    "anahtar_yolu": "sonuc.tum_modeller.hucreler.{V-IN21k,R224-IN}.{sigma,temiz,w,omega}"
+   },
+   "V-IN21k - R224-SWSL": {
+    "sigma_farki": -0.12790731987666837,
+    "ci90": [
+     -0.1399502158164978,
+     -0.11613340675830841
+    ],
+    "ci95": [
+     -0.14203382506966591,
+     -0.1135753482580185
+    ],
+    "aralik_turu": "görüntü bootstrap (B = 2000); tohum değişkenliğini taşımaz",
+    "temiz_fark_puan": -0.5349999999999966,
+    "w_fark_puan": 4.042987867789087,
+    "omega_farki": 0.08529919986214951,
+    "ortak_egimle_beklenen_sigma_farki": -0.17685803107721856,
+    "temiz_esigi_tutuyor": true,
+    "w_esigi_tutuyor": false,
+    "iki_esik_tutuyor": false,
+    "kaynak_dosya": "results/q1/curutme_2026-11-08/cozumleme_B.json",
+    "anahtar_yolu": "sonuc.tum_modeller.hucreler.{V-IN21k,R224-SWSL}.{sigma,temiz,w,omega}"
+   }
+  }
+ },
+ "d_tohum_duzeyi": {
+  "A": {
+   "kaynak_dosya": "results/q1/curutme_2026-11-08/cozumleme_A.json",
+   "anahtar_yolu": "sonuc.tum_modeller.hucreler.<hucre>.model.<model>.{sigma,rho}",
+   "tohumlar": {
+    "V-scr": {
+     "sigma": {
+      "ViT_Tiny_AT_s2001": -1.1854920407526932,
+      "ViT_Tiny_AT_s2002": -1.159452288990413,
+      "ViT_Tiny_AT_s2003": -1.1722984015964735
+     },
+     "rho": {
+      "ViT_Tiny_AT_s2001": 0.22233055440553467,
+      "ViT_Tiny_AT_s2002": 0.20723440342339114,
+      "ViT_Tiny_AT_s2003": 0.20934159388808998
+     }
+    },
+    "V-IN": {
+     "sigma": {
+      "V_IN_s2101": -0.807528595297748,
+      "V_IN_s2102": -0.8828540045632443
+     },
+     "rho": {
+      "V_IN_s2101": 0.020967805492249823,
+      "V_IN_s2102": 0.031585186697925684
+     }
+    },
+    "R224-scr": {
+     "sigma": {
+      "R224_scr_s1201": -0.8404170187991257,
+      "R224_scr_s1202": -0.8794067428227081
+     },
+     "rho": {
+      "R224_scr_s1201": 0.10847939205426047,
+      "R224_scr_s1202": 0.08524331986522649
+     }
+    },
+    "R224-IN": {
+     "sigma": {
+      "R224_IN_s1301": -0.8174376465606812,
+      "R224_IN_s1302": -0.805731004680504
+     },
+     "rho": {
+      "R224_IN_s1301": 0.08755839831701984,
+      "R224_IN_s1302": 0.10334858003573655
+     }
+    }
+   },
+   "sigma_T_farki_kosular_uzerinden_t": {
+    "kestirim": -0.03360697430990356,
+    "ci90": [
+     -0.1449017444092498,
+     0.07768779578944267
+    ],
+    "ci95": [
+     -0.1976018753773786,
+     0.1303879267575715
+    ],
+    "df": 2
+   },
+   "sigma_T_farki_tek_panel_uyesiyle": {
+    "degerler": {
+     "Debenedetti2022Light_XCiT-S12": -0.029303159631276166,
+     "Debenedetti2022Light_XCiT-M12": -0.02565113843513711,
+     "Debenedetti2022Light_XCiT-L12": -0.0458666248632974
+    },
+    "kaynak_dosya": "results/q1/curutme_2026-11-08/A_matris/per_sample_*.npz",
+    "anahtar_yolu": "dondurulmuş model_duzeyi, panel = [üye]"
+   }
+  },
+  "C2": {
+   "kaynak_dosya": "results/q1/curutme_2026-11-08/cozumleme_C2.json",
+   "anahtar_yolu": "sonuc.tum_modeller.hucreler.<hucre>.model.<model>.sigma",
+   "tohumlar": {
+    "V-IN21k": {
+     "V_IN21k_s2501": -0.7327020593323712,
+     "V_IN21k_s2502": -0.7179682889492512
+    },
+    "V-IN": {
+     "V_IN_s2101": -0.702052768656602,
+     "V_IN_s2102": -0.7764423813756602
+    },
+    "R224-SWSL": {
+     "R224_SWSL_s1501": -0.6169913919981024,
+     "R224_SWSL_s1502": -0.5778643165301832
+    },
+    "R224-IN": {
+     "R224_IN_s1301": -0.6421798909162,
+     "R224_IN_s1302": -0.6279852488147172
+    }
+   },
+   "tohumlar_arasi_fark": {
+    "V-IN21k": 0.01473377038311996,
+    "V-IN": 0.0743896127190582,
+    "R224-SWSL": 0.03912707546791916,
+    "R224-IN": 0.014194642101482802
+   },
+   "sigma_farki_SWSL_eksi_R224IN_kosular_uzerinden_t": {
+    "kestirim": 0.037654715601315725,
+    "ci90": [
+     -0.02754684499803406,
+     0.10285627620066551
+    ],
+    "ci95": [
+     -0.04726159026944986,
+     0.1225710214720813
+    ],
+    "df": 4
+   },
+   "olcek_etkilesimi_kosular_uzerinden_t": {
+    "kestirim": -0.02374231472599575,
+    "ci90": [
+     -0.11595124601348744,
+     0.06846661656149594
+    ],
+    "ci95": [
+     -0.1438321061550545,
+     0.09634747670306301
+    ],
+    "df": 4
+   }
+  },
+  "not": "t aralıkları birleşik varyanslıdır, hücre başına iki koşuya dayanır ve ön kayıtta yoktur."
+ },
+ "meta": {
+  "betik_sha256": "bc218440118229fd9acd79bf724236476f95645daf8503299e1d5d14683360b0",
+  "dondurulmus_betik_sha256": "4bce2c983ace1d2ce877af7fa9406d3bdb5cd137f422bcd5f55b11d91b667389",
+  "girdi_sha256": {
+   "raporlar/konsey_2026-10-29/hucre_tablosu_curutme.json": "34ec1dc765e7522bffb1f6c75c99cb4bd85d64d04382d2365362401b456d66e7",
+   "results/q1/curutme_2026-11-08/B109_ayrisim_e16.json": "cde30f583b209850bd4de3502f798919a11e6c675d2d8b4700367588840b3ad6",
+   "results/q1/curutme_2026-11-08/B109_ayrisim_e4.json": "94dc577cb871bf21bf4e323a49c047be5f0addd760ed2ee22a6ada2d8705f8d7",
+   "results/q1/curutme_2026-11-08/B109_ayrisim_pgd50.json": "8736dd38e9ab24ec25b8099c0fb6d4e380fb6955367ab8a7c7cbad24d51bf68d",
+   "results/q1/curutme_2026-11-08/B118_ayrisim_son.json": "626c1e75106550578bc2662c3d2541615d67998be9998618efb957145f25db20",
+   "results/q1/curutme_2026-11-08/cozumleme_A.json": "81494d24303276e2762705a3c642b3ba6e605c3c83e7bf39d4cd90d2caff0900",
+   "results/q1/curutme_2026-11-08/cozumleme_B.json": "07a7fa6ee64caee84ccfcfa0fb3005614454dbc73ed367cba7654e774690c4a3",
+   "results/q1/curutme_2026-11-08/cozumleme_C2.json": "b799f48b62a318299f98db5765edc8f636df0d12e0bf18435caa15af3266de08",
+   "results/q1/curutme_2026-11-08/cozumleme_G.json": "f03a388595a79171fc1036377f203dbcd9f30bcc364e55b11cbedc0484cdad33",
+   "results/q1/konsey_ayrisim_b4.json": "5c50890819c509b9ef890373797b4f303eea8427d05f3f4025c31019380ca99b"
+  }
+ }
+}

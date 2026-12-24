@@ -2385,7 +2385,7 @@ Uc yeni sekil (Y1 fig:design_recipe, Y4 fig:registry_map, Y5 fig:prereg_chain) i
 
 Etiket (`etiket`): Y1 fig:design_recipe kaynagi: 2x2 tasarim ve egitim tarifi (B3 ve C1).
 
-`results/q1/konsey_b3_tarif.json` meta: betik arsiv/b2_yardimci/_m13_tarif.py betik_sha256 08468c4725e935f09dc67d3f006afcefbfe13fd5b736ba08e12987222e25dde5 (dosyadan hesaplanan AYNI); ortak modul arsiv/b2_yardimci/_m13_ortak.py c17618e252c0d08b8b4a5e01960d676f4f9e71b9d80e39cfd9906b5cc1069d98 (AYNI); uretildi_utc 2026-10-31T18:18:19.218184+00:00; python 3.10.12; kaynak dosya sayisi (kaynaklar_sha256) 41; kaynaklardan simdi farkli olan (foy haric; foy satirlari satir sha256'siyla ayrica denetlenir): yok. Foy ozeti (`meta.foy_ozeti.m13_haric_sha256`; foyden '## M13:' bolumu cikarilmis metnin sha256'si, denetimi arsiv/b2_yardimci/_m13_kontrol.py): 00cc422f01c0d9641d46bebd544eea0cb2a915256906bacf77d7f898f937979f. Git'ten salt okunan surumler (`meta.git_kaynaklari.blob`): 7 dosya (77ae259, 77ae259^).
+`results/q1/konsey_b3_tarif.json` meta: betik arsiv/b2_yardimci/_m13_tarif.py betik_sha256 08468c4725e935f09dc67d3f006afcefbfe13fd5b736ba08e12987222e25dde5 (dosyadan hesaplanan AYNI); ortak modul arsiv/b2_yardimci/_m13_ortak.py c17618e252c0d08b8b4a5e01960d676f4f9e71b9d80e39cfd9906b5cc1069d98 (AYNI); uretildi_utc 2026-10-31T18:18:19.218184+00:00; python 3.10.12; kaynak dosya sayisi (kaynaklar_sha256) 41; kaynaklardan simdi farkli olan (foy haric; foy satirlari satir sha256'siyla ayrica denetlenir): ['cli/train.py', 'src/models/r224.py', 'src/training/trainer.py']. Foy ozeti (`meta.foy_ozeti.m13_haric_sha256`; foyden '## M13:' bolumu cikarilmis metnin sha256'si, denetimi arsiv/b2_yardimci/_m13_kontrol.py): 00cc422f01c0d9641d46bebd544eea0cb2a915256906bacf77d7f898f937979f. Git'ten salt okunan surumler (`meta.git_kaynaklari.blob`): 7 dosya (77ae259, 77ae259^).
 
 (a) Hucreler ve girdi hatti (`hucreler.<h>`.{blok, girdi_hatti, tohumlar, on_kayit_satiri}):
 
@@ -2660,6 +2660,239 @@ Kayit oncesi gorulen veriler (`kayit_oncesi_gorulen_veriler`): ana on kayit `rap
 Bu bolumde (M13.1-M13.3) satir sha256'si JSON'daki kayittan farkli cikan foy referanslari: yok.
 
 _Kaynak: `results/q1/konsey_zaman_cizelgesi.json` etiket, meta (foy_ozeti, yeniden_uretim_notu dahil); saat_dilimi; dondurma.<on_kayit|ek_on_kayit>.{commit, utc, kaynak, dondurma_commiti_dosyayi_ekleyen_ilk_commit}; B2; konsey_zinciri[]; B3_asamalari[]; ek_zincir[]; masa_cozumlemeleri; matrisler; donanim; egitim_suresi; sapma_kaydi_basliklari; kayit_oncesi_gorulen_veriler; denetimler_
+
+
+## M14: Curutme zinciri ek bloklari (2026-11-08)
+
+_Kaynak: `results/q1/curutme_2026-11-08/ (cozumleme_*.json, B109_ayrisim_*.json, B118_ayrisim_son.json, D_maskeleme.json, D_b10/, G/, V_scrp_*); raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md`_
+
+08-10.11.2026'da kosan ek on kayitli bloklardir (A, B, C1, C2, D, G, B1-09, B1-18). Karar etiketleri `raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md` §5-§12 kurallarindandir; sapmalar `raporlar/konsey_2026-10-29/ON_KAYIT_SAPMALAR_CURUTME_2026-11-08.md` dosyasindadir. Log olcek, bolunmus yari kestirici. Iki aralik turu vardir ve karistirilmaz: A, B, C1, C2 ve G'de goruntu bootstrap'i (B = 2000), tohum degiskenligini tasimaz; B1-09 ve B1-18'de kosular uzerinden t araligi (birlesik varyans, df 5), goruntulere ve panele kosullu. V-scr+ modellerinin cekismeli egitimi tohum suresi sinirinda KIRPILMISTIR (M14.2).
+
+SAPMA SONRASI isaretleri (on kayit §15; kayitlar sapma dosyasinda): S1 = A:matris adiminin zaman asimiyla yinelenmesi, S2 = 08.11 kesintisinin V_scrp_s2401 AT asamasini kirpmasi, S3 = tohum sure sinirinin asilmasi (V_scrp_s2401, V_scrp_s2402, V_IN21k_s2501).
+
+| Alt bolum | Isaret | Hukme etkisi |
+|---|---|---|
+| M14.1 A | SAPMA SONRASI (S1) | yok |
+| M14.2 B | SAPMA SONRASI (S2, S3) | bilinmiyor; blok betimsel |
+| M14.3 C1 | SAPMA SONRASI (S3) | yok |
+| M14.3 C2, yalniz olcek etkilesimi | SAPMA SONRASI (S3) | yok |
+| M14.4 D | SAPMA SONRASI (S2, S3) | yok |
+| M14.5 G | SAPMA SONRASI (S2, S3) | yok |
+| M14.6 B1-09 ve B1-18 | isaret yok | - |
+
+
+### M14.1 A: uc XCiT'li ayna paneli (SAPMA SONRASI S1)
+
+| Nicelik | Kestirim | %90 | %95 | Dosya | Anahtar yolu |
+|---|---|---|---|---|---|
+| rho_T(V-IN) (birincil, 22 model) | +0.026 | [-0.004; +0.056] | [-0.009; +0.061] | `cozumleme_A.json` | `sonuc.tum_modeller.blok_sonucu.rho_T_V_IN` |
+| sigma_T(V-IN) - sigma_T(R224-IN) (birincil, 22 model) | -0.034 | [-0.048; -0.019] | [-0.050; -0.017] | `cozumleme_A.json` | `sonuc.tum_modeller.blok_sonucu.sigma_T_fark_VIN_eksi_R224IN` |
+| rho_T(V-scr) (betimsel; birincil, 22 model) | +0.213 | [+0.173; +0.255] | [+0.165; +0.261] | `cozumleme_A.json` | `sonuc.tum_modeller.blok_sonucu.ikincil_sifirdan.rho_T_V_scr` |
+| sigma_T(V-scr) - sigma_T(R224-scr) (betimsel; birincil, 22 model) | -0.313 | [-0.330; -0.295] | [-0.334; -0.292] | `cozumleme_A.json` | `sonuc.tum_modeller.blok_sonucu.ikincil_sifirdan.sigma_T_fark_Vscr_eksi_R224scr` |
+| rho_T(V-IN) (ikincil, 28 modelli matris; ayni hucreler, bagimsiz yineleme degil) | +0.026 | [-0.004; +0.056] | [-0.009; +0.061] | `cozumleme_A_d28.json` | `sonuc.tum_modeller.blok_sonucu.rho_T_V_IN` |
+| sigma_T(V-IN) - sigma_T(R224-IN) (ikincil, 28 modelli matris; ayni hucreler, bagimsiz yineleme degil) | -0.034 | [-0.048; -0.019] | [-0.050; -0.017] | `cozumleme_A_d28.json` | `sonuc.tum_modeller.blok_sonucu.sigma_T_fark_VIN_eksi_R224IN` |
+| rho_T(V-scr) (betimsel; ikincil, 28 modelli matris; ayni hucreler, bagimsiz yineleme degil) | +0.213 | [+0.173; +0.255] | [+0.165; +0.261] | `cozumleme_A_d28.json` | `sonuc.tum_modeller.blok_sonucu.ikincil_sifirdan.rho_T_V_scr` |
+| sigma_T(V-scr) - sigma_T(R224-scr) (betimsel; ikincil, 28 modelli matris; ayni hucreler, bagimsiz yineleme degil) | -0.313 | [-0.330; -0.295] | [-0.334; -0.292] | `cozumleme_A_d28.json` | `sonuc.tum_modeller.blok_sonucu.ikincil_sifirdan.sigma_T_fark_Vscr_eksi_R224scr` |
+
+Hukum (§5): rho satiri esdeger, sigma satiri negatif. Sigma satirinin tek XCiT'li panelde de negatif oldugu on kayittan once biliniyordu (§1). Panel: Debenedetti2022Light_XCiT-S12, Debenedetti2022Light_XCiT-M12, Debenedetti2022Light_XCiT-L12.
+
+| Hucre | n | sigma | rho | omega | w (%) | Temiz (%) | Modeller: sigma / rho / w / temiz |
+|---|---|---|---|---|---|---|---|
+| V-scr | 3 | -1.172 | +0.213 | 4.019 | 55.63 | 73.53 | ViT_Tiny_AT_s2001 -1.185 / +0.222 / 55.91 / 74.10; ViT_Tiny_AT_s2002 -1.159 / +0.207 / 55.86 / 73.47; ViT_Tiny_AT_s2003 -1.172 / +0.209 / 55.12 / 73.01 |
+| V-IN | 2 | -0.845 | +0.026 | 3.905 | 49.68 | 83.43 | V_IN_s2101 -0.808 / +0.021 / 48.24 / 83.39; V_IN_s2102 -0.883 / +0.032 / 51.11 / 83.47 |
+| R224-scr | 2 | -0.860 | +0.097 | 3.890 | 48.90 | 85.73 | R224_scr_s1201 -0.840 / +0.108 / 49.33 / 86.35; R224_scr_s1202 -0.879 / +0.085 / 48.47 / 85.11 |
+| R224-IN | 2 | -0.812 | +0.095 | 3.872 | 48.04 | 86.00 | R224_IN_s1301 -0.817 / +0.088 / 48.34 / 85.76; R224_IN_s1302 -0.806 / +0.103 / 47.73 / 86.25 |
+| C1-R32 | 3 | -0.863 | +0.114 | 3.882 | 48.52 | 85.79 | ResNet18_AT_s1001 -0.876 / +0.147 / 47.56 / 85.37; ResNet18_AT_s1002 -0.855 / +0.085 / 48.85 / 85.94; ResNet18_AT_s1003 -0.858 / +0.111 / 49.15 / 86.05 |
+
+_Kaynak: `results/q1/curutme_2026-11-08/cozumleme_A.json`, `results/q1/curutme_2026-11-08/cozumleme_A_d28.json` sonuc.tum_modeller_
+
+
+### M14.2 B: V-scr+ (sifirdan ViT-Tiny, guclu temiz tarif; KIRPILMIS cekismeli egitim, SAPMA SONRASI S2 S3, betimsel)
+
+| Nicelik | Kestirim | %90 | %95 | Dosya | Anahtar yolu |
+|---|---|---|---|---|---|
+| sigma(V-scr+) - sigma(R224-scr) | -0.323 | [-0.337; -0.308] | [-0.340; -0.306] | `cozumleme_B.json` | `sonuc.tum_modeller.blok_sonucu.sigma_fark_Vscrp_eksi_R224scr` |
+| rho(V-scr+) - rho(R224-scr) (ikincil) | +0.056 | [+0.027; +0.086] | [+0.021; +0.090] | `cozumleme_B.json` | `sonuc.tum_modeller.blok_sonucu.rho_fark_Vscrp_eksi_R224scr` |
+| sigma(V-scr+) - sigma(V-scr) (ikincil) | +0.042 | [+0.028; +0.055] | [+0.025; +0.057] | `cozumleme_B.json` | `sonuc.tum_modeller.blok_sonucu.sigma_fark_Vscrp_eksi_Vscr` |
+
+Eslesme (blok_sonucu.eslesme): temiz fark -11.48 puan (esik 6, tutuyor hayir); w farki +7.47 puan (esik 2, tutuyor hayir); tohum 2. Hukum (§6): betimsel (eslesme kosulu tutmadi ya da iki tohum yok); G blogu birincil okuma. Kod etiketi `etiket_bilgi_icin` = H_mimari yalniz bilgidir, destek degildir.
+
+Tohum bazinda (turetilmis, kural disi; model eksi R224-scr hucre ortalamasi, puan): V_scrp_s2401 temiz -16.05, w +9.34; V_scrp_s2402 temiz -6.92, w +5.61.
+
+| Model | Temiz asama en iyi dogrulama (%) | Esik | Manipulasyon | AT durumu | Secilen AT epogu | Son biten AT epogu | Tohum siniri (s) | Kirpilma isareti |
+|---|---|---|---|---|---|---|---|---|
+| V_scrp_s2401 | 91.45 | 88.00 | GECTI | SURE_SINIRI | 2 | 2 | 18000 | KIRPILMIS OLABILIR |
+| V_scrp_s2402 | 91.10 | 88.00 | GECTI | SURE_SINIRI | 31 | 34 | 18000 | KIRPILMIS OLABILIR |
+
+Pilot (`B_pilot.json`): epok suresi 14.3 s, E_temiz 200, gpu_paylasimli hayir.
+
+| Hucre | n | sigma | rho | omega | w (%) | Temiz (%) | Modeller: sigma / rho / w / temiz |
+|---|---|---|---|---|---|---|---|
+| V-scr+ | 2 | -0.967 | -0.003 | 4.031 | 56.37 | 74.25 | V_scrp_s2401 -1.049 / +0.051 / 58.24 / 69.68; V_scrp_s2402 -0.886 / -0.056 / 54.51 / 78.81 |
+| V-scr | 3 | -1.009 | +0.012 | 4.019 | 55.63 | 73.53 | ViT_Tiny_AT_s2001 -1.015 / +0.025 / 55.91 / 74.10; ViT_Tiny_AT_s2002 -1.000 / +0.007 / 55.86 / 73.47; ViT_Tiny_AT_s2003 -1.011 / +0.004 / 55.12 / 73.01 |
+| R224-scr | 2 | -0.645 | -0.058 | 3.890 | 48.90 | 85.73 | R224_scr_s1201 -0.625 / -0.038 / 49.33 / 86.35; R224_scr_s1202 -0.664 / -0.079 / 48.47 / 85.11 |
+
+_Kaynak: `results/q1/curutme_2026-11-08/cozumleme_B.json` sonuc.tum_modeller; `results/q1/curutme_2026-11-08/V_scrp_s2401_manip.json`, `V_scrp_s2402_manip.json`, `V_scrp_s2401_sure_siniri.json`, `V_scrp_s2402_sure_siniri.json`, `B_pilot.json`_
+
+
+### M14.3 C1 ve C2: buyuk olcekli on egitim (C1 ve C2 etkilesimi SAPMA SONRASI S3)
+
+| Nicelik | Kestirim | %90 | %95 | Dosya | Anahtar yolu |
+|---|---|---|---|---|---|
+| C1: sigma(V-IN21k) - sigma(V-IN) | +0.014 | [+0.002; +0.026] | [-0.000; +0.029] | `cozumleme_C1.json` | `sonuc.tum_modeller.blok_sonucu.sigma_fark_VIN21k_eksi_VIN` |
+| C1: rho(V-IN21k) - rho(V-IN) | -0.011 | [-0.035; +0.013] | [-0.040; +0.017] | `cozumleme_C1.json` | `sonuc.tum_modeller.blok_sonucu.rho_fark_VIN21k_eksi_VIN` |
+| C2: sigma(R224-SWSL) - sigma(R224-IN) | +0.038 | [+0.026; +0.048] | [+0.024; +0.050] | `cozumleme_C2.json` | `sonuc.tum_modeller.blok_sonucu.sigma_fark_SWSL_eksi_R224IN` |
+| C2: olcek etkilesimi (betimsel) | -0.024 | [-0.039; -0.007] | [-0.043; -0.004] | `cozumleme_C2.json` | `sonuc.tum_modeller.blok_sonucu.olcek_etkilesimi` |
+
+Hukum: C1 (§7) etkisiz; C2 (§8) ara. On egitim verileri eslesmedigi icin etkilesim betimseldir.
+
+| Hucre | n | sigma | rho | omega | w (%) | Temiz (%) | Modeller: sigma / rho / w / temiz |
+|---|---|---|---|---|---|---|---|
+| V-IN21k | 2 | -0.725 | -0.129 | 3.901 | 49.47 | 83.53 | V_IN21k_s2501 -0.733 / -0.153 / 49.30 / 84.16; V_IN21k_s2502 -0.718 / -0.106 / 49.65 / 82.90 |
+| V-IN | 2 | -0.739 | -0.118 | 3.905 | 49.68 | 83.43 | V_IN_s2101 -0.702 / -0.131 / 48.24 / 83.39; V_IN_s2102 -0.776 / -0.105 / 51.11 / 83.47 |
+| R224-SWSL | 2 | -0.597 | -0.056 | 3.816 | 45.43 | 84.06 | R224_SWSL_s1501 -0.617 / -0.081 / 45.90 / 83.63; R224_SWSL_s1502 -0.578 / -0.030 / 44.96 / 84.50 |
+| R224-IN | 2 | -0.635 | -0.054 | 3.872 | 48.04 | 86.00 | R224_IN_s1301 -0.642 / -0.056 / 48.34 / 85.76; R224_IN_s1302 -0.628 / -0.052 / 47.73 / 86.25 |
+
+_Kaynak: `results/q1/curutme_2026-11-08/cozumleme_C1.json`, `results/q1/curutme_2026-11-08/cozumleme_C2.json` sonuc.tum_modeller_
+
+
+### M14.4 D: maskeleme denetimi ve 28 modelli Mantel sinamalari (SAPMA SONRASI S2 S3)
+
+| Model | Temiz, ilk n (%) | PGD-10 (%) | AutoAttack (%) | Fark (puan) | Isaretli |
+|---|---|---|---|---|---|
+| V_scrp_s2401 | 69.90 | 29.30 | 25.60 | 3.70 | hayir |
+| V_scrp_s2402 | 80.30 | 35.70 | 31.90 | 3.80 | hayir |
+| V_IN21k_s2501 | 83.40 | 43.60 | 40.70 | 2.90 | hayir |
+| V_IN21k_s2502 | 82.40 | 42.80 | 40.00 | 2.80 | hayir |
+| R224_SWSL_s1501 | 85.00 | 46.00 | 39.40 | 6.60 | hayir |
+| R224_SWSL_s1502 | 85.40 | 46.00 | 41.60 | 4.40 | hayir |
+
+n = 1000, esik 10 puan; fark araligi 2.80; 6.60 puan; isaretli: yok. Hukum (§9): maskeleme isareti yok.
+
+| Olcu | Sinama | K | Cift | r | Tek yonlu p | Permutasyon | Dosya ve anahtar yolu |
+|---|---|---|---|---|---|---|---|
+| girdi gradyani kosinusu (B10 yinelemesi) | ham | 28 | 378 | +0.905 | 1.00e-04 | 9999 | `D_b10/mantel_cifar10.json` `sinamalar.ham` |
+| girdi gradyani kosinusu (B10 yinelemesi) | ana_etki_artik | 28 | 378 | +0.947 | 1.00e-04 | 9999 | `D_b10/mantel_cifar10.json` `sinamalar.ana_etki_artik` |
+| girdi gradyani kosinusu (B10 yinelemesi) | kismi_omega | 28 | 378 | +0.844 | 1.00e-04 | 9999 | `D_b10/mantel_cifar10.json` `sinamalar.kismi_omega` |
+| dogrusal CKA, temiz (G, birincil) | ham | 28 | 378 | +0.327 | 1.00e-03 | 9999 | `G/mantel_cka_temiz.json` `sinamalar.ham` |
+| dogrusal CKA, temiz (G, birincil) | ana_etki_artik | 28 | 378 | +0.578 | 1.00e-04 | 9999 | `G/mantel_cka_temiz.json` `sinamalar.ana_etki_artik` |
+| dogrusal CKA, temiz (G, birincil) | kismi_omega | 28 | 378 | +0.231 | 5.80e-03 | 9999 | `G/mantel_cka_temiz.json` `sinamalar.kismi_omega` |
+| dogrusal CKA, PGD (G, ikincil) | ham | 28 | 378 | +0.356 | 1.00e-04 | 9999 | `G/mantel_cka_pgd.json` `sinamalar.ham` |
+| dogrusal CKA, PGD (G, ikincil) | ana_etki_artik | 28 | 378 | +0.629 | 1.00e-04 | 9999 | `G/mantel_cka_pgd.json` `sinamalar.ana_etki_artik` |
+| dogrusal CKA, PGD (G, ikincil) | kismi_omega | 28 | 378 | +0.232 | 4.30e-03 | 9999 | `G/mantel_cka_pgd.json` `sinamalar.kismi_omega` |
+
+_Kaynak: `results/q1/curutme_2026-11-08/D_maskeleme.json` modeller, n, esik_puan, isaretli; `results/q1/curutme_2026-11-08/D_b10/mantel_cifar10.json`, `results/q1/curutme_2026-11-08/G/mantel_cka_temiz.json`, `results/q1/curutme_2026-11-08/G/mantel_cka_pgd.json` sinamalar_
+
+
+### M14.5 G: omega-duzeltmeli benzerlik ve dogrusal CKA (SAPMA SONRASI S2 S3)
+
+| Kosu | n model | Egim (sigma ~ omega) | Artik farki V - R | %90 | %95 | Mantel K | CKA kismi omega r | Tek yonlu p | Etiket |
+|---|---|---|---|---|---|---|---|---|---|
+| ON KAYITLI (iki KIRPILMIS V-scr+ modeli dahil) | 15 | -2.073 | -0.0210 | [-0.0352; -0.0108] | [-0.0378; -0.0083] | 28 | +0.231 | 0.0058 | gurbuzlukle_aciklanir |
+| KESIFSEL, on kayitli degil: V-scr+ dislanmis | 13 | -2.174 | -0.0220 | [-0.0375; -0.0105] | [-0.0411; -0.0079] | 26 | +0.171 | 0.0621 | gurbuzlukle_aciklanir (yalniz bilgi) |
+
+Kural (§10) kosul kosul: artik farki <= -0,15 hayir; artik farki > -0,05 evet; kismi Mantel pozitif evet; kismi Mantel sifira yakin hayir. 'Ya da' kosulu artik farkiyla saglanir; hukum gurbuzlukle_aciklanir. B'nin eslesme kosullari tutmadigi icin G, dogruluk karistiricisi sorusunun birincil okumasidir (§6, §10).
+
+KESIFSEL, V-scr+ dislanmis PGD CKA kismi omega Mantel: K = 26, r +0.169, tek yonlu p 0.0587.
+
+KESIFSEL ek tani (kural disi, araliksiz): sigma ~ omega + aile modelinde aile katsayisi V - R butun modeller -0.043 (n = 15, ham sigma farki -0.251); V-scr+ haric -0.042 (n = 13, ham sigma farki -0.225).
+
+_Kaynak: `results/q1/curutme_2026-11-08/cozumleme_G.json` sonuc.tum_modeller.blok_sonucu; `results/q1/curutme_2026-11-08/kesif_G_vscrp_dislanmis.json` (KESIFSEL) sonuc_vscrp_dislanmis, ek_tani_aile_terimi_
+
+
+### M14.6 B1-09 ve B1-18: saldiri gucu, eps ve kontrol noktasi secimi
+
+| Kosul | Nicelik | Kestirim | %90 | %95 | Dosya | Anahtar yolu | Bolge (§11, §12) |
+|---|---|---|---|---|---|---|---|
+| eps 4/255 | H1 | -0.323 | [-0.388; -0.258] | [-0.406; -0.241] | `B109_ayrisim_e4.json` | `b4.F_B4.karsitliklar.H1` | H dogru |
+| eps 4/255 | H2 | +0.249 | [+0.153; +0.346] | [+0.127; +0.372] | `B109_ayrisim_e4.json` | `b4.F_B4.karsitliklar.H2` | H dogru |
+| eps 4/255 | H3 | +0.032 | [-0.004; +0.067] | [-0.013; +0.077] | `B109_ayrisim_e4.json` | `b4.F_B4.karsitliklar.H3` | H dogru |
+| eps 16/255 | H1 | -0.348 | [-0.382; -0.314] | [-0.391; -0.304] | `B109_ayrisim_e16.json` | `b4.F_B4.karsitliklar.H1` | H dogru |
+| eps 16/255 | H2 | +0.248 | [+0.198; +0.298] | [+0.184; +0.312] | `B109_ayrisim_e16.json` | `b4.F_B4.karsitliklar.H2` | H dogru |
+| eps 16/255 | H3 | +0.027 | [+0.016; +0.038] | [+0.013; +0.041] | `B109_ayrisim_e16.json` | `b4.F_B4.karsitliklar.H3` | H dogru |
+| PGD-50 | H1 | -0.369 | [-0.420; -0.317] | [-0.435; -0.303] | `B109_ayrisim_pgd50.json` | `b4.F_B4.karsitliklar.H1` | H dogru |
+| PGD-50 | H2 | +0.262 | [+0.186; +0.339] | [+0.165; +0.360] | `B109_ayrisim_pgd50.json` | `b4.F_B4.karsitliklar.H2` | H dogru |
+| PGD-50 | H3 | +0.028 | [+0.005; +0.052] | [-0.002; +0.059] | `B109_ayrisim_pgd50.json` | `b4.F_B4.karsitliklar.H3` | H dogru |
+| son kontrol noktasi | H1 | -0.345 | [-0.426; -0.264] | [-0.448; -0.241] | `B118_ayrisim_son.json` | `b4.F_B4.karsitliklar.H1` | H dogru |
+| son kontrol noktasi | H2 | +0.212 | [+0.092; +0.332] | [+0.059; +0.366] | `B118_ayrisim_son.json` | `b4.F_B4.karsitliklar.H2` | H dogru |
+| son kontrol noktasi | H3 | +0.041 | [+0.018; +0.064] | [+0.011; +0.071] | `B118_ayrisim_son.json` | `b4.F_B4.karsitliklar.H3` | H dogru |
+
+Hukum B1-09 (§11): uc kosulun hepsinde H dogru bolgesi; 'at eps = 8/255 under PGD-10' kaydi tetiklenmez.
+
+Secilen kontrol noktasinda H1 -0.364 (`results/q1/konsey_ayrisim_b4.json` b4.F_B4.karsitliklar.H1.kestirim); son eksi secilen +0.020 (mutlak deger < 0,10 evet).
+
+| Ortak epok | sigma(V-IN) | sigma(R224-IN) | Fark (turetilmis; aralik yok) | <= 0 |
+|---|---|---|---|---|
+| 10 | -0.759 | -0.627 | -0.131 | evet |
+| 20 | -0.745 | -0.683 | -0.063 | evet |
+| 30 | -0.769 | -0.670 | -0.098 | evet |
+
+Hukum B1-18 (§12): son kontrol noktasinda uc satir H dogru bolgesinde; 'at the selected checkpoint' kaydi gerekmez; ara epok yorungesi betimsel, her ortak epokta fark <= 0.
+
+_Kaynak: `results/q1/curutme_2026-11-08/B109_ayrisim_e4.json`, `B109_ayrisim_e16.json`, `B109_ayrisim_pgd50.json`, `B118_ayrisim_son.json` b4.F_B4.karsitliklar; `results/q1/curutme_2026-11-08/cozumleme_B118.json` sonuc.tum_modeller.blok_sonucu.yorunge.<kosu>.epoklar.<epok>.sigma; `results/q1/konsey_ayrisim_b4.json`_
+
+
+### M14.7 Bes kosulda 2x2 hucrelerinin rho ve sigma degerleri (KESIFSEL)
+
+Deger kaynagi ayrisim dosyalarindaki `b4.F_B4.degerler` alanidir; hucre ortalamasi ve t araligi KESIFSELDIR, on kayitli degildir ve M14.6'daki hukumleri degistirmez. Aralik yalniz V-scr icin (uc tohum, t, df 2) verilir. Bant: rho icin +-0.10.
+
+| Kosul | Hucre | rho ort | rho %90 | rho tohumlar | rho bant disinda | sigma ort | sigma %90 | sigma tohumlar |
+|---|---|---|---|---|---|---|---|---|
+| eps 8/255, PGD-10, secilen | V-scr | +0.012 | [-0.007; +0.031] | +0.025 / +0.007 / +0.004 | hayir | -1.009 | [-1.021; -0.996] | -1.015 / -1.000 / -1.011 |
+| eps 8/255, PGD-10, secilen | V-IN | -0.118 | - | -0.131 / -0.105 | evet | -0.739 | - | -0.702 / -0.776 |
+| eps 8/255, PGD-10, secilen | R224-scr | -0.058 | - | -0.038 / -0.079 | hayir | -0.645 | - | -0.625 / -0.664 |
+| eps 8/255, PGD-10, secilen | R224-IN | -0.054 | - | -0.056 / -0.052 | hayir | -0.635 | - | -0.642 / -0.628 |
+| eps 4/255 | V-scr | -0.021 | [-0.054; +0.012] | -0.037 / -0.028 / +0.001 | hayir | -1.018 | [-1.045; -0.990] | -1.036 / -1.010 / -1.006 |
+| eps 4/255 | V-IN | -0.136 | - | -0.110 / -0.163 | evet | -0.745 | - | -0.695 / -0.796 |
+| eps 4/255 | R224-scr | -0.125 | - | -0.124 / -0.126 | evet | -0.694 | - | -0.681 / -0.708 |
+| eps 4/255 | R224-IN | -0.096 | - | -0.120 / -0.071 | hayir | -0.672 | - | -0.684 / -0.660 |
+| eps 16/255 | V-scr | +0.150 | [+0.146; +0.154] | +0.149 / +0.149 / +0.153 | evet | -0.777 | [-0.799; -0.756] | -0.789 / -0.764 / -0.779 |
+| eps 16/255 | V-IN | +0.009 | - | -0.003 / +0.021 | hayir | -0.524 | - | -0.500 / -0.549 |
+| eps 16/255 | R224-scr | +0.054 | - | +0.056 / +0.052 | hayir | -0.430 | - | -0.421 / -0.438 |
+| eps 16/255 | R224-IN | +0.050 | - | +0.048 / +0.052 | hayir | -0.425 | - | -0.426 / -0.423 |
+| PGD-50 | V-scr | +0.064 | [+0.051; +0.078] | +0.073 / +0.058 / +0.063 | hayir | -1.039 | [-1.058; -1.020] | -1.047 / -1.026 / -1.043 |
+| PGD-50 | V-IN | -0.085 | - | -0.103 / -0.067 | hayir | -0.768 | - | -0.730 / -0.806 |
+| PGD-50 | R224-scr | -0.042 | - | -0.023 / -0.061 | hayir | -0.670 | - | -0.652 / -0.688 |
+| PGD-50 | R224-IN | -0.035 | - | -0.038 / -0.033 | hayir | -0.661 | - | -0.669 / -0.653 |
+| son kontrol noktasi | V-scr | +0.028 | [-0.012; +0.068] | +0.043 / +0.001 / +0.040 | hayir | -1.045 | [-1.115; -0.976] | -1.085 / -1.003 / -1.049 |
+| son kontrol noktasi | V-IN | -0.077 | - | -0.088 / -0.067 | hayir | -0.844 | - | -0.794 / -0.894 |
+| son kontrol noktasi | R224-scr | -0.053 | - | -0.060 / -0.047 | hayir | -0.701 | - | -0.676 / -0.726 |
+| son kontrol noktasi | R224-IN | -0.078 | - | -0.074 / -0.082 | hayir | -0.712 | - | -0.707 / -0.717 |
+
+_Kaynak: `results/q1/curutme_2026-11-08/kesif_ek_okumalar.json` a_hucre_duzeyi.<kosul>.hucreler.<hucre>.{rho,sigma}; `results/q1/konsey_ayrisim_b4.json` ve `results/q1/curutme_2026-11-08/` B109_ayrisim_e4/e16/pgd50.json, B118_ayrisim_son.json b4.F_B4.degerler_
+
+
+### M14.8 Ek okumalar: G kumesi, gurbuzlugu yakin hucre ciftleri, tohum duzeyi (KESIFSEL)
+
+Bu alt bolumun tumu KESIFSELDIR, on kayitli degildir ve hicbir hukme girmez.
+
+| G kumesi | n V / n R | omega araligi V | omega araligi R | R araligi disindaki V modeli | Aile ici egim V | Aile ici egim R | V artigi, yalniz R dogrusuna gore (uzatma) |
+|---|---|---|---|---|---|---|---|
+| butun modeller | 9 / 6 | [3.876; 4.065] | [3.806; 3.899] | 7 | -2.096 | -0.626 | -0.182 |
+| V-scr+ haric | 7 / 6 | [3.876; 4.024] | [3.806; 3.899] | 5 | -2.304 | -0.626 | -0.167 |
+
+| Hucre cifti | sigma farki | %90 | %95 | Temiz fark (puan) | w farki (puan) | omega farki | Ortak egimle beklenen sigma farki | B'nin iki eslesme esigi tutuyor |
+|---|---|---|---|---|---|---|---|---|
+| V-IN - R224-scr | -0.095 | [-0.107; -0.083] | [-0.109; -0.080] | -2.30 | +0.78 | +0.015 | -0.032 | evet |
+| V-IN - R224-IN | -0.104 | [-0.117; -0.093] | [-0.119; -0.090] | -2.57 | +1.64 | +0.033 | -0.069 | evet |
+| V-IN - R224-SWSL | -0.142 | [-0.155; -0.130] | [-0.157; -0.127] | -0.63 | +4.24 | +0.089 | -0.184 | hayir |
+| V-IN21k - R224-scr | -0.081 | [-0.093; -0.069] | [-0.095; -0.067] | -2.20 | +0.57 | +0.012 | -0.024 | evet |
+| V-IN21k - R224-IN | -0.090 | [-0.102; -0.079] | [-0.104; -0.076] | -2.47 | +1.44 | +0.029 | -0.061 | evet |
+| V-IN21k - R224-SWSL | -0.128 | [-0.140; -0.116] | [-0.142; -0.114] | -0.53 | +4.04 | +0.085 | -0.177 | hayir |
+
+Cift araliklari: goruntu bootstrap'i (B = 2000), tohum degiskenligini tasimaz. Ciftler sifirdan ViT icermez; H1'in karistiricisini cozmez.
+
+| Kosular uzerinden t (birlesik varyans) | Kestirim | %90 | %95 | df |
+|---|---|---|---|---|
+| A: sigma_T(V-IN) - sigma_T(R224-IN) | -0.034 | [-0.145; +0.078] | [-0.198; +0.130] | 2 |
+| C2: sigma(R224-SWSL) - sigma(R224-IN) | +0.038 | [-0.028; +0.103] | [-0.047; +0.123] | 4 |
+| C2: olcek etkilesimi | -0.024 | [-0.116; +0.068] | [-0.144; +0.096] | 4 |
+
+A, sigma_T farki tek panel uyesiyle: Debenedetti2022Light_XCiT-S12 -0.029; Debenedetti2022Light_XCiT-M12 -0.026; Debenedetti2022Light_XCiT-L12 -0.046. A tohum degerleri M14.1, C2 tohum degerleri M14.3 hucre tablolarindadir.
+
+C2, tohumlar arasi sigma farki (en buyuk eksi en kucuk): V-IN21k 0.015; V-IN 0.074; R224-SWSL 0.039; R224-IN 0.014.
+
+_Kaynak: `results/q1/curutme_2026-11-08/kesif_ek_okumalar.json` b_G_kumesi, c_yakin_ciftler.ciftler, d_tohum_duzeyi; betik `experiments/q1_curutme_kesif_ek.py`_
 
 
 ## Sabit dizgeler (artefakttan OKUNMAYAN, elle tasinmis literaller)
