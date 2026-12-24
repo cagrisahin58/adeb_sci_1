@@ -46,7 +46,7 @@ Tohum 2402'de GPU belleği beklemesi toplam 4466 s'dir. Bunun ilk 2520 saniyesi 
 | 2026-11-08 17:08:48 | B | Pilot paylaşımlı GPU'da koşmadı (`gpu_paylasimli: false`, öncesinde kullanım %0). Epok süresi 14,3 s ölçüldü, E_temiz 200 olarak kilitlendi. | Paylaşımlı pilot sapması oluşmadı ve temiz tarif 200 epokla uygulandı. Gerçek temiz aşamalar epok başına 35,6 s (tohum 2401) ve 29,1 s (tohum 2402) sürdü, yani pilottan 2,0 ile 2,5 kat yavaştı; bu, ekin §14'ünde beyan edilen paylaşımlı GPU sınırlılığıdır. | `B_pilot.json`; zincir.log:32-34; `B_V_scrp_s2401_temiz.log`:510; `B_V_scrp_s2402_temiz.log`:484 |
 | 2026-11-08 19:29:46 | B, tohum 2401 | İlk yeniden başlatma. Temiz aşama kayıtlı 1. epoktan sürdürüldü ve 200 epoğa tamamlandı. | Temiz aşama tamdır; bölünmüş koşunun kesintisiz koşuyla aynı olup olmadığı sınanmadı. | zincir.log:36-37; `B_V_scrp_s2401_temiz.log`:24, 41, 510 |
 | 2026-11-09 17:05 ile 22:30:05 arası | B1-09 | PC kapatıldı, zincir PGD-50 adımında kesildi ve 22:30:05'te ikinci kez yeniden başlatıldı. ε = 4/255 ve ε = 16/255 matrislerinin bütün hücreleri mevcut bulunup atlandı; PGD-50'de 20 kaynağın 10'u önce, 10'u sonra hesaplandı. | Tohum süresi yoktur, sonuca etkisi görülmedi. Kapanmanın tam saati bilinmiyor; son yazılan hücre dosyasının zamanı 17:05:17'dir. | zincir.log:160-162, 179-184; tsv:60, 68-71; `B1-09.log`:1041, 1062-1084, 1110-1123 |
-| 2026-12-24 | B | Kullanıcı K8 kararıyla yeni eğitim başlatılmamasını istedi. Kırpılmış iki V-scr+ koşusu yinelenmedi. | Ön kayıt akışından ayrılış yoktur; B kırpılmış durumuyla raporlanır. İleride yapılacak bir yeniden koşu ayrı bir sapma kaydı gerektirir. | `BEKLEYEN_KARARLAR.md`, K8 ve cevabı |
+| 2026-12-24 | B | Kullanıcı K8 kararıyla yeni eğitim başlatılmamasını istedi. Kırpılmış iki V-scr+ koşusu ana makinede yinelenmedi; ikinci makinede 03.12.2026'da yapılmış bağımsız tekrar bu dosyanın 6. bölümündedir. | 24.12 kararı ön kayıt akışından yeni bir ayrılış doğurmaz; B kırpılmış durumuyla raporlanır. İleride yapılacak bir yeniden koşu ayrı bir sapma kaydı gerektirir. | `BEKLEYEN_KARARLAR.md`, K8 ve cevabı |
 | 2026-12-24 | G | Ön kayıtlı olmayan, keşifsel bir yineleme yapıldı: G, iki V-scr+ modeli dışlanarak yeniden hesaplandı (yalnız CPU). | Ön kayıtlı hüküm değişmez; çıktı `KESIFSEL_ON_KAYITLI_DEGIL` alanını taşır ve hüküm için kullanılmaz. | `results/q1/curutme_2026-11-08/kesif_G_vscrp_dislanmis.json` |
 
 ## 4. Sapma sonrası sayılan sonuçlar
@@ -67,3 +67,23 @@ Tohum 2402'de GPU belleği beklemesi toplam 4466 s'dir. Bunun ilk 2520 saniyesi 
 ## 5. Kanıt dosyalarının durumu
 
 Bu kayıtta anılan bazı günlükler git'te izlenmez, çünkü 1 MiB sınırının üstündedir: `B_V_scrp_s2401_temiz.log`, `B_V_scrp_s2402_temiz.log`, `B_V_scrp_s2402_at.log`, `C1_*.log` ve `C2_*.log`. Bunlar yalnız çalışma kopyasında, `logs/curutme_2026-11-08/` altındadır.
+
+## 6. B bloğunun ikinci makinedeki bağımsız tekrarı (03.12.2026)
+
+Kullanıcı 03.12.2026'da K8 için seçenek 2'yi (yeniden koşu) seçmiş ve koşunun ofis makinesinde yapılmasını istemiştir. Koşu, sonucu görülmeden yazılmış ayrı bir kayda bağlıdır: `results/q1_research/ONKAYIT_SAPMALAR.md`, "03.12.2026, çürütme ek ön kaydı §15: B bloğunun ofis makinesinde bağımsız yeniden koşusu (K8, sapma)". Kaydın yazar tarihleri 12:54 ve 12:57 (+0300, bceb7f8 ve c8de7ea), pilotun başlangıcı 10:13:46 UTC (13:13:46 +0300; `konsol.log`:2), ilk temiz eğitimin başlangıcı 10:16:22 UTC'dir (`konsol.log`:5). Pilotun ve eğitimin kayıttan sonra başladığı böylece günlükle gösterilir. Yer denetiminin koşu saati belgeli değildir: günlükte geçmez, `yer_denetimi.json` zaman damgası taşımaz; yalnız sonucunun 13:16:46 (+0300) yazar tarihli c4ab3ac kaydına girdiği bilinmektedir. Üç kayıt ana depoya 24.12.2026'da alınmıştır (kaydedici tarihleri 24.12); `konsol.log`'daki 4868def kimliğinin ana depodaki karşılığı c8de7ea'dır (4a32d33 kaydının açıklaması).
+
+Aşağıdaki tabloda `ofis_B/` ile `results/q1/curutme_2026-11-08/ofis_B/`, `konsol.log` ile `logs/curutme_2026-11-08/ofis_B/konsol.log` kastedilir.
+
+| Kalem | Değer | Kanıt |
+|---|---|---|
+| Ortam | RTX 5060 Ti 16 GB, yerel Windows 11, PyTorch 2.14.1+cu130, torchvision 0.29.1, timm 1.0.30 | `results/q1_research/ONKAYIT_SAPMALAR.md`, 03.12.2026 kaydı, 1. ayrılış |
+| Beyan edilen ayrılışlar | yer ve ortam; temiz aşama baştan; tohum süre sınırı uygulanmaz; takma adlar ve dizinler; değerlendirme | aynı kayıt, 1-5 |
+| Yer denetimi | geçti: 49 panel hücresi, en büyük mutlak fark 0,21 puan, ortalama 0,06 puan, örnek uyumu en az 0,9924 (ölçüt: hücre başına en çok 1,0, ortalama en çok 0,3 puan) | `ofis_B/yer_denetimi/yer_denetimi.json` |
+| Pilot | boş GPU; epok 75,3 s, E_temiz 83 (ana makinede 14,3 s ve 200) | `ofis_B/B_pilot.json`; `B_pilot.json` |
+| Temiz aşama, tohum 2401 | en iyi doğrulama 83,05; eşik 88,00; 83 epok; KALDI | `ofis_B/V_scrp_ofis_s2401_manip.json` |
+| Temiz aşama, tohum 2402 | en iyi doğrulama 81,55; eşik 88,00; 83 epok; KALDI | `ofis_B/V_scrp_ofis_s2402_manip.json` |
+| Çekişmeli aşama | iki tohumda da başlamadı; koşu "matris icin model yok" iletisiyle bitti | `konsol.log`:8, 12, 13 |
+
+Koşunun kendisi önceden beyan edilmiş bir ayrılıştır. Sonucu ise önceden yazılmış sonuçtur: ekin §6 kuralı ve 03.12 kaydı, manipülasyon eşiğini tutmayan tohumun çekişmeli aşamasının koşulmayacağını söyler. Tekrarın çıktıları "sapma sonrası" işaretini taşır. Tekrar çekişmeli eğitilmiş model ve kestirim üretmemiştir; B'nin betimsel sonucuna, §4'teki işaretlere ve öteki blokların hükümlerine girmez.
+
+Bu dosyanın 24.12.2026'da yazılan ilk hâli 03.12 kaydından habersizdi ve §3'te "Kırpılmış iki V-scr+ koşusu yinelenmedi" diyordu. O satır aynı gün, ofis kayıtları ana depoya alındıktan sonra düzeltilmiş ve bu bölüm eklenmiştir. S1-S3 kayıtları değişmemiştir.

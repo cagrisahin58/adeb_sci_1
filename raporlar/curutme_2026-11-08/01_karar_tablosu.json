@@ -509,7 +509,7 @@
     "etiket_bilgi_icin": "H_mimari (yalnız bilgi, destek değildir)"
    },
    "zorunlu_metin_degisikligi": "B'den mimari ya da yakınsama hükmü yazılmaz; G birincil okuma olur (§6, satır 79).",
-   "kullanici_karari": "K8 (24.12.2026): kırpılma ve iki nedeni (paylaşımlı GPU ve 08.11 kesintisi) sapma kaydına ve Sınırlılıklar'a yazılır; yeniden koşu yoktur.",
+   "kullanici_karari": "K8 (24.12.2026): kırpılma ve iki nedeni (paylaşımlı GPU ve 08.11 kesintisi) sapma kaydına ve Sınırlılıklar'a yazılır; yeni eğitim başlatılmaz. 03.12.2026'da bitmiş olan ikinci makine tekrarı bu karardan önceye aittir ve `ofis_tekrari` alanındadır.",
    "etkilenen_cumleler": [
     {
      "dosya": "paper/manuscript/main.tex",
@@ -599,7 +599,48 @@
     "kanit": "eşleşmenin tutmamasında süre sınırının payı ölçülmedi; blok zaten betimseldir"
    },
    "kesifsel_okumalar": [],
-   "yorum_ve_oneriler": ""
+   "yorum_ve_oneriler": "",
+   "ofis_tekrari": {
+    "isaret": "SAPMA SONRASI (K8, 03.12.2026)",
+    "tarih": "2026-12-03",
+    "rol": "betimsel; kestirim üretmedi, hükme girmez",
+    "ortam": "RTX 5060 Ti 16 GB, yerel Windows 11, PyTorch 2.14.1+cu130, torchvision 0.29.1, timm 1.0.30",
+    "on_kayit": "results/q1_research/ONKAYIT_SAPMALAR.md, 03.12.2026 kaydı (K8, sapma)",
+    "yer_denetimi": {
+     "sonuc": "GECER",
+     "n_hucre": 49,
+     "en_buyuk_mutlak_fark_puan": 0.211840784925851,
+     "ortalama_mutlak_fark_puan": 0.061735597689446337,
+     "en_dusuk_ornek_uyumu": 0.9924,
+     "kaynak": "results/q1/curutme_2026-11-08/ofis_B/yer_denetimi/yer_denetimi.json"
+    },
+    "pilot": {
+     "epok_suresi_s": 75.3,
+     "E_temiz": 83,
+     "E_temiz_ana_makine": 200,
+     "gpu_paylasimli": false,
+     "kaynak": "results/q1/curutme_2026-11-08/ofis_B/B_pilot.json"
+    },
+    "tohumlar": [
+     {
+      "tohum": 2401,
+      "temiz_dogrulama_en_iyi": 83.05,
+      "esik": 88.0,
+      "epochs_run": 83,
+      "durum": "KALDI",
+      "kaynak": "results/q1/curutme_2026-11-08/ofis_B/V_scrp_ofis_s2401_manip.json"
+     },
+     {
+      "tohum": 2402,
+      "temiz_dogrulama_en_iyi": 81.55,
+      "esik": 88.0,
+      "epochs_run": 83,
+      "durum": "KALDI",
+      "kaynak": "results/q1/curutme_2026-11-08/ofis_B/V_scrp_ofis_s2402_manip.json"
+     }
+    ],
+    "sonuc": "Manipülasyon eşiği iki tohumda da geçilmedi; kural gereği çekişmeli aşama başlamadı."
+   }
   },
   {
    "blok": "C1",

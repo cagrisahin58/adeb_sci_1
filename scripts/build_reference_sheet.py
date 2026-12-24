@@ -5072,6 +5072,86 @@ _m14("M15.5 Cikarim denetimleri: Welch, esdegerlik siniri taramasi, varyans hete
 # <<< M15 SONU (curutme konseyi ic gecerlilik cozumlemeleri)
 
 
+
+
+# ===========================================================================
+# --- 7i. M16: B blogunun ikinci makinedeki bagimsiz tekrari (2026-12-03) ---------------
+# On kaydi results/q1_research/ONKAYIT_SAPMALAR.md, "03.12.2026, ... (K8, sapma)" kaydi. Butun sayilar
+# results/q1/curutme_2026-11-08/ofis_B/ altindaki JSON dosyalarindan (ana makinenin pilotu bir ust dizindeki
+# B_pilot.json'dan) okunur; elle sayi yazilmaz. Bolum M15'ten sonra, 'Sabit dizgeler'den once gelir; onceki
+# satirlar kaymaz.
+# ===========================================================================
+_M16_K = "results/q1/curutme_2026-11-08/"
+_M16_BAS = ["Nicelik", "Deger", "Dosya", "Anahtar yolu"]
+
+
+def _m16x(ad, yol):
+    x = load(_M16_K + ad)
+    if x is None:
+        raise OSError(_M16_K + ad)
+    for k_ in yol.split("."):
+        x = x[k_]
+    return x
+
+
+def _m16s(kalemler):
+    """(etiket, dosya, yol, basamak) -> tablo satiri; basamak None ise deger oldugu gibi yazilir."""
+    s_ = []
+    for et, ad, yol, nd in kalemler:
+        v_ = _m16x(ad, yol)
+        s_.append([et, _m9e(v_) if (nd is None or isinstance(v_, bool)) else _m9s(v_, nd), f"`{ad}`", f"`{yol}`"])
+    T(_M16_BAS, s_)
+
+
+sec("M16: B blogunun ikinci makinedeki bagimsiz tekrari (2026-12-03)",
+    f"{_M16_K}ofis_B/ (yer_denetimi/yer_denetimi.json, B_pilot.json, B_esik.json, V_scrp_ofis_s2401_manip.json, "
+    f"V_scrp_ofis_s2402_manip.json); {_M16_K}B_pilot.json; results/q1_research/ONKAYIT_SAPMALAR.md")
+L.append("SAPMA SONRASI (K8, 03.12.2026). KESTIRIM URETMEDI; hukme girmez. Kosunun kendisi `results/q1_research/ONKAYIT_SAPMALAR.md` icinde onceden yazilmis bir "
+         "ayrilistir (K8, sapma). Iki tohumun temiz asamasi manipulasyon esigini gecemedigi icin kural geregi cekismeli asama "
+         "baslamadi. B blogunun M14.2'deki betimsel sonucu degismez.\n")
+
+
+def _m16_1():
+    a_ = "ofis_B/yer_denetimi/yer_denetimi.json"
+    _m16s([("panel hucresi sayisi", a_, "ozet.n_hucre", None),
+           ("en buyuk mutlak fark (puan)", a_, "ozet.en_buyuk_mutlak_fark_puan", 2),
+           ("ortalama mutlak fark (puan)", a_, "ozet.ortalama_mutlak_fark_puan", 2),
+           ("en kucuk ornek uyumu", a_, "ozet.en_dusuk_ornek_uyumu", 4),
+           ("sonuc", a_, "ozet.sonuc", None)])
+    L.append("Olcut (dosyanin kendi alani): " + str(_m16x(a_, "ozet.olcut")).replace("|", "\\|") + "\n")
+
+
+_m14("M16.1 Yer denetimi: panel hucreleri, ikinci makine eksi ana makine", f"`{_M16_K}ofis_B/yer_denetimi/yer_denetimi.json` ozet", _m16_1)
+
+
+def _m16_2():
+    a_ = "ofis_B/B_pilot.json"
+    _m16s([("epok suresi (s), ikinci makine", a_, "epok_suresi_s", 1),
+           ("E_temiz (epok), ikinci makine", a_, "E_temiz", None),
+           ("gpu_paylasimli, ikinci makine", a_, "gpu_paylasimli", None),
+           ("E_temiz (epok), ana makine", "B_pilot.json", "E_temiz", None)])
+
+
+_m14("M16.2 Pilot ve temiz asamanin epok butcesi", f"`{_M16_K}ofis_B/B_pilot.json`, `{_M16_K}B_pilot.json`", _m16_2)
+
+
+def _m16_3():
+    k_ = [("manipulasyon esigi (temiz dogrulama, %)", "ofis_B/B_esik.json", "esik", 2)]
+    for t_ in ("2401", "2402"):
+        a_ = f"ofis_B/V_scrp_ofis_s{t_}_manip.json"
+        k_ += [(f"tohum {t_}, en iyi temiz dogrulama (%)", a_, "temiz_dogrulama_en_iyi", 2),
+               (f"tohum {t_}, esik (%)", a_, "esik", 2),
+               (f"tohum {t_}, kosulan temiz epok", a_, "epochs_run", None),
+               (f"tohum {t_}, durum", a_, "durum", None)]
+    _m16s(k_)
+
+
+_m14("M16.3 Manipulasyon denetimi (KALDI ise cekismeli asama baslamaz)",
+     f"`{_M16_K}ofis_B/B_esik.json`, `V_scrp_ofis_s2401_manip.json`, `V_scrp_ofis_s2402_manip.json`", _m16_3)
+
+# <<< M16 SONU (B blogunun ikinci makinedeki bagimsiz tekrari)
+
+
 # --- 8. Sabit dizgeler -----------------------------------------------------------
 sec("Sabit dizgeler (artefakttan OKUNMAYAN, elle tasinmis literaller)",
     "scripts/build_reference_sheet.py (satir numaralari calisma aninda bulunur)")

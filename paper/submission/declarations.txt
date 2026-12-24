@@ -83,7 +83,10 @@ matrix step repeated after a time-out, an interruption of the machine that
 cut the adversarial training of one run, and three runs that exceeded
 their wall-clock limits. The adversarial training of both runs of block B
 was cut at the time limit; the block missed its matching conditions and
-is reported as descriptive, without a verdict.
+is reported as descriptive, without a verdict. An independent repeat of
+block B on a second machine, recorded separately as a further deviation
+before its results were seen, missed the registered clean-accuracy
+threshold and produced no adversarially trained model.
 
 The manuscript (Section III, "Pre-Registration") lists the data seen
 before each registration, the two rules changed after data had been seen,

@@ -2569,7 +2569,7 @@ _Kaynak: `results/q1/konsey_kayit_kurallari.json` etiket, meta (foy_ozeti, yenid
 
 Etiket (`etiket`): Y5 fig:prereg_chain kaynagi: on kayit ve deney zinciri zaman cizelgesi.
 
-`results/q1/konsey_zaman_cizelgesi.json` meta: betik arsiv/b2_yardimci/_m13_zaman.py betik_sha256 951b998a8631c7bcc1cdd31e7b0e16e7a91e106ca68f777df5b6f645547351bb (dosyadan hesaplanan AYNI); ortak modul arsiv/b2_yardimci/_m13_ortak.py c17618e252c0d08b8b4a5e01960d676f4f9e71b9d80e39cfd9906b5cc1069d98 (AYNI); uretildi_utc 2026-10-31T18:18:19.357534+00:00; python 3.10.12; kaynak dosya sayisi (kaynaklar_sha256) 40; kaynaklardan simdi farkli olan (foy haric; foy satirlari satir sha256'siyla ayrica denetlenir): yok. Foy ozeti (`meta.foy_ozeti.m13_haric_sha256`; foyden '## M13:' bolumu cikarilmis metnin sha256'si, denetimi arsiv/b2_yardimci/_m13_kontrol.py): 00cc422f01c0d9641d46bebd544eea0cb2a915256906bacf77d7f898f937979f.
+`results/q1/konsey_zaman_cizelgesi.json` meta: betik arsiv/b2_yardimci/_m13_zaman.py betik_sha256 951b998a8631c7bcc1cdd31e7b0e16e7a91e106ca68f777df5b6f645547351bb (dosyadan hesaplanan AYNI); ortak modul arsiv/b2_yardimci/_m13_ortak.py c17618e252c0d08b8b4a5e01960d676f4f9e71b9d80e39cfd9906b5cc1069d98 (AYNI); uretildi_utc 2026-10-31T18:18:19.357534+00:00; python 3.10.12; kaynak dosya sayisi (kaynaklar_sha256) 40; kaynaklardan simdi farkli olan (foy haric; foy satirlari satir sha256'siyla ayrica denetlenir): ['results/q1_research/ONKAYIT_SAPMALAR.md']. Foy ozeti (`meta.foy_ozeti.m13_haric_sha256`; foyden '## M13:' bolumu cikarilmis metnin sha256'si, denetimi arsiv/b2_yardimci/_m13_kontrol.py): 00cc422f01c0d9641d46bebd544eea0cb2a915256906bacf77d7f898f937979f.
 
 Saat dilimi (`saat_dilimi`): konsey zinciri gunlugu, durum TSV'si ve B3 defteri UTC'ye gore 0 saat fark; ek zincir gunlukleri 3 saat fark. Kanit: results/q1/konsey_zincir_durum.tsv B2_cozumleme.baslangic ile results/q1/konsey_ayrisim_b2.json meta.uretildi_utc (artik -1.769 s, JSON zamani adim icinde evet); results/q1/konsey_zincir_durum.tsv B4_cozumleme.baslangic ile results/q1/konsey_ayrisim_b4.json meta.uretildi_utc (artik -1.619 s, JSON zamani adim icinde evet); results/q1/konsey_zincir_durum.tsv B5_cozumleme.baslangic ile results/q1/konsey_ayrisim_b5.json meta.uretildi_utc (artik -2.161 s, JSON zamani adim icinde evet); results/q1/ek_loglar/ek_zincir_2.log:12 cozumleme baslangici ile results/q1/konsey_b9_c100/b9_dondurulmus_b2.json meta.uretildi_utc (artik -2.044 s, JSON zamani adim icinde evet); results/q1/ek_loglar/ek_zincir_2.log:12 cozumleme baslangici ile results/q1/konsey_b10_gradyan/b10_aile.json meta.uretildi_utc (artik -22.752 s, JSON zamani adim icinde evet).
 
@@ -3173,6 +3173,57 @@ Not (dosyanin kendi alani): Welch se ve df dondurulmus ciktinin duyarlilik.welch
 Tek 15'lik Holm ailesinde karari degisen sinama sayisi: 0.
 
 _Kaynak: `results/q1/curutme_2026-11-07/cikarim.json` welch_F_B4, delta_taramasi.ozet, varyans_heterojenligi, holm_aileleri_
+
+
+## M16: B blogunun ikinci makinedeki bagimsiz tekrari (2026-12-03)
+
+_Kaynak: `results/q1/curutme_2026-11-08/ofis_B/ (yer_denetimi/yer_denetimi.json, B_pilot.json, B_esik.json, V_scrp_ofis_s2401_manip.json, V_scrp_ofis_s2402_manip.json); results/q1/curutme_2026-11-08/B_pilot.json; results/q1_research/ONKAYIT_SAPMALAR.md`_
+
+SAPMA SONRASI (K8, 03.12.2026). KESTIRIM URETMEDI; hukme girmez. Kosunun kendisi `results/q1_research/ONKAYIT_SAPMALAR.md` icinde onceden yazilmis bir ayrilistir (K8, sapma). Iki tohumun temiz asamasi manipulasyon esigini gecemedigi icin kural geregi cekismeli asama baslamadi. B blogunun M14.2'deki betimsel sonucu degismez.
+
+
+### M16.1 Yer denetimi: panel hucreleri, ikinci makine eksi ana makine
+
+| Nicelik | Deger | Dosya | Anahtar yolu |
+|---|---|---|---|
+| panel hucresi sayisi | 49 | `ofis_B/yer_denetimi/yer_denetimi.json` | `ozet.n_hucre` |
+| en buyuk mutlak fark (puan) | 0.21 | `ofis_B/yer_denetimi/yer_denetimi.json` | `ozet.en_buyuk_mutlak_fark_puan` |
+| ortalama mutlak fark (puan) | 0.06 | `ofis_B/yer_denetimi/yer_denetimi.json` | `ozet.ortalama_mutlak_fark_puan` |
+| en kucuk ornek uyumu | 0.9924 | `ofis_B/yer_denetimi/yer_denetimi.json` | `ozet.en_dusuk_ornek_uyumu` |
+| sonuc | GECER | `ofis_B/yer_denetimi/yer_denetimi.json` | `ozet.sonuc` |
+
+Olcut (dosyanin kendi alani): hucre basina \|fark\| <= 1.0 puan VE ortalama \|fark\| <= 0.3 puan
+
+_Kaynak: `results/q1/curutme_2026-11-08/ofis_B/yer_denetimi/yer_denetimi.json` ozet_
+
+
+### M16.2 Pilot ve temiz asamanin epok butcesi
+
+| Nicelik | Deger | Dosya | Anahtar yolu |
+|---|---|---|---|
+| epok suresi (s), ikinci makine | 75.3 | `ofis_B/B_pilot.json` | `epok_suresi_s` |
+| E_temiz (epok), ikinci makine | 83 | `ofis_B/B_pilot.json` | `E_temiz` |
+| gpu_paylasimli, ikinci makine | hayir | `ofis_B/B_pilot.json` | `gpu_paylasimli` |
+| E_temiz (epok), ana makine | 200 | `B_pilot.json` | `E_temiz` |
+
+_Kaynak: `results/q1/curutme_2026-11-08/ofis_B/B_pilot.json`, `results/q1/curutme_2026-11-08/B_pilot.json`_
+
+
+### M16.3 Manipulasyon denetimi (KALDI ise cekismeli asama baslamaz)
+
+| Nicelik | Deger | Dosya | Anahtar yolu |
+|---|---|---|---|
+| manipulasyon esigi (temiz dogrulama, %) | 88.00 | `ofis_B/B_esik.json` | `esik` |
+| tohum 2401, en iyi temiz dogrulama (%) | 83.05 | `ofis_B/V_scrp_ofis_s2401_manip.json` | `temiz_dogrulama_en_iyi` |
+| tohum 2401, esik (%) | 88.00 | `ofis_B/V_scrp_ofis_s2401_manip.json` | `esik` |
+| tohum 2401, kosulan temiz epok | 83 | `ofis_B/V_scrp_ofis_s2401_manip.json` | `epochs_run` |
+| tohum 2401, durum | KALDI | `ofis_B/V_scrp_ofis_s2401_manip.json` | `durum` |
+| tohum 2402, en iyi temiz dogrulama (%) | 81.55 | `ofis_B/V_scrp_ofis_s2402_manip.json` | `temiz_dogrulama_en_iyi` |
+| tohum 2402, esik (%) | 88.00 | `ofis_B/V_scrp_ofis_s2402_manip.json` | `esik` |
+| tohum 2402, kosulan temiz epok | 83 | `ofis_B/V_scrp_ofis_s2402_manip.json` | `epochs_run` |
+| tohum 2402, durum | KALDI | `ofis_B/V_scrp_ofis_s2402_manip.json` | `durum` |
+
+_Kaynak: `results/q1/curutme_2026-11-08/ofis_B/B_esik.json`, `V_scrp_ofis_s2401_manip.json`, `V_scrp_ofis_s2402_manip.json`_
 
 
 ## Sabit dizgeler (artefakttan OKUNMAYAN, elle tasinmis literaller)

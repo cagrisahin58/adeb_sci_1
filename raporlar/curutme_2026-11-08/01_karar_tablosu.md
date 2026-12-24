@@ -105,6 +105,17 @@ Kırpılmanın etkisi (K8 kararı) ayrı okunmalıdır. İki tohum da temiz aşa
 | `sections/05_discussion.tex:61` | a less converged solution and an architectural dissimilarity cannot be told apart | kalır; kırpılma cümlesinin yeri burasıdır |
 | `sections/06_conclusion.tex:12` | a contrast that also carries the ViT's lower clean accuracy | kalır |
 
+### Ofis makinesindeki bağımsız tekrar, betimsel, SAPMA SONRASI (K8, 03.12.2026)
+
+Kullanıcının 03.12.2026 tarihli K8 seçimi üzerine B, ikinci bir makinede (RTX 5060 Ti 16 GB, yerel Windows 11) baştan ve bağımsız olarak yinelenmiştir. Koşu, sonucu görülmeden `results/q1_research/ONKAYIT_SAPMALAR.md` dosyasına yazılmış bir sapma kaydına bağlıdır. Yer denetimi geçmiştir (49 panel hücresi, en büyük mutlak fark 0,21 puan, ortalama 0,06 puan, örnek uyumu en az 0,9924). Boş GPU'daki pilotta epok 75,3 s sürmüş, E_temiz 83 olarak kilitlenmiştir (ana makinede 200).
+
+| Tohum | En iyi temiz doğrulama (%) | Eşik | Temiz epok | Durum | Kaynak dosya |
+|---|---|---|---|---|---|
+| 2401 | 83,05 | 88,00 | 83 | KALDI | `ofis_B/V_scrp_ofis_s2401_manip.json` |
+| 2402 | 81,55 | 88,00 | 83 | KALDI | `ofis_B/V_scrp_ofis_s2402_manip.json` |
+
+İki tohum da manipülasyon eşiğini geçememiş, kural gereği çekişmeli aşama başlamamıştır. Bu yüzden tekrar kestirim üretmemiştir; yukarıdaki tabloyu ve B'nin betimsel hükmünü değiştirmez, doğruluk karıştırıcısı sorusu üzerine bir şey söylemez. Bu tablonun ilk hâli 03.12 kaydından habersiz yazılmıştır.
+
 ## 5. C1: ImageNet-21k başlatma (§7)
 
 H doğru bölgesi: σ farkı ≥ +0,05 ve ρ farkı ≤ −0,05 (doz-yanıt). H yanlış bölgesi: iki farkın ikisi de mutlak değerce < 0,05 (etkisiz).
