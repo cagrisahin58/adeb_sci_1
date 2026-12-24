@@ -99,3 +99,37 @@ Seçenekler: (1) Sonuç olduğu gibi raporlanır, B "yetersiz eğitim, karar yok
 Cevap (kullanıcı, 03.12.2026): Seçenek 2, yeniden koşu; koşunun ofis makinesinde (ikinci makine, RTX 5060 Ti 16 GB) yapılması istendi. Temiz kontrol noktaları o makinede bulunmadığı için B orada baştan, bağımsız bir tekrar olarak koşuldu; ön kaydı sonuç görülmeden `results/q1_research/ONKAYIT_SAPMALAR.md` dosyasının 03.12.2026 bölümüne yazıldı. Sonuç: yer denetimi geçti, pilot temiz aşamayı 83 epokta kilitledi, iki tohum da manipülasyon eşiğinin altında kaldı (en iyi doğrulama 83,05 ve 81,55; eşik 88,00; `results/q1/curutme_2026-11-08/ofis_B/V_scrp_ofis_s240{1,2}_manip.json`). Kural gereği çekişmeli aşama başlamadı ve tekrar kestirim üretmedi.
 
 Cevap (kullanıcı, 24.12.2026; sözleri "yeni eğitim başlatma" ve "gpu kullanmadan veya çok minimize kullanım hakkı vererek bütün kalan işleri planla ve sırayla bitir"): Yeni eğitim başlatılmaz; 03.12.2026'da bitmiş olan ikinci makine tekrarı bu karardan önceye aittir. Çekişmeli aşama kayıtlı temiz kontrol noktalarından yeniden koşulmaz; B bloğu kırpılmış kontrol noktalarıyla (tohum 2401 seçilen epok 2, tohum 2402 seçilen epok 31) olduğu gibi raporlanır, kırpılma ve nedeni (paylaşımlı GPU ile 08.11 kesintisi) sapma kaydına ve makalenin Sınırlılıklar bölümüne yazılır. Bu iki model G bloğunun regresyonuna da girdiği için aynı uyarı G'nin okumasına da düşülür. İleride GPU boşaldığında ana makinede, kayıtlı temiz kontrol noktalarından yeniden koşu istenirse bu yol ayrı bir sapma kaydıyla açıktır. Bu cevap 24.12.2026'da önce 03.12 kararından ve ofis tekrarından habersiz, "Seçenek 1" diye yazılmış, aynı gün düzeltilmiştir.
+
+## K9. Başlık ile G bloğunun hükmü arasındaki gerilim
+
+Soru: "Less a Weak Source than a Different One" başlığı değişsin mi?
+
+Kanıt: G bloğunda benzemezlik ön kayıt kuralına göre büyük ölçüde gürbüzlük düzeyiyle açıklanır (`raporlar/curutme_2026-11-08/01_karar_tablosu.md` bölüm 8). Ön kayıt G için başlık değişikliği istemez, A bloğunun kuralı başlığı korur; başlık bildiri, kapak mektubu ve açık depo adıyla bağlıdır.
+
+Seçenekler: (1) Başlık kalır, sınırlar özet ve gövdede yazılır. (2) Başlık daraltılır.
+
+Cevap (kullanıcı, 24.12.2026; sözü "başlık kalsın"): Seçenek 1.
+
+## K10. Yeni şekil takımının asıl makaleye geçmesi
+
+Soru: Üslup H ile yeniden çizilen 19 şekil (`paper/figures_v3`) asıl makalede eski takımın yerini alsın mı?
+
+Cevap (kullanıcı, 24.12.2026; sözü "yeni şekiller asıl makaleye geçsin"): Evet. Uygulandı (kayıt 7307c50); eski takım `paper/figures` altında değişmeden durur, `paper/manuscript_v3` arşiv kopyasıdır.
+
+## K11. Sayfa sınırı (K3 ile bağlı)
+
+Durum: Kullanıcı 24.12.2026'da "sayfa sınırını 32'ye çek" dedi; PDF render kapısının üst sınırı 30'dan 32'ye çekildi (kayıt 35316dc). İngilizce makale tam 32 sayfadır, Türkçe ayna 34 sayfadır ve kapı onu denetlemez. K3'teki kısaltma sorusu açıktır: yöntem bölümündeki tekrarlar kısaltılırsa yer açılır; şu hâliyle metne tek cümle eklemek kapıyı düşürebilir.
+
+Cevap: (bekliyor; kısaltma istenirse)
+
+## K12. İkinci ön kayıt ekinin kayıtlarının açık depoya eklenmesi
+
+Soru: İkinci ekin (08.11.2026) kayıt metni, sonuç kayıtları, betikleri ve 07.11.2026 keşifsel çözümlemeleri gönderimden önce açık depoya (cnn-vit-robustness-protocols) eklensin mi?
+
+Kanıt: Makalenin veri erişimi paragrafı (`paper/manuscript/main.tex`) ve beyanların 2. maddesi bugün bu kayıtların o sürümde olmadığını yazar. R224-SWSL kontrol noktaları CC BY-NC 4.0 lisansı nedeniyle dağıtılamaz; türetilmiş sayılar dağıtılabilir.
+
+Seçenekler: (1) Gönderimden önce eklenir, paragraf ve beyan genişletilir. (2) Olduğu gibi gönderilir, kayıtlar hakem sürecinde eklenir.
+
+Öneri: Seçenek 1, çünkü ikinci ekin hükümleri özete girmiştir ve hakem kayıtları görmek isteyecektir.
+
+Cevap: (bekliyor)
