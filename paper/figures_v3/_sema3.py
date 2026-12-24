@@ -15,7 +15,7 @@ import konsey_ortak as K  # noqa: E402
 S, B, TI = vf.SMALL, vf.BODY, vf.TITLE
 W, W1 = vf.page_width("double"), vf.page_width("single")
 LH = vf.line_h(S)
-LW = vf.LW["normal"]
+LW, LV = vf.LW["normal"], vf.LW["vurgu"]     # two printable steps: 0.4 and 0.6 pt print alike on the 120 dpi lattice, 1.2 pt prints apart
 OUT = Path(vf.OUT_DIR)
 N = [0]
 BAZ = 0.985     # baseline of the first line, in em below the text box top (measured on the printed PDF)
@@ -96,6 +96,9 @@ def mark(ent, dolu, cx, cy, cont, d=2.0):
     elif ent == "r32":
         r = d * 0.58
         vf.poly(ad("m"), [(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy), (cx, cy - r)], **kw)
+    elif ent == "cnn_cift":
+        import math
+        vf.poly(ad("m"), [(cx + d * .54 * math.sin(t), cy - d * .54 * math.cos(t)) for t in [i * 2 * math.pi / 5 for i in range(6)]], **kw)
     elif ent == "panel":
         vf.rect(ad("m"), cx - d * .42, cy - d * .42, d * .84, d * .84, rnd=0, grid=False, **kw)
     else:
@@ -113,10 +116,10 @@ def card(pid, x, y, w, h, cont, tint="kart", rnd=1.25):
     return pid
 
 
-def ok(pts, dash=False):
+def ok(pts, dash=False, lw=None):
     pts = [(gr(a), gr(c)) for a, c in pts]
     for i in range(len(pts) - 1):
-        vf.seg(ad("ok"), pts[i], pts[i + 1], vf.C["arrow"], LW, arrow=i == len(pts) - 2, dash=dash)
+        vf.seg(ad("ok"), pts[i], pts[i + 1], vf.C["arrow"], lw or LV, arrow=i == len(pts) - 2, dash=dash)
 
 
 def yigin(ent, x, y, cont):
@@ -150,9 +153,9 @@ def numara(k, x, y, d=5.0):
     vf.text(ad(), gr(x), gr(y), d, d, [[(str(k), "sb")]], size=S, color="FFFFFF", align="c", valign="m", container=p)
 
 
-def cizgi(pts, c=None, dash=False):
+def cizgi(pts, c=None, dash=False, lw=None):
     for i in range(len(pts) - 1):
-        vf.seg(ad("ln"), pts[i], pts[i + 1], c or vf.C["frame"], LW, dash=dash)
+        vf.seg(ad("ln"), pts[i], pts[i + 1], c or vf.C["frame"], lw or LW, dash=dash)
 
 
 def kare(x, y, w, h, c, cont, cizgi_=None):
@@ -183,6 +186,14 @@ def bitir(stem, h, kind, mesaj, npan, deg, foy, altyazi, sablon="yontem_semasi",
     vf.PAGE_H = vf.snap_page(gc(h))
     rep = vf.run()
     iss = (rep.get("preflight") or {}).get("issues") or []
+    png = OUT / f"{stem}.png"
+    if png.stat().st_size > 1024 * 1024:                    # the repository keeps no file over 1 MiB; the vector files are untouched
+        import fitz
+        from PIL import Image
+        with fitz.open(str(OUT / f"{stem}.pdf")) as doc:              # a clean render of the same PDF at 450 dpi, no colour reduction
+            x = doc[0].get_pixmap(dpi=450)
+        Image.frombytes("RGB", (x.width, x.height), x.samples).save(png, optimize=True, dpi=(450, 450))
+        print(f"{stem}.png: 450 dpi, {png.stat().st_size} bytes")
     if rep["verdict"] != "PASS":
         print(stem, rep["verdict"], len(iss), f"h={h}")
         for i in iss[:40]:

@@ -1,7 +1,7 @@
 <!-- scoring: ayarli -->
 # Figure QC report
 
-Generated 2026-12-24T17:56:24+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
+Generated 2026-12-24T18:48:43+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
 
 | Figure | Adjusted | Strict | Strict ceiling | Verdict | Strict verdict | Blocking | Warnings |
 |---|---:|---:|---|---|---|---|---:|
@@ -17,7 +17,7 @@ Generated 2026-12-24T17:56:24+00:00; verdict from the ayarli scoring; both scori
 | A4 Height within the float budget (no tolerance) | 4/4 | PASS | 3.742in vs budget 6.509in |
 | A5 No dead margin band over 6% | 4/4 | PASS | margins balanced |
 | A6 Panel frames aligned | 4/4 | PASS | single panel |
-| B1 Every colour bound in the palette | 5/5 | PASS | 13 colours, all bound |
+| B1 Every colour bound in the palette | 5/5 | PASS | 14 colours, all bound |
 | B2 CVD separation | 5/5 | PASS | single series |
 | B3 Greyscale separation | 4/4 | PASS | single series |
 | B4 Every series has a non-colour channel | 3/3 | PASS | all series redundant |
@@ -33,7 +33,7 @@ Generated 2026-12-24T17:56:24+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated once in the schematic, or exempt with a reason | 2/2 | PASS | exempt (n_exempt_reason): a design schematic prints its counts in place |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 54 words, 0 in mandatory sentences, 54 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | Each registration was frozen before the runs it concerns, and what was seen, add... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 7/7 richness items pass; distance to the liked reference 3.254 (0/5 on the disliked side); catalogue 0.459 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 7/7 richness items pass; distance to the liked reference 3.218 (0/5 on the disliked side); catalogue 0.456 |
 | _skipped_ | - | SKIP | D1: manifest is not stamped by figspec.export.save; dual-axis status unverified |
 | _skipped_ | - | SKIP | D2: a Visio schematic has no axes; not applied (İSTEM 5A, adjusted scoring) |
 
@@ -47,7 +47,7 @@ Generated 2026-12-24T17:56:24+00:00; verdict from the ayarli scoring; both scori
 | A4 Height within the float budget (no tolerance) | 4/4 | PASS | 3.742in vs budget 6.509in |
 | A5 No dead margin band over 6% | 4/4 | PASS | margins balanced |
 | A6 Panel frames aligned | 4/4 | PASS | single panel |
-| B1 Every colour bound in the palette | 5/5 | PASS | 13 colours, all bound |
+| B1 Every colour bound in the palette | 5/5 | PASS | 14 colours, all bound |
 | B2 CVD separation | 5/5 | PASS | single series |
 | B3 Greyscale separation | 4/4 | PASS | single series |
 | B4 Every series has a non-colour channel | 3/3 | PASS | all series redundant |
@@ -64,10 +64,10 @@ Generated 2026-12-24T17:56:24+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated once in the schematic, or exempt with a reason | 2/2 | PASS | exempt (n_exempt_reason): a design schematic prints its counts in place |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 54 words, 0 in mandatory sentences, 54 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | Each registration was frozen before the runs it concerns, and what was seen, add... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 7/7 richness items pass; distance to the liked reference 3.254 (0/5 on the disliked side); catalogue 0.459 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 7/7 richness items pass; distance to the liked reference 3.218 (0/5 on the disliked side); catalogue 0.456 |
 | _skipped_ | - | SKIP | D1: manifest is not stamped by figspec.export.save; dual-axis status unverified |
 
-F: kar/cm² 4.46 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.21 · veri alanı 0.86 · derinlik 2 · akış 3/3 etiketli · ton 0.77 [0.06-0.49] · mürekkep 0.086 | beğeniye uzaklık 3.25 (0/5 beğenilmeyen tarafında) | eşikler tamam
+F: kar/cm² 4.46 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.21 · veri alanı 0.86 · derinlik 2 · akış 3/3 etiketli · ton 0.77 [0.06-0.49] · mürekkep 0.090 | beğeniye uzaklık 3.22 (0/5 beğenilmeyen tarafında) | eşikler tamam
 
 ## Cross-figure consistency: PASS
 - 19 figures share one design system

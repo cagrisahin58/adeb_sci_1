@@ -1,7 +1,7 @@
 <!-- scoring: ayarli -->
 # Figure QC report
 
-Generated 2026-12-24T17:56:47+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
+Generated 2026-12-24T18:35:00+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
 
 | Figure | Adjusted | Strict | Strict ceiling | Verdict | Strict verdict | Blocking | Warnings |
 |---|---:|---:|---|---|---|---|---:|
@@ -35,7 +35,7 @@ Generated 2026-12-24T17:56:47+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 3 'n = ...' annotations for 3 of 3 panels |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 53 words, 0 in mandatory sentences, 53 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | Under attack the ViT's attention entropy stays put while attention moves and the... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.379 (2/5 on the disliked side); catalogue 20.033 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.379 (2/5 on the disliked side); catalogue 20.032 |
 
 ## fig17_feature_degradation -- kati: 93.0/100 PASS (ceiling 100/100 = 100.0)
 
@@ -65,9 +65,9 @@ Generated 2026-12-24T17:56:47+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 3 'n = ...' annotations for 3 of 3 panels |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 53 words, 0 in mandatory sentences, 53 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | Under attack the ViT's attention entropy stays put while attention moves and the... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.379 (2/5 on the disliked side); catalogue 20.033 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.379 (2/5 on the disliked side); catalogue 20.032 |
 
-F: kar/cm² 2.37 [2.30-4.30] · yazı kutusu 0.14 [0.13-0.28] · sayısal 0.46 · veri alanı 0.62 · derinlik 1 · akış 6/0 etiketli · ton 0.10 [0.86-0.92] · mürekkep 0.059 | beğeniye uzaklık 0.38 (2/5 beğenilmeyen tarafında) | eşikler tamam
+F: kar/cm² 2.37 [2.30-4.30] · yazı kutusu 0.14 [0.13-0.28] · sayısal 0.46 · veri alanı 0.62 · derinlik 1 · akış 6/0 etiketli · ton 0.10 [0.86-0.92] · mürekkep 0.060 | beğeniye uzaklık 0.38 (2/5 beğenilmeyen tarafında) | eşikler tamam
 
 ## Cross-figure consistency: PASS
 - 19 figures share one design system

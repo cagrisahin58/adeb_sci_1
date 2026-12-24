@@ -1,7 +1,7 @@
 <!-- scoring: ayarli -->
 # Figure QC report
 
-Generated 2026-12-24T17:56:48+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
+Generated 2026-12-24T18:35:01+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
 
 | Figure | Adjusted | Strict | Strict ceiling | Verdict | Strict verdict | Blocking | Warnings |
 |---|---:|---:|---|---|---|---|---:|
@@ -35,7 +35,7 @@ Generated 2026-12-24T17:56:48+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 1 'n = ...' annotations for 1 of 2 panels; exempt: b (cell pairs drawn from the same models) |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 57 words, 0 in mandatory sentences, 57 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | Dissimilarity to the CNN panel is largely explained by robustness level; in this... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.406 (2/5 on the disliked side); catalogue 21.382 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.406 (2/5 on the disliked side); catalogue 21.367 |
 
 ## addendum_sigma_omega -- kati: 94.0/100 PASS (ceiling 100/100 = 100.0)
 
@@ -65,9 +65,9 @@ Generated 2026-12-24T17:56:48+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 1 'n = ...' annotations for 1 of 2 panels; exempt: b (cell pairs drawn from the same models) |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 57 words, 0 in mandatory sentences, 57 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | Dissimilarity to the CNN panel is largely explained by robustness level; in this... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.406 (2/5 on the disliked side); catalogue 21.382 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.406 (2/5 on the disliked side); catalogue 21.367 |
 
-F: kar/cm² 3.56 [2.30-4.30] · yazı kutusu 0.20 [0.13-0.28] · sayısal 0.17 · veri alanı 0.69 · derinlik 0 · akış 0/0 etiketli · ton 0.04 [0.86-0.92] · mürekkep 0.059 | beğeniye uzaklık 0.41 (2/5 beğenilmeyen tarafında) | eşikler tamam
+F: kar/cm² 3.59 [2.30-4.30] · yazı kutusu 0.20 [0.13-0.28] · sayısal 0.17 · veri alanı 0.69 · derinlik 0 · akış 0/0 etiketli · ton 0.04 [0.86-0.92] · mürekkep 0.059 | beğeniye uzaklık 0.41 (2/5 beğenilmeyen tarafında) | eşikler tamam
 
 ## Cross-figure consistency: PASS
 - 19 figures share one design system

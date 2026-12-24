@@ -4,7 +4,8 @@
 # İkinci kanal: aile = işaret biçimi (üçgen ViT, daire ResNet-18 224, eşkenar dörtgen R32, kare panel);
 # dolu işaret = ImageNet başlatması, boş işaret = sıfırdan. Dolu/boş başka hiçbir şeyi kodlamaz:
 # betimsel ya da eşleşmeyen kestirim orta griyle, eşdeğerlik ve kayıt bandı tek tonla (bant),
-# dört koşullama protokolü bu dizi dışında kullanılmayan kuru gül tonlarıyla (prot_*) gösterilir;
+# dört koşullama protokolü yalnız bu işte kullanılan kuru gül tonlarıyla (prot_*) gösterilir; hepsi karedir ve şekilde adıyla etiketlidir;
+# cift, havuz ve wrn_cift yalnız spread_clean_gap şeklinin gruplarıdır (nötr tonlar, ayrım biçimle);
 # hücre ortalaması dik çizgiyle, kırpılmış eğitim (V-scr+) işaretin üstündeki çapraz çizgiyle gösterilir.
 paper: adeb_v3
 entities:
@@ -19,7 +20,7 @@ entities:
     hex: '#89A04B'
     marker: 'o'
     ls: '-'
-    label: 'ResNet-18, 224-pixel pipeline (and CNN of a pair)'
+    label: 'ResNet-18, 224-pixel pipeline'
     direct_label: true
     oklch: {L: 0.669, C: 0.115, h: 122}
   r32:
@@ -72,33 +73,61 @@ entities:
     direct_label: true
     oklch: {L: 0.601, C: 0.105, h: 48}
   prot_raw:
-    hex: '#E3C8D6'
+    hex: '#E3BACF'
     marker: 's'
     ls: '-'
     label: 'Unconditioned protocol'
     direct_label: true
-    oklch: {L: 0.859, C: 0.035, h: 345}
+    oklch: {L: 0.831, C: 0.054, h: 345}
   prot_tc:
-    hex: '#C29AB0'
-    marker: 'p'
-    ls: '--'
+    hex: '#BC87A4'
+    marker: 's'
+    ls: '-'
     label: 'Target-correct protocol'
     direct_label: true
-    oklch: {L: 0.730, C: 0.056, h: 345}
+    oklch: {L: 0.684, C: 0.075, h: 345}
   prot_bc:
-    hex: '#946880'
-    marker: 'h'
-    ls: '-.'
+    hex: '#8B5775'
+    marker: 's'
+    ls: '-'
     label: 'Both-correct protocol'
     direct_label: true
-    oklch: {L: 0.570, C: 0.065, h: 345}
+    oklch: {L: 0.524, C: 0.080, h: 345}
   prot_ss:
-    hex: '#5C384C'
-    marker: '8'
-    ls: ':'
+    hex: '#552E45'
+    marker: 's'
+    ls: '-'
     label: 'Successful-source protocol'
     direct_label: true
-    oklch: {L: 0.391, C: 0.059, h: 345}
+    oklch: {L: 0.359, C: 0.066, h: 345}
+  cnn_cift:
+    hex: '#71632D'
+    marker: 'p'
+    ls: '-'
+    label: 'CNN of an ImageNetV2 same-recipe pair'
+    direct_label: true
+    oklch: {L: 0.501, C: 0.075, h: 95}
+  havuz:
+    hex: '#A9AEAC'
+    marker: '.'
+    ls: '-'
+    label: 'RobustBench pool pair'
+    direct_label: true
+    oklch: {L: 0.746, C: 0.006, h: 170}
+  wrn_cift:
+    hex: '#898E8C'
+    marker: 'v'
+    ls: '-'
+    label: 'pair with WRN-28-10'
+    direct_label: true
+    oklch: {L: 0.642, C: 0.007, h: 170}
+  cift:
+    hex: '#262A29'
+    marker: 'o'
+    ls: '-'
+    label: 'own trained pair (setting and checkpoint by shape: o, p, s, D, *, x)'
+    direct_label: true
+    oklch: {L: 0.281, C: 0.006, h: 170}
 structural:
   ink: '#262A2A'
   muted: '#5E6464'
@@ -109,7 +138,9 @@ structural:
   kural: '#D3D8D7'
   gri_orta: '#8A8F8E'
   gri_acik: '#A8AEAD'
-  bant: '#F3E2D0'
+  bant: '#E3D0BC'
+  dir_acik: '#DCDCDC'
+  kosu: '#9FA8A7'
   dolgu_kart: '#F4F6F5'
   kenar_kart: '#DADFDD'
   dolgu_kart_beyaz: '#FFFFFF'
@@ -144,8 +175,8 @@ structural:
   kenar_k_veri: '#DADFDD'
   dolgu_k_vurgu: '#F8E9E0'
   kenar_k_vurgu: '#C98A68'
-  dolgu_bant: '#F3E2D0'
-  kenar_bant: '#F3E2D0'
+  dolgu_bant: '#E3D0BC'
+  kenar_bant: '#E3D0BC'
   dolgu_isi_1: '#F4F2F8'
   kenar_isi_1: '#F4F2F8'
   dolgu_isi_2: '#D9D4E6'
@@ -176,7 +207,7 @@ fills:
   k_coz: ['#F1EFF7', '#D3CEE2']
   k_veri: ['#F4F6F5', '#DADFDD']
   k_vurgu: ['#F8E9E0', '#C98A68']
-  bant: ['#F3E2D0', '#F3E2D0']
+  bant: ['#E3D0BC', '#E3D0BC']
   isi_1: ['#F4F2F8', '#F4F2F8']
   isi_2: ['#D9D4E6', '#D9D4E6']
   isi_3: ['#B5ADCB', '#B5ADCB']

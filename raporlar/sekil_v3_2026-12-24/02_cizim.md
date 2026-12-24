@@ -201,3 +201,132 @@ Model, panel ve terim renkleri değişmedi. Eklenenler: Unconditioned #E3C8D6, T
 On dokuzunun hepsi. İçeriği ya da kodlaması değişenler: study_overview, design_recipe, decomposition_schematic, registry_map, prereg_chain, source_gap_split, similarity_matrix, cells_interaction, attack_side, gradient_alignment, estimates_forest, protocol_settings, protocol_sets, spread_clean_gap, epsilon_sweep, feature_degradation, addendum_sigma_omega, addendum_sensitivity. panel_members'ta yalnız ikincil CNN karesi boştan açık griye geçti.
 
 Korunan yollar, skill ve tez deposu değişmedi; commit atılmadı. Takıldım: yok.
+
+## Ek düzeltme turu (24.12.2026, kullanıcı isteğiyle)
+
+Dokuz maddenin sekizi kapandı, dokuzuncusu dört şemada kapandı, ikisinde ölçümle bırakıldı. Kapı tablosu, palet ve kusur listesi için bu bölüm geçerlidir. `derle_v3.sh` koşulmadı, `paper/manuscript` ve `paper/manuscript_tr` altına yazılmadı.
+
+### Dokuz madde
+
+| madde | durum | ne yapıldı |
+| --- | --- | --- |
+| 1 spread_clean_gap | kapandı | havuz işareti küçük gri daire, öngörü çizgisi daha uzun ve dairenin iki yanından görünüyor; varlık kaydı girildi, B2-B5 bu şekilde de koşuyor |
+| 2 protocol_settings, protocol_sets | kapandı | çentikler protokolünün renginde ve adının bulunduğu yanda; lejantta tek gri kare kaldı; SVHN satırında kareler yerine çift başına bir çentik var. Palet dört protokole de kare yazıyor, çizimle aynı. Tonlar açıldı: renk körlüğünde en küçük ΔE00 12,9 olduğundan geçiş artık işaret gerekçesine dayanmıyor (eşik 12). QC satırındaki "mitigated by marker" sözü aracın kalıp metnidir |
+| 3 registry_map | kapandı | B1-18 satırında "same, shift < 0.10"; koşul `ON_KAYIT_EK_CURUTME_2026-11-08.md` §12 tablosundan `_ek_veri.py` ile okunuyor. Bandın ana kayıt zemininden ΔL* farkı 11,1 |
+| 4 cells_interaction (a) | kapandı | R32 satırı aşağı alındı, ok ucu değmiyor |
+| 5 source_gap_split | kapandı | eksi yönlü parça açık gri dolgu ve koyu kenarla çiziliyor, lejantta ayrı maddesi var |
+| 6 #89A04B'nin iki anlamı | kapandı | ImageNetV2 çiftlerindeki CNN'ler koyu haki beşgen (#71632D); panel_members lejantında, similarity_matrix kenar şeridinde |
+| 7 study_overview | kapandı | R32 işaretleri ayrıldı, panel (e) 2 mm yükseldi. PNG aynı PDF'ten 450 dpi ile yeniden üretildi, renk azaltılmadı: 1.452.403 bayttan 820.105 bayta indi. Şekil yeniden çizildiği için PDF de değişti; PNG'nin küçültülmesi PDF'e dokunmaz |
+| 8 addendum_sigma_omega | kapandı | sol panelde "−0.021 [−0.035, −0.011], 90%" |
+| 9 çizgi kalınlığı | kısmen | aşağıda |
+
+Dokuzuncu maddenin ölçümü şöyledir. Visio bu ızgarada 0,4 ve 0,6 puntoluk çizgilerin ikisini de 0,601 punto basıyor; 1,2 punto ise 1,200 basılıyor. Bu yüzden basılabilen merdiven 0,6 ve 1,2 basamaklarıdır. study_overview, decomposition_schematic, registry_map ve prereg_chain'de akış okları, zaman ekseni ya da çürütme çizgileri 1,2 puntoya çıktı ve iki basamak ayırt ediliyor. design_recipe ve panel_members'ta akış, eksen ya da sınır çizgisi olmadığı için ikinci basamağı taşıyacak bir öğe yok, zorlanmadı. `cizgi.uyumlu` altı şemada da false kalıyor, çünkü denetçi 0,4 basamağının da basılmasını istiyor. Yan etki: 1,2 puntoluk okların ucu 2,117 mm basılıyor, üslubun değeri 1,83 mm'dir; kapı bunu uyarı sayıyor.
+
+### Güncel kapı satırları
+
+Bant ve protokol tonları ortak olduğu için takımın tamamı yeniden çizildi ya da kapıdan geçirilip kuruldu. Görünümü değişen kökler: study_overview, decomposition_schematic, panel_members, registry_map, prereg_chain, source_gap_split, similarity_matrix, cells_interaction, estimates_forest, protocol_settings, protocol_sets, spread_clean_gap, feature_degradation, addendum_sigma_omega, addendum_sensitivity. Görünümü aynı kalanlar: design_recipe, attack_side, gradient_alignment, epsilon_sweep.
+
+| kök | kontrolcü | fig_mm_pdf | denge | QC ayarlı | QC katı |
+| --- | --- | --- | --- | --- | --- |
+| study_overview | PASS | PASS | kurulabilir | 94,6 PASS | 91,1 PASS |
+| design_recipe | PASS | PASS | kurulabilir | 96,8 PASS | 94,3 PASS |
+| decomposition_schematic | PASS | PASS | kurulabilir | 96,8 PASS | 93,2 PASS |
+| panel_members | PASS | PASS | kurulabilir | 95,7 PASS | 92,2 PASS |
+| registry_map | PASS | PASS | kurulabilir | 94,6 PASS | 91,1 PASS |
+| prereg_chain | PASS | PASS | kurulabilir | 96,8 PASS | 93,2 PASS |
+| source_gap_split | PASS | PASS | kurulabilir | 94,0 PASS | 94,0 PASS |
+| similarity_matrix | PASS | PASS | kurulabilir | 97,0 PASS | 97,0 PASS |
+| cells_interaction | PASS | PASS | kurulabilir | 93,0 PASS | 93,0 PASS |
+| attack_side | PASS | PASS | kurulabilir | 92,0 PASS | 92,0 PASS |
+| gradient_alignment | PASS | PASS | kurulabilir | 92,0 PASS | 92,0 PASS |
+| estimates_forest | PASS | PASS | kurulabilir | 92,0 PASS | 92,0 PASS |
+| protocol_settings | PASS | PASS | kurulabilir | 92,0 PASS | 92,0 PASS |
+| protocol_sets | PASS | PASS | kurulabilir | 93,0 PASS | 93,0 PASS |
+| spread_clean_gap | PASS | PASS | kurulabilir | 92,0 PASS | 92,0 PASS |
+| epsilon_sweep | PASS | PASS | kurulabilir | 92,0 PASS | 92,0 PASS |
+| feature_degradation | PASS | PASS | kurulabilir | 93,0 PASS | 93,0 PASS |
+| addendum_sigma_omega | PASS | PASS | kurulabilir | 94,0 PASS | 94,0 PASS |
+| addendum_sensitivity | PASS | PASS | kurulabilir | 95,0 PASS | 95,0 PASS |
+
+Makale düzeyi ölçüm aynı kaldı: çok panelli pay 0,842, art arda aynı adlandırma 2, bir hex bir aile PASS, üç katmanlı veri şekli uyarısı sürüyor.
+
+### Değişen altyazı
+
+Yalnız source_gap_split (`fig:source_gap_split`), tek sözcük: "An open" yerine "A light".
+
+Eski metin: Source gap split into its two parts. Bar length gives the symmetric part and the directional part of the gap G per pair on CIFAR-10, CIFAR-100 and ImageNetV2 (descriptive); the upright line is G, the right column the symmetric share q. An open negative part narrows the gap, so q exceeds one; below the registered floor q is not set.
+
+Yeni metin: Source gap split into its two parts. Bar length gives the symmetric part and the directional part of the gap G per pair on CIFAR-10, CIFAR-100 and ImageNetV2 (descriptive); the upright line is G, the right column the symmetric share q. A light negative part narrows the gap, so q exceeds one; below the registered floor q is not set.
+
+### Palet
+
+| ad | eski | yeni | varlık |
+| --- | --- | --- | --- |
+| prot_raw | #E3C8D6 | #E3BACF | Unconditioned |
+| prot_tc | #C29AB0 | #BC87A4 | Target-correct |
+| prot_bc | #946880 | #8B5775 | Both-correct |
+| prot_ss | #5C384C | #552E45 | Successful-source |
+| bant | #F3E2D0 | #E3D0BC | eşdeğerlik ve kayıt bandı |
+| cnn_cift | yok | #71632D, beşgen | ImageNetV2 çiftindeki CNN |
+| cift, havuz, wrn_cift | yok | #262A29, #A9AEAC, #898E8C | spread_clean_gap grupları |
+| dir_acik | yok | #DCDCDC | eksi yönlü parça |
+
+| çift | ΔE00 normal | en küçük renk körlüğü ΔE00 | ΔL* |
+| --- | --- | --- | --- |
+| prot_raw / prot_tc | 13,8 | 12,9 | 17,3 |
+| prot_tc / prot_bc | 18,2 | 17,8 | 18,6 |
+| prot_bc / prot_ss | 15,6 | 14,9 | 19,0 |
+| cnn_cift / r224 | 23,5 | 19,3 | 20,3 |
+| cnn_cift / r32 | 23,1 | 13,2 | 11,4 |
+| cnn_cift / panel | 34,3 | 31,9 | 31,9 |
+| cnn_cift / vit | 28,3 | 23,3 | 2,5 |
+| cnn_cift / vurgu | 21,9 | 7,6 | 10,5 |
+| havuz / wrn_cift | 10,0 | 10,0 | 12,1 |
+
+Bandın zeminden ΔL* farkı beyazda 15,5, ana kayıt kartında 11,1, ek kartında 12,2, ikinci ek kartında 10,3'tür. cnn_cift ile ViT gri baskıda ancak biçimle ayrılır (beşgen ve üçgen); similarity_matrix'te aynı ayrımı satır adları taşır.
+
+### Paket ve notlar
+
+Drawing_drafts_v3 yeniden kuruldu: 72 dosya, 70 özetin hepsi tutuyor, yol taraması 0.
+
+Karar: takım e7426d5 ile git'e girdiği için kurulum betiği izlenen dosyayı yazmayı reddetti. `visio_cizici_v3.yaml` dosyasında skill'in türetilmiş takımlar için tanımladığı `izlenen_kendi_kurulumunu_ezebilir` ayarı açıldı; bu ayar yalnız kurulum günlüğündeki kendi çıktısının yeniden yazılmasına izin verir ve v2 takımında da kullanılmıştı.
+
+`paper/manuscript_v3/main_v3.pdf` eski şekilleri taşıyor. Yeni şekiller, asıl makale ile Türkçe ayna yeniden derlenince PDF'lere girer. study_overview 2,25 mm, cells_interaction 2 mm uzadığı için sayfa düzenine derlemeden sonra bakılmalıdır. registry_map'te ikinci ek başlığından commit kısaltması çıktı (yoğunluk eşiği için); aynı kısaltma prereg_chain'de duruyor.
+
+`paper/figures_v3/yapim` altındaki iki ara önizleme PNG'si (`visio/study_overview_H.png` ve `tur1/study_overview_H.png`) 1 MiB'ın üstünde ve izlenmiyor; kurulu şekil değildir, dokunulmadı. Commit atılmadı. Takıldım: yok.
+
+## Mikro tur (24.12.2026)
+
+Üçüncü okumadaki beş minor bulgunun beşi de kapandı. Yalnız beş şekil değişti, altyazı değişmedi, `derle_v3.sh` koşulmadı.
+
+| madde | durum | ne yapıldı |
+| --- | --- | --- |
+| 1 registry_map, B1-18 | kapandı | "same, H1 shift < 0.10". Kaynak yeniden okundu: ek ön kaydın §12 tablosunda \|Δ\| < 0,10 yalnız H1 satırındadır (satır 156), H2 ve H3 satırlarında yoktur. Kanıt dosyası yeniden yazıldı |
+| 2 protocol_settings, SVHN | kapandı | birinci çift üstte, ikinci çift altta; lejantta "SVHN: pair 1 above, pair 2 below", sağ panelin sırasıyla aynı. Çentikler 1,5 puntodan 0,9'a indi; öteki satırlarda 0,15 puandan yakın çentikler yalnız dikeyde kaydırıldı |
+| 3 spread_clean_gap | kapandı | son kontrol noktası yıldızı artık öteki işaretlerin altında; kendisi de seçilsin diye 5,6 puntodan 6,4'e büyüdü |
+| 4 prereg_chain | kapandı | ana kayıt koşu çubuğu nötr gri (#9FA8A7) |
+| 5 study_overview | kapandı | "224 px" ölçü oku 0,6 punto; PNG 819766 bayt |
+
+| kök | kontrolcü | fig_mm_pdf | denge | QC ayarlı | QC katı |
+| --- | --- | --- | --- | --- | --- |
+| study_overview | PASS | PASS | kurulabilir | 94,6 PASS | 91,1 PASS |
+| registry_map | PASS | PASS | kurulabilir | 94,6 PASS | 91,1 PASS |
+| prereg_chain | PASS | PASS | kurulabilir | 96,8 PASS | 93,2 PASS |
+| protocol_settings | PASS | PASS | kurulabilir | 92,0 PASS | 92,0 PASS |
+| spread_clean_gap | PASS | PASS | kurulabilir | 92,0 PASS | 92,0 PASS |
+
+Palet eki `kosu` #9FA8A7'dir (ana kaydın koşu çubuğu). Eşdeğerlik bandından (#E3D0BC) ΔE00 17,9 ve ΔL* 16,4, bulunduğu kartın zemininden ΔL* 28,6 uzaktadır.
+
+Drawing_drafts_v3 yeniden kuruldu: 72 dosya, 70 özetin hepsi tutuyor, yol taraması 0. On dokuz kurulu şeklin PDF ve PNG'si yapım klasöründekiyle bayt bayt aynıdır.
+
+Kurulumda bir aksama oldu: yürütücünün koyduğu süre sınırı protocol_settings kurulumunu yarıda kesti, dosyaların bir bölümü yazıldı ama günlüğe geçmedi ve betik sonraki denemeyi reddetti. Yarım kalan yedi dosya yedeklenip kaldırıldı, kurulum baştan koşuldu ve günlüğe girdi. Günlüğe elle dokunulmadı.
+
+Kalan açık kusurlar şunlardır.
+
+- design_recipe ve panel_members'ta bütün çizgiler tek kalınlıkta (0,601 punto) basılıyor; `cizgi.uyumlu` hiçbir şekilde true değil. Kalın okların ucu 2,117 mm, üslubun değeri 1,83 mm.
+- spread_clean_gap'te temiz fark 11,3 puan dolayındaki yıldız kısmen örtülü, uçlarından seçiliyor; sol alttaki sık çiftlerde işaretler üst üste biniyor.
+- protocol_settings'te CIFAR-100 Both-correct (11,09 ve 11,15) ile CIFAR-10 L2 Target-correct (2,22 ve 2,23) çentikleri dikey kaydırmaya karşın birbirine değiyor.
+- C4 dosya adı kaybı bütün şekillerde sürüyor.
+- `main_v3.pdf` eski şekilleri taşıyor; yeni hâlleri asıl makale derlenince girer.
+
+Commit atılmadı. Takıldım: yok.

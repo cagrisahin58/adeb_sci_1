@@ -1,13 +1,13 @@
 <!-- scoring: ayarli -->
 # Figure QC report
 
-Generated 2026-12-24T17:56:45+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
+Generated 2026-12-24T18:49:54+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
 
 | Figure | Adjusted | Strict | Strict ceiling | Verdict | Strict verdict | Blocking | Warnings |
 |---|---:|---:|---|---|---|---|---:|
-| fig15_spread_clean_gap | 90.6 | 90.6 | 85/85 = 100.0 (90 = 76.5) | PASS | PASS | - | 0 |
+| fig15_spread_clean_gap | 92.0 | 92.0 | 100/100 = 100.0 (90 = 90) | PASS | PASS | - | 0 |
 
-## fig15_spread_clean_gap -- ayarli: 90.6/100 PASS (ceiling 85/85 = 100.0)
+## fig15_spread_clean_gap -- ayarli: 92.0/100 PASS (ceiling 100/100 = 100.0)
 
 | Check | Pts | Status | Detail |
 |---|---:|---|---|
@@ -17,7 +17,11 @@ Generated 2026-12-24T17:56:45+00:00; verdict from the ayarli scoring; both scori
 | A4 Height within the float budget (no tolerance) | 4/4 | PASS | 2.677in vs budget 6.509in |
 | A5 No dead margin band over 6% | 4/4 | PASS | margins balanced |
 | A6 Panel frames aligned | 4/4 | PASS | single panel |
-| B1 Every colour bound in the palette | 5/5 | PASS | 6 colours, all bound |
+| B1 Every colour bound in the palette | 5/5 | PASS | 7 colours, all bound |
+| B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 10.0 (mitigated by marker/linestyle/hatch) |
+| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 12.1 |
+| B4 Every series has a non-colour channel | 3/3 | PASS | all series redundant |
+| B5 Low-contrast series carry direct labels | 3/3 | PASS | ok |
 | C1 Fonts embedded, zero Type 3 | 6/6 | PASS | 2 fonts, all embedded |
 | C2 All four formats, PNG above the dpi floor | 4/4 | PASS | have ['pdf', 'eps', 'svg', 'png'], PNG 600dpi |
 | C3 Manuscript includes the vector asset | 4/4 | PASS | includes ../figures_v3/fig15_spread_clean_gap.pdf |
@@ -31,10 +35,9 @@ Generated 2026-12-24T17:56:45+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 2 'n = ...' annotations for 2 of 3 panels; exempt:  (key to the marks above) |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 54 words, 0 in mandatory sentences, 54 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | Protocol spread grows with the clean-accuracy gap of the pair; successful-source... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.417 (2/5 on the disliked side); catalogue 21.979 |
-| _skipped_ | - | SKIP | B2-B5: no manifest entities, entity styles unknown |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.417 (2/5 on the disliked side); catalogue 21.957 |
 
-## fig15_spread_clean_gap -- kati: 90.6/100 PASS (ceiling 85/85 = 100.0)
+## fig15_spread_clean_gap -- kati: 92.0/100 PASS (ceiling 100/100 = 100.0)
 
 | Check | Pts | Status | Detail |
 |---|---:|---|---|
@@ -44,7 +47,11 @@ Generated 2026-12-24T17:56:45+00:00; verdict from the ayarli scoring; both scori
 | A4 Height within the float budget (no tolerance) | 4/4 | PASS | 2.677in vs budget 6.509in |
 | A5 No dead margin band over 6% | 4/4 | PASS | margins balanced |
 | A6 Panel frames aligned | 4/4 | PASS | single panel |
-| B1 Every colour bound in the palette | 5/5 | PASS | 6 colours, all bound |
+| B1 Every colour bound in the palette | 5/5 | PASS | 7 colours, all bound |
+| B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 10.0 (mitigated by marker/linestyle/hatch) |
+| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 12.1 |
+| B4 Every series has a non-colour channel | 3/3 | PASS | all series redundant |
+| B5 Low-contrast series carry direct labels | 3/3 | PASS | ok |
 | C1 Fonts embedded, zero Type 3 | 6/6 | PASS | 2 fonts, all embedded |
 | C2 All four formats, PNG above the dpi floor | 4/4 | PASS | have ['pdf', 'eps', 'svg', 'png'], PNG 600dpi |
 | C3 Manuscript includes the vector asset | 4/4 | PASS | includes ../figures_v3/fig15_spread_clean_gap.pdf |
@@ -58,10 +65,9 @@ Generated 2026-12-24T17:56:45+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 2 'n = ...' annotations for 2 of 3 panels; exempt:  (key to the marks above) |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 54 words, 0 in mandatory sentences, 54 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | Protocol spread grows with the clean-accuracy gap of the pair; successful-source... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.417 (2/5 on the disliked side); catalogue 21.979 |
-| _skipped_ | - | SKIP | B2-B5: no manifest entities, entity styles unknown |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.417 (2/5 on the disliked side); catalogue 21.957 |
 
-F: kar/cm² 2.79 [2.30-4.30] · yazı kutusu 0.16 [0.13-0.28] · sayısal 0.33 · veri alanı 0.81 · derinlik 0 · akış 0/0 etiketli · ton 0.02 [0.86-0.92] · mürekkep 0.055 | beğeniye uzaklık 0.42 (2/5 beğenilmeyen tarafında) | eşikler tamam
+F: kar/cm² 2.79 [2.30-4.30] · yazı kutusu 0.16 [0.13-0.28] · sayısal 0.33 · veri alanı 0.81 · derinlik 0 · akış 0/0 etiketli · ton 0.02 [0.86-0.92] · mürekkep 0.056 | beğeniye uzaklık 0.42 (2/5 beğenilmeyen tarafında) | eşikler tamam
 
 ## Cross-figure consistency: PASS
 - 19 figures share one design system

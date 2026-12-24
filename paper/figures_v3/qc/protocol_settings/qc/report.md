@@ -1,7 +1,7 @@
 <!-- scoring: ayarli -->
 # Figure QC report
 
-Generated 2026-12-24T17:58:29+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
+Generated 2026-12-24T18:51:04+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
 
 | Figure | Adjusted | Strict | Strict ceiling | Verdict | Strict verdict | Blocking | Warnings |
 |---|---:|---:|---|---|---|---|---:|
@@ -18,8 +18,8 @@ Generated 2026-12-24T17:58:29+00:00; verdict from the ayarli scoring; both scori
 | A5 No dead margin band over 6% | 4/4 | PASS | margins balanced |
 | A6 Panel frames aligned | 4/4 | PASS | single panel |
 | B1 Every colour bound in the palette | 5/5 | PASS | 8 colours, all bound |
-| B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 10.9 (mitigated by marker/linestyle/hatch) |
-| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 15.4 |
+| B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 12.9 (mitigated by marker/linestyle/hatch) |
+| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 17.3 |
 | B4 Every series has a non-colour channel | 3/3 | PASS | all series redundant |
 | B5 Low-contrast series carry direct labels | 3/3 | PASS | ok |
 | C1 Fonts embedded, zero Type 3 | 6/6 | PASS | 2 fonts, all embedded |
@@ -35,7 +35,7 @@ Generated 2026-12-24T17:58:29+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 0 'n = ...' annotations for 0 of 3 panels; exempt:  (key to the marks above); Asymmetry under four protocols (pairs per setting are named beside the rows); Spread over the protocols (pairs per setting are named beside the rows) |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 59 words, 0 in mandatory sentences, 59 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | The measured transfer asymmetry depends on the conditioning protocol in every se... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.41 (2/5 on the disliked side); catalogue 21.647 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.411 (2/5 on the disliked side); catalogue 21.702 |
 
 ## fig13_protocol_settings -- kati: 92.0/100 PASS (ceiling 100/100 = 100.0)
 
@@ -48,8 +48,8 @@ Generated 2026-12-24T17:58:29+00:00; verdict from the ayarli scoring; both scori
 | A5 No dead margin band over 6% | 4/4 | PASS | margins balanced |
 | A6 Panel frames aligned | 4/4 | PASS | single panel |
 | B1 Every colour bound in the palette | 5/5 | PASS | 8 colours, all bound |
-| B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 10.9 (mitigated by marker/linestyle/hatch) |
-| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 15.4 |
+| B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 12.9 (mitigated by marker/linestyle/hatch) |
+| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 17.3 |
 | B4 Every series has a non-colour channel | 3/3 | PASS | all series redundant |
 | B5 Low-contrast series carry direct labels | 3/3 | PASS | ok |
 | C1 Fonts embedded, zero Type 3 | 6/6 | PASS | 2 fonts, all embedded |
@@ -65,9 +65,9 @@ Generated 2026-12-24T17:58:29+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 0 'n = ...' annotations for 0 of 3 panels; exempt:  (key to the marks above); Asymmetry under four protocols (pairs per setting are named beside the rows); Spread over the protocols (pairs per setting are named beside the rows) |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 59 words, 0 in mandatory sentences, 59 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | The measured transfer asymmetry depends on the conditioning protocol in every se... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.41 (2/5 on the disliked side); catalogue 21.647 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.411 (2/5 on the disliked side); catalogue 21.702 |
 
-F: kar/cm² 3.56 [2.30-4.30] · yazı kutusu 0.20 [0.13-0.28] · sayısal 0.22 · veri alanı 0.71 · derinlik 0 · akış 0/0 etiketli · ton 0.04 [0.86-0.92] · mürekkep 0.053 | beğeniye uzaklık 0.41 (2/5 beğenilmeyen tarafında) | eşikler tamam
+F: kar/cm² 3.53 [2.30-4.30] · yazı kutusu 0.20 [0.13-0.28] · sayısal 0.23 · veri alanı 0.71 · derinlik 0 · akış 0/0 etiketli · ton 0.04 [0.86-0.92] · mürekkep 0.052 | beğeniye uzaklık 0.41 (2/5 beğenilmeyen tarafında) | eşikler tamam
 
 ## Cross-figure consistency: PASS
 - 19 figures share one design system

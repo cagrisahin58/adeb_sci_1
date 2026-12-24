@@ -1,7 +1,7 @@
 <!-- scoring: ayarli -->
 # Figure QC report
 
-Generated 2026-12-24T17:56:25+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
+Generated 2026-12-24T18:34:33+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
 
 | Figure | Adjusted | Strict | Strict ceiling | Verdict | Strict verdict | Blocking | Warnings |
 |---|---:|---:|---|---|---|---|---:|
@@ -17,9 +17,9 @@ Generated 2026-12-24T17:56:25+00:00; verdict from the ayarli scoring; both scori
 | A4 Height within the float budget (no tolerance) | 4/4 | PASS | 2.598in vs budget 6.509in |
 | A5 No dead margin band over 6% | 4/4 | PASS | margins balanced |
 | A6 Panel frames aligned | 4/4 | PASS | single panel |
-| B1 Every colour bound in the palette | 5/5 | PASS | 12 colours, all bound |
+| B1 Every colour bound in the palette | 5/5 | PASS | 13 colours, all bound |
 | B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 7.6 (mitigated by marker/linestyle/hatch) |
-| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 8.9 |
+| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 2.5 (mitigated) |
 | B4 Every series has a non-colour channel | 3/3 | PASS | all series redundant |
 | B5 Low-contrast series carry direct labels | 3/3 | PASS | ok |
 | C1 Fonts embedded, zero Type 3 | 6/6 | PASS | 2 fonts, all embedded |
@@ -35,7 +35,7 @@ Generated 2026-12-24T17:56:25+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 3 'n = ...' annotations for 3 of 4 panels; exempt:  (key to the cell shades) |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 52 words, 0 in mandatory sentences, 52 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | Seeds of the scratch-trained ViT-Tiny resemble each other and not the CNN panel.... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 4/4 richness items pass; distance to the liked reference 0.414 (2/5 on the disliked side); catalogue 16.395 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 4/4 richness items pass; distance to the liked reference 0.414 (2/5 on the disliked side); catalogue 16.398 |
 
 ## fig8_similarity_matrix -- kati: 97.0/100 PASS (ceiling 100/100 = 100.0)
 
@@ -47,9 +47,9 @@ Generated 2026-12-24T17:56:25+00:00; verdict from the ayarli scoring; both scori
 | A4 Height within the float budget (no tolerance) | 4/4 | PASS | 2.598in vs budget 6.509in |
 | A5 No dead margin band over 6% | 4/4 | PASS | margins balanced |
 | A6 Panel frames aligned | 4/4 | PASS | single panel |
-| B1 Every colour bound in the palette | 5/5 | PASS | 12 colours, all bound |
+| B1 Every colour bound in the palette | 5/5 | PASS | 13 colours, all bound |
 | B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 7.6 (mitigated by marker/linestyle/hatch) |
-| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 8.9 |
+| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 2.5 (mitigated) |
 | B4 Every series has a non-colour channel | 3/3 | PASS | all series redundant |
 | B5 Low-contrast series carry direct labels | 3/3 | PASS | ok |
 | C1 Fonts embedded, zero Type 3 | 6/6 | PASS | 2 fonts, all embedded |
@@ -65,7 +65,7 @@ Generated 2026-12-24T17:56:25+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 3 'n = ...' annotations for 3 of 4 panels; exempt:  (key to the cell shades) |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 52 words, 0 in mandatory sentences, 52 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | Seeds of the scratch-trained ViT-Tiny resemble each other and not the CNN panel.... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 4/4 richness items pass; distance to the liked reference 0.414 (2/5 on the disliked side); catalogue 16.395 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 4/4 richness items pass; distance to the liked reference 0.414 (2/5 on the disliked side); catalogue 16.398 |
 
 F: kar/cm² 2.02 [2.30-4.30] · yazı kutusu 0.12 [0.13-0.28] · sayısal 0.26 · veri alanı - · derinlik 1 · akış 0/0 etiketli · ton 0.18 [0.86-0.92] · mürekkep 0.197 | beğeniye uzaklık 0.41 (2/5 beğenilmeyen tarafında) | eşikler tamam
 

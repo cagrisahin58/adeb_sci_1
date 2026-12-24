@@ -1,7 +1,7 @@
 <!-- scoring: ayarli -->
 # Figure QC report
 
-Generated 2026-12-24T17:56:27+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
+Generated 2026-12-24T18:34:34+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
 
 | Figure | Adjusted | Strict | Strict ceiling | Verdict | Strict verdict | Blocking | Warnings |
 |---|---:|---:|---|---|---|---|---:|
@@ -14,7 +14,7 @@ Generated 2026-12-24T17:56:27+00:00; verdict from the ayarli scoring; both scori
 | A1 Placed scale within 2% of 1.000 | 6/6 | PASS | kind double: canvas 503.23pt, venue 503.23pt, scale 1.0000 |
 | A2 Minimum rendered type >= 8pt | 8/8 | PASS | smallest 8.00pt on '−1.0 −0.9 −0.8 −0.7 −0.6' |
 | A3 All sizes on the derived 3-step scale | 4/4 | PASS | sizes [8.0, 9.0] [style H sizes [8.0, 8.4, 9.0]] |
-| A4 Height within the float budget (no tolerance) | 4/4 | PASS | 2.480in vs budget 6.509in |
+| A4 Height within the float budget (no tolerance) | 4/4 | PASS | 2.559in vs budget 6.509in |
 | A5 No dead margin band over 6% | 4/4 | PASS | margins balanced |
 | A6 Panel frames aligned | 4/4 | PASS | single panel |
 | B1 Every colour bound in the palette | 5/5 | PASS | 13 colours, all bound |
@@ -35,7 +35,7 @@ Generated 2026-12-24T17:56:27+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 3 'n = ...' annotations for 3 of 3 panels |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 56 words, 0 in mandatory sentences, 56 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | ImageNet initialization moves only the ViT toward the CNN panel on similarity.... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 6/6 richness items pass; distance to the liked reference 0.0 (0/5 on the disliked side); catalogue 0.442 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 6/6 richness items pass; distance to the liked reference 0.0 (0/5 on the disliked side); catalogue 0.553 |
 
 ## fig9_cells_interaction -- kati: 93.0/100 PASS (ceiling 100/100 = 100.0)
 
@@ -44,7 +44,7 @@ Generated 2026-12-24T17:56:27+00:00; verdict from the ayarli scoring; both scori
 | A1 Placed scale within 2% of 1.000 | 6/6 | PASS | kind double: canvas 503.23pt, venue 503.23pt, scale 1.0000 |
 | A2 Minimum rendered type >= 8pt | 8/8 | PASS | smallest 8.00pt on '−1.0 −0.9 −0.8 −0.7 −0.6' |
 | A3 All sizes on the derived 3-step scale | 4/4 | PASS | sizes [8.0, 9.0] |
-| A4 Height within the float budget (no tolerance) | 4/4 | PASS | 2.480in vs budget 6.509in |
+| A4 Height within the float budget (no tolerance) | 4/4 | PASS | 2.559in vs budget 6.509in |
 | A5 No dead margin band over 6% | 4/4 | PASS | margins balanced |
 | A6 Panel frames aligned | 4/4 | PASS | single panel |
 | B1 Every colour bound in the palette | 5/5 | PASS | 13 colours, all bound |
@@ -65,9 +65,9 @@ Generated 2026-12-24T17:56:27+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 3 'n = ...' annotations for 3 of 3 panels |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 56 words, 0 in mandatory sentences, 56 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | ImageNet initialization moves only the ViT toward the CNN panel on similarity.... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 6/6 richness items pass; distance to the liked reference 0.0 (0/5 on the disliked side); catalogue 0.442 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 6/6 richness items pass; distance to the liked reference 0.0 (0/5 on the disliked side); catalogue 0.553 |
 
-F: kar/cm² 2.61 [2.30-4.30] · yazı kutusu 0.15 [0.13-0.28] · sayısal 0.25 · veri alanı 0.60 · derinlik 2 · akış 2/2 etiketli · ton 0.92 [0.86-0.92] · mürekkep 0.054 | beğeniye uzaklık 0.00 (0/5 beğenilmeyen tarafında) | eşikler tamam
+F: kar/cm² 2.53 [2.30-4.30] · yazı kutusu 0.14 [0.13-0.28] · sayısal 0.25 · veri alanı 0.60 · derinlik 2 · akış 2/2 etiketli · ton 0.92 [0.86-0.92] · mürekkep 0.053 | beğeniye uzaklık 0.00 (0/5 beğenilmeyen tarafında) | eşikler tamam
 
 ## Cross-figure consistency: PASS
 - 19 figures share one design system

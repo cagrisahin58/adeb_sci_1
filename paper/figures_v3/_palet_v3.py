@@ -20,7 +20,7 @@ from motor.figspec import cvd  # noqa: E402
 # key: (L, C, h, marker, ls, coded entity)
 VARLIK = {
     "vit": (0.47, 0.075, 195, "^", "-", "ViT-Tiny and other vision transformers under study"),
-    "r224": (0.67, 0.115, 122, "o", "-", "ResNet-18, 224-pixel pipeline (and CNN of a pair)"),
+    "r224": (0.67, 0.115, 122, "o", "-", "ResNet-18, 224-pixel pipeline"),
     "r32": (0.59, 0.085, 152, "D", "--", "ResNet-18 with the CIFAR stem (R32)"),
     "panel": (0.775, 0.0, 0, "s", ":", "robust CNN panel member"),
     "xcit": (0.87, 0.0, 0, "v", "-.", "secondary panel member"),
@@ -28,14 +28,18 @@ VARLIK = {
     "dir": (0.56, 0.0, 0, "X", "--", "directional part (rho, r)"),
     "vul": (0.69, 0.0, 0, "P", "-.", "vulnerability (omega, log w)"),
     "vurgu": (0.60, 0.105, 48, "*", "-", "one warm accent: numbered links, the key number, a registered limit or a warning"),
-    "prot_raw": (0.86, 0.035, 345, "s", "-", "Unconditioned protocol"),
-    "prot_tc": (0.73, 0.055, 345, "p", "--", "Target-correct protocol"),
-    "prot_bc": (0.57, 0.065, 345, "h", "-.", "Both-correct protocol"),
-    "prot_ss": (0.39, 0.060, 345, "8", ":", "Successful-source protocol"),
+    "prot_raw": (0.83, 0.055, 345, "s", "-", "Unconditioned protocol"),
+    "prot_tc": (0.685, 0.075, 345, "s", "-", "Target-correct protocol"),
+    "prot_bc": (0.525, 0.080, 345, "s", "-", "Both-correct protocol"),
+    "prot_ss": (0.36, 0.065, 345, "s", "-", "Successful-source protocol"),
+    "cnn_cift": (0.50, 0.075, 95, "p", "-", "CNN of an ImageNetV2 same-recipe pair"),
+    "havuz": (0.746, 0.006, 170, ".", "-", "RobustBench pool pair"),
+    "wrn_cift": (0.642, 0.006, 170, "v", "-", "pair with WRN-28-10"),
+    "cift": (0.281, 0.006, 170, "o", "-", "own trained pair (setting and checkpoint by shape: o, p, s, D, *, x)"),
 }
 YAPI = {"ink": "#262A2A", "muted": "#5E6464", "frame": "#B9BFBE", "arrow": "#4A5050", "grid": "#E3E6E5",
         "band": "#EDEFEE", "kural": "#D3D8D7",
-        "gri_orta": "#8A8F8E", "gri_acik": "#A8AEAD", "bant": "#F3E2D0"}
+        "gri_orta": "#8A8F8E", "gri_acik": "#A8AEAD", "bant": "#E3D0BC", "dir_acik": "#DCDCDC", "kosu": "#9FA8A7"}
 
 
 def hx(L, C, h):
@@ -64,7 +68,8 @@ def main():
          "# İkinci kanal: aile = işaret biçimi (üçgen ViT, daire ResNet-18 224, eşkenar dörtgen R32, kare panel);",
          "# dolu işaret = ImageNet başlatması, boş işaret = sıfırdan. Dolu/boş başka hiçbir şeyi kodlamaz:",
          "# betimsel ya da eşleşmeyen kestirim orta griyle, eşdeğerlik ve kayıt bandı tek tonla (bant),",
-         "# dört koşullama protokolü bu dizi dışında kullanılmayan kuru gül tonlarıyla (prot_*) gösterilir;",
+         "# dört koşullama protokolü yalnız bu işte kullanılan kuru gül tonlarıyla (prot_*) gösterilir; hepsi karedir ve şekilde adıyla etiketlidir;",
+         "# cift, havuz ve wrn_cift yalnız spread_clean_gap şeklinin gruplarıdır (nötr tonlar, ayrım biçimle);",
          "# hücre ortalaması dik çizgiyle, kırpılmış eğitim (V-scr+) işaretin üstündeki çapraz çizgiyle gösterilir.",
          "paper: adeb_v3", "entities:"]
     for k, (l, c, h, m, ls, ad) in VARLIK.items():
@@ -84,7 +89,7 @@ def main():
         olc["renkler"][k] = r
         print(f"| {k} | {h} | {r['L']} | {r['C']} | {r['lum']} | {r['kontrast']} |")
     print("| çift | ΔE00 | deutan | protan | tritan | ΔL* gri |")
-    for a, b in list(itertools.combinations(("vit", "r224", "r32", "panel", "vurgu"), 2)) + list(itertools.combinations(("prot_raw", "prot_tc", "prot_bc", "prot_ss"), 2)) + [("prot_ss", "vurgu"), ("prot_bc", "vurgu"), ("prot_ss", "sym")]:
+    for a, b in list(itertools.combinations(("vit", "r224", "r32", "panel", "vurgu"), 2)) + list(itertools.combinations(("prot_raw", "prot_tc", "prot_bc", "prot_ss"), 2)) + [("prot_ss", "vurgu"), ("prot_bc", "vurgu"), ("prot_ss", "sym"), ("cnn_cift", "r224"), ("cnn_cift", "r32"), ("cnn_cift", "vit"), ("cnn_cift", "panel"), ("cnn_cift", "vurgu"), ("havuz", "wrn_cift"), ("wrn_cift", "cift")]:
         ra, rb = cvd.hex_to_rgb(ent[a]), cvd.hex_to_rgb(ent[b])
         de = lambda x, y: float(cvd.delta_e2000(cvd.rgb_to_lab(x), cvd.rgb_to_lab(y)))  # noqa: E731
         r = {"cift": f"{a} / {b}", "normal": de(ra, rb)}
@@ -94,6 +99,12 @@ def main():
         r = {k: (round(v, 1) if isinstance(v, float) else v) for k, v in r.items()}
         olc["ciftler"].append(r)
         print("| " + " | ".join(str(v) for v in r.values()) + " |")
+    olc["bant_zemin_dL"] = {z: round(abs(cvd.lightness(YAPI["bant"]) - cvd.lightness(fills[z][0] if z in fills else "#FFFFFF")), 1) for z in ("beyaz", "k_kayit", "k_veri", "k_coz")}
+    print("bant ΔL*", olc["bant_zemin_dL"])
+    ka, kb = cvd.hex_to_rgb(YAPI["kosu"]), cvd.hex_to_rgb(YAPI["bant"])
+    olc["kosu_bant"] = {"dE00": round(float(cvd.delta_e2000(cvd.rgb_to_lab(ka), cvd.rgb_to_lab(kb))), 1), "gri_dL": round(abs(cvd.lightness(YAPI["kosu"]) - cvd.lightness(YAPI["bant"])), 1),
+                        "kart_dL": round(abs(cvd.lightness(YAPI["kosu"]) - cvd.lightness(fills["k_veri"][0])), 1)}
+    print("kosu / bant", olc["kosu_bant"])
     yaz(f"{_v3.V3}/qc/palet_olcum.json", json.dumps(olc, indent=1, ensure_ascii=False) + "\n")
     from motor.figspec import palette
     palette.load(_v3.PALET)

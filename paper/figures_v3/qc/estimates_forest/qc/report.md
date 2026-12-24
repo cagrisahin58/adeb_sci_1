@@ -1,7 +1,7 @@
 <!-- scoring: ayarli -->
 # Figure QC report
 
-Generated 2026-12-24T17:56:40+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
+Generated 2026-12-24T18:34:51+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
 
 | Figure | Adjusted | Strict | Strict ceiling | Verdict | Strict verdict | Blocking | Warnings |
 |---|---:|---:|---|---|---|---|---:|
@@ -35,7 +35,7 @@ Generated 2026-12-24T17:56:40+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 2 'n = ...' annotations for 2 of 3 panels; exempt:  (key to the marks above) |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 49 words, 0 in mandatory sentences, 49 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | H1 and H2 hold on both scales; the directional term is near zero only on the log... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 3/3 richness items pass; distance to the liked reference 0.241 (1/5 on the disliked side); catalogue 2.261 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 3/3 richness items pass; distance to the liked reference 0.237 (1/5 on the disliked side); catalogue 2.257 |
 
 ## fig12_estimates_forest -- kati: 92.0/100 PASS (ceiling 100/100 = 100.0)
 
@@ -65,7 +65,7 @@ Generated 2026-12-24T17:56:40+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 2 'n = ...' annotations for 2 of 3 panels; exempt:  (key to the marks above) |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 49 words, 0 in mandatory sentences, 49 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | H1 and H2 hold on both scales; the directional term is near zero only on the log... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 3/3 richness items pass; distance to the liked reference 0.241 (1/5 on the disliked side); catalogue 2.261 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 3/3 richness items pass; distance to the liked reference 0.237 (1/5 on the disliked side); catalogue 2.257 |
 
 F: kar/cm² 3.77 [2.30-4.30] · yazı kutusu 0.21 [0.13-0.28] · sayısal 0.29 · veri alanı 0.95 · derinlik 1 · akış 0/0 etiketli · ton 0.06 [0.06-0.49] · mürekkep 0.064 | beğeniye uzaklık 0.24 (1/5 beğenilmeyen tarafında) | eşikler tamam
 

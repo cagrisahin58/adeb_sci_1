@@ -1,7 +1,7 @@
 <!-- scoring: ayarli -->
 # Figure QC report
 
-Generated 2026-12-24T17:56:49+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
+Generated 2026-12-24T18:35:02+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
 
 | Figure | Adjusted | Strict | Strict ceiling | Verdict | Strict verdict | Blocking | Warnings |
 |---|---:|---:|---|---|---|---|---:|
@@ -35,7 +35,7 @@ Generated 2026-12-24T17:56:49+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 1 'n = ...' annotations for 1 of 5 panels; exempt:  (key to the marks above); H1, A(σ, scr) (the five conditions are the rows); H2, I(σ) (the five conditions are the rows); H3, A(ρ) (the five conditions are the rows) |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 53 words, 0 in mandatory sentences, 53 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | H1, H2 and H3 hold under four further conditions, while the ViT's own directiona... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.339 (2/5 on the disliked side); catalogue 17.979 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.339 (2/5 on the disliked side); catalogue 17.968 |
 
 ## addendum_sensitivity -- kati: 95.0/100 PASS (ceiling 100/100 = 100.0)
 
@@ -65,9 +65,9 @@ Generated 2026-12-24T17:56:49+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 1 'n = ...' annotations for 1 of 5 panels; exempt:  (key to the marks above); H1, A(σ, scr) (the five conditions are the rows); H2, I(σ) (the five conditions are the rows); H3, A(ρ) (the five conditions are the rows) |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 53 words, 0 in mandatory sentences, 53 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | H1, H2 and H3 hold under four further conditions, while the ViT's own directiona... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.339 (2/5 on the disliked side); catalogue 17.979 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.339 (2/5 on the disliked side); catalogue 17.968 |
 
-F: kar/cm² 3.06 [2.30-4.30] · yazı kutusu 0.17 [0.13-0.28] · sayısal 0.41 · veri alanı 0.59 · derinlik 1 · akış 0/0 etiketli · ton 0.18 [0.86-0.92] · mürekkep 0.057 | beğeniye uzaklık 0.34 (2/5 beğenilmeyen tarafında) | eşikler tamam
+F: kar/cm² 3.06 [2.30-4.30] · yazı kutusu 0.17 [0.13-0.28] · sayısal 0.41 · veri alanı 0.59 · derinlik 1 · akış 0/0 etiketli · ton 0.18 [0.86-0.92] · mürekkep 0.058 | beğeniye uzaklık 0.34 (2/5 beğenilmeyen tarafında) | eşikler tamam
 
 ## Cross-figure consistency: PASS
 - 19 figures share one design system

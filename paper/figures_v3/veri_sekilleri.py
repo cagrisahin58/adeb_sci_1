@@ -49,7 +49,7 @@ def source_gap_split():
             if r >= 0:
                 ax.barh(j, r, .33, left=s, color=renk("dir"), lw=0, zorder=2)
             else:
-                ax.barh(j, -r, .33, left=g, facecolor="white", edgecolor=renk("dir"), lw=.8, zorder=3)
+                ax.barh(j, -r, .33, left=g, facecolor=P.structural["dir_acik"], edgecolor=renk("dir"), lw=.8, zorder=3)
             ax.plot([g, g], [j - .38, j + .38], color=INK, lw=1.2, zorder=5, solid_capstyle="butt")
             kucuk = j in d["payda_kucuk"]
             q = "not set" if kucuk else f(d["q"][j], 3)
@@ -62,12 +62,12 @@ def source_gap_split():
         ks.append(c)
     cv.title_strip(ks)
     lejant(cv, 6.5)
-    anahtar(cv, 3.0, H - 4.0, [("kare", renk("sym"), "symmetric part"), ("kare", renk("dir"), "directional part (open: negative)"),
+    anahtar(cv, 3.0, H - 4.0, [("kare", renk("sym"), "symmetric part"), ("kare", renk("dir"), "directional part"), ("kare", P.structural["dir_acik"], "negative directional part"),
                                ("dik", INK, "total gap G"), ("dikkesik", MUTED, "registered 0.10 floor for q")])
     son(cv, "source_gap_split", "Most of ViT-Tiny's source gap is symmetric on both CIFAR sets.", [D[k]["path"] for k in D], deg, foy,
         "Source gap split into its two parts. Bar length gives the symmetric part and the directional part of the gap G per pair "
         "on CIFAR-10, CIFAR-100 and ImageNetV2 (descriptive); the upright line is G, the right column the symmetric share q. "
-        "An open negative part narrows the gap, so q exceeds one; below the registered floor q is not set.")
+        "A light negative part narrows the gap, so q exceeds one; below the registered floor q is not set.")
 
 
 # ------------------------------------------------------------------ 8
@@ -81,7 +81,7 @@ def similarity_matrix():
     H = 66.0
     cv = tuval("double", H, 4, "serit", "ortak_cerceve")
     w = (W2 - 4 - 3) / 3
-    AILE = {"V-scr": "vit", "V-IN": "vit", "ViT (C100)": "vit", "transformer": "vit", "R224-scr": "r224", "R224-IN": "r224", "CNN (pair)": "r224",
+    AILE = {"V-scr": "vit", "V-IN": "vit", "ViT (C100)": "vit", "transformer": "vit", "R224-scr": "r224", "R224-IN": "r224", "CNN (pair)": "cnn_cift",
             "R32": "r32", "ResNet (C100)": "r32", "panel": "panel", "secondary": "xcit"}
     ks, deg = [], []
     src = {"cifar10": "results/q1/konsey_b10_gradyan/mantel_cifar10.json", "cifar100": "results/q1/konsey_b10_gradyan/mantel_cifar100.json",
@@ -140,9 +140,9 @@ def cells_interaction():
     runs, val, cm = D["runs"], D["val"], D["cm"]
     SAT = [("V-scr", "vit", 0, "ViT-Tiny", "scratch"), ("V-IN", "vit", 1, "ViT-Tiny", "ImageNet"), ("R224-scr", "r224", 0, "ResNet-18", "scratch"),
            ("R224-IN", "r224", 1, "ResNet-18", "ImageNet"), ("C1-R32", "r32", 0, "R32", "scratch")]
-    YP = [0, 1, 2.5, 3.5, 5.0]
+    YP = [0, 1, 2.5, 3.5, 5.4]
     ort = lambda c, k: cm[c][k] if c in cm else sum(val[q][k] for q in D["r32"]) / 3  # noqa: E731
-    H = 63.0
+    H = 65.0
     cv = tuval("double", H, 5, "harf")
     ws = [88.0, 43.0]
     ws.append(W2 - 1 - 3 - sum(ws))
@@ -155,7 +155,7 @@ def cells_interaction():
         c = kart(cv, ad, x, .5, w, H - 1, tint=tint, note=nt, harf="abc"[len(ks)])
         genis = k == "sigma"
         ax = c.axes(left=31.0 if genis else 4.0, right=21.5 if genis else 3.0, top=11.0, bottom=10.0, grid=None)
-        eksen(ax, xl, (5.7, -.6), xt, xl=xlab, yt=YP if genis else [], ylab=[f"{a}, {b}" for *_, a, b in SAT] if genis else [])
+        eksen(ax, xl, (6.1, -.6), xt, xl=xlab, yt=YP if genis else [], ylab=[f"{a}, {b}" for *_, a, b in SAT] if genis else [])
         if k == "rho":
             ax.axvspan(-D["delta"], D["delta"], color=BANT, lw=0, zorder=.4)
             ax.axvline(0, color=MUTED, lw=LW, zorder=1)
@@ -177,7 +177,7 @@ def cells_interaction():
             assert abs(dv - dr - D["I"]) < 1e-9
             xb, t = -.5555, ax.get_yaxis_transform()
             cx = c.x + c.w - 20.7
-            sy = lambda y: c.y + 11.0 + (H - 1 - 21.0) * (y + .6) / 6.3  # noqa: E731
+            sy = lambda y: c.y + 11.0 + (H - 1 - 21.0) * (y + .6) / 6.7  # noqa: E731
             for (y0, y1), v in (((0, 1), dv), ((2.5, 3.5), dr)):
                 cv.text(cx + 1.5, sy((y0 + y1) / 2), f"shift {f(v, 3, True)}", fontsize=KF, color=INK, ha="left", va="center")
                 cizgi(cv, [(cx, sy(y0)), (cx + .8, sy(y0)), (cx + .8, sy(y1)), (cx, sy(y1))], MUTED)
@@ -187,7 +187,7 @@ def cells_interaction():
             cv.text(bx_ - .6, sy(1.75) - 1.8, "difference", fontsize=KF, color=VURGU, ha="right", va="center")
             cv.text(bx_ - .6, sy(1.75) + 1.8, f"I(σ) {f(D['I'], 3, True)}", fontsize=KF, color=VURGU, ha="right", va="center", fontweight="semibold")
             x0, x1 = cm["V-scr"][k], cm["R224-scr"][k]
-            cy = 4.6
+            cy = 4.62
             ax.plot([x0, x0], [.5, cy], color=KURAL, lw=LW, zorder=.6)
             ax.plot([x1, x1], [3.0, cy], color=KURAL, lw=LW, zorder=.6)
             ax.annotate("", (x1, cy), (x0, cy), arrowprops=dict(arrowstyle="<->", color=MUTED, lw=LW, shrinkA=0, shrinkB=0, mutation_scale=5))
@@ -380,15 +380,22 @@ def protocol_settings():
         iki = d["n"] < 3
         for p, (nm, col, mk) in PROTOKOL.items():
             r = d["rows"][p]
-            if not iki:
-                ax.plot(r["values"], [i + .13] * len(r["values"]), ls="none", marker="|", ms=4, mec=INK, mew=.7, zorder=3)
+            # ticks take the protocol's colour and lie on the side of its name
+            if iki:                                                     # pair 1 above, pair 2 below, as in the right panel
+                ys = [i - .1, i + .1]
+            else:                                                       # ticks closer than 0.15 points are staggered across the value axis only
+                ys, on = [0] * len(r["values"]), None
+                for n_ in sorted(range(len(ys)), key=lambda q: r["values"][q]):
+                    yakin = on is not None and r["values"][n_] - r["values"][on] < .15
+                    ys[n_] = i + UST[p] * (.10 if yakin and ys[on] != i + UST[p] * .10 else .13)
+                    on = n_
+            ax.plot(r["values"], ys, ls="none", marker="|", ms=5 if iki else 3, mec=col, mew=.9, zorder=3)
             if iki:
-                ax.plot(r["values"], [i - .1, i + .1], ls="none", marker=mk, ms=3.8, mfc=col, mec=INK, mew=.5, zorder=4)
                 yer = sum(r["values"]) / len(r["values"])
             else:
                 yer = r["mean"]
-                ax.plot([yer - r["sd"], yer + r["sd"]], [i - .06] * 2, color=INK, lw=LW, zorder=2)
-                ax.plot([yer], [i - .06], ls="none", marker=mk, ms=5.0, mfc=col, mec=INK, mew=.5, zorder=4)
+                ax.plot([yer - r["sd"], yer + r["sd"]], [i] * 2, color=INK, lw=LW, zorder=2)
+                ax.plot([yer], [i], ls="none", marker=mk, ms=5.0, mfc=col, mec=INK, mew=.5, zorder=4)
                 deg.append(D_(f"{d['label']} {p} mean, SD", [r["mean"], r["sd"]], d["path"], f"protocols.{p}.diff.mean, std", "mean and SD over seed pairs"))
             ha, x = "center", yer
             if iki and p != "successful_source":                       # the SVHN values lie within two points: names go left and right of the zero line
@@ -415,7 +422,7 @@ def protocol_settings():
         deg.append(D_(f"{d['label']} spread", S, d["path"], "protocol_spread_pp.values", "per pair, read as stored; printed: mean of three pairs, SVHN per pair", 163))
     cv.title_strip([a, b])
     lejant(cv, 5.0)
-    anahtar(cv, 3.0, H - 3.2, [("|", INK, "one seed pair"), ("s", GRI, "mean of three pairs"), ("cizgi", INK, "± SD"), ("s", GRI, "SVHN: one square per pair, pair 1 above")], 5.0)
+    anahtar(cv, 3.0, H - 3.2, [("|", INK, "one seed pair"), ("s", GRI, "mean of three pairs"), ("cizgi", INK, "± SD"), ("|", INK, "SVHN: pair 1 above, pair 2 below")], 5.0)
     son(cv, "protocol_settings", "The measured transfer asymmetry depends on the conditioning protocol in every setting.", sorted({d["path"] for d in D.values()}), deg, foy,
         "Protocol by setting. Position gives the transfer asymmetry (CNN→ViT minus ViT→CNN, points) of the ResNet-18 and ViT-Tiny pair under "
         "four conditioning protocols (PGD-10, full test sets): squares are means over three seed pairs with SD, ticks single pairs. Spread over the "
@@ -482,10 +489,10 @@ def spread_clean_gap():
     r = _v3.veri_v1("spread_clean_gap").veri()
     d, foy = r[0], r[-1]
     J = "results/q1/fig_yayilim_temiz_fark_veri.json"
-    G = {"CIFAR-10 Linf, RobustBench havuzu": ("RobustBench pool", GRIA, "+", 1), "CIFAR-10 Linf, AT cifti": ("CIFAR-10 pair", INK, "o", 1),
-         "CIFAR-10 L2, AT cifti": ("CIFAR-10, L2", INK, "p", 1), "CIFAR-100 Linf, AT cifti": ("CIFAR-100", INK, "s", 1),
-         "SVHN Linf, AT cifti": ("SVHN", INK, "D", 1), "CIFAR-10 Linf, WRN-28-10 referansiyla": ("with WRN-28-10", GRI, "v", 1),
-         "CIFAR-10 Linf, son kontrol noktasi": ("last checkpoint", GRI, "*", 1), "CIFAR-10 Linf, standart egitimli modeller": ("standard training", INK, "x", 1)}
+    G = {"CIFAR-10 Linf, RobustBench havuzu": ("RobustBench pool", renk("havuz"), "o", 1), "CIFAR-10 Linf, AT cifti": ("CIFAR-10 pair", renk("cift"), "o", 1),
+         "CIFAR-10 L2, AT cifti": ("CIFAR-10, L2", renk("cift"), "p", 1), "CIFAR-100 Linf, AT cifti": ("CIFAR-100", renk("cift"), "s", 1),
+         "SVHN Linf, AT cifti": ("SVHN", renk("cift"), "D", 1), "CIFAR-10 Linf, WRN-28-10 referansiyla": ("with WRN-28-10", renk("wrn_cift"), "v", 1),
+         "CIFAR-10 Linf, son kontrol noktasi": ("last checkpoint", renk("cift"), "*", 1), "CIFAR-10 Linf, standart egitimli modeller": ("standard training", renk("cift"), "x", 1)}
     cv = tuval("double", 68.0, 4, "serit", "cizgili_izgara")
     w = (W2 - 1 - 4) / 2
     H = 68.0
@@ -502,8 +509,8 @@ def spread_clean_gap():
             if i == 0:
                 for n in pts:
                     ax.plot([n["temiz_fark_mutlak"]] * 2, [n["ozdeslik_ongorusu_mutlak"], n[key]], color=KURAL, lw=LW, zorder=1.5)
-                ax.plot([n["temiz_fark_mutlak"] for n in pts], [n["ozdeslik_ongorusu_mutlak"] for n in pts], ls="none", marker="_", ms=5, mec=MUTED, mew=.6, zorder=2)
-            ax.plot([n["temiz_fark_mutlak"] for n in pts], [n[key] for n in pts], ls="none", marker=mk, ms=5.6 if mk == "*" else 3.8, mfc=col, mec="white" if mk not in "x+" else col, mew=.3 if mk not in "x+" else .8, zorder=3 + (col == INK))
+                ax.plot([n["temiz_fark_mutlak"] for n in pts], [n["ozdeslik_ongorusu_mutlak"] for n in pts], ls="none", marker="_", ms=6.5, mec=VURGU if False else MUTED, mew=.7, zorder=2)
+            ax.plot([n["temiz_fark_mutlak"] for n in pts], [n[key] for n in pts], ls="none", marker=mk, ms={"*": 6.4}.get(mk, 2.8 if g.endswith("havuzu") else 3.8), mfc=col, mec="white" if mk not in "x+" else col, mew=.3 if mk not in "x+" else .8, zorder=2.6 if mk == "*" else 3 + (col == renk("cift")))
         ks.append(c)
     for j, n in enumerate(N):
         for key in ("temiz_fark_mutlak", "yayilim_uc", "ozdeslik_ongorusu_mutlak", "bas_kaynak_eksi_bc_asimetri"):
@@ -658,7 +665,7 @@ def addendum_sigma_omega():
         ax.text(dx, dy, h, ha=ha, va="center", fontsize=KF, color=INK)
     r, ci = B["artik_fark_V_eksi_R"], B["artik_fark_V_eksi_R_bootstrap"]["ci90"]
     ft = KS["ek_tani_aile_terimi"]["tum_15_model"]["aile_terimli_model"]["aile_katsayisi_V_eksi_R"]
-    ax.text(.03, .465, f"registered residual gap, V − R:\n{f(r, 3)} [{f(ci[0], 3)}, {f(ci[1], 3)}]\nexploratory family term: {f(ft, 3)}", transform=ax.transAxes,
+    ax.text(.03, .465, f"registered residual gap, V − R:\n{f(r, 3)} [{f(ci[0], 3)}, {f(ci[1], 3)}], 90%\nexploratory family term: {f(ft, 3)}", transform=ax.transAxes,
             ha="left", va="top", fontsize=KF, color=INK, linespacing=1.45)
     deg += [D_("common slope, intercept", [eg, ke], GJ, "sonuc.tum_modeller.blok_sonucu.egim, kesisim", "read as stored", 2787),
             D_("residual gap V - R and 90% interval", [r] + list(ci), GJ, "sonuc.tum_modeller.blok_sonucu.artik_fark_V_eksi_R(_bootstrap.ci90)", "read as stored", 2787),

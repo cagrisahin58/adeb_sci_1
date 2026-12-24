@@ -1,7 +1,7 @@
 <!-- scoring: ayarli -->
 # Figure QC report
 
-Generated 2026-12-24T17:56:21+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
+Generated 2026-12-24T18:34:26+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
 
 | Figure | Adjusted | Strict | Strict ceiling | Verdict | Strict verdict | Blocking | Warnings |
 |---|---:|---:|---|---|---|---|---:|
@@ -33,7 +33,7 @@ Generated 2026-12-24T17:56:21+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated once in the schematic, or exempt with a reason | 2/2 | PASS | exempt (n_exempt_reason): a design schematic prints its counts in place |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 58 words, 0 in mandatory sentences, 58 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | Each pair splits exactly into vulnerability, similarity and direction, and panel... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 7/7 richness items pass; distance to the liked reference 2.416 (0/5 on the disliked side); catalogue 0.309 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 7/7 richness items pass; distance to the liked reference 2.425 (0/5 on the disliked side); catalogue 0.311 |
 | _skipped_ | - | SKIP | D1: manifest is not stamped by figspec.export.save; dual-axis status unverified |
 | _skipped_ | - | SKIP | D2: a Visio schematic has no axes; not applied (İSTEM 5A, adjusted scoring) |
 
@@ -64,10 +64,10 @@ Generated 2026-12-24T17:56:21+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated once in the schematic, or exempt with a reason | 2/2 | PASS | exempt (n_exempt_reason): a design schematic prints its counts in place |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 58 words, 0 in mandatory sentences, 58 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | Each pair splits exactly into vulnerability, similarity and direction, and panel... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 7/7 richness items pass; distance to the liked reference 2.416 (0/5 on the disliked side); catalogue 0.309 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 7/7 richness items pass; distance to the liked reference 2.425 (0/5 on the disliked side); catalogue 0.311 |
 | _skipped_ | - | SKIP | D1: manifest is not stamped by figspec.export.save; dual-axis status unverified |
 
-F: kar/cm² 4.38 [2.30-4.30] · yazı kutusu 0.24 [0.13-0.28] · sayısal 0.06 · veri alanı - · derinlik 2 · akış 3/3 etiketli · ton 0.69 [0.06-0.49] · mürekkep 0.139 | beğeniye uzaklık 2.42 (0/5 beğenilmeyen tarafında) | eşikler tamam
+F: kar/cm² 4.38 [2.30-4.30] · yazı kutusu 0.24 [0.13-0.28] · sayısal 0.06 · veri alanı - · derinlik 2 · akış 3/3 etiketli · ton 0.69 [0.06-0.49] · mürekkep 0.140 | beğeniye uzaklık 2.42 (0/5 beğenilmeyen tarafında) | eşikler tamam
 
 ## Cross-figure consistency: PASS
 - 19 figures share one design system

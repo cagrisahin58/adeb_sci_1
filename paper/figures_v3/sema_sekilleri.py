@@ -127,15 +127,15 @@ def study_overview():
             vf.rect(ad("r"), fx, fy, 13.5, 13.5, fill="FFFFFF", line=vf.C["muted"], lw=LW, rnd=0, role="container", ctype="card", container=c)
             fr = vf.SCENE[-1]["id"]
             T(fx + 6.75, fy + 2.5, [f"{nimg:,}", "images"], fr, align="c")
-            ok([(fx, fy + 15.25), (fx + 13.5, fy + 15.25)])
+            ok([(fx, fy + 15.25), (fx + 13.5, fy + 15.25)], lw=LW)        # a dimension arrow, not a flow
             T(fx + 6.75, fy + 15.5, "224 px", c, color="muted", align="c")
         T(cx + 1.25, h1 - 10.75, [f"{n} robust CNNs", ek], c, color="muted")
     # links 1: both panels feed the matrices
     y2 = .5 + h1 + 8.5
     ym = .5 + h1 + 3.0
     xo = L + 20.0
-    cizgi([(xo + 24, .5 + h1 + .5), (xo + 24, ym)], vf.C["arrow"])
-    cizgi([(xb + 40, .5 + h1 + .5), (xb + 40, ym), (xo, ym)], vf.C["arrow"])
+    cizgi([(xo + 24, .5 + h1 + .5), (xo + 24, ym)], vf.C["arrow"], lw=LV)
+    cizgi([(xb + 40, .5 + h1 + .5), (xb + 40, ym), (xo, ym)], vf.C["arrow"], lw=LV)
     ok([(xo, ym), (xo, y2 - .5)])
     numara(1, xo + 2.0, ym + .4, 4.75)
     T(xo + 7.75, ym + .75, "PGD-10, every model attacks every other", None, color="muted")
@@ -195,7 +195,7 @@ def study_overview():
     numara(2, xo + 2.0, y2 + h2 + 1.0, 4.75)
     T(xo + 7.75, y2 + h2 + 1.35, "split-half estimate, log scale", None, color="muted")
     # e -------------------------------------------------------------- the analysis chain
-    h3 = 40.0
+    h3 = 42.0
     pan("pE", "e", "Exact split and contrasts", L, y3, R - L, h3, "per ordered pair, then per model")
     yc, hc = y3 + 9.25, h3 - 11.5
     ws, gaps = [28.5, 47.0, 42.5, 0], [13.5, 8.0, 8.0]
@@ -226,8 +226,8 @@ def study_overview():
     for j, (cells, ent) in enumerate(((("V-scr", "V-IN"), "vit"), (("R224-scr", "R224-IN"), "r224"), (("C1-R32",), "r32"))):
         for cc in cells:
             for q_, v in enumerate(SIG[cc].values()):               # runs of a cell are staggered across the value axis only
-                mark(ent, cc.endswith("IN"), px(v), yc + 11.25 + j * 3.7 + ((q_ - (len(SIG[cc]) - 1) / 2) * 1.05 if ent != "r224" else (2 * q_ + (cc == "R224-IN") - 1.5) * .85), ids[2], d=1.6)
-    ya = gr(yc + 21.0)
+                mark(ent, cc.endswith("IN"), px(v), yc + (11.9, 16.65, 21.35)[j] + ((q_ - (len(SIG[cc]) - 1) / 2) * 1.6 if ent != "r224" else (2 * q_ + (cc == "R224-IN") - 1.5) * 1.25), ids[2], d=1.3)
+    ya = gr(yc + 24.25)
     cizgi([(xa, ya), (xa + wa_, ya)], vf.C["ink"])
     for t in (-1.0, -.8, -.6):
         cizgi([(px(t), ya), (px(t), ya + 1.0)], vf.C["ink"])
@@ -261,7 +261,7 @@ def study_overview():
     E = json.loads(Path(EKJ).read_text(encoding="utf-8"))
     D += [D_("freeze dates", ["2026-10-29", "2026-10-30"], "results/q1/konsey_zaman_cizelgesi.json", "dondurma.on_kayit, dondurma.ek_on_kayit", "commit dates"),
           D_("second addendum freeze", E["dondurma"]["zaman"], EKJ, "dondurma.zaman", E["dondurma"]["kaynak"])]
-    bitir("study_overview", y3 + h3 + .5, "double", "A trained pair and a two-by-two design are measured against fixed CNN panels, and every transfer rate splits exactly into "
+    bitir("study_overview", y3 + h3 + .75, "double", "A trained pair and a two-by-two design are measured against fixed CNN panels, and every transfer rate splits exactly into "
           "vulnerability, similarity and direction under registered rules.", 5, D, FOY,
           "Study overview. (a) Trained models: open marks from scratch, filled ImageNet; (b) Reference panels: robust CNNs per data set. (c) Matrices: measured "
           "CIFAR-10 similarity, edge strips color the family; (d) Registered before measurement: tests by freeze date (2026). (e) Exact split and contrasts: "
@@ -481,13 +481,13 @@ def panel_members():
             yy = y + 5.5 + 5.0 * j
             tr_ini = "scr" not in str(ln["satir"])
             if ln["cnn"]:
-                mark("r224", tr_ini, xg + 2.75, yy + LH / 2, c, 2.3)
+                mark("cnn_cift", tr_ini, xg + 2.75, yy + LH / 2, c, 2.3)
             mark("vit", tr_ini if ln["satir"] else True, xg + 5.75, yy + LH / 2, c, 2.3)
             T(xg + 8.0, yy, ln["label"], c)
             D.append(D_(f"pair {ln['label']}", [ln["cnn"], ln["tr"]], IC.J8 if ln["cnn"] else IC.HT8, "b2.F_B2.K-a.ciftler" if ln["cnn"] else f"modeller.{ln['tr']}", "design fact"))
         y += hg + 1.5
     y += .25
-    for ln in (("panel", "s", "panel CNN"), ("w", "s", "secondary CNN"), ("xcit", "v", "XCiT, secondary"), ("r224", "o", "CNN of a pair"), ("vit", "^", "transformer")):
+    for ln in (("panel", "s", "panel CNN"), ("w", "s", "secondary CNN"), ("xcit", "v", "XCiT, secondary"), ("cnn_cift", "p", "CNN of a pair"), ("vit", "^", "transformer")):
         yy = y
         if ln[1] == "s":
             vf.rect(ad("m"), xg + 1.65, yy + 1.0, 2.2, 2.2, fill=vf.C["panel"] if ln[0] == "panel" else vf.C["xcit"], line=vf.C["muted"], lw=LW, rnd=0, role="mark", container="p2", grid=False)
@@ -532,7 +532,7 @@ def registry_map():
         if ong is not None:
             vf.poly(ad("m"), [(sc(ong), yl - 1.2), (sc(ong) + 1.2, yl), (sc(ong), yl + 1.2), (sc(ong) - 1.2, yl), (sc(ong), yl - 1.2)], fill=vf.C["ink"], line=None, role="mark", container=c)
         if yan is not None:                                   # drawn last and taller than the diamond, so equal values both show
-            cizgi([(sc(yan), yl - 1.75), (sc(yan), yl + 1.75)], vf.C["vurgu"])
+            cizgi([(sc(yan), yl - 1.75), (sc(yan), yl + 1.75)], vf.C["vurgu"], lw=LV)
 
     def blok(pid, title, note, y, famlar, tint):
         h = 7.5 + sum(max(len(f_[2]), 2 if f_[1] else 1) * rh + 2.5 for f_ in famlar) + .5
@@ -585,6 +585,10 @@ def registry_map():
             ss.append(dict(id=k, q=q["nicelik"].replace("masking check, new models", "masking check").replace("ε 4, 16, PGD-50", "ε 4/255, 16/255, PGD-50"), eks=eks, lim=TXT[k][0], fal=TXT[k][1]))
             D.append(D_(f"block {k}", [q["nicelik"], o, y_, TXT[k]], EKJ, f"bloklar.{k}", q["kaynak"]))
             for m_, w_ in enumerate(q["ek_kosullar"]):
+                if k == "B1-18":                              # same test, one more limit: printed in its own row
+                    ss[-1]["lim"] += ", " + w_["ongoru"]
+                    D.append(D_(f"block {k}, further condition", w_["ongoru"], EKJ, f"bloklar.{k}.ek_kosullar[{m_}]", w_["kaynak"]))
+                    continue
                 ss.append(dict(id="", q=w_["nicelik"], eks=None, lim=w_["ongoru"], fal=w_["curutme"]))
                 D.append(D_(f"block {k}, further condition {m_ + 1}", [w_["nicelik"], w_["ongoru"], w_["curutme"]], EKJ, f"bloklar.{k}.ek_kosullar[{m_}]", w_["kaynak"]))
         ek2.append([nm, "", ss])
@@ -597,16 +601,16 @@ def registry_map():
     y = 4.5
     y += blok("p1", "Main registration", "frozen 29 Oct 2026", y, ana, "k_kayit") + 1.0
     y += blok("p2", "Addendum", "frozen 30 Oct 2026", y, ek1, "k_veri") + 1.0
-    y += blok("p3", "Second addendum", f"frozen 8 Nov 2026, {E['dondurma']['commit'][:7]}", y, ek2, "k_coz") + 1.0
+    y += blok("p3", "Second addendum", "frozen 8 Nov 2026", y, ek2, "k_coz") + 1.0
     vf.poly(ad("m"), [(3.5, y + .9), (4.7, y + 2.1), (3.5, y + 3.3), (2.3, y + 2.1), (3.5, y + .9)], fill=vf.C["ink"], line=None, role="mark")
     T(6.0, y, "predicted size", None)
-    cizgi([(33.0, y + .7), (33.0, y + 3.5)], vf.C["vurgu"])
+    cizgi([(33.0, y + .7), (33.0, y + 3.5)], vf.C["vurgu"], lw=LV)
     T(34.5, y, "refuting value", None)
     vf.rect(ad("bn"), 62.0, y + 1.4, 5.0, 1.4, fill=bant_, line=None, rnd=0, role="mark", grid=False)
     T(68.5, y, "equivalence band", None)
     T(101.0, y, "* or a significant reversed sign", None, color="muted")
     y += LH + 1.0
-    D.append(D_("second freeze", E["dondurma"]["commit"][:7], EKJ, "dondurma.commit", E["dondurma"]["kaynak"]))
+    D.append(D_("second freeze", E["dondurma"]["commit"][:7], EKJ, "dondurma.commit", "not printed here; " + E["dondurma"]["kaynak"]))
     bitir("registry_map", y, "double", "Every test carried its predicted size and its refuting value before the runs it concerns.", 3, D, foy,
           "Registered tests and decision rules. Rows give the test, its quantity, the predicted size (diamond) and the refuting value (upright line) on the row's own "
           "scale, and the refutation rule; shaded stretches are equivalence bands; unnamed rows add a condition to the test above. Main registration, "
@@ -638,7 +642,7 @@ def prereg_chain():
     T(L + 1.5, 7.0, b("frozen"), p)
     T(L + 1.5, 13.75, b("run"), p)
     ya = 20.5
-    cizgi([(xa, ya), (xe, ya)], vf.C["ink"])
+    cizgi([(xa, ya), (xe, ya)], vf.C["ink"], lw=LV)
     t = t0
     while t < t1:
         cizgi([(px(t), ya - .8), (px(t), ya)], vf.C["ink"])
@@ -646,7 +650,7 @@ def prereg_chain():
             T(px(t), ya + .75, f"{t.day} {'Oct' if t.month == 10 else 'Nov'}", p, color="muted", align="c")
         t += timedelta(days=1)
     for (a, e_), tint, lab in ((k1, "k_kayit", "B2–B6"), (k2, "k_veri", "B8–B10"), (k3, "k_coz", "A–G, B1")):
-        vf.rect(ad("kos"), px(a), 14.0, px(e_) - px(a), 3.5, fill=PAL["fills"][tint][1].lstrip("#"), line=vf.C["muted"], lw=LW, rnd=.5, role="mark", container=p, grid=False)
+        vf.rect(ad("kos"), px(a), 14.0, px(e_) - px(a), 3.5, fill=vf.C["kosu"] if lab == "B2–B6" else PAL["fills"][tint][1].lstrip("#"), line=vf.C["muted"], lw=LW, rnd=.5, role="mark", container=p, grid=False)
     T(px(k2[1]) + 1.0, 13.75, "B2–B6, then B8–B10", p, color="muted")
     T(px(k3[0]) - 1.0, 13.75, "A, B, C, D, G, B1-09, B1-18", p, color="muted", align="r")
     don = [(d1, get("dondurma.on_kayit.commit")[:7]), (d2, get("dondurma.ek_on_kayit.commit")[:7]), (d3, E["dondurma"]["commit"][:7])]

@@ -1,7 +1,7 @@
 <!-- scoring: ayarli -->
 # Figure QC report
 
-Generated 2026-12-24T17:56:24+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
+Generated 2026-12-24T18:34:31+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
 
 | Figure | Adjusted | Strict | Strict ceiling | Verdict | Strict verdict | Blocking | Warnings |
 |---|---:|---:|---|---|---|---|---:|
@@ -17,7 +17,7 @@ Generated 2026-12-24T17:56:24+00:00; verdict from the ayarli scoring; both scori
 | A4 Height within the float budget (no tolerance) | 4/4 | PASS | 2.520in vs budget 6.509in |
 | A5 No dead margin band over 6% | 4/4 | PASS | margins balanced |
 | A6 Panel frames aligned | 4/4 | PASS | left edges [1.4, 169.6, 337.9], bottom edges [157.3] |
-| B1 Every colour bound in the palette | 5/5 | PASS | 8 colours, all bound |
+| B1 Every colour bound in the palette | 5/5 | PASS | 9 colours, all bound |
 | B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 19.6 (mitigated by marker/linestyle/hatch) |
 | B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 23.1 |
 | B4 Every series has a non-colour channel | 3/3 | PASS | all series redundant |
@@ -35,7 +35,7 @@ Generated 2026-12-24T17:56:24+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 3 'n = ...' annotations for 3 of 4 panels; exempt:  (key to the marks above) |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 60 words, 0 in mandatory sentences, 60 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | Most of ViT-Tiny's source gap is symmetric on both CIFAR sets.... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 6/6 richness items pass; distance to the liked reference 0.002 (0/5 on the disliked side); catalogue 0.237 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 6/6 richness items pass; distance to the liked reference 0.002 (0/5 on the disliked side); catalogue 0.242 |
 
 ## fig7_source_gap_split -- kati: 94.0/100 PASS (ceiling 100/100 = 100.0)
 
@@ -47,7 +47,7 @@ Generated 2026-12-24T17:56:24+00:00; verdict from the ayarli scoring; both scori
 | A4 Height within the float budget (no tolerance) | 4/4 | PASS | 2.520in vs budget 6.509in |
 | A5 No dead margin band over 6% | 4/4 | PASS | margins balanced |
 | A6 Panel frames aligned | 4/4 | PASS | left edges [1.4, 169.6, 337.9], bottom edges [157.3] |
-| B1 Every colour bound in the palette | 5/5 | PASS | 8 colours, all bound |
+| B1 Every colour bound in the palette | 5/5 | PASS | 9 colours, all bound |
 | B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 19.6 (mitigated by marker/linestyle/hatch) |
 | B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 23.1 |
 | B4 Every series has a non-colour channel | 3/3 | PASS | all series redundant |
@@ -65,9 +65,9 @@ Generated 2026-12-24T17:56:24+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 3 'n = ...' annotations for 3 of 4 panels; exempt:  (key to the marks above) |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 60 words, 0 in mandatory sentences, 60 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | Most of ViT-Tiny's source gap is symmetric on both CIFAR sets.... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 6/6 richness items pass; distance to the liked reference 0.002 (0/5 on the disliked side); catalogue 0.237 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 6/6 richness items pass; distance to the liked reference 0.002 (0/5 on the disliked side); catalogue 0.242 |
 
-F: kar/cm² 3.54 [2.30-4.30] · yazı kutusu 0.20 [0.13-0.28] · sayısal 0.35 · veri alanı 0.48 · derinlik 2 · akış 0/0 etiketli · ton 0.85 [0.86-0.92] · mürekkep 0.105 | beğeniye uzaklık 0.00 (0/5 beğenilmeyen tarafında) | eşikler tamam
+F: kar/cm² 3.61 [2.30-4.30] · yazı kutusu 0.20 [0.13-0.28] · sayısal 0.34 · veri alanı 0.48 · derinlik 2 · akış 0/0 etiketli · ton 0.85 [0.86-0.92] · mürekkep 0.106 | beğeniye uzaklık 0.00 (0/5 beğenilmeyen tarafında) | eşikler tamam
 
 ## Cross-figure consistency: PASS
 - 19 figures share one design system

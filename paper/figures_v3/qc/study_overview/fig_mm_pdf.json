@@ -2,7 +2,7 @@
  "study_overview": {
   "page_mm": [
    177.588,
-   155.575
+   157.692
   ],
   "fonts": [
    "Open Sans",
@@ -15,7 +15,7 @@
    "page_size": {
     "verdict": "PASS",
     "issues": [],
-    "detail": "177.588 x 155.575 mm"
+    "detail": "177.588 x 157.692 mm"
    },
    "fonts": {
     "verdict": "PASS",
@@ -50,7 +50,8 @@
   "floor_pt": 8.0,
   "cizgi": {
    "basili_pt": [
-    0.601
+    0.601,
+    1.2
    ],
    "tokenlar_pt": {
     "ince": 0.4,
@@ -59,7 +60,8 @@
     "eksen": 0.6
    },
    "basili_uzunluk_mm": {
-    "0.601": 6896.53
+    "0.601": 6767.85,
+    "1.200": 134.1
    },
    "ok_ucu": {
     "basili_mm": [
@@ -68,8 +70,12 @@
       1.693
      ],
      [
-      1.693,
-      1.693
+      2.117,
+      2.117
+     ],
+     [
+      2.117,
+      2.117
      ],
      [
       1.693,
@@ -80,16 +86,12 @@
       1.693
      ],
      [
-      1.693,
-      1.693
+      2.117,
+      2.117
      ],
      [
-      1.693,
-      1.693
-     ],
-     [
-      1.693,
-      1.693
+      2.117,
+      2.117
      ]
     ],
     "token_mm": 1.83,
@@ -108,8 +110,8 @@
     "adaylar": []
    },
    "sorunlar": [
-    "token width(s) [0.4, 1.2] pt never printed",
-    "the line hierarchy is gone in print: tokens [0.4, 0.6, 1.2] all print as 0.601 pt"
+    "token width(s) [0.4] pt never printed",
+    "arrow head length(s) [2.117] mm against the token 1.83 mm (widths [1.693, 2.117] mm)"
    ],
    "uyumlu": false,
    "token_kaynagi": "manifest",
@@ -117,10 +119,12 @@
     "model": "motor/visio/olcum/basim_olcumu_96dpi.json and ok_ucu_olcumu_96dpi.json (agent MV, 30.10.2026, Visio 16.0, 96 DPI)",
     "dpi": 120,
     "beklenen_cizgi_pt": [
-     0.6006
+     0.6006,
+     1.2
     ],
     "beklenen_ok_ucu_mm": [
-     1.693
+     1.693,
+     2.117
     ],
     "sorunlar": [],
     "uyumlu": true
@@ -174,8 +178,8 @@
    "metinden_gecen": []
   },
   "uyarilar": [
-   "T4: token width(s) [0.4, 1.2] pt never printed",
-   "T4: the line hierarchy is gone in print: tokens [0.4, 0.6, 1.2] all print as 0.601 pt",
+   "T4: token width(s) [0.4] pt never printed",
+   "T4: arrow head length(s) [2.117] mm against the token 1.83 mm (widths [1.693, 2.117] mm)",
    "T6: 5 printed glyph(s) do not reach the text layer: [{'metin': ' ', 'karakter': 'U+0020', 'glif': 555, 'font': 'Open Sans', 'not': \"decodes to a space through glyph 555; the font's spaces use glyph 3\"}, {'metin': ' ', 'karakter': 'U+0020', 'glif': 555, 'font': 'Open Sans', 'not': \"decodes to a space through glyph 555; the font's spaces use glyph 3\"}, {'metin': ' ', 'karakter': 'U+0020', 'glif': 555, 'font': 'Open Sans', 'not': \"decodes to a space through glyph 555; the font's spaces use glyph 3\"}]"
   ]
  }

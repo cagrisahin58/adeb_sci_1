@@ -1,7 +1,7 @@
 <!-- scoring: ayarli -->
 # Figure QC report
 
-Generated 2026-12-24T17:58:30+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
+Generated 2026-12-24T18:34:53+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
 
 | Figure | Adjusted | Strict | Strict ceiling | Verdict | Strict verdict | Blocking | Warnings |
 |---|---:|---:|---|---|---|---|---:|
@@ -18,8 +18,8 @@ Generated 2026-12-24T17:58:30+00:00; verdict from the ayarli scoring; both scori
 | A5 No dead margin band over 6% | 4/4 | PASS | margins balanced |
 | A6 Panel frames aligned | 4/4 | PASS | single panel |
 | B1 Every colour bound in the palette | 5/5 | PASS | 7 colours, all bound |
-| B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 10.9 (mitigated by marker/linestyle/hatch) |
-| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 15.4 |
+| B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 12.9 (mitigated by marker/linestyle/hatch) |
+| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 17.3 |
 | B4 Every series has a non-colour channel | 3/3 | PASS | all series redundant |
 | B5 Low-contrast series carry direct labels | 3/3 | PASS | ok |
 | C1 Fonts embedded, zero Type 3 | 6/6 | PASS | 2 fonts, all embedded |
@@ -35,7 +35,7 @@ Generated 2026-12-24T17:58:30+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 1 'n = ...' annotations for 1 of 2 panels; exempt: a (set sizes are printed on the bars) |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 59 words, 0 in mandatory sentences, 59 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | Four nested evaluation sets give four different asymmetries for the same attacks... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.398 (2/5 on the disliked side); catalogue 20.637 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.401 (2/5 on the disliked side); catalogue 20.777 |
 
 ## fig14_protocol_sets -- kati: 93.0/100 PASS (ceiling 100/100 = 100.0)
 
@@ -48,8 +48,8 @@ Generated 2026-12-24T17:58:30+00:00; verdict from the ayarli scoring; both scori
 | A5 No dead margin band over 6% | 4/4 | PASS | margins balanced |
 | A6 Panel frames aligned | 4/4 | PASS | single panel |
 | B1 Every colour bound in the palette | 5/5 | PASS | 7 colours, all bound |
-| B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 10.9 (mitigated by marker/linestyle/hatch) |
-| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 15.4 |
+| B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 12.9 (mitigated by marker/linestyle/hatch) |
+| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 17.3 |
 | B4 Every series has a non-colour channel | 3/3 | PASS | all series redundant |
 | B5 Low-contrast series carry direct labels | 3/3 | PASS | ok |
 | C1 Fonts embedded, zero Type 3 | 6/6 | PASS | 2 fonts, all embedded |
@@ -65,9 +65,9 @@ Generated 2026-12-24T17:58:30+00:00; verdict from the ayarli scoring; both scori
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 1 'n = ...' annotations for 1 of 2 panels; exempt: a (set sizes are printed on the bars) |
 | E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 59 words, 0 in mandatory sentences, 59 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | Four nested evaluation sets give four different asymmetries for the same attacks... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.398 (2/5 on the disliked side); catalogue 20.637 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.401 (2/5 on the disliked side); catalogue 20.777 |
 
-F: kar/cm² 3.02 [2.30-4.30] · yazı kutusu 0.18 [0.13-0.28] · sayısal 0.38 · veri alanı 0.80 · derinlik 1 · akış 0/0 etiketli · ton 0.04 [0.86-0.92] · mürekkep 0.091 | beğeniye uzaklık 0.40 (2/5 beğenilmeyen tarafında) | eşikler tamam
+F: kar/cm² 3.02 [2.30-4.30] · yazı kutusu 0.18 [0.13-0.28] · sayısal 0.38 · veri alanı 0.80 · derinlik 1 · akış 0/0 etiketli · ton 0.03 [0.86-0.92] · mürekkep 0.104 | beğeniye uzaklık 0.40 (2/5 beğenilmeyen tarafında) | eşikler tamam
 
 ## Cross-figure consistency: PASS
 - 19 figures share one design system

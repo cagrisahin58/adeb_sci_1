@@ -33,6 +33,7 @@ B = {"A": ("ρ of V-IN, XCiT panel", "band", [-.10, .10], .15, ["≤ +0,10", "�
 KOSUL = {"A": [("σ(V-IN) − σ(R224-IN), XCiT panel", "≥ 0, or ≥ −0.05 with 0 in CI90", "< 0, CI90 below 0", "| σ_T(V-IN) − σ_T(R224-IN) |", ["≥ 0", "≥ −0,05", "< 0 ve %90 aralığı 0'ı dışlıyor"])],
          "C1": [("ρ(V-IN21k) − ρ(V-IN)", "and ≤ −0.05", "", "| ρ(V-IN21k) − ρ(V-IN) |", ["≤ −0,05", "< 0,05"])],
          "C2": [("C1 minus C2 difference in σ", "and > 0", "", "| Ölçek satırı etkileşimi", ["> 0", "birinci satırdan"])],
+         "B1-18": [("H1 shift from the selected checkpoint", "H1 shift < 0.10", "", "| H1 son kontrol noktasında |", ["|Δ", "< 0,10", "≤ −0,20"])],
          "G": [("partial Mantel r, CKA given ω", "and r > 0, p < 0.05", "p ≥ 0.05 and |r| < 0.10", "| CKA ω kısmi Mantel r", ["r > 0 ve p < 0,05", "p ≥ 0,05", "< 0,10"])]}
 
 
@@ -55,7 +56,7 @@ def main():
         for nic2, o2, c2, bas, sart2 in KOSUL.get(b, []):
             j = next(j for j in range(i0) if E[j].startswith(bas))
             for s in sart2:
-                if s not in E[j]:
+                if s not in E[j].replace("\\|", "|"):
                     raise SystemExit(f"{b}: {s!r} not in {EK}:{j + 1}: {E[j]}")
             out["bloklar"][b]["ek_kosullar"].append({"nicelik": nic2, "ongoru": o2, "curutme": c2, "kaynak": f"{EK}:{j + 1}"})
     S = satirlar(SAP)

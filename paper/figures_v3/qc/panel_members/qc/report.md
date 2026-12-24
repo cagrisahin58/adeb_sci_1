@@ -1,7 +1,7 @@
 <!-- scoring: ayarli -->
 # Figure QC report
 
-Generated 2026-12-24T17:56:22+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
+Generated 2026-12-24T18:34:27+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
 
 | Figure | Adjusted | Strict | Strict ceiling | Verdict | Strict verdict | Blocking | Warnings |
 |---|---:|---:|---|---|---|---|---:|
@@ -19,7 +19,7 @@ Generated 2026-12-24T17:56:22+00:00; verdict from the ayarli scoring; both scori
 | A6 Panel frames aligned | 4/4 | PASS | single panel |
 | B1 Every colour bound in the palette | 5/5 | PASS | 11 colours, all bound |
 | B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 7.6 (mitigated by marker/linestyle/hatch) |
-| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 10.9 |
+| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 2.5 (mitigated) |
 | B4 Every series has a non-colour channel | 3/3 | PASS | all series redundant |
 | B5 Low-contrast series carry direct labels | 3/3 | PASS | ok |
 | C1 Fonts embedded, zero Type 3 | 6/6 | PASS | 2 fonts, all embedded |
@@ -49,7 +49,7 @@ Generated 2026-12-24T17:56:22+00:00; verdict from the ayarli scoring; both scori
 | A6 Panel frames aligned | 4/4 | PASS | single panel |
 | B1 Every colour bound in the palette | 5/5 | PASS | 11 colours, all bound |
 | B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 7.6 (mitigated by marker/linestyle/hatch) |
-| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 10.9 |
+| B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 2.5 (mitigated) |
 | B4 Every series has a non-colour channel | 3/3 | PASS | all series redundant |
 | B5 Low-contrast series carry direct labels | 3/3 | PASS | ok |
 | C1 Fonts embedded, zero Type 3 | 6/6 | PASS | 2 fonts, all embedded |
