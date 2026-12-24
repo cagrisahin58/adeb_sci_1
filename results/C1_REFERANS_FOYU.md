@@ -2895,6 +2895,286 @@ C2, tohumlar arasi sigma farki (en buyuk eksi en kucuk): V-IN21k 0.015; V-IN 0.0
 _Kaynak: `results/q1/curutme_2026-11-08/kesif_ek_okumalar.json` b_G_kumesi, c_yakin_ciftler.ciftler, d_tohum_duzeyi; betik `experiments/q1_curutme_kesif_ek.py`_
 
 
+## M15: Curutme konseyi ic gecerlilik cozumlemeleri (2026-11-07)
+
+_Kaynak: `results/q1/curutme_2026-11-07/ (her_ikisi_tutarli.json, olcek.json, ayrisim.json, olcekli_etki.json, cikarim.json); raporlar/curutme_2026-11-07/01_ic_gecerlilik.md`_
+
+07.11.2026 curutme konseyinin ic gecerlilik merceginin, 20 modelli MEVCUT matrisler uzerinde kostugu cozumlemelerdir. HEPSI KESIFSELDIR: on kayitta yoktur, hicbir hukme girmez ve Holm ailesine dahil degildir. Aksi yazilmadikca log olcek, bolunmus yari kestirici, hedef-dogru protokol; araliklar kosular uzerinden t araligidir (goruntulere ve panele kosullu). `cikarim.json` icindeki `guc_ve_MDE` alani bu foye ALINMAMISTIR (post-hoc guc hesabi metne girmez).
+
+
+### M15.1 Her-ikisi-dogru protokolunde ayrisim (bulgu B1-01; KESIFSEL)
+
+Tanim (dosyanin kendi alani): Cift basina ortak maske (iki model de temiz dogru); T ve w ayni maskede, bolunmus yari. Kesifsel, on kayit disi (B9 icin on kayitli ama uretilmemis her-ikisi-dogru duyarliliginin bir yorumu).
+
+| Nicelik | Kestirim | %90 | %95 | Dosya | Anahtar yolu |
+|---|---|---|---|---|---|
+| rho(V-scr) = K-b, CIFAR-10, tutarli her-ikisi-dogru | +0.188 | [+0.166; +0.211] | [+0.155; +0.221] | `her_ikisi_tutarli.json` | `cifar10.K-b` |
+| H1 (A^sigma_scr), CIFAR-10, tutarli her-ikisi-dogru | -0.431 | [-0.486; -0.376] | [-0.501; -0.360] | `her_ikisi_tutarli.json` | `cifar10.B4.H1` |
+| H2 (I^sigma), CIFAR-10, tutarli her-ikisi-dogru | +0.317 | [+0.235; +0.399] | [+0.213; +0.421] | `her_ikisi_tutarli.json` | `cifar10.B4.H2` |
+| H3 (A^rho_scr), CIFAR-10, tutarli her-ikisi-dogru | +0.100 | [+0.081; +0.119] | [+0.076; +0.124] | `her_ikisi_tutarli.json` | `cifar10.B4.H3` |
+| rho(V-scr) = K-b, CIFAR-100, tutarli her-ikisi-dogru | +0.286 | [+0.235; +0.338] | [+0.211; +0.362] | `her_ikisi_tutarli.json` | `cifar100.K-b` |
+
+| Nicelik | Deger | Dosya | Anahtar yolu |
+|---|---|---|---|
+| simetrik pay q, CIFAR-10, ortalama | 0.577 | `her_ikisi_tutarli.json` | `cifar10.q_ort` |
+| simetrik pay q, CIFAR-10, tohumlar | 0.595; 0.569; 0.567 | `her_ikisi_tutarli.json` | `cifar10.q` |
+| kaynak acigi G, CIFAR-10, tohumlar | 0.711; 0.729; 0.767 | `her_ikisi_tutarli.json` | `cifar10.G` |
+| K-b TOST p (+-0,10), CIFAR-10 | 0.996 | `her_ikisi_tutarli.json` | `cifar10.K-b.tost_p` |
+| H3 TOST p (+-0,10), CIFAR-10 | 0.501 | `her_ikisi_tutarli.json` | `cifar10.B4.H3.tost_p` |
+| simetrik pay q, CIFAR-100, ortalama | 0.495 | `her_ikisi_tutarli.json` | `cifar100.q_ort` |
+| simetrik pay q, CIFAR-100, tohumlar | 0.474; 0.518; 0.492 | `her_ikisi_tutarli.json` | `cifar100.q` |
+| K-b TOST p (+-0,10), CIFAR-100 | 0.996 | `her_ikisi_tutarli.json` | `cifar100.K-b.tost_p` |
+
+On kayit tanimli (yari tutarli) her-ikisi-dogru surumu (`src/analysis/protokoller.py`: T ortak maskede, kosegendeki w hedef-dogru):
+
+| Nicelik | Kestirim | %90 | %95 | Dosya | Anahtar yolu |
+|---|---|---|---|---|---|
+| rho(V-scr) = K-b, CIFAR-10, on kayit tanimli her-ikisi-dogru | +0.492 | [+0.470; +0.515] | [+0.459; +0.525] | `ayrisim.json` | `e_her_ikisi_dogru.cifar10.K-b` |
+| H1, CIFAR-10, on kayit tanimli her-ikisi-dogru | -0.521 | [-0.580; -0.462] | [-0.596; -0.445] | `ayrisim.json` | `e_her_ikisi_dogru.cifar10.B4.H1` |
+| H2, CIFAR-10, on kayit tanimli her-ikisi-dogru | +0.390 | [+0.303; +0.478] | [+0.279; +0.502] | `ayrisim.json` | `e_her_ikisi_dogru.cifar10.B4.H2` |
+| H3, CIFAR-10, on kayit tanimli her-ikisi-dogru | +0.244 | [+0.221; +0.266] | [+0.215; +0.273] | `ayrisim.json` | `e_her_ikisi_dogru.cifar10.B4.H3` |
+| rho(V-scr) = K-b, CIFAR-100, on kayit tanimli her-ikisi-dogru | +0.670 | [+0.610; +0.729] | [+0.582; +0.757] | `ayrisim.json` | `e_her_ikisi_dogru.cifar100.K-b` |
+
+| Nicelik | Deger | Dosya | Anahtar yolu |
+|---|---|---|---|
+| simetrik pay q, CIFAR-10, ortalama (on kayit tanimli) | 0.707 | `ayrisim.json` | `e_her_ikisi_dogru.cifar10.K-a_q_ort` |
+| simetrik pay q, CIFAR-100, ortalama (on kayit tanimli) | 0.635 | `ayrisim.json` | `e_her_ikisi_dogru.cifar100.K-a_q_ort` |
+
+_Kaynak: `results/q1/curutme_2026-11-07/her_ikisi_tutarli.json` cifar10, cifar100; `results/q1/curutme_2026-11-07/ayrisim.json` e_her_ikisi_dogru_
+
+
+### M15.2 Olcek ailesi ve h olcegi (bulgu B1-02; KESIFSEL)
+
+Tanim (dosyanin kendi alani): f_k(x) = log x - k log(1-x), x = T/100; k=0 log (birincil), k=1 logit; h = -log(1-x). Bolunmus yari, yedi uyeli birincil panel; K-b TOST +-0,10, ham p (Holm'suz).
+
+| Nicelik | Deger | Dosya | Anahtar yolu |
+|---|---|---|---|
+| rho(V-scr) sifir gecisi, kappa, CIFAR-10 | +0.038 | `olcek.json` | `cifar10.rho_V_sifir_gecisi_kappa` |
+| rho(V-scr) %90 araligi +-0,10 icinde, en kucuk kappa, CIFAR-10 | -0.200 | `olcek.json` | `cifar10.rho_V_ci90_band_icinde_kappa_min` |
+| rho(V-scr) %90 araligi +-0,10 icinde, en buyuk kappa, CIFAR-10 | +0.250 | `olcek.json` | `cifar10.rho_V_ci90_band_icinde_kappa_max` |
+| H3 %90 araligi +-0,10 icinde, en kucuk kappa, CIFAR-10 | -0.700 | `olcek.json` | `cifar10.H3_ci90_band_icinde_kappa_min` |
+| H3 %90 araligi +-0,10 icinde, en buyuk kappa, CIFAR-10 | +0.900 | `olcek.json` | `cifar10.H3_ci90_band_icinde_kappa_max` |
+| rho(V-scr) sifir gecisi, kappa, CIFAR-100 | +0.257 | `olcek.json` | `cifar100.rho_V_sifir_gecisi_kappa` |
+| rho(V-scr) %90 araligi +-0,10 icinde, en kucuk kappa, CIFAR-100 | +0.200 | `olcek.json` | `cifar100.rho_V_ci90_band_icinde_kappa_min` |
+| rho(V-scr) %90 araligi +-0,10 icinde, en buyuk kappa, CIFAR-100 | +0.300 | `olcek.json` | `cifar100.rho_V_ci90_band_icinde_kappa_max` |
+
+h olcegi (h = -log(1 - T/100); Onerme 2'nin protokolden bagimsiz olcegi):
+
+| Nicelik | Kestirim | %90 | %95 | Dosya | Anahtar yolu |
+|---|---|---|---|---|---|
+| rho(V-scr) = K-b, h olcegi, CIFAR-10 | -0.316 | [-0.327; -0.306] | [-0.332; -0.301] | `olcek.json` | `cifar10.h_olcegi.K-b` |
+| H1, h olcegi, CIFAR-10 | -0.134 | [-0.157; -0.111] | [-0.163; -0.104] | `olcek.json` | `cifar10.h_olcegi.B4.H1` |
+| H2, h olcegi, CIFAR-10 | +0.094 | [+0.060; +0.128] | [+0.051; +0.137] | `olcek.json` | `cifar10.h_olcegi.B4.H2` |
+| H3, h olcegi, CIFAR-10 | -0.090 | [-0.109; -0.071] | [-0.115; -0.066] | `olcek.json` | `cifar10.h_olcegi.B4.H3` |
+| rho(V-scr) = K-b, h olcegi, CIFAR-100 | -0.556 | [-0.663; -0.448] | [-0.714; -0.397] | `olcek.json` | `cifar100.h_olcegi.K-b` |
+
+| Nicelik | Deger | Dosya | Anahtar yolu |
+|---|---|---|---|
+| simetrik pay q, h olcegi, CIFAR-10, ortalama | 2.068 | `olcek.json` | `cifar10.h_olcegi.q_ort` |
+| H3 TOST p (+-0,10), h olcegi, CIFAR-10 | 0.173 | `olcek.json` | `cifar10.h_olcegi.B4.H3.tost_p` |
+| simetrik pay q, h olcegi, CIFAR-100, ortalama | 1.789 | `olcek.json` | `cifar100.h_olcegi.q_ort` |
+
+Olcek ailesi taramasi (yarim adimli kappa satirlari; kappa 0 log, kappa 1 logit):
+
+| Veri kumesi | kappa | q | rho(V-scr) | rho(V-scr) %90 | +-0,10 icinde | H1 | H2 | H3 |
+|---|---|---|---|---|---|---|---|---|
+| cifar10 | -1.00 | 0.703 | +0.328 | [+0.301; +0.355] | hayir | -0.231 | +0.166 | +0.093 |
+| cifar10 | -0.50 | 0.831 | +0.170 | [+0.147; +0.193] | hayir | -0.297 | +0.213 | +0.048 |
+| cifar10 | +0.00 | 0.936 | +0.012 | [-0.007; +0.031] | evet | -0.364 | +0.260 | +0.003 |
+| cifar10 | +0.50 | 1.025 | -0.146 | [-0.163; -0.130] | hayir | -0.431 | +0.307 | -0.042 |
+| cifar10 | +1.00 | 1.101 | -0.304 | [-0.320; -0.289] | hayir | -0.498 | +0.354 | -0.087 |
+| cifar10 | +1.50 | 1.167 | -0.462 | [-0.478; -0.446] | hayir | -0.565 | +0.401 | -0.132 |
+| cifar10 | +2.00 | 1.224 | -0.620 | [-0.639; -0.602] | hayir | -0.632 | +0.448 | -0.177 |
+| cifar100 | -1.00 | 0.532 | +0.698 | [+0.605; +0.792] | hayir | - | - | - |
+| cifar100 | -0.50 | 0.707 | +0.420 | [+0.372; +0.469] | hayir | - | - | - |
+| cifar100 | +0.00 | 0.840 | +0.143 | [+0.101; +0.184] | hayir | - | - | - |
+| cifar100 | +0.50 | 0.943 | -0.135 | [-0.218; -0.053] | hayir | - | - | - |
+| cifar100 | +1.00 | 1.026 | -0.413 | [-0.546; -0.280] | hayir | - | - | - |
+| cifar100 | +1.50 | 1.095 | -0.691 | [-0.876; -0.505] | hayir | - | - | - |
+| cifar100 | +2.00 | 1.152 | -0.969 | [-1.207; -0.730] | hayir | - | - | - |
+
+_Kaynak: `results/q1/curutme_2026-11-07/olcek.json` cifar10, cifar100_
+
+
+### M15.3 Ayrisim denetimleri: w saldirisi, capraz benzerlik, yari simetri uyumu, temiz dogruluk, panel (B1-03, B1-04, B1-11, B1-12, B1-14; KESIFSEL)
+
+(a) w'nin beyaz kutu saldirisina bagliligi (B1-11): yalniz w AutoAttack degeriyle degistirilir, T PGD-10 kalir; duyarlilik degil farkli bir bolusturmedir. Uyari (dosyanin kendi alani): Yeni alti modelde AA yalniz ilk 1000 goruntude; C1 ciftinde tam test. Panel uyelerinin AA kosullu w'si olculmedi; K-b icin yalniz esik verilir. H3 icin H3 nokta degeri 0,0034 (M9.3).
+
+| Nicelik | Deger | Dosya | Anahtar yolu |
+|---|---|---|---|
+| H1 kaymasi | +0.006 | `ayrisim.json` | `a_w_saldiri_bagimliligi.kayma.H1` |
+| H2 kaymasi | +0.030 | `ayrisim.json` | `a_w_saldiri_bagimliligi.kayma.H2` |
+| H3 kaymasi | +0.042 | `ayrisim.json` | `a_w_saldiri_bagimliligi.kayma.H3` |
+| H3 yeni nokta | +0.045 | `ayrisim.json` | `a_w_saldiri_bagimliligi.kayma.H3_yeni_nokta` |
+| simetrik pay q, yeni ortalama | +0.866 | `ayrisim.json` | `a_w_saldiri_bagimliligi.kayma.q_yeni_ort` |
+| simetrik pay q, yeni, tohumlar | +0.838; +0.861; +0.899 | `ayrisim.json` | `a_w_saldiri_bagimliligi.kayma.q_tohum_yeni` |
+| hucre ortalamasi d_omega, V-scr | +0.084 | `ayrisim.json` | `a_w_saldiri_bagimliligi.hucre_ort_d_omega.V-scr` |
+| hucre ortalamasi d_omega, V-IN | +0.076 | `ayrisim.json` | `a_w_saldiri_bagimliligi.hucre_ort_d_omega.V-IN` |
+| hucre ortalamasi d_omega, R224-scr | +0.095 | `ayrisim.json` | `a_w_saldiri_bagimliligi.hucre_ort_d_omega.R224-scr` |
+| hucre ortalamasi d_omega, R224-IN | +0.148 | `ayrisim.json` | `a_w_saldiri_bagimliligi.hucre_ort_d_omega.R224-IN` |
+| hucre ortalamasi d_omega, C1-R32 | +0.138 | `ayrisim.json` | `a_w_saldiri_bagimliligi.hucre_ort_d_omega.C1-R32` |
+
+(b) Hucreler arasi capraz benzerlik (B1-04): hucre cifti basina ortalama log tau.
+
+| Hucre cifti | ort. log tau | cift sayisi | en kucuk | en buyuk |
+|---|---|---|---|---|
+| V-scr x V-scr | -0.443 | 6 | -0.466 | -0.410 |
+| V-scr x V-IN | -0.798 | 6 | -0.833 | -0.754 |
+| V-scr x R224-scr | -1.135 | 6 | -1.143 | -1.124 |
+| V-scr x R224-IN | -1.085 | 6 | -1.097 | -1.062 |
+| V-scr x C1-R32 | -1.084 | 9 | -1.099 | -1.064 |
+| V-scr x XCiT | -1.084 | 3 | -1.097 | -1.073 |
+| V-scr x panel | -1.009 | 21 | -1.138 | -0.896 |
+| V-IN x V-IN | -0.550 | 2 | -0.550 | -0.550 |
+| V-IN x R224-scr | -0.842 | 4 | -0.885 | -0.804 |
+| V-IN x R224-IN | -0.787 | 4 | -0.825 | -0.753 |
+| V-IN x C1-R32 | -0.800 | 6 | -0.856 | -0.744 |
+| V-IN x XCiT | -0.769 | 2 | -0.809 | -0.729 |
+| V-IN x panel | -0.739 | 14 | -0.881 | -0.615 |
+| R224-scr x R224-scr | -0.606 | 2 | -0.606 | -0.606 |
+| R224-scr x R224-IN | -0.640 | 4 | -0.680 | -0.602 |
+| R224-scr x C1-R32 | -0.670 | 6 | -0.715 | -0.630 |
+| R224-scr x XCiT | -0.801 | 2 | -0.823 | -0.778 |
+| R224-scr x panel | -0.645 | 14 | -0.760 | -0.555 |
+| R224-IN x R224-IN | -0.456 | 2 | -0.456 | -0.456 |
+| R224-IN x C1-R32 | -0.642 | 6 | -0.653 | -0.627 |
+| R224-IN x XCiT | -0.740 | 2 | -0.744 | -0.735 |
+| R224-IN x panel | -0.635 | 14 | -0.738 | -0.544 |
+| C1-R32 x C1-R32 | -0.489 | 6 | -0.496 | -0.476 |
+| C1-R32 x XCiT | -0.781 | 3 | -0.794 | -0.773 |
+| C1-R32 x panel | -0.644 | 21 | -0.764 | -0.530 |
+| XCiT x panel | -0.561 | 7 | -0.693 | -0.468 |
+| panel x panel | -0.462 | 42 | -0.705 | -0.288 |
+
+(c) Yari simetri uyumu (B1-14): potansiyel payi, dolasim ve serbest egim.
+
+| Nicelik | Deger | Dosya | Anahtar yolu |
+|---|---|---|---|
+| potansiyel payi (ortalama r) | +0.919 | `ayrisim.json` | `c_hodge_ve_serbest_potansiyel.potansiyel_payi_ortalama_r` |
+| dolasim RMS | +0.022 | `ayrisim.json` | `c_hodge_ve_serbest_potansiyel.dolasim_rms` |
+| yari farki gurultu RMS | +0.036 | `ayrisim.json` | `c_hodge_ve_serbest_potansiyel.yari_fark_gurultu_rms` |
+| dolasim, yarilar arasi korelasyon | +0.561 | `ayrisim.json` | `c_hodge_ve_serbest_potansiyel.dolasim_yarilar_arasi_korelasyon` |
+| serbest potansiyelin omega egimi b | +0.950 | `ayrisim.json` | `c_hodge_ve_serbest_potansiyel.serbest_potansiyel_omega_egimi.egim_b` |
+| serbest egim R2 | +0.957 | `ayrisim.json` | `c_hodge_ve_serbest_potansiyel.serbest_potansiyel_omega_egimi.R2` |
+| b ile rho(V-scr) kaymasi | +0.028 | `ayrisim.json` | `c_hodge_ve_serbest_potansiyel.b_ile_rho_kaymasi.V-scr_ort` |
+| b ile H3 kaymasi | +0.004 | `ayrisim.json` | `c_hodge_ve_serbest_potansiyel.b_ile_rho_kaymasi.H3_kayma` |
+
+(d) H1'in ham simetrik bilesen ve omega bolusu:
+
+| Nicelik | Deger | Dosya | Anahtar yolu |
+|---|---|---|---|
+| H1 (yeniden) | -0.364 | `ayrisim.json` | `d_H1_bolusu.H1_yeniden` |
+| H1, ham simetrik bilesen | -0.300 | `ayrisim.json` | `d_H1_bolusu.H1_ham_simetrik_bilesen` |
+| H1, eksi yarim delta omega | -0.065 | `ayrisim.json` | `d_H1_bolusu.H1_eksi_yarim_delta_omega` |
+| H2, ham simetrik bilesen | +0.212 | `ayrisim.json` | `d_H1_bolusu.H2_ham_simetrik_bilesen` |
+| H2, omega bileseni | +0.048 | `ayrisim.json` | `d_H1_bolusu.H2_omega_bileseni` |
+
+(f) sigma ile temiz dogruluk (B1-03): CNN'ler uzerinden dogrusal uyum; V-scr icin ongoru DISDEGERLEMEDIR. Uyari (dosyanin kendi alani): V-scr temiz dogrulugu (yaklasik 73) CNN araliginin disinda; ongoru disdegerlemedir.
+
+| Nicelik | Deger | Dosya | Anahtar yolu |
+|---|---|---|---|
+| egim, sigma / temiz puan (14 CNN) | +0.020 | `ayrisim.json` | `f_sigma_temiz_dogruluk.egim_sigma_temiz_puan_basina` |
+| r (14 CNN) | +0.325 | `ayrisim.json` | `f_sigma_temiz_dogruluk.r` |
+| p (14 CNN) | +0.257 | `ayrisim.json` | `f_sigma_temiz_dogruluk.p` |
+| egim (yalniz kendi 7 CNN) | +0.026 | `ayrisim.json` | `f_sigma_temiz_dogruluk.yalniz_kendi_CNN.egim` |
+| r (yalniz kendi 7 CNN) | +0.927 | `ayrisim.json` | `f_sigma_temiz_dogruluk.yalniz_kendi_CNN.r` |
+| V-scr ortalama artigi (yalniz kendi 7 CNN cizgisi) | -0.043 | `ayrisim.json` | `f_sigma_temiz_dogruluk.yalniz_kendi_CNN.V-scr_ort_artik` |
+
+| Nicelik | Deger | Dosya | Anahtar yolu |
+|---|---|---|---|
+| temiz dogruluk araligi, 14 CNN (%) | 83.34; 89.69 | `ayrisim.json` | `f_sigma_temiz_dogruluk.x_araligi` |
+
+| CNN disi model | Temiz (%) | sigma | CNN cizgisi ongorusu | artik |
+|---|---|---|---|---|
+| Debenedetti2022Light_XCiT-S12 | 90.06 | -0.561 | -0.475 | -0.086 |
+| V_IN_s2101 | 83.39 | -0.702 | -0.609 | -0.093 |
+| V_IN_s2102 | 83.47 | -0.776 | -0.607 | -0.169 |
+| ViT_Tiny_AT_s2001 | 74.10 | -1.015 | -0.795 | -0.220 |
+| ViT_Tiny_AT_s2002 | 73.47 | -1.000 | -0.807 | -0.193 |
+| ViT_Tiny_AT_s2003 | 73.01 | -1.011 | -0.816 | -0.194 |
+
+(g) Panel uyeligi rastgele etki sayilirsa (B1-12): panel jackknife ile kosu standart hatasinin birlesimi, normal yaklasim.
+
+| Nicelik | Kestirim | %90 (birlesik, normal) | SE panel jackknife | SE kosu | Anahtar yolu |
+|---|---|---|---|---|---|
+| rho_V | +0.012 | [-0.017; +0.041] | 0.0164 | 0.0065 | `g_panel_rastgele_etki.rho_V` |
+| H1 | -0.364 | [-0.420; -0.309] | 0.0226 | 0.0250 | `g_panel_rastgele_etki.H1` |
+| H2 | +0.260 | [+0.195; +0.325] | 0.0140 | 0.0370 | `g_panel_rastgele_etki.H2` |
+| H3 | +0.003 | [-0.016; +0.023] | 0.0037 | 0.0114 | `g_panel_rastgele_etki.H3` |
+
+_Kaynak: `results/q1/curutme_2026-11-07/ayrisim.json` a_w_saldiri_bagimliligi, b_capraz_benzerlik, c_hodge_ve_serbest_potansiyel, d_H1_bolusu, f_sigma_temiz_dogruluk, g_panel_rastgele_etki_
+
+
+### M15.4 Olcekli etki ve uc bilesenli belirsizlik (B1-12, B1-19; KESIFSEL)
+
+| Nicelik | Deger | Dosya | Anahtar yolu |
+|---|---|---|---|
+| H1 / CNN'ler arasi SD (10 birim) | -3.560 | `olcekli_etki.json` | `olcekli_etki.H1_bolu_sd_cnn_10_birim` |
+| H1 / panel SD (7 uye) | -5.500 | `olcekli_etki.json` | `olcekli_etki.H1_bolu_sd_panel_7` |
+| z, V-scr (10 CNN birimi) | -4.822 | `olcekli_etki.json` | `olcekli_etki.z.V-scr.z_cnn_10_birim` |
+| z, V-IN (10 CNN birimi) | -2.187 | `olcekli_etki.json` | `olcekli_etki.z.V-IN.z_cnn_10_birim` |
+| z, XCiT-S12 (10 CNN birimi) | -0.445 | `olcekli_etki.json` | `olcekli_etki.z.XCiT.z_cnn_10_birim` |
+| CNN'ler arasi sigma SD (10 birim) | +0.102 | `olcekli_etki.json` | `olcekli_etki.sd_cnn_10_birim` |
+| CNN'ler arasi sigma ortalamasi (10 birim) | -0.515 | `olcekli_etki.json` | `olcekli_etki.ort_cnn_10_birim` |
+| panel sigma SD (7 uye) | +0.066 | `olcekli_etki.json` | `olcekli_etki.sd_panel_7` |
+| panel sigma araligi | -0.576; -0.381 | `olcekli_etki.json` | `olcekli_etki.panel_aralik` |
+
+Not (dosyanin kendi alani): 10 birim: yedi panel uyesi (kendi disarida birakmali sigma) ve kendi uc CNN hucresinin ortalamasi; tohumlar hucre ortalamasina indirildi.
+
+Uc bilesenli belirsizlik (tohum, goruntu ve panel uyeligi; B1-12):
+
+| Nicelik | Kestirim | %90 (uc bilesen) | panel jackknife varyans payi | Anahtar yolu |
+|---|---|---|---|---|
+| rho_V | +0.012 | [-0.031; +0.055] | 0.40 | `uc_bilesenli_belirsizlik.rho_V` |
+| q | +0.936 | [+0.891; +0.982] | 0.08 | `uc_bilesenli_belirsizlik.q` |
+| H1 | -0.364 | [-0.411; -0.317] | 0.62 | `uc_bilesenli_belirsizlik.H1` |
+| H2 | +0.260 | [+0.200; +0.321] | 0.15 | `uc_bilesenli_belirsizlik.H2` |
+| H3 | +0.003 | [-0.025; +0.032] | 0.05 | `uc_bilesenli_belirsizlik.H3` |
+
+Not (dosyanin kendi alani): Hiyerarsik bootstrap tohum ve goruntuyu, panel jackknife panel uyeligini tasir; bilesenler bagimsiz sayilarak kareler toplami alindi (normal yaklasim). K-b ve q bootstrap'i M11.1, H'ler B4 duyarliligi.
+
+_Kaynak: `results/q1/curutme_2026-11-07/olcekli_etki.json` olcekli_etki, uc_bilesenli_belirsizlik_
+
+
+### M15.5 Cikarim denetimleri: Welch, esdegerlik siniri taramasi, varyans heterojenligi (B1-06, B1-13; KESIFSEL)
+
+| Nicelik | Kestirim | SE (Welch) | df (Welch) | p ham (Welch) | p Holm (Welch) | Anahtar yolu |
+|---|---|---|---|---|---|---|
+| H1 | -0.364 | 0.0199 | 1.10 | 0.0133 | 0.0266 | `welch_F_B4.H1` |
+| H2 | +0.260 | 0.0428 | 1.63 | 0.0415 | 0.0415 | `welch_F_B4.H2` |
+| H3 | +0.003 | 0.0125 | 1.95 | 0.0088 | 0.0263 | `welch_F_B4.H3` |
+
+Not (dosyanin kendi alani): Welch se ve df dondurulmus ciktinin duyarlilik.welch alanindan; H1 tek yonlu, H2 iki yonlu, H3 TOST +-0,10.
+
+| Nicelik | Deger | Dosya | Anahtar yolu |
+|---|---|---|---|
+| K-b(C10)_t_en_kucuk_delta_holm | 0.0350 | `cikarim.json` | `delta_taramasi.ozet.K-b(C10)_t_en_kucuk_delta_holm` |
+| K-b(C100)_t_en_kucuk_delta_holm | 0.1850 | `cikarim.json` | `delta_taramasi.ozet.K-b(C100)_t_en_kucuk_delta_holm` |
+| H3_t_en_kucuk_delta_holm | 0.0300 | `cikarim.json` | `delta_taramasi.ozet.H3_t_en_kucuk_delta_holm` |
+| H3_welch_en_kucuk_delta_holm | 0.0600 | `cikarim.json` | `delta_taramasi.ozet.H3_welch_en_kucuk_delta_holm` |
+| K-b(C10)_hiyerarsik_bootstrap_ci90_esdeger_delta | 0.0460 | `cikarim.json` | `delta_taramasi.ozet.K-b(C10)_hiyerarsik_bootstrap_ci90_esdeger_delta` |
+| K-b(C100)_hiyerarsik_bootstrap_ci90_esdeger_delta | 0.1780 | `cikarim.json` | `delta_taramasi.ozet.K-b(C100)_hiyerarsik_bootstrap_ci90_esdeger_delta` |
+| H3_hiyerarsik_bootstrap_ci90_esdeger_delta | 0.0308 | `cikarim.json` | `delta_taramasi.ozet.H3_hiyerarsik_bootstrap_ci90_esdeger_delta` |
+| H3_welch_ci90_esdeger_delta | 0.0405 | `cikarim.json` | `delta_taramasi.ozet.H3_welch_ci90_esdeger_delta` |
+| kayitli_delta | 0.1000 | `cikarim.json` | `delta_taramasi.ozet.kayitli_delta` |
+| dayanak_rms_vit_li_havuz | 0.0897 | `cikarim.json` | `delta_taramasi.ozet.dayanak_rms_vit_li_havuz` |
+| dayanak_rms_yalniz_cnn | 0.0605 | `cikarim.json` | `delta_taramasi.ozet.dayanak_rms_yalniz_cnn` |
+
+| Nicelik | Deger | Dosya | Anahtar yolu |
+|---|---|---|---|
+| hucre varyanslari, en buyuk / en kucuk, sigma | 49.3 | `cikarim.json` | `varyans_heterojenligi.sigma.en_buyuk_en_kucuk_varyans_orani` |
+| hucre varyanslari, en buyuk / en kucuk, rho | 126.8 | `cikarim.json` | `varyans_heterojenligi.rho.en_buyuk_en_kucuk_varyans_orani` |
+
+| Nicelik | Deger | Dosya | Anahtar yolu |
+|---|---|---|---|
+| rho etkilesimi, nokta | -0.134 | `cikarim.json` | `rho_etkilesimi_nokta` |
+| Holm, tek ailede aile buyuklugu | +15.000 | `cikarim.json` | `holm_aileleri.aile_buyuklugu` |
+
+Tek 15'lik Holm ailesinde karari degisen sinama sayisi: 0.
+
+_Kaynak: `results/q1/curutme_2026-11-07/cikarim.json` welch_F_B4, delta_taramasi.ozet, varyans_heterojenligi, holm_aileleri_
+
+
 ## Sabit dizgeler (artefakttan OKUNMAYAN, elle tasinmis literaller)
 
 _Kaynak: `scripts/build_reference_sheet.py (satir numaralari calisma aninda bulunur)`_

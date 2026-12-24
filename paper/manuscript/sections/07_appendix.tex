@@ -103,7 +103,7 @@ An earlier matched-budget comparison on the pair agrees with Section~\ref{subsec
 Varying only how the final checkpoint is chosen from a fixed trajectory (validation split, patience and curve smoothing; eighteen combinations) moves PGD-10 accuracy by $2.62$ to $2.85$ points per seed for the ResNet and $1.58$ to $2.09$ for the ViT. This dispersion is quoted in points and deliberately not as a ratio to seed-level dispersion, because that ratio runs from $0.67$ to $3.38$ (ResNet) and $0.63$ to $7.38$ (ViT) depending on the reference cell. Selection paths can be unstable while outcomes are not: on CIFAR-100 the selected epoch varies by $25$ epochs across ResNet seeds, yet the test PGD-10 standard deviation is $0.32$ points.
 
 % FOY:Secim kuralinin asimetriye etkisi:799,808,813,814,815,816,817,818,825 ; M8.14:1390,1392
-At their last checkpoints, twenty epochs after the selected ones, the three training pairs have a clean gap of $10.55\pm0.59$ instead of $12.26\pm0.90$ points and a four-protocol spread of $12.84\pm0.34$ points, with the CNN$\rightarrow$ViT sign kept under every protocol and the identity premise intact ($p \geq 0.9915$).
+At their last checkpoints, twenty epochs after the selected ones, the three training pairs have a clean gap of $10.55\pm0.59$ instead of $12.26\pm0.90$ points and a four-protocol spread of $12.84\pm0.34$ points, with the CNN$\rightarrow$ViT sign kept under every protocol and the identity premise intact ($p \geq 0.9915$). The two-by-two contrasts at the last checkpoint are in Table~\ref{tab:addendum_sensitivity}.
 
 % FOY:TabloI:16,17 ; TabloIII:159,160,161,162,163 ; M8.8:1295-1309
 % FOY:M10.7:2049,2050 (saldiri tohumu SD'si; ilk C1 cifti 1001/2001, ilk 1000 goruntu, 3 saldiri tohumu,
