@@ -1,0 +1,98 @@
+V-scr
+V-IN
+R224-scr
+R224-IN
+R32
+panel
+secondary
+ViT
+ResNet
+panel
+secondary
+transformer
+CNN
+panel
+secondary
+CIFAR-10
+n = 20 models
+CIFAR-100
+n = 15 models
+ImageNetV2
+n = 14 models
+−1.70 to −1.10
+−1.10 to −0.85
+−0.85 to −0.70
+−0.70 to −0.55
+−0.55 to −0.20
+log similarity, darker is closer
+FIGURE 8. Pairwise symmetric similarity. Cell shade gives log —τ (split-half) for every model pair of the matrices registered in October on CIFAR-10,
+CIFAR-100 and ImageNetV2, in five steps near the joint quintiles, bounds rounded; the diagonal is undefined and left white. Edge strips color the model
+family. Seeds of the scratch-trained ViT-Tiny form a dark block, pale against the CNN panel.
+the hierarchical bootstrap interval is [−0.393, −0.335]. Welch
+intervals, which drop the pooling across cells, are much wider
+because the new cells have two runs each ([−0.569, −0.160]
+at 1.10 degrees of freedom), yet they still exclude zero for H1
+and H2, and the Holm-adjusted p under Welch degrees of freedom are 0.027, 0.042 and 0.026 for H1 to H3 (exploratory),
+a thin margin for H2. Set against the spread of σ among ten
+CNN units (standard deviation 0.102), the scratch-trained ViT
+lies at z = −4.82, the ImageNet-initialized ViT at −2.19
+and the XCiT-S12 at −0.45 (exploratory). Other budgets, a
+longer attack and the last checkpoint leave H1 to H3 in place
+(Table 11). In an exploratory three-member panel without the
+four ResNet-18 variants, all six CIFAR-10 tests keep their
+direction and decision and the outcome region stays O1, with
+similar magnitudes (Appendix D).
+H3 needs a narrower reading than its decision suggests. It
+is an equivalence of the architecture main effect, averaged
+over the two initialization rows, and does not imply a small
+directional term in every cell. The ImageNet-initialized ViT
+has a cell mean of ρ = −0.118, outside the band, and
+initialization changes the ViT’s directional term by −0.130
+([−0.161, −0.099]; secondary analysis S2, as predicted). Behind the main effect, the architecture simple effects on ρ are
++0.070 from scratch and −0.064 with ImageNet initialization; their difference, −0.134, is negative on the log and the
+logit scale, and the two simple effects differ in sign only on
+the log scale (Table 14). On the logit scale H3 is −0.087:
+its 95% interval excludes zero while the estimate stays inside
+±0.10, so the registered rule would return neither support nor
+refutation on that scale. On the ratio scale the same contrast
+is −4.13 points.
+The 32-pixel ResNet-18 of the pair and the 224-pixel
+ResNet-18 of the design relate to the panel in the same
+way: σ(R224-scr) −σ(R32) = −0.0003 ([−0.035, +0.034])
+and the ρ difference is −0.021 ([−0.064, +0.023]), which is
+consistent with an unchanged bridge under pooled variances,
+though not under a Welch 90% interval ([−0.120, +0.119]
+for σ; S1). No ViT at native resolution was trained, so
+the bridge covers the CNN side only. This bridge, not the
+σ gap seen before registration (Section III-J), is what H1
+tests. Initialization changes the ViT’s log vulnerability by
+−0.114 ([−0.151, −0.077]) and the ResNet’s by −0.018
+(S3). Against the XCiT-S12 as a secondary panel both σ
+contrasts keep their signs (−0.284 and +0.254; S6). In the 20model residual matrix a Hodge decomposition places 0.919
+of the directional structure in model-level potentials, against
+0.100 at random (S7). This fit is the testable content of the
+identity. In an exploratory check the circulation left over has
+a root-mean-square of 0.022, below the split-half noise of
+0.036 although correlated between halves (0.561), and the
+potentials follow log vulnerability with a free slope of 0.950
+where the decomposition fixes it at one. The seed-matched
+pairs (S4, Table 2) repeat the pair’s potential share in the
+scratch row (0.504 and 0.534); in the ImageNet row the log
+ratio is close to zero and the share is undefined.
+The design cannot separate one alternative explanation
+of H1. The scratch-trained ViT has both the lowest clean
+accuracy and the highest vulnerability, and the architecture
+contrast changes together with them by construction, so part
+of Aσ
+scr may reflect a less converged solution. How large a part,
+the data do not settle: in an exploratory fit of σ on clean accuracy the three ViT seeds fall −0.220 to −0.193 off the line
+through fourteen CNNs but only −0.043 on average off the
+line through our own seven, and both lines are extrapolated
+far below the accuracies they were fitted on (83.34 to 89.69%
+for the fourteen). The ImageNet-initialized ViT comes close
+to the clean accuracy of the ResNet cells (83.39 and 83.47%),
+yet its panel similarity stays below that of R224-IN (−0.739
+against −0.635). Derived after the results were seen, this
+contrast, σ(V-IN) −σ(R224-IN) = −0.104, has a pooled-
+VOLUME 14, 2026
+15

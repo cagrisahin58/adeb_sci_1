@@ -1,0 +1,120 @@
+a
+Trained models
+one mark per run
+from scratch
+ImageNet init.
+ViT-Tiny
+transformer
+V-scr
+V-IN
+ResNet-18
+224 pipeline
+R224-scr
+R224-IN
+ResNet-18
+CIFAR stem
+R32
+seed pair with V-scr,
+CIFAR-100: 3 + 3 runs
+b
+Reference panels
+one sheet per CNN
+CIFAR-10
+7 robust CNNs
++ XCiT-S12
+CIFAR-100
+7 robust CNNs
++ 2 secondary
+ImageNetV2
+2,000
+images
+224 px
+6 robust CNNs
++ 8 others
+1
+PGD-10, every model attacks every other
+c
+Matrices
+log similarity, CIFAR-10
+ 0.29
+ 1.14
+models
+C10
+20
+C100
+15
+IN-V2
+14
+ViT
+R224
+R32
+panel
+secondary
+d
+Registered before measurement
+frozen on
+29 Oct
+Panel K-a K-b K-c
+Two-by-two H1 H2 H3
+Attack side B5
+Masking B6
+30 Oct
+Replication K-a K-b K-c
+Gradient H10 H10k
+8 Nov
+Second addendum A B C1 C2 D G
+B1-09 B1-18
+Descriptive: ImageNetV2, four conditioning sets
+2
+split-half estimate, log scale
+e
+Exact split and contrasts
+per ordered pair, then per model
+Input gradients
+cosine c, clean
+Exact split per pair
+log T = log w + log
++ ½ r
+w vulnerability of target
+symmetric similarity
+r direction of the pair
+Panel means per model
+σ, ρ and ω; here σ of 12 runs
+ 1.0
+ 0.8
+ 0.6
+Contrasts
+source gap G
+0.936
+symmetric,
+rest direction
+Mantel
+against
+3
+4
+FIGURE 1. Study overview. (a) Trained models: open marks from scratch, filled ImageNet; (b) Reference panels: robust CNNs per data set. (c) Matrices:
+measured CIFAR-10 similarity, edge strips color the family; (d) Registered before measurement: tests by freeze date, October and November 2026. (e)
+Exact split and contrasts: from pairs to panel means to contrasts, compared with input gradients.
+Clean training of R32 and ViT-Tiny uses cosine annealing [60], with SGD (weight decay 5 × 10−4) for the CNN
+and AdamW [61] (weight decay 0.05) for the ViT, and adversarial fine-tuning follows with a cosine schedule; the epochs,
+learning rates, batch sizes and seeds of every run are given in
+Figure 2. Fine-tuning clips gradients at L2 norm 10, skips nonfinite batches and uses random crops with 4-pixel padding
+and horizontal flips. Selection and early stopping (patience
+20, threshold 0.1 points) use PGD-10 accuracy on a fixed
+2,000-image validation split, drawn once with seed 777 and
+excluded from both training stages of every model. Seeds
+are paired by index, and tables give means and standard
+deviations over runs.
+An earlier pair of checkpoints, selected on a validation
+split that clean pre-training had already seen, gave the same
+absolute ordering; it predates the leakage-free protocol, and
+none of its numbers enters this paper.
+D. ARCHITECTURE-BY-INITIALIZATION DESIGN
+A ViT-Tiny trained from scratch differs from R32 in architecture, in input pipeline and possibly in training adequacy,
+since adversarial training of ViTs is known to depend on pretraining [24]. The design of Figure 2 separates these factors.
+R224-scr shares the input pipeline and clean-phase command
+of the ViT-Tiny runs (V-scr), so the scratch row differs in
+the architecture package and, for V-scr, in training campaign
+and adversarial-epoch cap, and the ImageNet row starts both
+VOLUME 14, 2026
+5

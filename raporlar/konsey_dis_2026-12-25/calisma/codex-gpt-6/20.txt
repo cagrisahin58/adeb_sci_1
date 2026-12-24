@@ -1,0 +1,185 @@
+−0.6
+−0.4
+−0.2
+0.0
+0.2
+0.4
+log or logit units
+−0.6
+−0.4
+−0.2
+0.0
+0.2
+log or logit units
+Contrasts on panel similarity σ
+n = 8 estimates
+estimate
+value
+H1, log
+−0.364
+H2, log
++0.260
+IN-V2, pair 1
+−0.167
+IN-V2, pair 2
+−0.118
+IN-V2, IN mean
+−0.142
+IN-V2, Liu pair
+−0.055
+H1, logit
+−0.498
+H2, logit
++0.354
+Directional terms
+n = 6 estimates
+estimate
+value
+K-b C10, log
++0.012
+K-b C100, log
++0.143
+H3, log
++0.003
+K-b C10, logit
+−0.304
+K-b C100, logit
+−0.413
+H3, logit
+−0.087
+log scale
+logit scale
+descriptive, image bootstrap only
+±0.10 band, log rows
+registered H1 size
+FIGURE 12. Registered estimates on two scales. Position gives the estimate; thick and thin rules are 90% and 95% intervals, over images only on
+ImageNetV2 (grey marks). Contrasts on panel similarity σ holds H1, H2 and the descriptive ImageNetV2 rows; Directional terms holds K-b and H3. The
+band applies to log rows only.
+TABLE 9. Registered gradient family: Mantel tests of input-gradient
+cosine cij against log —τij (Spearman rS, one-sided, 9,999 permutations;
+Holm over six tests). ‘‘Residual’’ removes additive model main effects
+from both matrices; raw rows are test H10 and residual rows test H10k of
+Figure 5. S10-3 adds pair-type indicators to the residual fit; it was
+registered as exploratory in the first addendum, specified after the results
+were seen, and is outside the family. Every one-sided p equals the
+permutation floor of 10−4. Lower block: mean cij by pair type (number of
+pairs), descriptive.
+Data
+Test
+K / pairs
+rS
+p
+Holm p
+Size met
+Decision
+CIFAR-10
+raw
+20 / 190 +0.943 10−4 6 × 10−4 yes (≥0.50) support
+CIFAR-10
+residual 20 / 190 +0.944 10−4 6 × 10−4 yes (≥0.30) support
+CIFAR-100
+raw
+15 / 105 +0.981 10−4 6 × 10−4
+yes
+support
+CIFAR-100
+residual 15 / 105 +0.912 10−4 6 × 10−4
+yes
+support
+ImageNetV2 raw
+14 / 91
++0.694 10−4 6 × 10−4
+yes
+support
+ImageNetV2 residual
+14 / 91
++0.893 10−4 6 × 10−4
+yes
+support
+CIFAR-10
+S10-3
+20 / 190 +0.917 10−4
+–
+–
+–
+CIFAR-100
+S10-3
+15 / 105 +0.882 10−4
+–
+–
+–
+ImageNetV2 S10-3
+14 / 91
++0.878 10−4
+–
+–
+–
+Data
+All
+CNN–CNN
+Transf.–transf.
+Mixed
+CIFAR-10
+0.460
+0.543 (91)
+0.464 (15)
+0.370 (84)
+CIFAR-100
+0.376
+0.462 (55)
+0.359 (6)
+0.271 (44)
+ImageNetV2 0.218
+0.187 (36)
+0.318 (10)
+0.221 (45)
+family and leave the earlier decisions as they were, but they
+change how far those decisions can be read.
+The most consequential result limits our own headline.
+Block G asked whether panel similarity survives once each
+model’s vulnerability is accounted for. Over the 15 trained
+models that read 224-pixel inputs, σ was regressed on ω =
+log w, and the mean residual of the ViTs was compared
+with that of the ResNets. Figure 13 shows the fit model
+by model. The raw difference in σ is −0.251 (descriptive);
+the registered residual difference is −0.0210, and its 90%
+interval, [−0.0352, −0.0108], excludes zero. Because the estimate lies above the registered bound of −0.05, the verdict
+is that the dissimilarity is largely explained by the robustness
+level; −0.15 or less would have counted against that reading.
+The second part of the block, a partial Mantel test between
+log ¯τ and the linear centered kernel alignment (CKA) [78]
+of penultimate features on the first 5,000 clean test images,
+is positive given ω (0.231, one-sided p = 0.0058), but the
+rule needs only one of its two conditions and the residual
+difference meets it.
+Exploratory readings qualify that verdict. Vulnerability and
+family are entangled in this set of models: seven of the nine
+ViTs lie outside the ω range of the ResNets (3.876 to 4.065
+against 3.806 to 3.899), and the common slope of −2.073 is
+close to the slope within the ViTs (−2.096) and far from that
+within the ResNets (−0.626), so the regression cannot say
+how much of the adjustment belongs to either. The choice of
+slope matters: measured from the line through the ResNets
+alone, extrapolated beyond their range, the ViTs lie −0.182
+off. Part of the slope is also arithmetic, as σ contains −ω/2 by
+definition. The set also contains the two V-scr+ runs, whose
+adversarial training was cut short. Without them the residual
+difference is −0.0220 ([−0.0375, −0.0105]) and stays in the
+same region, while the partial Mantel correlation falls to
+0.171 (p = 0.0621). A difference remains, finally, in the four
+cell pairs that meet both matching conditions of block B, V-IN
+and V-IN21k against R224-scr and R224-IN: σ differs by
+−0.104 to −0.081, where the common slope predicts −0.069
+to −0.024. The two pairs with R224-SWSL, which miss the
+condition on w, differ by less than predicted (−0.142 and
+−0.128 against predictions of −0.184 and −0.177). None of
+the six pairs contains a scratch-trained ViT, so they leave the
+confound of H1 in place.
+Block B was meant to remove that confound with V-scr+, a
+scratch-trained ViT-Tiny whose stronger clean recipe should
+have matched R224-scr within 6 points of clean accuracy
+and 2 points of w. Neither condition held, with differences
+of −11.48 points in clean accuracy and +7.47 points in w.
+By rule the block is then descriptive and carries no ver-
+20
+VOLUME 14, 2026

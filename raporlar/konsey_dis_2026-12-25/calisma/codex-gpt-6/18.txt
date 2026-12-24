@@ -1,0 +1,184 @@
+TABLE 6. Registered two-by-two family on CIFAR-10 (split-half, log scale;
+pooled variance over the four cells, 5 degrees of freedom; Holm
+correction). H1: Aσ
+scr = σ(V-scr) −σ(R224-scr), one-sided; H2: the
+interaction Iσ, two-sided; H3: the architecture main effect on ρ, TOST at
+±0.10. Outcome region O1, before and after the masking rule; no
+sensitivity below the rule changes a decision.
+H1, Aσ
+scr
+H2, I σ
+H3, Aρ
+Estimate
+−0.364
++0.260
++0.003
+90% CI
+[−0.415, −0.314] [+0.186, +0.335]
+[−0.020, +0.026]
+95% CI
+[−0.428, −0.300] [+0.165, +0.355]
+[−0.026, +0.033]
+t (df 5)
+−14.60
++7.03
++0.29
+Raw p
+1.36 × 10−5
+9.00 × 10−4
+1.89 × 10−4 (TOST)
+Holm p
+4.09 × 10−5
+9.00 × 10−4
+3.79 × 10−4
+Decision
+support
+support
+support (equiv.)
+Predicted size met
+yes (≤−0.20)
+yes (≥+0.10)
+–
+Logit estimate
+−0.498
++0.354
+−0.087
+90% CI
+[−0.570, −0.426] [+0.247, +0.461]
+[−0.110, −0.064]
+Ratio estimate (pts)
+−8.50
++5.85
+−4.13
+90% CI
+[−9.85, −7.14]
+[+3.83, +7.86]
+[−4.90, −3.37]
+Welch 95% CI
+[−0.569, −0.160] [+0.029, +0.491]
+[−0.052, +0.059]
+Welch df
+1.10
+1.63
+1.95
+Panel jackknife
+−0.376, −0.346
++0.249, +0.266
++0.001, +0.006
+Hier. bootstrap 90% [−0.393, −0.335] [+0.204, +0.316]
+[−0.024, +0.031]
+δ = 0.06, Holm p
+4.09 × 10−5
+1.80 × 10−3
+2.13 × 10−3
+decision
+support
+support
+support
+Pooled SD: 0.0273 (σ contrasts), 0.0169 (Aρ).
+TABLE 7. Attack-side test: source gap between the 32-pixel ResNet-18
+and the scratch-trained ViT-Tiny under PGD-10 and under each source’s
+best attack (log units, panel mean), with hierarchical-bootstrap intervals
+that repeat the selection in every copy; design pairs are descriptive.
+Quantity
+Value
+GPGD [90% CI]
+0.3893 [0.370, 0.409]
+Gbest
+0.3738
+Retained fraction Gbest/GPGD
+0.960
+90% CI; 95% CI
+[0.941, 0.976]; [0.937, 0.981]
+Valid bootstrap copies
+2000 / 2000
+Decision (threshold 0.5)
+support
+Full-sample selection, ratio
+0.960
+R224-scr / V-scr: GPGD, Gbest, ratio
+0.399, 0.383, 0.959
+R224-IN / V-IN: GPGD
+0.072 (no ratio, GPGD ≤0.10)
+TGR was selected for 0 of 5 ViT sources.
+narrows the gap. H1 and H2 keep their signs on both scales
+(Table 6).
+The directional term does depend on scale. On the logit
+scale the ViT’s ρ is −0.304 ([−0.320, −0.289]) on CIFAR-
+10 and −0.413 ([−0.546, −0.280]) on CIFAR-100, and on
+the ratio scale −14.66 and −14.61 points. These values are
+large and negative on both datasets, which makes the ViT the
+directionally stronger source on the logit scale; on CIFAR-
+100 this reverses a positive log estimate. The log scale is
+primary because the quasi-symmetry form Tij = wj¯τij is
+additive on it and because the registration fixed it as primary
+before any of these runs.
+How narrow that dependence is shows in an exploratory
+family of scales, log x −κ log(1 −x), that runs from log
+(κ = 0) to logit (κ = 1). On CIFAR-10 the 90% interval of
+ρ(V-scr) stays within ±0.10 only for κ between −0.20 and
++0.25, while that of H3 does so between −0.70 and +0.90.
+The equivalence of the ViT’s own directional term is therefore
+a statement about the log scale and its close neighborhood.
+On the scale h = −log(1 −T) of Proposition 2 the term is
+2.2
+2.4
+2.6
+2.8
+L(m), mean over the panel (T in %)
+V-scr  2001
+V-scr  2002
+V-scr  2003
+V-IN  2101
+V-IN  2102
+R224-scr  1201
+R224-scr  1202
+R224-IN  1301
+R224-IN  1302
+R32  1001
+R32  1002
+R32  1003
+Panel-mean log transfer by attack
+n = 12 sources
+PGD-10
+momentum PGD
+TGR (ViT only)
+attack kept by cross-fitted selection
+TGR kept: 0 of 5
+FIGURE 10. Transfer by attack, per source. Position gives the
+panel-mean log transfer L(m) of each source under PGD-10, momentum
+PGD and, for ViT sources, token gradient regularization (TGR); color gives
+the model family. Rings mark the attack kept by cross-fitted selection, and
+TGR is never kept.
+−0.316 ([−0.327, −0.306]), H1 shrinks to −0.134 and H2 to
++0.094. That scale makes source terms independent of one
+protocol choice, but the product wj¯τij is not additive on it, so
+it does not take out the target’s vulnerability, which is what
+the decomposition is for.
+The headline also depends on the conditioning protocol.
+An exploratory re-scoring computes all four rates of a pair on
+the images both models classify correctly. The source gap on
+CIFAR-10 then grows from about 0.39 to 0.711, 0.729 and
+0.767 in the three seed pairs, and most of the growth is directional: q falls from 0.936 to 0.577, ρ(V-scr) rises to +0.188
+([+0.166, +0.211]) and H3 to +0.100 ([+0.081, +0.119],
+TOST p = 0.501), so neither equivalence survives, while
+H1 (−0.431) and H2 (+0.317) grow. On CIFAR-100 q is
+0.495 and ρ is +0.286. The variant named in the registration,
+which leaves w target-correct and is likewise exploratory
+here, departs further: ρ(V-scr) is +0.492 (q = 0.707) and H3
++0.244 ([+0.221, +0.266]) on CIFAR-10, and ρ is +0.670
+([+0.610, +0.729]) on CIFAR-100. Under both-correct conditioning, then, the ViT is different and also a directionally
+weaker source. We keep the target-correct protocol as the
+primary one because it was registered and because it leaves
+wj a property of one model, whereas a both-correct w changes
+with the partner.
+The directional term also depends on the panel. Leaving
+out any one panel member moves ρ(V-scr) only between
++0.001 and +0.022 on CIFAR-10, but against the XCiT-S12
+as a single-member secondary panel it is +0.198 to +0.204,
+and on CIFAR-100 against the XCiT-S12 and the Hendrycks
+et al. model +0.129 to +0.221. Three XCiT models give
++0.213 ([+0.173, +0.255]), nearly half of which the ResNet
+cells share, against +0.026 for the ImageNet-initialized ViT
+18
+VOLUME 14, 2026

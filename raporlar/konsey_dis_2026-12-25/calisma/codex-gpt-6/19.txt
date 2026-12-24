@@ -1,0 +1,268 @@
+TABLE 8. ImageNetV2 panel, descriptive and exploratory, with no decision family (2,000 images, PGD-10, ϵ = 4/255, common BicubicRes256Crop224
+pipeline). Upper block: the fourteen models by RobustBench identifier; clean and PGD-10 robust accuracy in the common pipeline, w, and split-half log σ
+and ρ against the six-member CNN panel; the last two columns are reported by RobustBench. Lower block: CNN-transformer pairs k (Section III-F);
+intervals cover image sampling only (image bootstrap, B = 2000).
+Model
+Role
+Family
+Clean
+PGD-10
+w
+σ
+ρ
+RB clean
+RB AA
+Singh2023Revisiting_ConvNeXt-T-ConvStem
+pair 1, IN
+CNN
+60.90
+39.85
+34.56
+−0.963
+−0.122
+72.72
+49.46
+Singh2023Revisiting_ViT-S-ConvStem
+pair 1, IN
+ViT
+61.00
+39.90
+34.59
+−1.130
+−0.211
+72.56
+48.08
+Singh2023Revisiting_ConvNeXt-B-ConvStem
+pair 2, IN
+CNN
+63.20
+44.05
+30.30
+−1.118
+−0.298
+75.90
+56.14
+Singh2023Revisiting_ViT-B-ConvStem
+pair 2, IN
+ViT
+64.85
+44.20
+31.84
+−1.237
+−0.188
+76.30
+54.66
+Liu2023Comprehensive_ConvNeXt-B
+pair 3, scr
+CNN
+65.50
+45.65
+30.38
+−1.148
+−0.140
+76.02
+55.82
+Liu2023Comprehensive_Swin-B
+pair 3, scr
+Swin
+64.80
+45.40
+29.94
+−1.203
+−0.049
+76.16
+56.16
+Mo2022When_ViT-B
+unpaired
+ViT
+56.75
+28.05
+50.57
+−1.184
++0.024
+68.38
+34.40
+Salman2020Do_R18
+panel
+CNN
+41.35
+22.90
+44.62
+−1.070
++0.202
+52.92
+25.32
+Salman2020Do_R50
+panel
+CNN
+51.90
+29.80
+42.58
+−0.819
++0.003
+64.02
+34.96
+Salman2020Do_50_2
+panel
+CNN
+56.75
+31.30
+44.85
+−0.895
+−0.120
+68.46
+38.14
+Engstrom2019Robustness
+panel
+CNN
+51.05
+25.65
+49.76
+−0.890
+−0.043
+62.56
+29.22
+Chen2024Data_WRN_50_2
+panel
+CNN
+57.60
+35.90
+37.67
+−0.813
++0.025
+68.76
+40.60
+Peng2023Robust
+panel
+CNN
+60.45
+40.45
+33.09
+−1.039
+−0.067
+73.44
+48.94
+Debenedetti2022Light_XCiT-S12
+secondary
+XCiT
+60.35
+35.60
+41.01
+−1.112
+−0.194
+72.34
+41.78
+Pair (row)
+Aσ
+k
+90% CI
+95% CI
+Aσ
+k logit
+Aρ
+k ; Aω
+k
+1: ConvNeXt-T / ViT-S (IN)
+−0.167
+[−0.234, −0.096]
+[−0.246, −0.084]
+−0.193
+−0.089; +0.001
+2: ConvNeXt-B / ViT-B (IN)
+−0.118
+[−0.202, −0.038]
+[−0.217, −0.023]
+−0.147
++0.110; +0.050
+3: ConvNeXt-B / Swin-B (scr)
+−0.055
+[−0.137, +0.022]
+[−0.153, +0.034]
+−0.061
++0.091; −0.015
+¯Aσ
+IN, pairs 1–2
+−0.142
+[−0.197, −0.090]
+[−0.207, −0.081]
+consistent with expectation
+Aσ
+scr,Liu, pair 3
+−0.055
+[−0.137, +0.022]
+[−0.153, +0.034]
+uncertain
+0.4
+0.6
+gradient cosine c
+−1.0
+−0.5
+log similarity
+r = 0.943
+0.0
+0.2
+0.4
+c, main effects removed
+0.0
+0.5
+residual
+r = 0.944
+0.2
+0.4
+0.6
+gradient cosine c
+−1.0
+−0.5
+r = 0.981
+0.0
+0.2
+0.4
+c, main effects removed
+0.0
+0.5
+r = 0.912
+0.2
+0.4
+gradient cosine c
+−1.5
+−1.0
+−0.5
+r = 0.694
+0.0
+0.1
+c, main effects removed
+0.0
+0.5
+r = 0.893
+CIFAR-10
+n = 190 pairs
+CIFAR-10, residual
+n = 190 pairs
+CIFAR-100
+n = 105 pairs
+CIFAR-100, residual
+n = 105 pairs
+ImageNetV2
+n = 91 pairs
+ImageNetV2, residual
+n = 91 pairs
+CNN and CNN
+transformer and transformer
+mixed pair
+every permutation p is at its floor
+FIGURE 11. Input-gradient alignment against similarity. Each point is a model pair of the matrices registered in October: cosine c between input
+gradients on clean images against log —τ on CIFAR-10, CIFAR-100 and ImageNetV2; the lower row removes additive model main effects from both. Panels
+print the Spearman r; every permutation p is at its floor (Table 9).
+(Section IV-I).
+For this scratch-trained ViT-Tiny, then, the measured symmetric dissimilarity keeps its sign on both CIFAR datasets
+and on every scale, protocol and panel tested, although block
+G finds it largely explained by the robustness level (Section IV-I). Its directional term is small only under the targetcorrect protocol, on the log scale, against a CNN panel and
+on CIFAR-10 at ϵ = 8/255 and, in an exploratory reading, at
+4/255.
+I. BLOCKS OF THE SECOND ADDENDUM
+An internal review of the results above listed the objections
+most likely to overturn their reading, and eight blocks registered on 8 November 2026 put them to the test (Section III-J).
+Table 10 sets each estimate against the regions written down
+for its hypothesis and against it. The blocks belong to no Holm
+VOLUME 14, 2026
+19

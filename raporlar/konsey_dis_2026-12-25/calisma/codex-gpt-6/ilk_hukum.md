@@ -1,0 +1,3 @@
+﻿# MAKALE1 · codex-gpt-6 · yalnız main.pdf sonrası ilk hüküm
+
+Büyük revizyon. Panel ile çiftin ayrımı, açık karşı bulgular ve kayıtlı karşılaştırmalar güçlü (s. 6–7, 13–18, 20–23). Özdeşlik neden belirlemiyor. Kaynak etkisine üst sınır (s. 25), G'den sağlamlık açıklaması (s. 20–21) ve protokol özdeşliğinin ortak doğruyu da kapsadığı izlenimi (s. 22–26) sorunlu. G'nin görüntü aralığı ile koşu aralıklarını özette ayırmak, materyal açığını (s. 30) kapatmak gerek. Aynı testlerin karar şeması, tablosu, grafiği ve uzun anlatımı kısalabilir. Ek A ikincil. S. 11'deki tam eşitlikleri, s. 13 ve 17'deki w kapsamını, s. 26'daki dış karşılaştırmayı ve ön kayıt sırasını kontrol et.

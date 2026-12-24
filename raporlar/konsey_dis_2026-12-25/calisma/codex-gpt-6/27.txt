@@ -1,0 +1,104 @@
+the ImageNet-initialized ViT, close to the ResNet cells in
+clean accuracy, stays less similar to the panel only in unregistered comparisons (Sections IV-D and IV-I). The cell meant
+to separate the two, V-scr+, did not: its adversarial training
+ended at the time limit in both seeds, at selected epochs 2
+and 31, because the GPU was shared and, for the first seed,
+because the machine was interrupted. The interruption alone
+does not explain why the cell missed its targets, and the effect
+of the limit is unknown. The runs were not repeated on the
+same machine; in an independent repeat on a second one, both
+seeds missed the registered clean-accuracy threshold and no
+estimate was obtained. Both truncated models also enter the
+regression of block G; in an exploratory repeat, leaving them
+out does not move its residual difference to another region,
+but its partial Mantel test then no longer reaches 0.05.
+Beyond its dependence on scale, protocol and dataset, the
+directional term of the scratch-trained ViT is +0.213 against
+the three XCiT models, which are hybrid, ImageNet pretrained and from one group (the ResNet cells have +0.097
+and +0.095), and +0.150 at ϵ = 16/255 in an exploratory
+reading; its mean of −0.118 in the ImageNet-initialized ViT
+cell lies outside the margin. Vulnerability is measured with
+PGD-10, and replacing w alone by its AutoAttack value, a
+different partition and not a sensitivity check, would move q
+to 0.866 and H3 to +0.045 (exploratory; AutoAttack covers
+only the first 1,000 images for the six models trained for
+the design). Four of the seven CIFAR-10 panel members are
+ResNet-18 variants; without them no decision changes in an
+exploratory check (Section IV-D), but the panel stays within
+the ResNet family. The initialization factor bundles pretrained
+weights, clean-phase length and input normalization, whose
+separate effects, and their interaction with architecture, are
+not identified, and the ImageNet recipes behind the weights
+differ between the two architectures. On CIFAR-100 the
+ViT’s quantities may be confounded with its clean accuracy,
+which lies below the panel’s; the both-correct sensitivity,
+produced only afterwards, enlarges the directional term there.
+TGR ran with its original settings in adapted form, without
+a check that the adaptation reproduces its published gain
+on a standard ViT. The second addendum added PGD with
+fifty steps as a source attack for the decomposition, but the
+retained fraction was not recomputed with it, and attacks
+with input diversity or the self-ensemble of Naseer et al. [10]
+were not run; step sizes also differ between attacks by design.
+The simplest law the decomposition suggests, log asymmetry
+equal to the log vulnerability ratio, failed along the training
+trajectories (R2 = 0.201 at unit slope) and is not claimed.
+Our training covers three datasets; ImageNetV2 enters only
+through independently trained checkpoints, and that panel is
+descriptive. Its initialized row rests on two pairs of Singh et
+al. [26] and its scratch row on one pair of Liu et al. [38],
+counted as scratch-trained on indirect evidence. The ViT-B
+of Mo et al. [24] has a short adversarial schedule and no
+partner, panel initializations were not verified, and the architectures (convolution-stem ViTs, ConvNeXt, Swin) differ
+from ours. The common preprocessing departs from some
+models’ own pipeline by at most 0.95 points of clean accuracy
+for the models in the matrix, and the distribution shift of
+ImageNetV2 enters both w and T. The gradient cosine is
+measured at one clean point, and the registered partial statistic
+removes only additive main effects; the analyses that also
+control the family split were specified after the results were
+seen. An energy-weighted cosine can also hide alignment,
+as one ImageNet ResNet pair with above-median transfer
+similarity shows (Section IV-G). Every model is trained under
+L∞at ϵ = 8/255, so matrices at other budgets test the attack
+and not the training budget, and the L2 result probes the protocol and not L2 robustness. The mechanism account of the
+protocol spread is incomplete: the composition of marginal
+subsets covers three of the four protocols, and the successfulsource protocol adds a second driver tied to the source’s own
+robustness. Our leakage ablation, finally, answers a weaker
+question than the one posed, since split identity and leakage
+are not separable in its design.
+E. FUTURE DIRECTIONS
+The first need is a set of models in which robustness and
+architecture vary separately, such as scratch-trained ViTs that
+reach the ResNet’s accuracy and vulnerability with a completed adversarial stage. A two-by-two design at the next
+size, ViT-Small against ResNet-50 under one recipe and with
+a second independently designed transformer, would show
+whether what robustness leaves of the dissimilarity, and its
+response to initialization, holds beyond these small models, as
+would a second dataset (costs in Section IV-K). At ImageNet
+scale, same-recipe pairs trained from scratch would replace
+the single indirect pair. A cell that applies ImageNet normalization to random weights would separate normalization from
+pretraining. Measuring gradient alignment along the PGD
+path and per frequency band would test whether the clean
+point stands in for the path the attack travels.
+VI. CONCLUSION
+We asked whether an adversarially trained ViT that looks like
+a weak transfer source against CNNs crafts weaker examples
+or is simply different from the models it attacks. Measured
+against a fixed panel of robust CNNs under the target-correct
+protocol, with the vulnerability of each target taken out, most
+of ViT-Tiny’s source gap on CIFAR-10 is symmetric: the ViT
+and the CNNs transfer poorly to each other in both directions,
+and the ViT seeds resemble one another more than they
+resemble the panel. Trained from scratch on a matched input
+pipeline and recipe, the ViT is less similar to the panel than
+the ResNet. That difference comes with lower clean accuracy
+and higher vulnerability, and a registered analysis that adjusts
+for vulnerability finds the dissimilarity largely explained by
+the robustness level, with a small remainder that differs from
+zero. The cell meant to match the two models in accuracy
+missed its targets and decides nothing. ImageNet-1k initialization removes more of the dissimilarity for the ViT than for
+the ResNet, a pattern that larger pre-training did not extend,
+and averaged over initialization, architecture leaves the log-
+VOLUME 14, 2026
+27

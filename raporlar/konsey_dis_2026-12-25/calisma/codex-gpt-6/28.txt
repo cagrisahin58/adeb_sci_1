@@ -1,0 +1,129 @@
+scale directional term within the margin. Momentum PGD
+and our adapted token gradient regularization do not close
+the gap, the two-by-two contrasts hold at two other attack
+budgets, under a longer attack and at the last checkpoint,
+and the registered AutoAttack rule flags none of the twelve
+models trained after the first registration.
+The directional term of the scratch-trained ViT is small
+only under the target-correct protocol, on the log scale,
+against a CNN panel and on CIFAR-10 at ϵ
+=
+8/255
+and, in an exploratory reading, at 4/255; in further exploratory readings it leaves the margin when only commonly
+solved images are kept and when the budget is doubled. On
+CIFAR-100 its equivalence is refuted and the ViT is also
+a directionally weaker source, and on the logit scale it is
+large and negative, so that there the ViT is the directionally
+stronger source; the evidence from ImageNet models is descriptive. Input-gradient alignment tracks pairwise similarity
+on CIFAR-10, CIFAR-100 and ImageNetV2; we read it as
+an association a gradient-alignment account requires, not as
+a mechanism. Our training covers three datasets, CIFAR-
+10, CIFAR-100 and SVHN, with ResNet-18 and ViT-Tiny at
+CIFAR scale; ImageNetV2 enters only through independently
+trained checkpoints, so whether the pattern holds for larger
+models trained from scratch at ImageNet scale remains to be
+measured.
+A cross-architecture transfer comparison becomes interpretable when it states its conditioning set, measures each
+target’s vulnerability separately from the similarity between
+models, does so against models outside the compared pair,
+and names the scale on which direction is read; Section V-C
+turns these into reporting requirements.
+APPENDIX A BEHAVIORAL MEASUREMENTS OF THE
+PAIR
+The CNN’s margin over the ViT is widest at small perturbation budgets (77.30 against 64.10% at 2/255) and narrows at
+16/255 (20.38 against 12.16%; Figure 18).
+Input gradients of per-sample losses were measured on 500
+test images per run. Sparsity is scored with Hoyer sparsity, the
+Gini coefficient and the fraction of components below 1% of
+the per-sample maximum, all scale-invariant [79], and spatial
+locality on the normalized channel-summed energy map (Table 13). CNN gradients are sparser on all three measures in
+every run (Table 12). Paired tests within runs reject the null
+(Holm p ≤2.2 × 10−12), but at the run level, the unit an
+architectural claim needs, Holm correction leaves p = 0.108,
+so the ordering is reproducible without being significant.
+Adversarial training produces it: clean-trained, the ViT is the
+sparser model (Hoyer 0.380 against 0.347), and a CIFARnative ViT is less sparse than the upsampled one. The ViT has
+the higher absolute alignment (run-level p = 0.0009), while
+signed alignment stays at or below 0.0014 for both. No spatial
+descriptor differs at the run level (Holm p from 0.40 to 0.54),
+and two of them change sign across runs, so the sparser CNN
+gradients are not more localized.
+Feature drift is the clean-to-adversarial cosine at each
+clean
+2/255
+4/255
+8/255 16/255
+PGD-10 budget ε (L-infinity)
+0
+25
+50
+75
+100
+accuracy (%)
+WRN-28-10 47.4%
+ResNet-18 20.4%
+ViT-Tiny 12.2%
+Robust accuracy under PGD-10
+n = 3 seed pairs
+FIGURE 18. Robust accuracy under PGD-10. Lines give accuracy against
+the budget ϵ on the CIFAR-10 test set, mean and SD over three seed pairs
+with bars narrower than most marks; clean is zero budget and WRN-28-10
+is a single robust RobustBench model. This evaluation differs from Table 1
+by at most 0.08 points at 8/255.
+TABLE 12. Gradient characteristics (n = 500 images per run; mean±SD
+over three runs). The native control is one CIFAR-native ViT checkpoint
+(4×4 patches) that predates the fixed-split protocol.
+Metric
+ResNet-18 AT
+ViT-Tiny AT
+ViT (native)
+Hoyer sparsity
+0.4928±0.0120 0.4561±0.0055
+0.4046
+Gini coefficient
+0.6498±0.0089 0.6099±0.0051
+0.5712
+Fraction <1% of max 0.3477±0.0210 0.2682±0.0090
+0.1785
+Alignment (absolute)
+0.0378±0.0009 0.0562±0.0004
+0.0794
+Alignment (signed)
+0.0010±0.0003 0.0004±0.0001
+–
+TABLE 13. Spatial locality of input gradients (n = 500 per run; mean±SD
+over three runs). p: one-sample t-test on the three per-run paired
+differences, Holm-corrected over the four measures.
+Measure
+ResNet-18
+ViT-Tiny
+Diff. (R−V)
+p (Holm)
+Area for 50% energy 0.0378±0.0017 0.0397±0.0010 −0.0019±0.0027
+0.54
+Area for 90% energy 0.2345±0.0078 0.2570±0.0067 −0.0224±0.0133
+0.40
+Spatial entropy (nat) 5.2014±0.0387 5.2524±0.0197 −0.0509±0.0580
+0.54
+Moran’s I
+0.4141±0.0132 0.3941±0.0024 +0.0200±0.0156
+0.47
+residual block output under the model’s own PGD-10 attack
+(n = 1,000 per run). In the ViT it is gradual and leaves
+feature norms within 0.45%; in the CNN it concentrates in
+the first block of the last stage, with a cosine of 0.8777
+against 0.9607 one block earlier and 0.9108 one block later,
+and a −13.14 ± 1.89% norm change. The CLS token drifts
+about three times as far as the patch-token mean at their
+minima, which lie at blocks 11 and 9. The entropy of the headaveraged CLS attention does not change: the largest per-layer
+change is 0.0045 nats against clean values of 4.61 to 5.11,
+and run-level TOST at ±0.05 nats accepts equivalence in all
+12 layers (top panel of Figure 19). Attention displacement
+grows from 0.028 to 0.084 with depth, so the attack redirects
+attention without broadening it. Last-block drift does not
+separate flipped from unflipped images (run-level p = 0.20
+for the ViT, 0.080 for the CNN).
+An earlier matched-budget comparison on the pair agrees
+with Section IV-E: token gradient regularization [17] trans-
+28
+VOLUME 14, 2026

@@ -1,0 +1,23 @@
+Görev tamamlandı: bağımsız dış denetim raporu yazıldı ve yalnızca kendi yanıt dosyama ile kendi çalışma klasörüme yazdım; depoda başka hiçbir dosyaya dokunmadım.
+
+**Hüküm: büyük revizyon (ret değil).** Makale yöntemsel olarak titiz ve sayıları izlenebilir; 32 sayfa, 19 şekil ve 15 tablo ise bir dergi makalesi için fazla. Kısaltılıp başlık ile özet koşullandırılırsa IEEE Access için yayımlanabilir, olduğu gibi sunulursa reddedilme riski yüksek.
+
+## Öne çıkan bulgular
+
+1. **Sayılar temiz.** `% FOY` yorumlarından `results/C1_REFERANS_FOYU.md` içine kadar 30 tablo satırı ve 15 ek küme (kırk beş küme) izledim; tek uyuşmazlık bulmadım. Kanıtın taşımadığı iddia da yok; sorun çerçevelemede.
+2. **Başlık, makalenin kendi sonucuyla çelişiyor (major).** "Less a Weak Source than a Different One" başlığı, blok G'nin "benzemezlik büyük ölçüde gürbüzlük düzeyiyle açıklanıyor" hükmünü ve blok A'nın "ViT transformatör paneline de daha uzak" bulgusunu taşımıyor.
+3. **Blok G'nin hükmü kırılgan (major).** σ tanımı gereği −ω/2 içeriyor; aile içi eğimler −2,096 (ViT) ile −0,626 (ResNet) arasında ayrışıyor. Ortak eğim varsayımı verinin kendi keşifsel analiziyle desteklenmiyor.
+4. **Yönlü terimin denkliği beş koşula bağlı (major).** Logit ölçekte işaret değiştiriyor (−0,304 ve −0,413), CIFAR-100'de çürütülüyor (+0,143), ε = 16/255'te ve her-ikisi-doğru koşullamasında bant dışına çıkıyor.
+5. **Uzunluk (major).** Gövde metni 17.253 sözcük; hedef olarak 20 sayfa önerdim ve 15 maddelik kesim listesi hazırladım (yaklaşık 2.900 sözcük ve 6 sayfa şekil/tablo kazancı). Kesilmemesi gerekenleri de yazdım.
+6. **Şekiller ve kaynakça.** Beş şekli tam çözünürlükte inceledim (1, 5, 8, 13, 17): okunaklılar, ama Şekil 1 ikinci ek hücrelerini göstermiyor, Şekil 5'in ortak ekseni negatif satırlarda okunmuyor. Dört kaynağı web'de doğruladım (hepsi doğru); Holm, TOST, McNemar, bootstrap, Hoyer ve Bradley-Terry atıfları eksik.
+
+## Doğrulama durumu
+
+- **Doğrulananlar:** kırk beş sayı kümesi, ön kayıt kurallarının metinle uyumu (K-a/K-b/K-c, H1-H3, δ = 0,10, bölge sırası), sapma kayıtları, gönderim malzemeleri, dört kaynak.
+- **Sınırlar:** Kabuk erişimi bu oturumda verilmediği için sayı denetimini betikle değil, föy satırlarını tek tek okuyarak yaptım; sözcük sayıları ve Şekil 17 hesapları kendi hesabımdır. Kalan 14 şekli yalnız PDF metin çıkarımından değerlendirdim. On iki maddelik "Emin olmadıklarım" listesi raporun sonunda.
+
+## Dosyalar
+
+- [MAKALE1_minimax-m4.md](/home/firat/projects/adeb_sci_1/raporlar/konsey_dis_2026-12-25/yanitlar/MAKALE1_minimax-m4.md) — yanıt dosyası (291 satır): hüküm, yedi soruya numaralı yanıt, her bulguda şiddet/yer/kanıt/öneri, "Emin olmadıklarım".
+- [01_ilk_hukum.md](/home/firat/projects/adeb_sci_1/raporlar/konsey_dis_2026-12-25/calisma/minimax-m4/01_ilk_hukum.md) — yalnız PDF okunduktan sonraki ilk hüküm.
+- [02_sayi_denetimi.md](/home/firat/projects/adeb_sci_1/raporlar/konsey_dis_2026-12-25/calisma/minimax-m4/02_sayi_denetimi.md) — sayı denetiminin satır satır kaydı.

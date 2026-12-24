@@ -1,0 +1,161 @@
+TABLE 14. Simple effects of the two-by-two design on CIFAR-10
+(split-half, log scale; exploratory): architecture (Arch.) is ViT minus ResNet
+within a row, initialization (Init.) ImageNet minus scratch within an
+architecture; registered counterparts in parentheses. Pooled intervals as
+in Table 6; Welch intervals use only the cells of the contrast.
+Contrast
+Estimate
+Pooled 90% CI
+Welch 90% CI
+Logit
+Panel similarity σ
+Arch., scratch (H1)
+−0.364
+[−0.415, −0.314] [−0.472, −0.256] −0.498
+Arch., ImageNet
+−0.104
+[−0.159, −0.049] [−0.318, +0.109] −0.144
+Init., ViT
++0.270
+[+0.219, +0.320] [+0.043, +0.496] +0.372
+Init., ResNet
++0.009
+[−0.046, +0.065] [−0.084, +0.102] +0.018
+Interaction (H2)
++0.260
+[+0.186, +0.335] [+0.113, +0.407] +0.354
+Arch. main effect
+−0.234
+[−0.271, −0.197] [−0.308, −0.161] −0.321
+Directional term ρ
+Arch., scratch
++0.070
+[+0.039, +0.101] [−0.031, +0.172] −0.061
+Arch., ImageNet
+−0.064
+[−0.098, −0.030] [−0.140, +0.013] −0.112
+Init., ViT (S2)
+−0.130
+[−0.161, −0.099] [−0.182, −0.078] −0.034
+Init., ResNet
++0.004
+[−0.030, +0.038] [−0.122, +0.130] +0.017
+Interaction
+−0.134
+[−0.180, −0.088] [−0.208, −0.060] −0.051
+Arch. main effect (H3)
++0.003
+[−0.020, +0.026] [−0.034, +0.041] −0.087
+TABLE 15. CIFAR-10 families with the registered panel and, exploratorily,
+without its ResNet-18 variants (Engstrom2019 RN-50, Carmon2019 and
+Gowal2020 WRN-28-10), under the frozen rules; intervals as in Tables 4
+and 6. The H2 logit estimate stays positive (+0.390).
+Seven members
+Three members
+Test
+Estimate
+90% CI
+Estimate
+90% CI
+Decision
+H1
+−0.364 [−0.415, −0.314] −0.412 [−0.465, −0.359] support
+H2
++0.260 [+0.186, +0.335] +0.295 [+0.216, +0.373] support
+H3
++0.003 [−0.020, +0.026] +0.004 [−0.021, +0.029]
+equiv.
+K-a
+0.936
+[0.925, 0.948]
+0.921
+[0.905, 0.936]
+support
+K-b
++0.012 [−0.007, +0.031] +0.018 [−0.008, +0.044]
+equiv.
+K-c
++0.566 [+0.537, +0.604] +0.673 [+0.641, +0.714] support
+Region
+O1
+O1
+geNet initializations are the public DeiT-Tiny [57], ResNet-
+18 A1 [58], AugReg ViT-Tiny [62] and semi-weakly supervised ResNet-18 [63] weights from timm. For the main
+registration, the first addendum and the analyses that precede
+them, the analysis pipeline, the scripts behind the tables and
+figures, the per-sample evaluation records, the validationsplit indices and the seed lists are available at https://github.
+com/cagrisahin58/cnn-vit-robustness-protocols. The repository also holds the pre-registration documents with their
+freeze records, the frozen analysis script, the cell tables whose
+SHA-256 digests the analysis outputs record, and a machineread copy of Tables 1 and 2 of Mahmood et al. [8] with
+the scripts that re-score them. The registration documents,
+the frozen analysis script and the cell tables are also timestamped in the development repository (commits e32f2ce
+and 7325419, and a65507f for the second addendum). Since
+every protocol and decomposition term is computed from the
+released records, the numbers reported for these stages can be
+reproduced without retraining, and their trained checkpoints
+are available from the authors on request. The registration
+text, records, scripts and checkpoints of the second addendum
+and the exploratory analyses of 7 November 2026 are not part
+of that release. Checkpoints initialized from the semi-weakly
+supervised weights are not distributed, because those weights
+carry a non-commercial license.
+ACKNOWLEDGMENT
+The authors acknowledge the computational resources provided by the Department of Software Engineering, Fırat University.
+The authors used Claude (Anthropic) during the preparation of this work. The tool assisted with drafting and revising
+the manuscript text in all sections, and with implementing the
+analysis and verification scripts. The study design, the experimental protocol, and all conclusions are the authors’, who
+verified every reported number against the analysis records.
+REFERENCES
+[1] C. Szegedy, W. Zaremba, I. Sutskever, J. Bruna, D. Erhan, I. Goodfellow,
+and R. Fergus, ‘‘Intriguing properties of neural networks,’’ in Proc. International Conference on Learning Representations (ICLR), 2014.
+[2] I. J. Goodfellow, J. Shlens, and C. Szegedy, ‘‘Explaining and harnessing
+adversarial examples,’’ in Proc. International Conference on Learning
+Representations (ICLR), 2015.
+[3] A. Dosovitskiy, L. Beyer, A. Kolesnikov, D. Weissenborn, X. Zhai, T. Unterthiner, M. Dehghani, M. Minderer, G. Heigold, S. Gelly et al., ‘‘An
+image is worth 16x16 words: Transformers for image recognition at scale,’’
+in Proc. International Conference on Learning Representations (ICLR),
+2021.
+[4] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez,
+Ł. Kaiser, and I. Polosukhin, ‘‘Attention is all you need,’’ in Advances in
+Neural Information Processing Systems (NeurIPS), vol. 30, 2017.
+[5] K. He, X. Zhang, S. Ren, and J. Sun, ‘‘Deep residual learning for image
+recognition,’’ in Proc. IEEE Conference on Computer Vision and Pattern
+Recognition (CVPR), 2016, pp. 770–778.
+[6] Y. Bai, J. Mei, A. L. Yuille, and C. Xie, ‘‘Are transformers more robust
+than CNNs?’’ in Advances in Neural Information Processing Systems
+(NeurIPS), vol. 34, 2021, pp. 26 831–26 843.
+[7] P. Benz, S. Ham, C. Zhang, A. Karjauv, and I. S. Kweon, ‘‘Adversarial
+robustness comparison of vision transformer and MLP-Mixer to CNNs,’’
+in Proc. British Machine Vision Conference (BMVC), 2021.
+[8] K. Mahmood, R. Mahmood, and M. van Dijk, ‘‘On the robustness of vision
+transformers to adversarial examples,’’ in Proc. IEEE/CVF International
+Conference on Computer Vision (ICCV), 2021, pp. 7818–7827.
+[9] R. Shao, Z. Shi, J. Yi, P.-Y. Chen, and C.-J. Hsieh, ‘‘On the adversarial
+robustness of vision transformers,’’ Transactions on Machine Learning
+Research, 2022.
+[10] M. Naseer, K. Ranasinghe, S. Khan, F. S. Khan, and F. Porikli, ‘‘On
+improving adversarial transferability of vision transformers,’’ in Proc.
+International Conference on Learning Representations (ICLR), 2022.
+[11] A. Krizhevsky and G. Hinton, ‘‘Learning multiple layers of features from
+tiny images,’’ University of Toronto, Tech. Rep., 2009.
+[12] F. Croce, M. Andriushchenko, V. Sehwag, E. Debenedetti, N. Flammarion,
+M. Chiang, P. Mittal, and M. Hein, ‘‘RobustBench: a standardized adversarial robustness benchmark,’’ in Advances in Neural Information Processing
+Systems (NeurIPS), Datasets and Benchmarks Track, 2021.
+[13] B. Recht, R. Roelofs, L. Schmidt, and V. Shankar, ‘‘Do ImageNet classifiers generalize to ImageNet?’’ in Proc. International Conference on Machine Learning (ICML), ser. Proceedings of Machine Learning Research,
+vol. 97.
+PMLR, 2019, pp. 5389–5400.
+[14] Y. Zhang, S. Hu, L. Y. Zhang, J. Shi, M. Li, X. Liu, W. Wan, and H. Jin,
+‘‘Why does little robustness help? A further step towards understanding
+adversarial transferability,’’ in Proc. IEEE Symposium on Security and
+Privacy (S&P), 2024.
+[15] H. Caussinus, ‘‘Contribution à l’analyse statistique des tableaux de corrélation,’’ Annales de la Faculté des sciences de Toulouse : Mathématiques,
+vol. 29, pp. 77–183, 1965.
+[16] A. Demontis, M. Melis, M. Pintor, M. Jagielski, B. Biggio, A. Oprea,
+C. Nita-Rotaru, and F. Roli, ‘‘Why do adversarial attacks transfer? Explaining transferability of evasion and poisoning attacks,’’ in Proc. 28th USENIX
+Security Symposium (USENIX Security 19), 2019, pp. 321–338.
+[17] J. Zhang, Y. Huang, W. Wu, and M. R. Lyu, ‘‘Transferable adversarial
+attacks on vision transformers with token gradient regularization,’’ in
+Proc. IEEE/CVF Conference on Computer Vision and Pattern Recognition
+(CVPR), 2023, pp. 16 415–16 424.
+30
+VOLUME 14, 2026

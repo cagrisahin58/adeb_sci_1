@@ -1,0 +1,166 @@
+frozen
+run
+29 Oct
+31 Oct
+2 Nov
+4 Nov
+6 Nov
+8 Nov
+10 Nov
+B2–B6, then B8–B10
+A, B, C, D, G, B1-09, B1-18
+1
+2
+3
+e32f2ce and 7325419
+a65507f
+Seen beforehand
+3×3 pair matrices,
+both CIFAR sets
+8×8 pool matrix
+derived values
+before 3: all
+earlier results
+Main registration
+B2
+14 models, 196 cells
+B3
+6 runs, 17.8 h training
+B4
+20 models, 400 cells
+B5
+MI 228, TGR 95 cells
+B6
+AutoAttack, 6 models
+B2, B4, B5: 10,000 images
+B6: 1,000; B5: 19 models
+1
+Addendum
+B9
+15 models, 225 cells
+B8
+14 models, ε 4/255
+B10
+Mantel 20/15/14
+B10: 190/105/91 pairs
+images: 10,000, B8 2,000
+after B2 ran,
+B2 ρ values seen
+2
+Second addendum
+A
+XCiT panel
+B
+stronger scratch ViT
+C1, C2
+pre-training size
+D
+masking check
+G
+robustness level
+B1-09
+budget, steps
+B1-18
+last checkpoint
+3
+Added after the fact
+hierarchical bootstrap (§7), S10-3 (add. §12)
+Deviations of the second addendum
+S1 rerun (A), S2 interrupted AT (B, D, G), S3 time limit (B, C1, C2, D, G)
+FIGURE 6. Pre-registration chain. The time axis (October to November 2026, UTC+3) sets three freezes, numbered with their commits, against the runs
+that followed; every freeze precedes its own full runs; smoke runs and a pipeline test preceded the third. The cards list what was seen beforehand and
+what each freeze fixed. Added after the fact and Deviations of the second addendum name analyses and departures outside the registrations.
+TABLE 1. Robustness of the ResNet-18 and ViT-Tiny pair on CIFAR-10 (ϵ = 8/255, full test set), mean±SD over three independent training runs per
+architecture. The last two columns give the conditional fooling rate, the share of correctly classified test images that the attack flips; under PGD-10 this is
+the white-box vulnerability w used throughout.
+Model
+Defense
+Params
+Clean
+FGSM
+PGD-10
+AA
+Cond. PGD-10 (w)
+Cond. AA
+ResNet-18
+None
+11.2M
+95.25±0.15
+40.29±1.77
+0.03±0.03
+–
+–
+–
+ResNet-18
+AT
+11.2M
+85.78±0.36
+53.46±0.08
+44.11±0.50
+37.93±0.14
+48.58±0.80
+55.78±0.23
+WRN-28-10
+AT†
+36.5M
+89.48
+70.91
+66.92
+62.76
+–
+–
+ViT-Tiny
+None
+5.5M
+80.09±0.60
+6.10±1.47
+0.05±0.05
+–
+–
+–
+ViT-Tiny
+AT
+5.5M
+73.53±0.55
+36.31±0.42
+32.69±0.22
+29.14±0.40
+55.53±0.50
+60.37±0.33
+†Robust checkpoint of Gowal et al. [67] via RobustBench [12], a single external checkpoint; clean, FGSM and PGD-10 are our full-test evaluations, AA is the RobustBenchreported figure.
+asymmetry at all. For one seed pair an image bootstrap gives a
+standard deviation of 0.030 for rRV, three times its run-to-run
+spread, a component that the run-level intervals below do not
+include.
+A two-model asymmetry cannot say why the ViT looks
+like a weak source against CNNs in general, because that
+question concerns the ViT’s relation to models outside the
+pair. Before the registration was frozen, a desk analysis of
+the eight-model CIFAR-10 pool (Table 3) took its four robust
+CNNs as a panel. Against that panel the ViT’s source gap
+relative to ResNet-18 was 0.422 log units, of which 0.392
+was symmetric and 0.030 directional, a symmetric share of
+0.928; these values shaped the predictions and are not tests.
+At the model level, panel similarity σ puts ViT-Tiny far from
+every other model (−1.086 against −0.694 to −0.519 for the
+robust CNNs), while ρ stays between −0.096 and +0.083
+for all seven models. The XCiT-S12, which mixes attention
+with convolutional components, sits among the CNNs on σ
+(−0.609), so the one other attention-based model in the pool
+does not share the low similarity.
+C. PANEL TESTS ON CIFAR-10 AND CIFAR-100
+The registered panel family on CIFAR-10 has three tests, all
+decided after Holm correction (Table 4). The first, K-a, asks
+what share of the ViT’s source gap against the seven-member
+CNN panel is symmetric. In the three seed pairs the gap Gs is
+0.391, 0.387 and 0.390 log units; its symmetric part is 0.368,
+0.360 and 0.367 and its directional part 0.023, 0.028 and
+0.023. The mean symmetric share is q = 0.936 with a 90%
+interval of [0.925, 0.948], every seed clears the predicted 0.75,
+and K-a is supported (CIFAR-10 panel of Figure 7). In terms
+of the derived quantity 2q−1, the symmetric part exceeds the
+directional part by 0.873 of the gap ([0.849, 0.896]).
+The second test, K-b, asks whether the ViT is a directionally weak source once similarity and vulnerability
+are removed. Its directional term is ρ(V-scr) = +0.012
+12
+VOLUME 14, 2026

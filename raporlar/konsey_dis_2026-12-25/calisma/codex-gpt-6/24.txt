@@ -1,0 +1,110 @@
+0
+5
+10
+15
+20
+CNN to ViT minus ViT to CNN (points)
+CIFAR-10 L-inf
+3 seed pairs
+CIFAR-100 L-inf
+3 seed pairs
+SVHN L-inf
+2 seed pairs
+CIFAR-10 L2
+3 seed pairs
+Unconditioned
+Target-correct
+Both-correct
+Successful-source
+Unconditioned
+Target-correct
+Both-correct Successful-source
+Unconditioned
+Target-correct
+Both-correct
+Successful-source
+Unconditioned
+Target-correct
+Both-correct
+Successful-source
+0
+5
+10
+15
+range (points)
+15.01 mean
+13.83 mean
+4.14 pair 1
+3.26 pair 2
+10.92 mean
+Asymmetry under four protocols
+one row per setting
+Spread over the protocols
+one seed pair
+mean of three pairs
+± SD
+SVHN: pair 1 above, pair 2 below
+FIGURE 15. Protocol by setting. Position gives the transfer asymmetry (CNN→ViT minus ViT→CNN, points) of the ResNet-18 and ViT-Tiny pair under four
+conditioning protocols (PGD-10, full test sets): squares are means over three seed pairs with SD, ticks single pairs. Spread over the protocols is computed
+per pair and averaged over three pairs; SVHN has two pairs, drawn as ticks only, no mean.
+0
+2,500
+5,000
+7,500
+10,000
+test images kept, N
+Unconditioned
+10,000
+every test image
+Target-correct
+7,353 and 8,579
+target right on clean
+Both-correct
+7,061
+source right on clean
+Successful-source
+2,831 and 3,814
+own attack succeeds
+0
+5
+10
+15
+20
+CNN to ViT minus ViT to CNN (points)
+13.57 ± 0.33
+4.36 ± 0.44
+8.27 ± 0.23
+19.37 ± 1.27
+9.21
+3.91
+11.10
+a Conditioning sets
+b Measured asymmetry
+n = 3 seed pairs
+FIGURE 16. Conditioning sets and measured asymmetry. (a) Bars give the images each protocol keeps, averaged over seed pairs (upper CNN→ViT, lower
+ViT→CNN where they differ); each set lies inside the one above. (b) Squares give the asymmetry with SD, ticks single pairs, joining rules the steps
+between protocols, the first being the identity term of Equation (7).
+trajectories, the external pool and all registered blocks, except
+the repeat of block B described below, ran on an RTX 5090
+(32 GB). Code ran in a container built on NVIDIA’s Py-
+Torch 25.01 image (PyTorch 2.6.0a0, CUDA 12.8) with timm
+1.0.27, NumPy 1.26.4 and RobustBench commit 78fcc9e,
+under deterministic cuDNN settings and seed 42. The registered CIFAR-100, ImageNetV2 and gradient blocks reused
+existing checkpoints and trained no new model. They ran
+from a committed snapshot of the rebuilt container, with a
+forked copy of the transfer-matrix script that reproduced the
+original outputs exactly in a regression run.
+The second addendum ran on the same RTX 5090 between
+8 and 10 November 2026, while another project used the
+card. Waiting for memory, slower epochs and one interruption
+of the machine counted against the time limits of its runs,
+which is why adversarial training of both V-scr+ runs was cut
+(Section IV-I). The four runs of V-IN21k and R224-SWSL
+stopped early after 36 to 46 epochs. The repeat of V-scr+
+on 3 December 2026 ran outside the container, on a second
+machine with an RTX 5060 Ti (16 GB), Windows 11, PyTorch
+2.14.1, torchvision 0.29.1 and timm 1.0.30.
+AutoAttack used the standard configuration (APGD-CE,
+APGD-T, FAB-T, Square), on the full test set in seeded 1,000image chunks for the original pair and on the first 1,000 test
+24
+VOLUME 14, 2026

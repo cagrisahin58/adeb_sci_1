@@ -1,0 +1,108 @@
+ViT has ρT = +0.026 ([−0.004, +0.056]), equivalent to zero,
+so by the registered rule the title stands. The similarity contrast went against the hypothesis. σT(V-IN)−σT(R224-IN) =
+−0.034 ([−0.048, −0.019]) is negative: the ViT is farther
+than the ResNet from a panel of transformers as well, and
+the results cannot be read as one family set against the
+other. That sign was known for the one-member panel before
+registration, and it is fragile across runs, resting on one of
+the two V-IN seeds (−0.808 and −0.883 against −0.817
+and −0.806 for R224-IN); an exploratory t interval over
+runs, [−0.145, +0.078], includes zero. For the scratch-trained
+ViT, descriptively, ρT is +0.213 ([+0.173, +0.255]), but the
+ResNet cells are also positive against this panel (+0.097 and
++0.095), so close to half of that value is not specific to the
+ViT.
+Blocks C1 and C2 asked whether the initialization effect
+grows with the scale of pre-training and whether it is specific
+to the ViT. For the ViT-Tiny it does not grow: ImageNet-
+21k weights change σ by +0.014 ([+0.002, +0.026]) and
+ρ by −0.011 ([−0.035, +0.013]) relative to ImageNet-1k
+weights, both below the registered 0.05, and the verdict is
+no effect. Billion-scale weights move the ResNet by +0.038
+([+0.026, +0.048]), and the interaction at this scale is −0.024
+([−0.039, −0.007]), negative where ViT specificity required
+a positive value. The verdict is intermediate, and the reading
+that initialization helps the ViT more, which H2 supports for
+ImageNet-1k weights, does not extend to larger pre-training.
+Nor is the reverse shown, because the interaction is smaller
+than the 0.074 that separates the two V-IN seeds and an
+exploratory t interval over runs, [−0.116, +0.068], includes
+zero. Each cell has two runs, and the pre-training recipes
+differ along with the amount of data.
+Block D repeated the masking check on the six runs of the
+addendum. PGD-10 exceeds AutoAttack accuracy by 2.80 to
+6.60 points, below the 10-point flag, so every block keeps all
+of its models. With these runs the CIFAR-10 matrix holds 28
+models, and input-gradient cosine still tracks similarity in it:
+the correlation with log ¯τ is 0.905 raw, 0.947 after additive
+main effects are removed and 0.844 given both models’ log
+vulnerability. The last value was 0.936 with 20 models, so the
+association stays high but is weaker in the larger set.
+The last two blocks varied the attack and the checkpoint
+(Table 11). Figure 14 sets their estimates against the registered
+regions. At ϵ = 4/255, at 16/255 and under PGD-50 all nine
+estimates of H1 to H3 fall in the registered regions, as do the
+three at the last checkpoint, where H1 moves by +0.020. At
+the epochs shared by the checkpointed runs (10, 20 and 30)
+the ImageNet-initialized ViT stays below its ResNet counterpart in σ (differences of −0.131, −0.063 and −0.098). The
+conditional wording registered for these blocks was therefore
+not triggered. A cell-level look, exploratory and outside the
+rules, is less favorable. At ϵ = 16/255 the scratch-trained ViT
+has ρ = +0.150 ([+0.146, +0.154] over three seeds), entirely
+outside ±0.10, whereas the other cells lie between +0.009
+and +0.054. At 4/255 it is −0.021, but two other cells leave
+the band, V-IN at −0.136 and R224-scr at −0.125. H3 shows
+neither, because it contrasts cells and averages over the two
+initialization rows. A small directional term for the scratchtrained ViT is thus a statement about ϵ = 8/255 and 4/255,
+the two smaller of the three budgets measured.
+J. THE CONDITIONING-PROTOCOL LAYER
+Everything above uses one conditioning protocol, targetcorrect, whose rate rcond = Tij is the quantity decomposed.
+Because outcomes are logged per image, the same attack
+runs can be scored under every protocol of Figure 16, and
+on the pair the choice alone moves the asymmetry from
++4.36±0.44 points under target-correct to +19.37±1.27 under successful-source, a mean per-pair spread of 15.01±0.84
+points (Figures 15 and 16). The direction is positive under
+all four protocols in all three seed pairs, and also under
+MI-FGSM (CNN→ViT 19.07 ± 0.33% against ViT→CNN
+15.42 ± 0.52%, target-correct). The CIFAR-100 and L2 rows
+of Figure 15 show the same spread and sign (CIFAR-100:
+13.83 ± 1.30 points), and the predictions registered for them
+are evaluated in Appendix C.
+Most of that range is arithmetic. Equation (7) writes the
+unconditioned rate as an identity in the target’s clean error,
+the conditioned rate and the premise p, the probability that
+an attack leaves a clean error wrong. Over 36 off-diagonal
+directions on adversarially trained targets (two datasets, three
+seed pairs) the measured p is at least 0.989 (mean 0.997)
+against its upper bound of 1.000, and the p
+=
+1 form
+reproduces every unconditioned rate to within 0.41 points.
+The premise weakens on standard-trained targets, where p
+falls to 0.877 and the p = 1 form misses by up to 1.58 points
+on the clean ViT-Tiny target, the one with the largest clean
+error; there the general form, Equation (6), with measured p
+applies.
+Proposition 2 states when a protocol change is harmless for
+the decomposition: on the scale h = −log(1 −T), unconditioned and target-correct rates should differ only through
+a target-side potential. In the pool the test of that statement
+finds a largest calibration term of |g| = 0.0044 (smallest
+p
+=
+0.933). The difference between unconditioned and
+target-correct source effects is 0.016 of the target-correct
+source standard deviation on the h scale, against 0.316 on the
+ratio scale and 1.655 on the logit scale, and the difference in
+target effects correlates at 1.000 with the target potential on
+the h scale. Choosing between these two protocols therefore
+moves target potentials only, provided rates are compared on
+the h scale.
+The identity does not cover the successful-source and bothcorrect protocols. Images that the target solves on clean input
+but the source does not are three to four times more fragile
+than jointly solved ones (41.2±0.8% and 59.1±1.7% fooling
+against 10.0 and 18.2%), and these marginal subsets differ
+five-fold in size (1,517±102 against 291±16). Target-correct
+admits both subsets, whose unequal sizes pull the two directions together; both-correct excludes them, and the directional
+difference reappears 3.91 ± 0.32 points higher. Successfulsource selects on the source’s own robustness, which does not
+22
+VOLUME 14, 2026

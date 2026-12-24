@@ -1,0 +1,98 @@
+C. ASYMMETRIC MATRICES AND THEIR
+DECOMPOSITIONS
+A transfer matrix is a square table of rates indexed by source
+and target, and the statistics of such tables is old. Caussinus [15] introduced the quasi-symmetry model for square
+contingency tables, πij = aibjψij with ψ symmetric. The form
+used in Section III-E, Tij = wj¯τij before the directional residual is added, is that model with the row effect fixed at one and
+the column effect replaced by a measured quantity, the target’s
+white-box vulnerability. The antisymmetric part of a pairwise
+matrix splits orthogonally into a potential, a difference of
+model scores, and a circulation; this is the combinatorial
+Hodge decomposition behind HodgeRank [40], and Balduzzi
+et al. [41] use it to show when Elo-type ratings are adequate for machine-learning evaluation matrices. Its degreeof-freedom count is what makes a two-model asymmetry
+uninformative about sources and targets (Proposition 1). Correspondence between two distance matrices over the same
+objects is tested with the Mantel permutation test [42], and
+Smouse et al. [43] extend it to partial correlation given further
+matrices, the idea behind the residual statistic for gradient
+alignment in Section III-H.
+D. EVALUATION PROTOCOLS FOR TRANSFER
+How robustness is measured often decides what is concluded.
+Carlini et al. [44] catalog the failure modes of robustness
+evaluation, from gradient masking to attacks that are not
+run to convergence, the concern that the Carlini–Wagner
+attack [45] and AutoAttack [46] address from the attack side,
+and Tramèr et al. [47] show that defenses judged robust
+under fixed attacks fall to adaptive ones. Those works concern attack strength. A second choice, the set of samples a
+transfer rate is conditioned on, has received less attention.
+Foundational transfer studies already restrict evaluation to
+correctly classified samples [48], attack papers condition their
+success rates likewise [49], and systematic re-evaluations
+of transfer attacks restrict the pool to samples every model
+classifies correctly [50]; Mahmood et al. [8] and Ravikumar
+et al. [51] condition on samples both models classify correctly
+to remove differences in clean accuracy. Each study states
+its set and proceeds with it. TA-Bench [52] fixes the scoring
+rule and varies the attack and the model pool, Yu et al. [53]
+vary how an outcome over several targets is aggregated and
+show that transferability is overestimated when it is measured
+within one architecture family, and Waseda et al. [54] separate
+transfers that reproduce the source’s error from those that fail
+differently. The protocol layer of this paper varies the conditioning set on fixed models instead. Over a single model, the
+relation between the unconditioned and the conditioned rate is
+the natural-plus-boundary decomposition of TRADES [55];
+in transfer its premise becomes an empirical quantity, which
+Section III-G defines.
+III. METHODOLOGY
+The study centers on one adversarially trained pair, a ResNet-
+18 and a ViT-Tiny with three seeds each, whose transfer rates
+are factored against a fixed panel of robust CNNs that contains neither model. A two-by-two design crosses architecture
+with ImageNet initialization, and every decision rule was
+registered before the runs it concerns (Figure 1).
+A. THREAT MODEL AND MODELS
+All attacks are untargeted and bounded in L∞norm, Bϵ(x) =
+{x′ : ∥x′ −x∥∞≤ϵ}, with ϵ = 8/255 on CIFAR-10 and
+CIFAR-100 [11] and ϵ = 4/255 on ImageNetV2.
+Figure 1(a) places the trained models in the design.
+The CIFAR ResNet-18 [5], called R32 here, has a 3 ×
+3 stem, 11.2M parameters and 32 × 32 inputs. ViT-
+Tiny (timm [56]; 5.5M parameters, 16 × 16 patches, 12
+blocks of width 192 with 3 heads) and R224, the timm
+resnet18 with its 7 × 7 stem, read inputs upsampled
+bilinearly from 32 to 224 pixels. ImageNet weights come
+from deit_tiny_patch16_224.fb_in1k [57] and
+resnet18.a1_in1k [58]. CIFAR models read raw pixels
+in [0, 1]; ImageNet-initialized ones apply ImageNet normalization inside the model.
+B. ATTACK METHODS
+PGD [19] takes ten signed-gradient steps on the crossentropy, of size α = 2/255 (1/255 on ImageNetV2), from
+a uniform random start, projecting onto Bϵ(x) after each step.
+This PGD-10 is used for training, white-box evaluation and
+the transfer matrices, except for the two source attacks below,
+the L2 check of Appendix C and three sensitivity matrices of
+the second addendum, which use ϵ = 4/255 (α = 1/255),
+ϵ = 16/255 (α = 4/255) and, at 8/255, fifty steps (PGD-50;
+Section IV-I). AutoAttack [46] is the standard ensemble of
+APGD-CE, APGD-T, FAB-T and Square. Two further source
+attacks probe the dependence on the attack: momentum PGD-
+10 after MI-FGSM [49] (µ = 1.0, α = ϵ/10) and, on ViT
+sources only, TGR [17] (Section II-B) with momentum 1.0,
+α = 2/255 and γ = 0.5. Our TGR applies one γ to the
+attention, QKV and MLP paths and zeroes one maximum and
+one minimum entry per sample and channel across tokens, so
+its results speak for this adaptation only.
+Each source’s best attack is the permitted one whose examples transfer best to the panel, chosen on even-indexed images
+and scored on odd-indexed ones and vice versa, and the source
+gap is recomputed under that choice (Section III-E). Step
+sizes differ between attacks and are not tuned.
+C. ADVERSARIAL TRAINING
+All models minimize 1
+2LCE(fθ(x), y) + 1
+2LCE(fθ(xadv), y),
+with xadv generated by PGD-10 in training mode as in the
+reference implementation of Rice et al. [59]. Half of the
+loss is clean and training starts from clean checkpoints, so
+this mixed-loss PGD adversarial fine-tuning is not the PGD
+adversarial training of Madry et al. [19], and its robust accuracies should not be read against reference results for that
+method. One recipe serves every cell so that architecture is
+not confounded with the defense.
+4
+VOLUME 14, 2026

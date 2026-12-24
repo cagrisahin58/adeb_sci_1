@@ -1,0 +1,105 @@
+one CNN and one ViT cannot separate the two situations,
+because its transfer matrix holds a single asymmetry and an
+additive split of it into source and target terms is not identified
+(Proposition 1). Separating them requires models outside the
+pair.
+We train ResNet-18 and ViT-Tiny adversarially on CIFAR-
+10 [11], three runs each with a validation split fixed before
+training and per-sample logging over the full test set, and
+measure both against a fixed panel of seven robust CNNs
+from RobustBench [12]. Each log target-correct transfer rate
+is split into the target’s white-box vulnerability wj, a symmetric pairwise similarity ¯τij and a directional residual rij,
+and the last two are averaged over the panel into a model’s
+similarity σ and direction ρ (Section III-E). Six new runs, two
+per cell, complete a two-by-two design that crosses architecture with initialization, random or ImageNet, at a matched
+input pipeline and training recipe (Section III-D). Further
+blocks test the attack side with attacks selected per source,
+check for gradient masking with AutoAttack, replicate the
+panel tests on CIFAR-100, describe the same quantities for
+independently trained ImageNet models evaluated on ImageNetV2 [13], and ask whether input-gradient alignment [14]
+predicts pairwise similarity. Predictions, tests and decision
+rules for these blocks were registered before they were run.
+Those for the new two-by-two cells, the CIFAR-100 replication, the ImageNetV2 panel and the gradient tests are out of
+sample, whereas the CIFAR-10 panel tests extend a first seed
+that had been seen (Section III-J). A second addendum, registered after these results were known, puts the most serious
+objections to them to the test with six further runs in three
+cells, a panel of three transformers, an analysis of similarity
+adjusted for vulnerability, and repeats at other attack budgets,
+with a longer attack and at the last checkpoint (Section IV-I).
+The first contribution is an identifiability result. In a twomodel design the asymmetry identifies only a difference of
+potentials, and in a family with a single ViT an additive
+source-plus-target fit loads the within-family similarity of the
+CNNs onto the ViT’s source and target terms at once, so a
+source effect read from such a fit may be a similarity effect
+under another name. A fixed external panel combined with a
+multiplicative decomposition makes vulnerability, similarity
+and direction identifiable for each model (Proposition 1 and
+Section IV-B).
+The decomposition and the sizes it measures form the second contribution. The relation log Tij = log wj+log ¯τij+ 1
+2rij is
+an accounting identity, related to the quasi-symmetry model
+of Caussinus [15] and to the role Demontis et al. [16] give
+to target vulnerability, and its content lies in the values its
+terms take. On CIFAR-10 at ϵ = 8/255, under the targetcorrect protocol and on the log scale, a share of 0.936 of ViT-
+Tiny’s panel source gap relative to ResNet-18 is symmetric,
+against one half for a pure source effect (Proposition 1), the
+ViT’s directional term ρ = +0.012 lies within the registered
+equivalence bound of ±0.10, and ViT seeds resemble each
+other more than they resemble the panel (∆seed = +0.566).
+On CIFAR-100 the symmetric share is 0.840 and the seed
+similarity replicates, while the ViT’s directional term rises to
++0.143 and the registered equivalence is refuted, so that there
+the ViT is also a directionally weaker source (Section IV-C).
+The same happens on CIFAR-10 when, in an exploratory
+re-scoring, only images that both models classify correctly
+are kept: the share falls to 0.577 and ρ rises to +0.188
+(Section IV-H).
+The third contribution is an intervention on the pair itself.
+Trained from scratch on the same input pipeline, the ViT is
+less similar to the panel than the ResNet (Aσ
+scr = −0.364),
+ImageNet initialization raises the ViT’s panel similarity more
+than the ResNet’s (interaction I σ = +0.260), and, averaged
+over the two initializations, the effect of architecture on the
+directional term is equivalent to zero (Aρ = +0.003), which
+does not imply a small directional term in every cell. All
+three registered tests are supported after Holm correction
+(Section IV-D). The first of them has to be read narrowly,
+however. Once vulnerability is regressed out over all fifteen
+of our 224-pixel models, the mean difference in similarity
+between ViTs and ResNets shrinks from −0.251 to −0.021
+([−0.035, −0.011]), and by the rule registered for this analysis the dissimilarity is largely explained by the robustness
+level. The interaction holds for ImageNet-1k weights and
+does not extend to larger pre-training (Section IV-I). When
+each source uses the best of PGD-10, momentum PGD and
+our adaptation of token gradient regularization [17], which
+transferred worse than PGD-10 from every ViT source, a
+fraction of 0.960 of the gap is retained (Section IV-E), and the
+registered AutoAttack rule flags none of the twelve models
+trained after the first registration.
+The fourth contribution concerns the measurement layer
+underneath. The conditioning protocol, that is, which samples
+enter the denominator of a transfer rate, moves the asymmetry
+of the same models from +4.36 to +19.37 points across four
+protocols (Section IV-J). Unconditioned and target-correct
+rates are linked by the law of total probability through the
+probability p that a sample the target already misclassifies
+stays misclassified, which is at least 0.989 on our adversarially trained targets. On the scale h = −log(1 −T) the
+two protocols then differ only in the target potentials, up to
+an adjustment term no larger than 0.0044 in our model pool,
+so source terms and pairwise similarity on that scale do not
+depend on the choice between them (Proposition 2).
+These results hold within a definite boundary. The small
+directional term is a finding under the target-correct protocol,
+on the log scale, against a CNN panel and on CIFAR-10 at
+ϵ = 8/255: on the logit scale the ViT’s directional term is
+large and negative, on CIFAR-100 the equivalence is refuted,
+at ϵ = 16/255 an exploratory reading puts the term at +0.150,
+outside the bound, and against three transformer references
+the term is +0.213 for the scratch-trained ViT, although
+the ResNet cells also reach +0.097 and +0.095 there. The
+architecture contrast compares whole packages, patch stem,
+attention and parameter count together, and in the scratch row
+it moves with a lower clean accuracy and a higher vulnerability of the ViT. A cell built to match them missed its targets, so
+2
+VOLUME 14, 2026

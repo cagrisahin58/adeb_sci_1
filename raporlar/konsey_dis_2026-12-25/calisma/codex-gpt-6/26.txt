@@ -1,0 +1,104 @@
+surrogates therefore reflects dissimilarity along with vulnerability, two quantities that move together in our models, and the
+surrogates belong in the report. The decomposition separates
+the target-vulnerability and alignment terms of Demontis et
+al. [16], while their surrogate-complexity term is split between r and log ¯τ (Proposition 1(d)), and Section IV-G links
+the similarity term to input-gradient alignment as defined by
+Zhang et al. [14], an association that leaves the mechanism
+open.
+Whether the scratch-trained dissimilarity persists at ImageNet scale is unknown. On ImageNetV2 the transformers
+of the two same-recipe pairs initialized from clean models
+are, descriptively, less similar to the panel, consistent with
+the registered expectation, while the single scratch-trained
+pair is uncertain (Section IV-F). A weak or absent scratchrow contrast at that scale is also what one would expect if
+the CIFAR contrast came from slow convergence on little
+data. Nor is it known what carries the part of the dissimilarity
+that the robustness level leaves unexplained, since the contrast
+changes patch stem, attention and parameter count together.
+Three behavioral readings that such comparisons invite failed
+direct measurement (Appendix A), and Section V-E outlines
+designs for the open questions.
+B. RELATION TO EARLIER REPORTS
+An additive fit with the WideResNet reference places the
+pair’s asymmetry on the source (Section IV-B). Proposition 1
+explains why two models cannot support that reading. A
+two-model matrix carries no circulation, and with a single
+ViT among CNNs the within-family similarity loads onto the
+ViT’s source and target effects, booking dissimilarity as a
+weak source. Part (b) holds on any additive scale, including
+the points scale of that fit. The split becomes identified only
+once the pair is crossed with a fixed panel and each rate is
+factored into w, ¯τ and r, and then most of the ViT’s source
+deficit is symmetric, a dissimilarity that the robustness level
+largely explains (Section IV-I). Within the pair, about half of
+the log asymmetry is the ViT’s higher white-box vulnerability
+and the rest is a seed-stable directional residual of +0.115,
+above the margin, which belongs to this pair: against the panel
+the ViT’s directional term is equivalent to zero on the log
+scale, under the target-correct protocol and at ϵ = 8/255.
+Mahmood et al. [8] report the opposite direction, as do
+Benz et al. [7] and Shao et al. [9]. The conditioning protocol
+does not explain the disagreement on CIFAR-10: rescored
+with Equation (7), their BiT-M-R50x1 and ViT-L-16 pair
+moves by −0.59 points under unconditioned scoring, against
+a both-correct asymmetry of −36.80. Their diagonal reports
+transfer to an independently trained copy of each model, so
+w is undefined and the decomposition cannot be applied. Our
+cells suggest one candidate for the reversal. Their models are
+pre-trained at scale, and in our design ImageNet-1k initialization both moves the ViT toward the CNN panel and gives it
+a negative directional term on the log scale, in an exploratory
+secondary analysis. More pre-training data did not add to this
+at our model size: in two runs, and with a pre-training recipe
+and normalization that also differ, weights from ImageNet-
+21k left both terms where ImageNet-1k weights had put them
+(block C1). Pre-training thus remains a candidate, the amount
+of data finds no support as one for a ViT-Tiny, and larger
+models are an open case.
+C. REPORTING REQUIREMENTS
+The four conditioning protocols estimate different quantities,
+so their distance measures the ambiguity a reader faces when
+a transfer number arrives without its conditioning set, and
+that set is the first thing to report (Section IV-J). Unconditioned rates should not serve as architecture comparisons,
+because their departure from the target-correct rate is the
+target’s clean error entering through the law of total probability (Equation (7)). From published raw rates and clean
+errors, Equation (6) bounds the target-correct rate, and on
+the scale h = −log(1 −T) the two protocols differ only
+by a target potential (Proposition 2). A claim about direction
+needs the targets’ white-box vulnerabilities and a fixed panel
+over which w, ¯τ and r can be separated, with the scale named,
+because the sign of the directional term depended on it here
+(Section V-A). Clean accuracies and the checkpoint-selection
+rule belong in the same report (Appendix B). Initialization
+has to be kept apart from architecture: by the interaction
+of Section IV-D, an ImageNet-initialized ViT set against a
+scratch-trained CNN mixes two effects.
+Under the matched mixed-loss recipe the CNN gives the
+higher absolute robust accuracy under every attack we ran
+(Section IV-A), yet the WideResNet reference at 62.76%
+shows that a larger model trained on extra data with a stronger
+recipe [67] moves robustness further than the choice between
+these two families.
+D. LIMITATIONS
+Every comparison of architectures rests on two small models,
+a ResNet-18 and a ViT-Tiny on 32×32 images upsampled to
+224×224, trained with one mixed-loss recipe, with three runs
+in the original ViT cell and two in each other cell. The ViT
+has half the parameters of the ResNet, so the contrast is one
+of capacity too. Its scratch-trained runs come from an earlier
+campaign, on another GPU and an earlier version of the code,
+and had been seen before registration. Welch intervals, at
+1.10 to 1.95 degrees of freedom, still place H1 and H2 away
+from zero but do not support the equivalence of the bridge
+between the two ResNet-18 pipelines (S1). The binding panel
+intervals hold the test images fixed; a hierarchical bootstrap
+that also resamples images, produced after the results were
+seen, changes no decision, though over three runs per cell
+it understates the run component. ViT adversarial training
+depends on pre-training on small datasets [24], and robust
+transformers have been trained with dedicated recipes [25].
+The scratch-trained ViT is also the least accurate and most
+vulnerable model of the design, so a less converged solution
+and an architectural dissimilarity cannot be told apart, and
+exploratory fits on clean accuracy disagree widely on the
+share of accuracy because they extrapolate (Section IV-D);
+26
+VOLUME 14, 2026

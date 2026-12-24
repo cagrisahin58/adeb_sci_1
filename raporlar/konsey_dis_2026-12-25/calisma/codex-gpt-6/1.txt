@@ -1,0 +1,54 @@
+Submitted for review.
+Digital Object Identifier 10.1109/ACCESS.2026.0000000
+Less a Weak Source than a Different One:
+Vulnerability, Similarity and Direction in CNN-ViT
+Adversarial Transfer under an
+Architecture-by-Initialization Design
+ÇAĞRI ŞAHİN1,2, AND ÖZAL YILDIRIM2
+1Department of Software Engineering, Muş Alparslan University, 49250 Muş, Türkiye (e-mail: c.sahin@alparslan.edu.tr)
+2Department of Software Engineering, Fırat University, 23119 Elazığ, Türkiye (e-mail: ozalyildirim@firat.edu.tr)
+Corresponding author: Çağrı Şahin (e-mail: c.sahin@alparslan.edu.tr).
+ABSTRACT Adversarially trained ViTs look like weak transfer sources against CNNs, but two models
+cannot split this asymmetry between source and target. We factor log target-correct transfer rates into target
+vulnerability, symmetric similarity and directional residual, averaged over a fixed panel of seven robust
+ResNet-family CNNs, testing registered predictions with two or three runs per cell (brackets: 90% intervals
+over runs, conditional on images and panel). On CIFAR-10 at ϵ = 8/255, 0.936 [0.925, 0.948] of ViT-
+Tiny’s panel source gap to ResNet-18 is symmetric, and the ViT’s directional term (+0.012) is equivalent to
+zero within ±0.10. In an architecture-by-initialization design, the scratch-trained ViT is less similar to the
+panel than the ResNet (−0.364 [−0.415, −0.314]), but also less accurate and more vulnerable; across all
+224-pixel models, the vulnerability-adjusted ViT-ResNet difference is only −0.021, so by the registered rule
+the dissimilarity is largely explained by robustness level. ImageNet-1k initialization narrows the contrast
+more for the ViT (+0.260); larger pre-training did not extend this. Averaged over initialization, architecture
+leaves the log directional term within ±0.10 (+0.003). The gap is retained (0.960) under each source’s
+best permitted attack. On CIFAR-100 the symmetric share (0.840) replicates, but directional equivalence
+is refuted (+0.143). The directional term also leaves the margin under both-correct conditioning and at
+ϵ = 16/255 (exploratory), and is strongly negative on the logit scale. On ImageNetV2, transformers in two
+same-recipe pairs are descriptively less similar to the panel (−0.142), and across all three datasets inputgradient cosine tracks similarity (Spearman 0.893–0.944 net of additive model effects).
+INDEX TERMS Adversarial robustness, transfer attacks, transferability, Vision Transformer, convolutional
+neural networks, pre-registration, evaluation methodology
+I. INTRODUCTION
+Deep neural networks are vulnerable to adversarial examples,
+carefully crafted perturbations that cause confident misclassification while remaining bounded by a small norm budget [1],
+[2]. As Vision Transformers (ViTs) [3], [4] joined convolutional neural networks (CNNs) [5] as a dominant architecture
+family, a natural question followed: which family is more
+robust, and why?
+The literature answers this question inconsistently. Under matched training recipes transformers do not surpass
+CNNs [6], whereas Benz et al. [7] find standardly trained
+ViTs more robust. Transfer studies disagree as well: several
+report that attacks move more easily from ViTs to CNNs than
+the reverse [7]–[9], Naseer et al. [10] find that perturbations
+crafted on ViTs transfer poorly under conventional attacks,
+and the direction measured in this paper is the opposite of the
+first group’s, a point Section V returns to.
+In our adversarially trained pair, examples crafted on the
+ViT fool the CNN less often than the reverse, and the ViT
+looks like a weak transfer source. Two different situations
+produce this pattern. The ViT may craft examples that carry
+less of what misleads other models, which would be a property of the source. Alternatively, the ViT and the CNNs may
+simply be dissimilar, so that transfer is low in both directions
+and the asymmetry within the pair is left to target vulnerability
+and a pair-specific residual. We call a model a weak source
+when its examples transfer poorly to third models, a quantity
+distinct from the asymmetry within the pair. A study with
+VOLUME 14, 2026
+1

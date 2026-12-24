@@ -1,0 +1,105 @@
+seven-member panel. Two rules changed after data had been
+seen. The refutation criterion of K-b was widened to both
+signs, which makes refutation easier, although the CIFAR-
+100 refutation also follows from the original one-sided rule.
+The clean-phase check, a loading check, was moved to the
+first epoch, with a single R224-scr run as the R224-IN reference; no decision depended on it. Whether the attack-side
+prediction predates the momentum and TGR smoke matrices
+cannot be verified from the file history. The directional values
+of the CIFAR-10 panel table had been looked at before the
+first addendum was frozen, and its predictions were copied
+from the frozen ones. During the CIFAR-100 matrix a launch
+script printed one source’s log lines to the screen; the analysis
+is a single call that leaves no choices.
+A second addendum was frozen on 8 November 2026
+(commit a65507f), after all of these results and an internal
+review of them were known and before any of its full runs;
+short smoke runs of the new code (a one-epoch V-scr+,
+a few batches for C1 and C2, small-sample matrices) had
+been made. It registers eight blocks, each with the values
+expected if its hypothesis holds and if it fails: a three-member
+transformer panel (A), V-scr+ (B), larger pre-training for the
+ViT (C1) and the ResNet (C2), a masking check on the new
+models (D), similarity adjusted for vulnerability (G), other
+budgets and a longer attack (B1-09), and the last checkpoint
+(B1-18). Blocks A and G were not blind. A pipeline test
+before the freeze had shown, with the XCiT-S12 as the only
+panel member, an equivalent ρT and a negative σT contrast
+(−0.029) for A, and for G a residual difference of −0.029
+([−0.045, −0.016]) over the nine models then available. The
+thresholds for σ, ρ and the residual difference came from the
+review and were not changed, whereas the numerical criteria
+for the Mantel part of G, the regions against the hypothesis in
+B1-09 and B1-18 and the shift allowed in B1-18 were set in
+the addendum itself. The exploratory both-correct, scale and
+error-component analyses of 7 November 2026, reported in
+Sections IV-C to IV-H, had also been seen.
+Three deviations from the second addendum are on record.
+A matrix step of block A reached its time limit and was
+repeated once, as the rules provide. An interruption of the
+machine counted against the time limit of one V-scr+ run and
+cut its adversarial stage after the second epoch. The training
+script, finally, computed the remaining time before it waited
+for GPU memory, so both V-scr+ runs and one V-IN21k run
+exceeded their limits. Results touched by a deviation must be
+marked, which applies to A, B, C1, the interaction in C2,
+D and G. No verdict turns on one except possibly that of
+B, where the effect of the time limit is unknown. A repeat
+of block B on a second machine, with other hardware and
+software, was recorded on 3 December 2026 as a further,
+separate deviation, before any of its results were seen. It kept
+the registered time budget of the clean stage, waived the wallclock limit on the two stages together, and ended at the check
+of its clean stage (Section IV-I).
+Several analyses of the first two registrations were not
+produced, among them the Hodge analysis of CIFAR-100,
+part of the ImageNetV2 and gradient analyses, and the bothcorrect Mantel test; the both-correct analysis of CIFAR-100
+was computed only after the results, as an exploratory one and
+in two variants (Section IV-H). The ImageNet top-1 accuracy
+of the two initialization checkpoints was not recorded.
+IV. EXPERIMENTS
+Unless a protocol is named, every transfer rate below is the
+target-correct rate Tij, factored by Equation (4); split-half
+log-scale estimates are primary, logit and ratio scales are
+sensitivities, and the decision rules are those of Figure 5.
+A. ROBUSTNESS OF THE PAIR
+The CNN holds the absolute advantage under every attack
+(Table 1). Under AutoAttack ResNet-18 AT keeps 37.93 ±
+0.14% of the test set against 29.14 ± 0.40% for ViT-Tiny AT,
+and McNemar’s test on the full test set, paired by image, favors the CNN in each of the three seed pairs (p ≤1.2×10−84
+under AutoAttack, p ≤1.9 × 10−120 under PGD-10). Clean
+accuracy accounts for part of the gap. The rest is conditional:
+of the images each model classifies correctly, PGD-10 flips
+48.58 ± 0.80% for the CNN and 55.53 ± 0.50% for the ViT,
+and the factorization is exact, 85.78 × 0.442 = 37.93 and
+73.53×0.396 = 29.14 under AutoAttack. On the 7,061±68
+images that both models classify correctly the CNN retains
+59.86 ± 0.35% under PGD-10 and the ViT 46.11 ± 0.59%
+(51.89 and 41.15% under AutoAttack).
+The conditional PGD-10 column is the vulnerability w of
+the decomposition: as a target, the ViT is the more vulnerable model. The perturbation-budget sweep and the gradient,
+attention and feature-drift measurements of the pair are in
+Appendix A.
+B. FROM AN ADDITIVE SPLIT TO A DECOMPOSITION
+Under the target-correct protocol the pair’s asymmetry,
+CNN→ViT minus ViT→CNN, is positive (Table 2), and an
+additive source-plus-target fit to the three-model matrices that
+include the WideResNet reference assigns +5.13 points of it
+to the source and −2.03 to the target. Proposition 1 shows
+why that split cannot be read as a source effect: with a single
+ViT among CNNs, the ViT’s source term and its similarity to
+the CNN family enter the same contrast, and the additive fit
+loads family similarity onto both. Separating them requires
+a fixed external panel and the multiplicative decomposition
+used from here on.
+The pair itself already separates two of the three terms
+(Table 2). Its log asymmetry, log(TRV/TVR) = +0.251, is
+the sum of a potential component log(wV/wR) = +0.136,
+which comes from the ViT being the more vulnerable target (w of 55.53 against 48.58%), and a directional residual
+rRV = +0.115 with a run-to-run standard deviation of 0.010.
+The potential share is 0.541, so target vulnerability carries
+about half of the pair’s direction on CIFAR-10. It carries
+less on CIFAR-100, where the share is 0.283 and rRV rises
+to +0.154. The symmetric term, log ¯τRV = −1.083, enters
+both directions equally and cannot appear in a two-model
+VOLUME 14, 2026
+11

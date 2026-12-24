@@ -1,0 +1,99 @@
+the design still cannot separate these from architecture. The
+ImageNetV2 panel is descriptive, and its only scratch-trained
+pair gives an uncertain estimate. Input-gradient alignment,
+measured at a single clean point, is associated with similarity
+as a gradient-alignment account requires, but it is not evidence
+of a mechanism, and one ImageNet pair shows that a nearzero cosine can coexist with above-median similarity (Sections IV-G and V-D).
+Absolute robustness favors the CNN under every attack,
+with AutoAttack accuracies of 37.93% and 29.14% (Table 1).
+Three behavioral readings that such comparisons readily
+suggest, about gradient locality, attention under attack and
+transformer-specific attacks, do not hold under direct measurement (Appendix A).
+A preliminary version of this study was submitted to
+ATEEC 2026 [18]. That version reports the conditional decomposition, the four-protocol comparison and the gradient
+and drift measurements on CIFAR-10 alone. The present
+paper adds the vulnerability-similarity-direction decomposition with its fixed panel, the architecture-by-initialization
+design, the CIFAR-100 and ImageNetV2 panels, the gradientalignment test, the protocol identity with its measured
+premise, predictions registered before measurement and the
+blocks of the second addendum. It also corrects one claim
+of the earlier version: the direction of the asymmetry is not
+stable once the architectures are matched in clean accuracy
+(Section IV-J, Table 2).
+II. RELATED WORK
+A. CNN AND VIT ROBUSTNESS
+Adversarial training [19] remains the reference empirical
+defense, and the RobustBench leaderboard [12] tracks it
+across architectures, with wide residual networks at the top
+of its CIFAR-10 ranking. Within CNNs, skip connections are
+known to affect transferability [20], and adversarial training
+at scale induces batch-normalization statistics distinct from
+those of clean training [21].
+Vision Transformers [3], built on self-attention [4], form
+internal representations that differ measurably from those of
+CNNs [22]. Whether this makes them more robust has been
+answered both ways. Bhojanapalli et al. [23] found ViTs at
+least as robust as ResNets when pre-trained on enough data,
+and Shao et al. [9] found them more robust in white-box and
+transfer settings, with features that carry less high-frequency
+content; Benz et al. [7] tied an early comparison of the same
+kind to frequency preferences. Bai et al. [6] trained both
+families under matched recipes and found transformers no
+more adversarially robust than CNNs, although more robust
+under distribution shift.
+Much of the disagreement concerns training. Mo et al. [24]
+report that adversarial training of ViTs depends on pretraining, which makes a ViT trained adversarially from
+scratch a known weak point, and Debenedetti et al. [25] give
+a lighter recipe for robust XCiT models. On ImageNet, Singh
+et al. [26] show that a convolutional stem and the training
+scheme change ViT robustness considerably and release ViT
+and ConvNeXt models trained with the same recipe, which
+we use as matched pairs. Jain et al. [27] trace a form of
+gradient masking in ViTs to softmax underflow in attention, a caveat for PGD-only evaluations, and with diffusionaugmented adversarial training ViTs have been reported to
+surpass wide ResNets on small datasets [28]. Comparisons
+that hold the recipe fixed have also been urged on general
+grounds [29]. A recent study in this journal compares ViT
+and CNN adversarial robustness directly [30]; the comparison
+here differs in that it asks how the two families behave as
+sources and targets of transfer against a fixed panel, with
+architecture and initialization varied separately.
+B. WHAT MAKES A SOURCE AND A TARGET
+Adversarial examples transfer between models, which makes
+black-box attacks possible [31]. Demontis et al. [16] trace
+transferability to the intrinsic vulnerability of the target, a
+term that does not depend on the surrogate, and to the alignment between the input gradients of surrogate and target,
+a term that is symmetric in the two models, alongside the
+complexity of the surrogate. Adam et al. [32] attribute the
+asymmetry between two models of the same architecture to
+the difference in their gradient norms. Zhang et al. [14] define
+gradient similarity between two models on the same input and
+explain transferability as a trade-off between that similarity
+and model smoothness, which accounts for the observation
+that slightly robust surrogates transfer well [33]. Awad et
+al. [34] report, for a zoo of 36 CNNs and ViTs evaluated on
+ImageNet, that adversarially trained surrogates transfer better
+than standard ones in all four directions between the families.
+A second line asks whether ViT sources are weak because
+of the attack. Naseer et al. [10] argue that the poor transfer of
+conventional attacks crafted on ViTs comes from suboptimal
+attack procedures and improve it with self-ensembles and
+token refinement; Wei et al. [35] bypass attention gradients,
+Token Gradient Regularization (TGR) [17] suppresses extreme token gradients, Momentum Integrated Gradients [36]
+improves transfer across both families, and Chen et al. [37]
+exploit the different inductive biases of CNNs and ViTs. On
+the measurement side, Mahmood et al. [8] report low transfer
+between CNNs and ViTs under a both-correct protocol, Shao
+et al. [9] find ImageNet-21k pre-trained ViTs to be strong
+sources against CNNs, Liu et al. [38] give a source-by-target
+heat map among adversarially trained ImageNet models, and
+PubDef [39] records transfer across 24 source models. Each
+of these reports transfer rates or their aggregates. In a search
+of the transfer literature from 2017 to October 2026 we did
+not find a study that separates a transfer rate into the target’s
+white-box vulnerability, a similarity shared by both directions
+and a directional remainder, which is the separation this paper
+makes. That separation is a parameter-free identity on measured rates whose target term is fixed at a measured value, and
+a surrogate-complexity term has no separate slot in it: a source
+main effect enters the directional remainder as a potential and
+the shared similarity with half weight (Proposition 1).
+VOLUME 14, 2026
+3

@@ -1,0 +1,200 @@
+TABLE 5. Runs of the two-by-two design on CIFAR-10, with cell means. Clean accuracy and w (target-correct white-box PGD-10 fooling) on the full test
+set; ω = log w with w in %; σ and ρ are split-half log estimates against the seven-member panel. The last three columns are the masking check on the
+first 1,000 test images (PGD-10 and AutoAttack robust accuracy and their difference; flag at 10 points), which covers the six runs trained for this design
+(Section IV-I gives those of the second addendum); full-test AutoAttack for V-scr is in Table 1.
+Cell
+Seed
+Clean (%)
+w (%)
+ω
+σ
+ρ
+PGD-10, 1k (%)
+AA, 1k (%)
+PGD−AA (pts)
+V-scr
+2001
+74.10
+55.91
+4.024
+−1.015
++0.025
+–
+–
+–
+V-scr
+2002
+73.47
+55.86
+4.023
+−1.000
++0.007
+–
+–
+–
+V-scr
+2003
+73.01
+55.12
+4.009
+−1.011
++0.004
+–
+–
+–
+V-scr
+mean (n = 3)
+73.53
+55.63
+4.019
+−1.009
++0.012
+V-IN
+2101
+83.39
+48.24
+3.876
+−0.702
+−0.131
+43.30
+40.10
+3.20
+V-IN
+2102
+83.47
+51.11
+3.934
+−0.776
+−0.105
+42.20
+38.80
+3.40
+V-IN
+mean (n = 2)
+83.43
+49.68
+3.905
+−0.739
+−0.118
+R224-scr
+1201
+86.35
+49.33
+3.899
+−0.625
+−0.038
+43.90
+39.50
+4.40
+R224-scr
+1202
+85.11
+48.47
+3.881
+−0.664
+−0.079
+45.10
+41.10
+4.00
+R224-scr
+mean (n = 2)
+85.73
+48.90
+3.890
+−0.645
+−0.058
+R224-IN
+1301
+85.76
+48.34
+3.878
+−0.642
+−0.056
+45.80
+38.40
+7.40
+R224-IN
+1302
+86.25
+47.73
+3.866
+−0.628
+−0.052
+47.40
+41.80
+5.60
+R224-IN
+mean (n = 2)
+86.00
+48.04
+3.872
+−0.635
+−0.054
+−1.0 −0.9 −0.8 −0.7 −0.6
+σ, mean log similarity to the CNN panel
+ViT-Tiny, scratch
+ViT-Tiny, ImageNet
+ResNet-18, scratch
+ResNet-18, ImageNet
+R32, scratch
+A(σ, scr) = −0.364
+−0.1
+0.0
+0.1
+ρ, log scale
+±0.10
+band
+3.9
+4.0
+ω = log w, w in %
+a
+Panel similarity σ
+n = 12 runs
+shift +0.270
+shift +0.009
+difference
+I(σ) +0.260
+b
+Direction ρ
+n = 12
+c
+Vulnerability ω
+n = 9
+FIGURE 9. Two-by-two cells on CIFAR-10. Marks are single runs (open from scratch, filled ImageNet), upright rules cell means and joined rules one
+architecture, split-half on the log scale. (a) Panel similarity σ with A(σ, scr) (H1) and I(σ) (H2), the difference of the two shifts; (b) Direction ρ with the
+equivalence band; (c) Vulnerability ω, without R32, which lies outside the design.
+(Section IV-I). By pair type (lower block of Table 9), alignment is highest between CNNs and lowest in mixed pairs
+on both CIFAR datasets. On ImageNetV2, descriptively, the
+transformer pairs are the more aligned ones (0.318 against
+0.187 between CNNs).
+Alignment measured at one clean point is associated with
+similar transfer but is not evidence of a mechanism: it is
+not measured along the attack path, and the residual statistic removes additive model effects only, leaving the block
+structure of the two families in place. Since mixed pairs are
+the least aligned on both CIFAR datasets, part of the association could reflect the split between CNNs and transformers.
+Exploratory analyses that remove or respect this split leave
+the association high in the registered matrices. With pairtype indicators added to the additive fit (S10-3), rS is 0.917,
+0.882 and 0.878 on CIFAR-10, CIFAR-100 and ImageNetV2;
+the same adjustment on the rank scale gives 0.905, 0.892
+and 0.888, and residuals restricted to CNN pairs give 0.963,
+0.929 and 0.842. Permuting models only within their family,
+so that the null distribution keeps the blocks, leaves all six
+registered statistics at the permutation floor, with null means
+between −0.008 and +0.461. Seeds of one architecture are
+also close to replicates, which strains the exchangeability that
+the permutation test assumes. The ResNet-18 and ResNet-
+50 of Salman et al. [75] have the smallest cosine of the 91
+ImageNetV2 pairs (c = 0.0034), yet their log ¯τ = −0.936
+ranks 55th from the bottom; a recomputation on the GPU
+confirmed the value, with gradients aligned at low spatial
+frequencies and opposed in the highest band. For this measure
+a near-zero cosine does not rule out similar transfer.
+H. DEPENDENCE ON SCALE, PROTOCOL, PANEL AND
+DATASET
+The symmetric findings do not depend on the scale on which
+rates are compared (Figure 12). The symmetric share of the
+ViT’s source gap is 1.101 on the logit scale and 1.542 on the
+ratio scale on CIFAR-10, and 1.026 and 1.216 on CIFAR-100;
+a share above one means that on that scale the directional part
+VOLUME 14, 2026
+17

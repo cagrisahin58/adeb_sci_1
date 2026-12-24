@@ -44,7 +44,10 @@
   author       = {Croce, Francesco and Hein, Matthias},
   title        = {Reliable evaluation of adversarial robustness with an ensemble of diverse parameter-free attacks},
   booktitle    = {Proc. International Conference on Machine Learning ({ICML})},
+  series       = {Proceedings of Machine Learning Research},
+  volume       = {119},
   pages        = {2206--2216},
+  publisher    = {PMLR},
   year         = {2020},
   eprint       = {2003.01690}
 }
@@ -59,7 +62,7 @@
 @inproceedings{demontis2019adversarial,
   author       = {Demontis, Ambra and Melis, Marco and Pintor, Maura and Jagielski, Matthew and Biggio, Battista and Oprea, Alina and Nita-Rotaru, Cristina and Roli, Fabio},
   title        = {Why Do Adversarial Attacks Transfer? {E}xplaining Transferability of Evasion and Poisoning Attacks},
-  booktitle    = {Proc. 28th USENIX Security Symposium (USENIX Security 19)},
+  booktitle    = {Proc. 28th {USENIX} Security Symposium},
   pages        = {321--338},
   year         = {2019},
   eprint       = {1809.02861}
@@ -73,7 +76,10 @@
   author       = {Zhang, Hongyang and Yu, Yaodong and Jiao, Jiantao and Xing, Eric and El Ghaoui, Laurent and Jordan, Michael},
   title        = {Theoretically principled trade-off between robustness and accuracy},
   booktitle    = {Proc. International Conference on Machine Learning ({ICML})},
+  series       = {Proceedings of Machine Learning Research},
+  volume       = {97},
   pages        = {7472--7482},
+  publisher    = {PMLR},
   year         = {2019},
   eprint       = {1901.08573}
 }
@@ -105,7 +111,10 @@
   author       = {Cohen, Jeremy and Rosenfeld, Elan and Kolter, Zico},
   title        = {Certified adversarial robustness via randomized smoothing},
   booktitle    = {Proc. International Conference on Machine Learning ({ICML})},
+  series       = {Proceedings of Machine Learning Research},
+  volume       = {97},
   pages        = {1310--1320},
+  publisher    = {PMLR},
   year         = {2019},
   eprint       = {1902.02918}
 }
@@ -150,7 +159,7 @@
 % ============================================================================
 
 @inproceedings{dosovitskiy2021image,
-  author       = {Dosovitskiy, Alexey and Beyer, Lucas and Kolesnikov, Alexander and Weissenborn, Dirk and Zhai, Xiaohua and Unterthiner, Thomas and Dehghani, Mostafa and Minderer, Matthias and Heigold, Georg and Gelly, Sylvain and others},
+  author       = {Dosovitskiy, Alexey and Beyer, Lucas and Kolesnikov, Alexander and Weissenborn, Dirk and Zhai, Xiaohua and Unterthiner, Thomas and Dehghani, Mostafa and Minderer, Matthias and Heigold, Georg and Gelly, Sylvain and Uszkoreit, Jakob and Houlsby, Neil},
   title        = {An image is worth 16x16 words: Transformers for image recognition at scale},
   booktitle    = {Proc. International Conference on Learning Representations ({ICLR})},
   year         = {2021},
@@ -231,9 +240,10 @@
 }
 
 @techreport{krizhevsky2009learning,
-  author       = {Krizhevsky, Alex and Hinton, Geoffrey},
+  author       = {Krizhevsky, Alex},
   title        = {Learning multiple layers of features from tiny images},
   institution  = {University of Toronto},
+  address      = {Toronto, ON, Canada},
   year         = {2009}
 }
 
@@ -420,7 +430,7 @@
 @inproceedings{liu2017delving,
   author       = {Liu, Yanpei and Chen, Xinyun and Liu, Chang and Song, Dawn},
   title        = {Delving into Transferable Adversarial Examples and Black-box Attacks},
-  booktitle    = {Proceedings of the 5th International Conference on Learning Representations ({ICLR})},
+  booktitle    = {Proc. International Conference on Learning Representations ({ICLR})},
   year         = {2017},
   eprint       = {1611.02770}
 }
@@ -596,7 +606,10 @@
   author       = {Rice, Leslie and Wong, Eric and Kolter, J. Zico},
   title        = {Overfitting in adversarially robust deep learning},
   booktitle    = {Proc. International Conference on Machine Learning ({ICML})},
+  series       = {Proceedings of Machine Learning Research},
+  volume       = {119},
   pages        = {8093--8104},
+  publisher    = {PMLR},
   year         = {2020},
   eprint       = {2002.11569}
 }
@@ -649,6 +662,7 @@
   title        = {On Adaptive Attacks to Adversarial Example Defenses},
   booktitle    = {Advances in Neural Information Processing Systems ({NeurIPS})},
   volume       = {33},
+  pages        = {1633--1645},
   year         = {2020},
   eprint       = {2002.08347}
 }
@@ -696,10 +710,10 @@
 % ============================================================================
 
 % arXiv API 31.10.2026: baslik ve dort yazar okundu; yayin yeri yok (on baski).
-@misc{adam2019reducing,
+@article{adam2019reducing,
   author       = {Adam, George and Smirnov, Petr and Haibe-Kains, Benjamin and Goldenberg, Anna},
   title        = {Reducing Adversarial Example Transferability Using Gradient Regularization},
-  howpublished = {arXiv preprint arXiv:1904.07980},
+  journal      = {arXiv preprint arXiv:1904.07980},
   year         = {2019},
   eprint       = {1904.07980},
   archiveprefix = {arXiv}
@@ -744,11 +758,15 @@
 
 % arXiv API 31.10.2026: yazarlar Mohamed Awad, Mahmoud Akrm, Walid Gomaa
 % (brif tablosundaki "Mohamed" ikinci yazar degil; API'deki ad kullanildi).
-@misc{awad2025defense,
-  author       = {Awad, Mohamed and Akrm, Mahmoud and Gomaa, Walid},
+% atif denetimi 25.12.2026: VISAPP 2026'da yayimlandi (Crossref 10.5220/0014231700004084, s. 539-549);
+% yayimlanan surumde ve PDF'in kendisinde ikinci yazar "Mahmoud Mohamed". Anahtar korundu.
+@inproceedings{awad2025defense,
+  author       = {Awad, Mohamed and Mohamed, Mahmoud and Gomaa, Walid},
   title        = {Defense That Attacks: How Robust Models Become Better Attackers},
-  howpublished = {arXiv preprint arXiv:2512.02830},
-  year         = {2025},
+  booktitle    = {Proc. 21st International Conference on Computer Vision Theory and Applications ({VISAPP})},
+  pages        = {539--549},
+  year         = {2026},
+  doi          = {10.5220/0014231700004084},
   eprint       = {2512.02830},
   archiveprefix = {arXiv}
 }
@@ -757,7 +775,8 @@
 @inproceedings{zhang2024why,
   author       = {Zhang, Yechao and Hu, Shengshan and Zhang, Leo Yu and Shi, Junyu and Li, Minghui and Liu, Xiaogeng and Wan, Wei and Jin, Hai},
   title        = {Why Does Little Robustness Help? {A} Further Step Towards Understanding Adversarial Transferability},
-  booktitle    = {Proc. IEEE Symposium on Security and Privacy ({S\&P})},
+  booktitle    = {Proc. IEEE Symposium on Security and Privacy ({SP})},
+  pages        = {3365--3384},
   year         = {2024},
   doi          = {10.1109/SP54263.2024.00010},
   eprint       = {2307.07873},
@@ -820,10 +839,10 @@
 
 % atif-kontrol 31.10.2026: arXiv 2110.00476 (arxiv.org/abs) + Semantic Scholar;
 % yalniz on baski, VERIFIED.
-@misc{wightman2021resnet,
+@article{wightman2021resnet,
   author       = {Wightman, Ross and Touvron, Hugo and J{\'e}gou, Herv{\'e}},
   title        = {{ResNet} Strikes Back: An Improved Training Procedure in timm},
-  howpublished = {arXiv preprint arXiv:2110.00476},
+  journal      = {arXiv preprint arXiv:2110.00476},
   year         = {2021},
   eprint       = {2110.00476},
   archiveprefix = {arXiv}
@@ -845,11 +864,13 @@
 
 % arXiv API 31.10.2026: yorum alani "Accepted at NeurIPS 2023".
 @inproceedings{singh2023revisiting,
-  author       = {Singh, Naman D. and Croce, Francesco and Hein, Matthias},
+  author       = {Singh, Naman Deep and Croce, Francesco and Hein, Matthias},
   title        = {Revisiting Adversarial Training for {ImageNet}: Architectures, Training and Generalization across Threat Models},
   booktitle    = {Advances in Neural Information Processing Systems ({NeurIPS})},
   volume       = {36},
+  pages        = {13931--13955},
   year         = {2023},
+  doi          = {10.52202/075280-0614},
   eprint       = {2303.01870},
   archiveprefix = {arXiv}
 }
@@ -874,7 +895,9 @@
   title        = {Efficient and Effective Augmentation Strategy for Adversarial Training},
   booktitle    = {Advances in Neural Information Processing Systems ({NeurIPS})},
   volume       = {35},
+  pages        = {1488--1501},
   year         = {2022},
+  doi          = {10.52202/068431-0109},
   eprint       = {2210.15318},
   archiveprefix = {arXiv}
 }
@@ -940,6 +963,7 @@
   title        = {Do Adversarially Robust {ImageNet} Models Transfer Better?},
   booktitle    = {Advances in Neural Information Processing Systems ({NeurIPS})},
   volume       = {33},
+  pages        = {3533--3545},
   year         = {2020},
   eprint       = {2007.08489},
   archiveprefix = {arXiv}
@@ -1007,6 +1031,10 @@
   author       = {Kornblith, Simon and Norouzi, Mohammad and Lee, Honglak and Hinton, Geoffrey},
   title        = {Similarity of Neural Network Representations Revisited},
   booktitle    = {Proc. International Conference on Machine Learning ({ICML})},
+  series       = {Proceedings of Machine Learning Research},
+  volume       = {97},
+  pages        = {3519--3529},
+  publisher    = {PMLR},
   year         = {2019},
   eprint       = {1905.00414},
   archiveprefix = {arXiv}
@@ -1018,6 +1046,7 @@
   title        = {A Little Robustness Goes a Long Way: Leveraging Robust Features for Targeted Transfer Attacks},
   booktitle    = {Advances in Neural Information Processing Systems ({NeurIPS})},
   volume       = {34},
+  pages        = {9759--9773},
   year         = {2021},
   eprint       = {2106.02105},
   archiveprefix = {arXiv}

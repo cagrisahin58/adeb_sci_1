@@ -1,0 +1,170 @@
+TABLE 10. Blocks of the second addendum: primary quantity, estimate with 90% interval, the regions registered for and against the block’s hypothesis,
+and the verdict. σT and ρT are averaged over the three-member XCiT panel, all other σ and ρ over the seven-member CNN panel. No block belongs to a
+Holm family. H2 and H3 under the B1-09 and B1-18 conditions are in Table 11.
+Block Primary quantity
+Estimate
+90% interval
+Hypothesis holds if
+Hypothesis fails if
+Verdict
+A
+ρT (V-IN)
++0.026
+[−0.004, +0.056]
+≤+0.10, interval in ±0.10
+≥+0.15, interval above +0.10 equivalent
+σT (V-IN) −σT (R224-IN)
+−0.034
+[−0.048, −0.019]
+≥0, or ≥−0.05 with 0 in interval
+< 0, interval below 0
+negative
+B†
+σ(V-scr+) −σ(R224-scr)
+−0.323
+[−0.337, −0.308]
+matched and ≤−0.20
+matched and > −0.15
+descriptive, not matched
+C1
+σ(V-IN21k) −σ(V-IN)
++0.014
+[+0.002, +0.026]
+≥+0.05
+below 0.05 in size
+no effect
+ρ(V-IN21k) −ρ(V-IN)
+−0.011
+[−0.035, +0.013]
+≤−0.05
+below 0.05 in size
+C2
+σ(R224-SWSL) −σ(R224-IN)
++0.038
+[+0.026, +0.048]
+at most 0.05 in size
+≥+0.10
+intermediate
+scale interaction, C1 minus C2 in σ
+−0.024
+[−0.039, −0.007]
+> 0
+read from the row above
+D†
+largest PGD-10 minus AutoAttack (pts)
+6.60
+–
+no model above 10
+any model above 10
+no model flagged
+G†
+residual of σ on ω, ViT minus ResNet
+−0.0210 [−0.0352, −0.0108]
+≤−0.15
+> −0.05, or
+largely explained by
+partial Mantel r of CKA given ω
++0.231
+p = 0.0058
+and r > 0, p < 0.05
+p ≥0.05 and |r| < 0.10
+the robustness level
+B1-09 H1 at ϵ = 4/255
+−0.323
+[−0.388, −0.258]
+≤−0.20
+> −0.15
+holds in all conditions
+H1 at ϵ = 16/255
+−0.348
+[−0.382, −0.314]
+≤−0.20
+> −0.15
+(H1, H2 and H3)
+H1 under PGD-50
+−0.369
+[−0.420, −0.317]
+≤−0.20
+> −0.15
+B1-18 H1 at the last checkpoint
+−0.345
+[−0.426, −0.264]
+≤−0.20, shift below 0.10
+> −0.15
+holds (H1, H2 and H3)
+Two kinds of interval that cannot be compared with each other. A to G: image bootstrap (B = 2,000), which carries no run-to-run variation; B1-09 and B1-18: t intervals over
+runs (5 degrees of freedom), conditional on images and panel. †Contains the two V-scr+ runs whose adversarial training was cut at the time limit. A, B, C1, the C2 interaction,
+D and G are post-deviation results (Section III-J).
+3.8
+3.9
+4.0
+vulnerability ω = log w (w in %)
+−1.1
+−1.0
+−0.9
+−0.8
+−0.7
+−0.6
+panel similarity σ
+V-scr
+V-scr+
+V-scr+
+V-IN
+V-IN
+V-IN21k
+R224-scr
+R224-IN
+R224-SWSL
+registered residual gap, V − R:
+−0.021 [−0.035, −0.011], 90%
+exploratory family term: −0.043
+−0.2
+−0.1
+0.0
+difference in σ
+V-IN − R224-scr
+V-IN − R224-IN
+V-IN − R224-SWSL
+V-IN21k − R224-scr
+V-IN21k − R224-IN
+V-IN21k − R224-SWSL
+a Similarity against vulnerability
+n = 15 models
+b ViT minus ResNet cells
+exploratory
+expected from ω alone
+90% interval
+accuracy and w matched
+w not matched
+common line
+within family
+truncated AT
+ink edge: larger pre-training
+FIGURE 13. Similarity against robustness level (block G). (a) Similarity against vulnerability: σ and ω of 15 CIFAR-10 models with the common line;
+V-scr+ is slashed (truncated AT). By the registered rule the dissimilarity is largely explained by the robustness level; the interval of the residual gap
+excludes zero, and families barely overlap in ω (exploratory). The exploratory family term, −0.043, is the V minus R coefficient when σ is fitted on ω and
+family together. (b) ViT minus ResNet cells: exploratory differences with 90% image-bootstrap intervals.
+dict, so its contrast, σ(V-scr+) −σ(R224-scr) = −0.323
+([−0.337, −0.308]), supports neither reading, and block G
+becomes the primary reading of the accuracy confound. Both
+adversarial stages ended at the wall-clock limit. One seed,
+after an interruption of the machine, kept the checkpoint of
+epoch 2; the other, slowed by a shared GPU, kept epoch 31
+of 34. The interruption alone does not explain the mismatch,
+since the uninterrupted seed also misses both conditions
+(−6.92 and +5.61 points), and the effect of the time limit
+is unknown. An independent repeat on a second machine,
+from scratch with the same two seeds, recipe and code, was
+recorded as a deviation before any of its results were seen
+and produced no estimate. By rule, adversarial training starts
+only if the best validation accuracy of the clean stage reaches
+88.00, five points above the mean of the V-scr clean stages.
+The original runs passed this threshold (91.45 and 91.10) with
+200 clean epochs. In the repeat, the registered time budget
+of the clean stage allowed 83 epochs at the speed of that
+machine, both seeds stayed below the threshold (83.05 and
+81.55), and the adversarial stage was not run.
+Block A replaced the single transformer reference with
+three XCiT models. Against them the ImageNet-initialized
+VOLUME 14, 2026
+21

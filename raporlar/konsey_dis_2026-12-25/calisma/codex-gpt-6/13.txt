@@ -1,0 +1,167 @@
+TABLE 2. Log-scale decomposition of the target-correct asymmetry between ResNet-18 and ViT-Tiny. Upper block: the three seed pairs, mean (run-to-run
+standard deviation); the matrices are those of the separate three-model attack run, hence +4.41 here against +4.36 in Figure 16. Lower block:
+seed-matched pairs of the two-by-two design (secondary analysis S4, descriptive, full sample). The log ratio is exactly the potential component plus the
+directional residual; the potential share, their ratio, is undefined (–) when the log ratio is near zero.
+Setting
+Asymmetry (pts)
+log(TRV /TVR)
+log(wV /wR)
+rRV
+log ¯τRV
+Potential share
+CIFAR-10, selected checkpoint
++4.41 (0.45)
++0.251 (0.032)
++0.136 (0.023)
++0.115 (0.010)
+−1.083 (0.022)
+0.541 (0.029)
+CIFAR-10, last checkpoint
++4.64 (0.56)
++0.273 (0.029)
++0.144 (0.034)
++0.129 (0.044)
+−1.170 (0.021)
+0.531 (0.134)
+CIFAR-100, selected checkpoint
++4.96 (1.02)
++0.215 (0.048)
++0.061 (0.020)
++0.154 (0.041)
+−1.138 (0.023)
+0.283 (0.087)
+Two-by-two design, seed-matched pairs (ResNet / ViT)
+R224-scr s1201 / V-scr s2001
++4.18
++0.248
++0.125
++0.123
+−1.141
+0.504
+R224-scr s1202 / V-scr s2002
++4.43
++0.266
++0.142
++0.124
+−1.142
+0.534
+R224-IN s1301 / V-IN s2101
+−1.28
+−0.056
+−0.002
+−0.054
+−0.753
+–
+R224-IN s1302 / V-IN s2102
++0.78
++0.036
++0.068
+−0.032
+−0.825
+–
+Image-bootstrap standard deviation for seed pair 1 (CIFAR-10, selected; B = 300): rRV 0.030, log ¯τRV 0.016.
+TABLE 3. The eight-model CIFAR-10 pool (PGD-10, ϵ = 8/255, full test
+set). pmin is the smallest premise p of Equation (6) over directions into
+each target. σ and ρ are split-half log estimates against the four robust
+CNNs of the pool (desk analysis, seen before registration) and against the
+seven-member registered panel.
+4-CNN panel
+7-member panel
+Model
+Clean
+pmin
+σ
+ρ
+σ
+ρ
+ResNet-18 AT (ours)
+85.37 0.9911 −0.694 −0.018 −0.648
+−0.022
+ViT-Tiny AT (ours)
+74.10 0.9919 −1.086 +0.043 −1.015
++0.025
+Standard WRN-28-10
+94.78 0.9330
+–
+–
+–
+–
+Wong2020 PRN-18
+83.34 0.9892 −0.656 −0.033 −0.576
+−0.033
+Engstrom2019 RN-50
+87.03 0.9846 −0.566 −0.058 −0.508
+−0.055
+Carmon2019 WRN-28-10
+89.69 0.9884 −0.519 +0.008 −0.472
+−0.009
+Gowal2020 WRN-28-10
+89.48 0.9895 −0.521 +0.083 −0.467
++0.065
+Debenedetti2022 XCiT-S12 90.06 0.9940 −0.609 −0.096 −0.561
+−0.095
+Over all 56 directions p lies in [0.9330, 1.0000] and the p = 1 residual is at most
+0.35 points.
+(seeds +0.025, +0.007 and +0.004), with a 90% interval
+of [−0.007, +0.031] well inside the ±0.10 equivalence band,
+and equivalence is supported (TOST, Holm p = 2.73×10−3).
+On this panel, on CIFAR-10 at ϵ = 8/255, on the log scale
+and under the target-correct protocol, then, ViT-Tiny’s weaksource appearance against CNNs is carried by its dissimilarity
+to them, which holds in both directions and which, by the
+registered rule of Section IV-I, is largely explained by the
+robustness level.
+The third test, K-c, asks whether that dissimilarity belongs
+to the family or to individual seeds. The three ViT seeds are
+much more similar to one another than to the panel (∆seed =
++0.566, bootstrap 90% interval [0.537, 0.604]), and the test
+is supported. The mean pairwise log ¯τ between ViT seeds is
+−0.443, against −0.489 between the three ResNet-18 seeds,
+so the ViT runs form a block as tight as the ResNet runs, away
+from the CNNs (Figure 8). A general weakness of the ViT as
+a source would have lowered this within-family similarity as
+well. Whether the trait belongs to transformers as a family is
+another matter, on which an exploratory comparison of cells
+is mixed: the scratch-trained ViT is closer to the ImageNetinitialized ViT (mean log ¯τ of −0.798) than to the two 224pixel ResNet cells (−1.135 and −1.085), but the ImageNetinitialized ViT is about as close to it (−0.798) as to those cells
+(−0.842 and −0.787).
+The same family was registered as a binding replication
+on CIFAR-100, with a seven-member CIFAR-100 panel. Ka and K-c are supported again (q = 0.840, [0.795, 0.885];
+∆seed
+= +0.519, [0.469, 0.599]), and the within-family
+values repeat (−0.487 between ViT seeds, −0.501 between
+ResNet seeds). K-b does not replicate. The directional term
+is +0.143 ([+0.101, +0.184]), the TOST p is 0.953, the
+95% interval excludes zero and the estimate exceeds 0.10,
+so equivalence is refuted in the positive direction, and on
+CIFAR-100 the ViT is also a directionally weaker source. The
+directional parts of the source gap grow accordingly, to 0.059,
+0.064 and 0.085 from 0.023 to 0.028 on CIFAR-10, which
+is why q falls while the symmetric parts stay of the same
+size. The directional term depends on the dataset: it is large
+on CIFAR-100, and on SVHN, where no panel was run, the
+pair’s target-correct asymmetry itself changes sign at closely
+matched clean accuracy (Section IV-J).
+On CIFAR-100, ViT-Tiny reaches only 41.94 to 44.06%
+clean accuracy, against 62.68 to 64.65% for ResNet-18 and
+53.82 to 72.57% for the panel, so its w and its target-correct
+denominators rest on a much smaller and easier subset of
+images, and part of its directional term may reflect clean
+accuracy. Holding that subset fixed does not remove the
+term, however: in an exploratory both-correct version computed afterwards it rises to +0.286 ([+0.235, +0.338]), and
+to +0.670 in the variant named in the registration (Section IV-H).
+A hierarchical bootstrap that resamples runs within cells
+and images shared by all models (B
+=
+2,000) gives
+[0.894, 0.981] for q and [−0.021, +0.046] for ρ(V-scr) on
+CIFAR-10, wider than the t intervals, and [0.800, 0.880] and
+[+0.106, +0.178] on CIFAR-100, slightly narrower. With its
+intervals and p values in the frozen decision rules no decision
+changes on either dataset. The two intervals err in opposite directions: the t intervals omit image sampling, and a bootstrap
+over three runs per cell underestimates the run component.
+Bootstrap p values are bounded below by 1/(B + 1) and
+reach that floor in every test except K-b on CIFAR-100. An
+exploratory interval that also carries the choice of panel members is [−0.031, +0.055] for ρ(V-scr) and [−0.411, −0.317]
+for H1 on CIFAR-10, still inside the band and still away from
+zero, for panels as rich in ResNet-18 variants as this one.
+VOLUME 14, 2026
+13

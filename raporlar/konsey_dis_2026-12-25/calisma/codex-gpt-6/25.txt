@@ -1,0 +1,103 @@
+0
+5
+10
+15
+20
+clean-accuracy gap of the pair (points)
+0
+5
+10
+15
+20
+spread (points)
+0
+5
+10
+15
+20
+clean-accuracy gap of the pair (points)
+−30
+−20
+−10
+0
+10
+20
+difference (points)
+Three-protocol spread
+n = 60 pairs
+Successful-source minus both-correct
+n = 60 pairs
+CIFAR-10 pair
+CIFAR-10, L2
+CIFAR-100
+SVHN
+identity prediction at p = 1, left panel
+RobustBench pool
+with WRN-28-10
+last checkpoint
+standard training
+FIGURE 17. Protocol spread against the clean-accuracy gap. Each mark is one of 60 model pairs. Three-protocol spread: unconditioned, target-correct
+and both-correct, with the identity prediction of Equation (7) joined to its pair. Successful-source minus both-correct: the term the first panel leaves out;
+no line is fitted, as pairs share models.
+images for the twelve models trained later.
+The three-seed training pipeline of the original pair took
+21.7 GPU-hours. The six runs that complete the two-by-two
+design took 17.79 hours for their clean and adversarial phases
+(block B3 in Figure 6), on a GPU at times shared with another
+process. Adversarial training stopped early in each of the six,
+after 36 to 58 epochs, with selected epochs between 16 and
+38.
+V. DISCUSSION
+A. WHAT THE MEASUREMENTS SHOW
+Against a fixed panel of robust ResNet-family CNNs, the adversarially trained ViT-Tiny looks like a weak source mostly
+because it is unlike the panel, and the unlikeness runs both
+ways: on CIFAR-10, on the log scale and under the targetcorrect protocol, once each target’s white-box vulnerability
+is divided out, panel examples transfer into the ViT about
+as poorly as its own examples transfer out. Being unlike the
+panel, in turn, goes largely with being less robust. When
+panel similarity is regressed on vulnerability over all our 224pixel models, the gap between ViTs and ResNets shrinks to
+−0.021, and by the registered rule the dissimilarity is largely
+explained by the robustness level (Section IV-I). The remainder is small but not zero (90% interval [−0.035, −0.011]),
+and since our ViTs are also the more vulnerable models,
+the set cannot apportion the shared part between robustness
+and family. The dissimilarity is present when both architectures are trained from scratch on a matched pipeline, and
+ImageNet-1k initialization removes more of it for the ViT
+than for the ResNet, a pattern that did not grow with more
+pre-training data. The directional term, the part that would
+make a model a weak source in its own right, is small for
+the scratch-trained ViT only under the target-correct protocol,
+on the log scale, against the CNN panel and on CIFAR-
+10 at ϵ = 8/255 and, in an exploratory reading, at 4/255.
+Its dependence on architecture, averaged over initialization,
+stays within the margin under the same protocol and scale
+at all three budgets, under the longer attack and at the last
+checkpoint. On CIFAR-100 the equivalence of the ViT’s term
+is refuted (+0.143) while the symmetric share replicates, and
+on the logit scale that term is large and negative, which makes
+the ViT the directionally stronger source (Section IV-H).
+The choice of protocol and scale is part of the claim. Targetcorrect rates ask how much a target loses to a source on everything the target solves, including images the source itself gets
+wrong. A both-correct reading drops those images, and on the
+shared subset our exploratory re-scoring makes the same ViT
+a directionally weaker source as well as a different one, on
+both datasets. The scale h, on which protocol choice touches
+only target potentials, does not turn the vulnerability factor
+into an additive term and gives a strongly negative directional
+term. Neither alternative is wrong, and the statement that this
+ViT is less a weak source than a different one should be quoted
+with the protocol, the log scale and the budget attached.
+The weak-source and dissimilarity readings make different
+predictions. A source that is weak for its own reasons should
+gain from a stronger or an architecture-specific attack, yet the
+gap between ResNet and ViT sources is retained under each
+source’s best attack, and our adaptation of token gradient regularization, not validated against its published gain, transfers
+worse than PGD-10 from every ViT source (Section IV-E).
+On this panel, similarity to the targets then accounts for most
+of the ViT’s transfer deficit, in contrast to source-quality
+effects such as the better transfer of robust surrogates [34],
+which the directional term bounds here. This is no statement
+about families. Against three XCiT models the ImageNetinitialized ViT is again, in the cell means, farther from the
+panel than the ResNet, so the distance does not follow the
+line between CNNs and transformers. For a scratch-trained
+ViT-Tiny like ours, a black-box score measured with CNN
+VOLUME 14, 2026
+25

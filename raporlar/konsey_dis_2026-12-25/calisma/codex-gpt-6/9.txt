@@ -1,0 +1,108 @@
+CIFAR-10 and CIFAR-100
+C10
+C100
+R18
+Addepalli2022Efficient_RN18
+Rade2021Helper_R18_ddpm
+Wong2020Fast
+Engstrom2019Robustness
+Carmon2019Unlabeled
+Gowal2020Uncovering_28_10_extra
+Sehwag2021Proxy_R18
+Rice2020Overfitting
+Sehwag2021Proxy
+Pang2022Robustness_WRN28_10
+Wang2023Better_WRN-28-10
+Jia2022LAS-AT_34_10
+Debenedetti2022Light_XCiT-S12
+Hendrycks2019Using
+ImageNetV2, descriptive
+CNN panel
+Salman2020Do_R18
+Salman2020Do_R50
+Salman2020Do_50_2
+Engstrom2019Rob.
+Chen2024Data_WRN_50_2
+Peng2023Robust
+Debenedetti_XCiT-S12
+Counts
+CIFAR-10
+7 + 1
+CIFAR-100
+7 + 2
+ImageNetV2
+6 + 1
+Singh, IN-init., CvSt
+ConvNeXt-T, ViT-S
+ConvNeXt-B, ViT-B
+Liu, scratch
+ConvNeXt-B, Swin-B
+Mo, unpaired
+ViT-B
+panel CNN
+secondary CNN
+XCiT, secondary
+CNN of a pair
+transformer
+R18: ResNet-18 variant
+FIGURE 4. Reference panel members. CIFAR-10 and CIFAR-100: RobustBench identifiers with their role in the C10 and C100 columns; bold names with a
+dot in R18 are ResNet-18 variants. ImageNetV2, descriptive: the CNN panel with XCiT-S12 as secondary, the same-recipe pairs of a CNN and a transformer,
+and the unpaired ViT-B of Mo et al.; filled pair marks are ImageNet-initialized, open ones from scratch.
+I. STATISTICAL INFERENCE
+The unit of inference is the training run, with images as
+repeated measurements shared by all models, so intervals
+over runs are conditional on the fixed test images and panel
+members; image sampling enters only the bootstraps that
+resample images. Two-by-two contrasts use run-level cell
+means and a pooled-variance t interval with 5 degrees of freedom. Tests form the registered families of Figure 1(d), with
+Holm correction at α = 0.05 within each family (Figure 5).
+Equivalence is tested by two one-sided tests (TOST) with
+margin δ = 0.10 log units, roughly a ten percent relative
+change in a rate; it is registered for log quantities, so logit and
+ratio comparisons against the same band are descriptive. The
+margin came from the root-mean-square directional residual
+among the adversarially trained models seen before registration; that set includes the ViT, so the margin is loose, about a
+quarter of the source gap on CIFAR-10, and every equivalence
+is repeated at δ = 0.06, the value for CNN pairs alone. For
+the σ contrasts (H1, H2, K-c) the same margin is a convention
+without a separate empirical basis. The blocks of the second
+addendum belong to no family; a rule written beforehand sorts
+each into a region for its hypothesis, a region against it or a
+zone between. The intervals of blocks A, B, C1, C2 and G
+come from an image bootstrap, which carries no run-to-run
+variation, and should not be set beside the t intervals over
+runs used in B1-09, B1-18 and the two-by-two family.
+Support is read from Holm-adjusted p < 0.05; refutation,
+and the equivalence arms of H1 and H2, from raw intervals;
+equivalence support for K-b and H3 from Holm-adjusted
+TOST p, with refutation checked first, so a significant effect
+whose interval lies within ±δ counts as negligible. K-a is
+undecided if any seed pair has Gs ≤δ; the retained fraction is
+undecided if GPGD ≤δ, supported if its 90% lower bound
+reaches 0.5 and refuted if its upper bound falls below it;
+H2 support also needs a positive logit estimate. A test that
+cannot be computed counts as p = 1, and predicted sizes
+are reported without being criteria. A headline was written
+in advance for every combination of H1 to H3 outcomes, and
+the masking rule applies after the region is chosen. In region
+O1, where H1 and H2 are supported and H3 is equivalent, the
+registered headline attributes the ViT’s weak-source appearance to a symmetric, architectural dissimilarity that ImageNet
+initialization reduces more for the ViT, with the asymmetry
+carried by target vulnerability and a small directional term
+independent of architecture. The results below narrow it. The
+design does not separate architecture from convergence in
+the scratch row, and by the rule of the second addendum
+the dissimilarity is largely explained by the robustness level
+(Section IV-I). Secondary analyses S1 to S7 are exploratory
+and uncorrected, and protocol equivalence is tested by TOST
+at ±1 and ±3 points.
+J. PRE-REGISTRATION
+The main registration (panel tests, two-by-two design, attack
+side, masking) was frozen on 29 October 2026 before any of
+these runs, and a first addendum (CIFAR-100, ImageNetV2,
+gradient alignment) on 30 October 2026 before any of its
+matrices or gradients was computed (Figure 6). The registered
+tests ran through the frozen analysis script or, for the first
+addendum, through a wrapper around it and a gradient script
+VOLUME 14, 2026
+9

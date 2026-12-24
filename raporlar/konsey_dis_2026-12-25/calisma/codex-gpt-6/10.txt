@@ -1,0 +1,125 @@
+test
+quantity
+predicted refuted if
+0
+0.4
+0.8
+Main registration
+frozen 29 Oct 2026
+CIFAR-10 panel
+Holm, 3 tests
+K-a
+σ share of the gap, q
+  0.75 90% CI top < 0.5
+K-b
+ρ(V-scr), log
+±0.1 CI95 off 0, |mean| > 0.1
+K-c
+Δseed, family vs panel
+  0.3 90% CI top < 0.1
+2 × 2 design
+Holm, 3 tests
+H1
+A(σ, scr), ViT   ResNet
+   0.2 90% CI inside ±0.1*
+H2
+I(σ), init. × architecture
+  0.1 90% CI inside ±0.1*
+H3
+A(ρ), architecture on ρ
+±0.1 CI95 off 0, |est.| > 0.1
+attack side, no Holm
+masking rule
+B5
+retention, best / PGD
+  0.5 90% CI top < 0.5
+B6
+PGD-10   AA, points
+flag if > 10 pt flagged out, H1–H3 rerun
+Addendum
+frozen 30 Oct 2026
+CIFAR-100
+Holm, 3 tests
+K-a-c
+as CIFAR-10
+same rules
+gradient
+Holm, 6 tests
+H10
+Spearman(c, log )
+0.5 est.   0.2 and p   0.2
+H10k
+same, model effects out
+0.3 est.   0.2 and p   0.2
+ImageNetV2
+descriptive
+B8
+A(σ, IN), mean of IN pairs
+   0.1 no decision
+B8
+A(σ, scr), Liu pair
+   0.2 no decision
+Second addendum
+frozen 8 Nov 2026
+Blocks, no Holm
+A
+ρ of V-IN, XCiT panel
+±0.10   0.15, CI90 above 0.10
+σ(V-IN)   σ(R224-IN), XCiT panel
+  0, or    0.05 with 0 in CI90 < 0, CI90 below 0
+B
+σ(V-scr+)   σ(R224-scr)
+   0.20 >  0.15, if matched
+C1
+σ(V-IN21k)   σ(V-IN)
+  0.05 both below 0.05 in size
+ρ(V-IN21k)   ρ(V-IN)
+and    0.05
+C2
+σ(R224-SWSL)   σ(R224-IN)
+±0.05   0.10
+C1 minus C2 difference in σ
+and > 0
+D
+masking check
+no flag flagged model set apart
+G
+ω-adjusted gap, V   R
+   0.15 >  0.05, or
+partial Mantel r, CKA given ω
+and r > 0, p < 0.05 p   0.05 and |r| < 0.10
+B1-09
+H1 to H3 at ε 4/255, 16/255, PGD-50
+same one condition refutes
+B1-18
+H1 to H3, last checkpoint
+same, H1 shift < 0.10 H1 >  0.15
+predicted size
+refuting value
+equivalence band
+* or a significant reversed sign
+FIGURE 5. Registered tests and decision rules. Rows give the test, its quantity, the predicted size (diamond) and the refuting value (upright line) on a
+common axis in the row’s own units, and the refutation rule; shaded stretches are equivalence bands; unnamed rows belong to the test above. Main
+registration, Addendum and Second addendum follow the freeze dates, October and November 2026; ImageNetV2 rows are descriptive.
+whose digests were recorded before their first run; the SHA-
+256 digests of the frozen script (4bce2c983ace...), of
+the scripts of the first addendum, of the cell tables and of
+both registration texts match the records written at freezing
+or before the first run and those stored in the analysis outputs. The main registration has one implementation deviation:
+the frozen script had no code for its hierarchical-bootstrap
+sensitivity of K-a and K-b, which a separate script, loading
+the frozen functions unchanged, computed on both CIFAR
+datasets after the results and an internal review had been seen
+(Section IV-C). The first addendum has none; its exploratory
+S10-3, a partial Mantel test with family indicators, was specified at that point.
+Data seen before registration are not tests; besides the
+matrices in Figure 6, they include desk analyses on the pool
+matrix, a mock run of the two-by-two code on real pair matrices, and small-sample smoke matrices and clean accuracies.
+The mock run and the desk analysis had already shown the
+σ gap between the pair’s ViT and its 32-pixel ResNet, and
+the H1 prediction was written with that gap known; what H1
+tests beyond it is whether a 224-pixel ResNet-18 on the ViT’s
+input pipeline reproduces the ResNet side of the gap. No fullrecipe run of a new cell had been seen, so the CIFAR-10 panel
+predictions extend the first seed to two further seeds and a
+10
+VOLUME 14, 2026

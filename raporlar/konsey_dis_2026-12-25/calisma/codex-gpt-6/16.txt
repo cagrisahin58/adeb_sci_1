@@ -1,0 +1,107 @@
+variance 90% interval of [−0.159, −0.049], while its Welch
+interval with two runs per cell, [−0.318, +0.109], includes
+zero (Appendix D), so it points to a dissimilarity beyond
+accuracy only under pooled variances. The second addendum takes up the question with a cell meant to match the
+ResNet, which missed its targets, and with an adjustment for
+vulnerability, by which the dissimilarity is largely explained
+(Section IV-I).
+E. ATTACK SIDE AND GRADIENT MASKING
+A source gap measured with one attack could reflect how well
+PGD-10 suits each source. For every source, cross-fitted splithalf selection therefore picks the attack that transfers best to
+the panel among PGD-10, MI-PGD-10 and, for ViT sources,
+TGR (Section III-B), and the gap is recomputed under each
+source’s chosen attack (Table 7). Under PGD-10 the gap
+between the 32-pixel ResNet-18 and the scratch-trained ViT
+is GPGD = 0.389 log units; under the chosen attacks it is
+Gbest = 0.374. The retained fraction is 0.960 (90% interval
+[0.941, 0.976]), far above the registered threshold of 0.5, and
+the test is supported. Momentum PGD was chosen for all
+three ViT sources and one of the three ResNet sources, and
+it closes 0.0155 log units of the gap.
+TGR was never selected, for any of the five ViT sources.
+It transfers worse than PGD-10 from every one of them,
+by −0.218 to −0.147 log units for the scratch-trained ViTs
+and by −0.217 to −0.168 for the ImageNet-initialized ones
+(Figure 10). Among the descriptive design pairs the scratch
+row retains 0.959 of its gap, while the ImageNet-row gap
+of 0.072 is below the 0.10 at which the fraction is defined.
+An earlier matched-budget TGR comparison on the pair is in
+Appendix A.
+AutoAttack was run on the first 1,000 test images of the six
+models trained for the design to check for gradient masking
+(Table 5). PGD-10 exceeds AutoAttack accuracy by 3.20 to
+7.40 points, below the registered 10-point flag, so no model
+is flagged and the two-by-two decisions are computed on all
+models as registered. The six models of the second addendum
+pass the same rule (Section IV-I). A preset flag on a thousand
+images does not prove that masking is absent, and the panel
+members were not checked.
+F. A DESCRIPTIVE IMAGENETV2 PANEL
+The two-by-two design is confined to CIFAR scale and
+small models. A registered but descriptive panel on ImageNetV2 [13] asks whether the initialized row has a counterpart among independently trained ImageNet models; it has
+no decision family and cannot confirm or refute the CIFAR
+tests. The fourteen models of Section III-F were attacked
+with PGD-10 through one common preprocessing pipeline
+(Table 8). Every candidate passed the registered preprocessing check, with a largest difference of 0.95 points between
+the common pipeline and a model’s own among the fourteen
+models in the matrix (1.20 for an unused reserve), and the
+same image list, identified by its hash, entered the transfer
+matrix and the gradient run.
+The initialized row is represented by two pairs from Singh
+et al. [26], a ConvNeXt and a ViT with convolutional stems
+trained with the same recipe from clean ImageNet checkpoints. In both pairs the transformer is less similar to the
+CNN panel (Aσ
+1 = −0.167, image-bootstrap 90% interval
+[−0.234, −0.096]; Aσ
+2 = −0.118, [−0.202, −0.038]). Their
+mean, ¯Aσ
+IN = −0.142 ([−0.197, −0.090]), meets the registered expectation of at most −0.10 with both pairs negative
+and carries the label ‘‘consistent with expectation’’. The result
+is the descriptive counterpart of the initialized row at natural
+scale and does not test the two-by-two design; with two pairs,
+its intervals cover image sampling only.
+Unlike the CIFAR-100 pair, the Singh pairs are matched
+in clean accuracy and vulnerability. Within each pair clean
+accuracy and w differ by less than two points (Table 8) and
+the vulnerability contrast is +0.001 and +0.050 log units. In
+the first pair, where vulnerability is equal, the lower similarity
+of the transformer is therefore not a matter of vulnerability;
+in the second, a contribution from the more vulnerable transformer cannot be excluded.
+The scratch row has one pair, a ConvNeXt-B and a Swin-
+B from Liu et al. [38] counted as trained from scratch
+on indirect evidence. Its contrast is Aσ
+scr,Liu
+=
+−0.055
+([−0.137, +0.022]), labeled ‘‘uncertain’’: at ImageNet scale
+the scratch-row estimate rests on one pair and is not determined, and the large scratch-row dissimilarity found on
+CIFAR should not be carried to this scale.
+No transformer-specific direction appears. The four transformers have ρ of −0.211, −0.188, −0.049 and +0.024, but
+the Singh CNNs are negative as well (−0.122 and −0.298),
+and the within-pair contrasts Aρ
+1 to Aρ
+3 are −0.089, +0.110
+and +0.091. A Hodge decomposition of the 14-model residual matrix places 0.890 of the directional structure in model
+potentials, against 0.143 at random.1
+G. INPUT-GRADIENT ALIGNMENT
+The symmetric term is defined through transfer itself. A
+registered family therefore asked whether it tracks a quantity
+measured without any attack: the input-gradient cosine cij
+of Equation (8), averaged over clean test images. In every
+dataset the rank correlation between cij and log ¯τij over all
+model pairs is high, both raw (H10) and after additive model
+main effects are removed from both matrices (H10k; Table 9,
+Figure 11): rS = 0.943 and 0.944 on CIFAR-10 (20 models),
+0.981 and 0.912 on CIFAR-100 (15), and 0.694 and 0.893
+on ImageNetV2 (14). Every one-sided Mantel p sits at the
+permutation floor of 10−4, and each test exceeds its predicted
+size and is supported after Holm correction.
+Two exploratory checks, outside the family, point the same
+way. Partial Mantel tests that control for both models’ log
+vulnerability give 0.936, 0.954 and 0.532, and adding gradient norm gives 0.937, 0.941 and 0.597. With the 28 CIFAR-
+10 models of the second addendum the first value is 0.844
+1The frozen panel script, run on these matrices for completeness, returns
+a descriptive mean symmetric share of 0.864 ([0.126, 1.603]), with the
+denominator rule triggered by the Liu pair.
+16
+VOLUME 14, 2026

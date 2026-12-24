@@ -1,0 +1,137 @@
+TABLE 11. H1 to H3 under other attack budgets, a longer attack and the last checkpoint (blocks B1-09 and B1-18), with 90% t intervals over runs (pooled
+variance, 5 degrees of freedom), conditional on images and panel. The first column repeats Table 6. The last two lines are exploratory, not registered and
+part of no verdict: the directional term of the scratch-trained ViT, with a t interval over its three seeds.
+ϵ = 8/255, PGD-10, selected
+ϵ = 4/255
+ϵ = 16/255
+PGD-50
+Last checkpoint
+H1, Aσ
+scr
+−0.364
+−0.323
+−0.348
+−0.369
+−0.345
+90% CI
+[−0.415, −0.314]
+[−0.388, −0.258]
+[−0.382, −0.314]
+[−0.420, −0.317]
+[−0.426, −0.264]
+H2, I σ
++0.260
++0.249
++0.248
++0.262
++0.212
+90% CI
+[+0.186, +0.335]
+[+0.153, +0.346]
+[+0.198, +0.298]
+[+0.186, +0.339]
+[+0.092, +0.332]
+H3, Aρ
++0.003
++0.032
++0.027
++0.028
++0.041
+90% CI
+[−0.020, +0.026]
+[−0.004, +0.067]
+[+0.016, +0.038]
+[+0.005, +0.052]
+[+0.018, +0.064]
+ρ(V-scr), exploratory
++0.012
+−0.021
++0.150
++0.064
++0.028
+90% CI
+[−0.007, +0.031]
+[−0.054, +0.012]
+[+0.146, +0.154]
+[+0.051, +0.078]
+[−0.012, +0.068]
+−0.4
+−0.3
+−0.2
+−0.1
+ε 8/255, PGD-10 (main)
+ε 4/255
+ε 16/255
+PGD-50
+last checkpoint
+0.0
+0.1
+0.2
+0.3
+0.4
+−0.1
+0.0
+0.1
+−0.10
+−0.05
+0.00
+0.05
+0.10
+0.15
+ρ(V-scr), log scale
+ε 8/255, PGD-10 (main)
+ε 4/255
+ε 16/255
+PGD-50
+last checkpoint
+K-b, registered
+not registered
++0.012 [−0.007, 0.031]
+−0.021 [−0.054, 0.012]
++0.150 [0.146, 0.154]
++0.064 [0.051, 0.078]
++0.028 [−0.012, 0.068]
+H1, A(σ, scr)
+H2, I(σ)
+H3, A(ρ)
+Direction ρ of the scratch-trained ViT (V-scr)
+row 1 registered; rows 2 to 5 exploratory; n = 3 seeds
+registered region (H1 to H3, K-b)
+refuted beyond
+±0.10, reference only
+90% interval
+one seed
+FIGURE 14. Sensitivity to budget, attack steps and checkpoint (B1-09, B1-18). Upper row: estimates with 90% intervals of H1, H2 and H3 in five
+conditions against the registered regions. Lower panel, Direction ρ of the scratch-trained ViT (V-scr): seeds as triangles; the first row is the registered test
+K-b, the others are exploratory, and ρ at ϵ = 16/255 lies outside ±0.10.
+follow the clean-accuracy gap, so it contributes a second and
+partly opposing term.
+Figure 17 places every measured pair on the clean-accuracy
+gap. The spread over the three protocols that the identity
+covers rises with the gap (slope +0.796, Pearson correlation
+rP = 0.957 over 60 pairs) and equals the unconditionedminus-target-correct difference at 57 of the 60 points, where
+the identity tracks it to within 1.09 points (mean 0.13). The
+four-protocol spread does not follow the gap (slope +0.092,
+rP = 0.053). Within the eight-model pool of Table 3, over
+its 28 pairs, the three-protocol slope is +0.872 (model leaveout bootstrap 95% interval [+0.534, +1.274], rP = 0.944)
+and the four-protocol slope +0.559 ([−0.205, +4.582], rP =
+0.350). Out of sample, the two-by-two pairs deviate from
+the line by −0.181 points on average ([−0.500, +0.138]),
+inside the registered ±1.5-point band (S5). The checkpointselection rule moves the four-protocol spread by −2.16±0.93
+points without changing the direction (Appendix B).
+SVHN shows what happens when the pair is matched in
+clean accuracy. With clean gaps of 1.94 and 1.74 points in the
+two seed pairs, the sign of the asymmetry becomes a property
+of the protocol: target-correct gives −1.16 and −0.85 points
+and successful-source +2.98 and +2.41, while under bothcorrect the sign-flip permutation p is 0.105 and TOST accepts
+equivalence at margins of ±1 to ±3 points. Two seed pairs
+cannot bound run-to-run variation, so the equivalence rests on
+the within-run comparison and on the agreement of the two
+runs. Reported under one protocol only, this pair could crown
+either architecture as the stronger source.
+K. COMPUTATIONAL DETAILS
+The three CIFAR-10 training pairs of the original cell and
+their evaluations ran on an NVIDIA RTX 5060 Ti (16 GB).
+The CIFAR-100, SVHN and L2 campaigns, the selection
+VOLUME 14, 2026
+23
