@@ -36,7 +36,7 @@ Seçenekler: (1) 26 sayfa kalır. (2) Yöntem bölümündeki tekrarlar kısaltı
 
 Öneri: Seçenek 2, çünkü B18 zaten yöntem bölümünde kısaltma istemektedir ve aynı iş sayfayı da geri kazandırır; kısaltmadan sonra kapı zinciri ve EN/TR ayna kapısı yeniden koşulmalıdır.
 
-Cevap:
+Cevap (25.12.2026): Soru güncelliğini yitirdi. Makale 24.12'de yeni şekillerle 32 sayfaya çıkmış, 25.12'de kullanıcının isteğiyle kısaltılarak 26 sayfaya inmiştir (K11).
 
 ## K4. İkinci yazarın biyografisi ve fonlama beyanı
 
@@ -60,7 +60,9 @@ Seçenekler: (1) Karar gelince künye, dört belgedeki ifade ve `BILINEN_FARKLAR
 
 Öneri: Karar gönderimden önce gelirse seçenek 1, gelmezse seçenek 2; iki durumda da künye, dört belge ve kapı dizesi tek commit'te birlikte değiştirilmelidir, çünkü ayrı değiştirilirse bildiri kapısı kalır.
 
-Cevap:
+Not (25.12.2026): Dış modellerin iki üyesi künyenin "in Proc. ATEEC 2026" biçimiyle "submitted" notunun çeliştiğini yazdı. Künye, kabul beklenmeden, "submitted to ATEEC 2026; preliminary version of the present study" biçimine çevrildi (kayıt 5b2b3a2); metindeki "was submitted to ATEEC 2026" cümlesi ve kapı dizesi değişmedi.
+
+Cevap: (bekliyor; bildirinin bugünkü durumu kullanıcıdan)
 
 ## K6. İddia kapısında korunan TR ifade
 
@@ -120,7 +122,7 @@ Cevap (kullanıcı, 24.12.2026; sözü "yeni şekiller asıl makaleye geçsin"):
 
 Durum: Kullanıcı 24.12.2026'da "sayfa sınırını 32'ye çek" dedi; PDF render kapısının üst sınırı 30'dan 32'ye çekildi (kayıt 35316dc). İngilizce makale tam 32 sayfadır, Türkçe ayna 34 sayfadır ve kapı onu denetlemez. K3'teki kısaltma sorusu açıktır: yöntem bölümündeki tekrarlar kısaltılırsa yer açılır; şu hâliyle metne tek cümle eklemek kapıyı düşürebilir.
 
-Cevap: (bekliyor; kısaltma istenirse)
+Cevap (kullanıcı, 25.12.2026; sözü "birazcık uzun olmuş, gereksiz unsurları çıkarma şansın var mı", "şekillerden feragat etmeyelim", "birleştirilebiliyorsa bu şekilde yaparak kısaltabilirsin"): Kısaltıldı. İngilizce 26 sayfa (ana metin 22. sayfada biter), Türkçe 28 sayfa; 19 şekil birleştirilerek 16 oldu, hiçbiri ek dosyaya gitmedi. Kapı sabiti 32'de bırakıldı. Dış modellerden biri hâlâ 17-19 sayfa öneriyor; kapak mektubunda uzunluk gerekçesi var.
 
 ## K12. İkinci ön kayıt ekinin kayıtlarının açık depoya eklenmesi
 
@@ -132,4 +134,34 @@ Seçenekler: (1) Gönderimden önce eklenir, paragraf ve beyan genişletilir. (2
 
 Öneri: Seçenek 1, çünkü ikinci ekin hükümleri özete girmiştir ve hakem kayıtları görmek isteyecektir.
 
-Cevap: (bekliyor)
+Cevap (kullanıcı, 25.12.2026; sözü "evet, ikinci ek kayıtlarını açık depoya ekle"): Seçenek 1. Uygulama: veri erişimi paragrafı, beyanlar, kapak mektubu ve kontrol listesi güncellendi (kayıt 5b2b3a2). Açık deponun ikinci sürümü yerelde hazır (`teslim/acik_depo/cnn-vit-robustness-protocols`, kayıt 328703c, ilk sürümün üstüne ikinci kayıt; 2.715 dosya, 89 MB). İçerik: ikinci ekin kayıt metni, sapma kayıtları, hücre tabloları, dondurulmuş betikleri, hüküm tablosu ve çözümleme çıktıları, 7 Kasım keşifsel çözümlemeleri ve üç terimli ayrışım, güncel föy, ilk iki kayıtlı aşamanın örnek bazındaki kayıtları (yaklaşık 61 MB; makale bunların depoda olduğunu söylüyordu, ilk sürümde yoktu), şekil veri ve kanıt dosyaları. Dışarıda: ikinci ekin örnek bazındaki kayıtları (160 MB), kontrol noktaları. GÖNDERİLMEDİ: kullanıcıya içerik listesi gösterildikten sonra "gönder" onayı bekleniyor. Açık depo güncellenmeden makale gönderilmez.
+
+## K13. Yapay zekâ kullanım beyanı ile yazar katkı beyanının örtüşmesi
+
+Soru: Teşekkür bölümündeki yapay zekâ beyanı (aracın bütün bölümlerde metnin taslağına ve revizyonuna, ayrıca çözümleme ve doğrulama betiklerine yardım ettiği) ile yazar katkı beyanındaki "Writing - original draft" ve "Software" kalemleri bugünkü hâliyle mi kalsın?
+
+Kanıt: Dış modellerden biri (MiniMax, 25.12.2026) örtüşmenin açıklanmadığını yazdı; öteki iki üye beyanları uyumlu buldu (`raporlar/konsey_dis_2026-12-25/02_teyit_derleme.md`, T11). Derginin kuralı gereği beyana sistem atfı eklendi (kayıt 5b2b3a2); beyanın metni değiştirilmedi.
+
+Seçenekler: (1) Olduğu gibi kalır. (2) Beyana, tasarımın, deneylerin, sonuçların ve son metnin sorumluluğunun yazarlarda olduğunu söyleyen cümleye ek olarak katkı kalemleriyle ilişkiyi açıklayan bir cümle eklenir.
+
+Öneri: Seçenek 1, çünkü beyan sorumluluğu zaten yazarlara bağlıyor ve iki üye uyumlu buldu; hakem isterse seçenek 2 hakem yanıtında yapılır.
+
+Cevap:
+
+## K14. Yayın yönetmenine uzunluk ön sorusu
+
+Soru: Dergi 20 sayfanın altını öneriyor ve daha uzun makaleleri kısaltma ya da yazılı gerekçe için geri çevirebiliyor; 26 sayfalık makale için gönderimden önce yayın yönetmenine ön soru yazılsın mı?
+
+Kanıt: `paper/submission/pre_submission_checklist.md` içinde açık madde; kapak mektubu uzunluğu üç cümleyle gerekçelendiriyor (ana metin 22. sayfada biter, üç kayıtlı aşama, olumsuz sonuçların tam raporu, 16 şekil).
+
+Seçenekler: (1) Ön soru yazılmaz, kapak mektubundaki gerekçeyle gönderilir. (2) Önce ön soru yazılır.
+
+Öneri: Seçenek 1, çünkü gerekçe kapak mektubunda duruyor ve geri çevrilirse kısaltma hakem sürecinden önce yapılabilir.
+
+Cevap:
+
+## K15. İkinci yazarın son sürüme onayı
+
+Durum: Kullanıcı 25.12.2026'da makaleyi okuduğunu ve danışmanının da onayladığını söyledi (sözü "hocam da onayladı"). O onay 32 sayfalık sürüme aittir; aynı gün makale kısaltıldı, içerik düzeltmeleri işlendi ve veri erişimi beyanı değişti. Kontrol listesinin 0. bölümü ikinci yazarın gönderilen sürüme yazılı onayını yükleme ön koşulu sayıyor (K4 ile birlikte: biyografi bilgisi ve fonlama teyidi).
+
+Cevap: (bekliyor; son PDF ikinci yazara gönderilecek)
