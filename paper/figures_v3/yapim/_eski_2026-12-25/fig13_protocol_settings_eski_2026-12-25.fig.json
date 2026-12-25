@@ -1,0 +1,138 @@
+{
+  "stem": "fig13_protocol_settings",
+  "builder": "figspec.export.save",
+  "figspec_version": "1.0.0",
+  "venue": "ieee_access",
+  "venue_olcum": "olculdu",
+  "palette": "adeb_v3",
+  "palette_path": "paper/figures_v3/palettes/adeb_v3.yaml",
+  "uslup": "H",
+  "uslup_uc_boyut": "egik 45 x0.5",
+  "uslup_uc_boyut_kaynagi": "proje",
+  "kind": "double",
+  "panels": [
+    1,
+    3
+  ],
+  "panels_n_exempt": {
+    "Asymmetry under four protocols": "pairs per setting are named beside the rows",
+    "Spread over the protocols": "pairs per setting are named beside the rows",
+    "": "key to the marks above"
+  },
+  "naming_step": 4,
+  "naming_kind": "serit",
+  "naming": {
+    "step": 4,
+    "kind": "serit",
+    "kind_drawn": "serit",
+    "types": [
+      "strip"
+    ],
+    "panels": {
+      "Asymmetry under four protocols": "strip",
+      "Spread over the protocols": "strip",
+      "": "none"
+    },
+    "badges": [],
+    "badge_suppressed": [],
+    "strips": [
+      {
+        "cards": [
+          "Asymmetry under four protocols",
+          "Spread over the protocols"
+        ],
+        "baseline_mm": 5.733
+      }
+    ],
+    "flows": []
+  },
+  "sunum_kalibi": "aralikli_dizi",
+  "sunum": {
+    "kalip": "aralikli_dizi",
+    "acik_panel": 3,
+    "title_rules": 2,
+    "outer_frames": [],
+    "rules": [],
+    "stacks": [],
+    "row_tables": []
+  },
+  "figsize_in": [
+    6.9893700013837,
+    3.346456692913386
+  ],
+  "geometry": {
+    "pdf_width_pt": 503.2346400996,
+    "expected_pdf_width_pt": 503.2346400996264,
+    "a1": {
+      "kind": "double",
+      "expected_pt": 503.235,
+      "width_pt": 503.235,
+      "scale": 1.0,
+      "ok": true,
+      "gate_points": 6,
+      "gate_blocks": false
+    }
+  },
+  "type_scale": {
+    "floor": 8.0,
+    "tick": 8.0,
+    "annot": 8.0,
+    "label": 9.0,
+    "title": 10.0,
+    "panel": 10.0
+  },
+  "font_sans": [
+    "Open Sans",
+    "DejaVu Sans"
+  ],
+  "font_fallback": [],
+  "entities": {
+    "prot_bc": "#8B5775",
+    "prot_raw": "#E3BACF",
+    "prot_ss": "#552E45",
+    "prot_tc": "#BC87A4"
+  },
+  "derived_colours": {
+    "#BBBBBB": {
+      "from": "sunum",
+      "pattern": "aralikli_dizi",
+      "role": "title_rule"
+    }
+  },
+  "errorbar_kinds": [],
+  "provenance": "computed",
+  "sources": [
+    {
+      "path": "results/c1_transfer/c1_transfer_summary.json",
+      "exists": true,
+      "sha256": "60268615535eb5ca5ab00bdd7db7efb11128364c8e1b4c62ff5220c551f570c1"
+    },
+    {
+      "path": "results/q1/cifar100/transfer/e1_transfer_summary.json",
+      "exists": true,
+      "sha256": "3a585301057ce126cff7236ec38fdad4db6e8082072bacae8f5160b0fe5ea430"
+    },
+    {
+      "path": "results/q1/cifar10_l2/transfer/e6_l2_transfer_summary.json",
+      "exists": true,
+      "sha256": "700512b9a84a5c1321ed76eab3390682b7979ff414fd926d3abed1572797d672"
+    },
+    {
+      "path": "results/q1/svhn/transfer/e7_transfer_summary.json",
+      "exists": true,
+      "sha256": "9157cef398b671235fa177dc83d51dda525ddf3b55bdfd8eac3ca3bf6c0435b4"
+    }
+  ],
+  "message": "The measured transfer asymmetry depends on the conditioning protocol in every setting.",
+  "caption_hint": null,
+  "notes": null,
+  "git_rev": "4a32d33",
+  "formats": {
+    "pdf": "fig13_protocol_settings.pdf",
+    "eps": "fig13_protocol_settings.eps",
+    "svg": "fig13_protocol_settings.svg",
+    "png": "fig13_protocol_settings.png"
+  },
+  "sablon": "ortak_satirli_katlar",
+  "altyazi_taslagi": "Protocol by setting. Position gives the transfer asymmetry (CNN→ViT minus ViT→CNN, points) of the ResNet-18 and ViT-Tiny pair under four conditioning protocols (PGD-10, full test sets): squares are means over three seed pairs with SD, ticks single pairs. Spread over the protocols is computed per pair and averaged over three pairs; SVHN has two pairs, no mean."
+}

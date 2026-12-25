@@ -3848,3 +3848,980 @@ consistency: PASS
 
 report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\protocol_settings\qc\report.md
 [exit 0]
+
+### 2026-12-25T03:07:09 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure source_gap_split --floor 8.0 --json-out paper/figures_v3/qc/source_gap_split/fig_mm_pdf.json
+PASS  source_gap_split             page 177.53 x 61.00 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.5, 0.8] pt match no token [0.4, 0.6, 1.2]
+        lines [0.4, 0.5, 0.6, 0.8, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:07:10 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure source_gap_split --uslup H --ajan paper/figures_v3/yapim/charts/source_gap_split.denge_ajan.json --out paper/figures_v3/qc/source_gap_split/denge.json
+KURULABILIR  source_gap_split: 0 violation(s), 0 missing -> paper\figures_v3\qc\source_gap_split\denge.json
+   F: kar/cm² 4.07 [2.30-4.30] · yazı kutusu 0.23 [0.13-0.28] · sayısal 0.34 · veri alanı 0.48 · derinlik 2 · akış 0/0 etiketli · ton 0.86 [0.86-0.92] · mürekkep 0.100 | beğeniye uzaklık 0.00 (0/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:07:21 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py source_gap_split --as fig7_source_gap_split --hedef paper/figures_v3 --yeniden
+  source_gap_split.pdf -> fig7_source_gap_split.pdf  sha256 df83627eca830f59...
+  source_gap_split.png -> fig7_source_gap_split.png  sha256 213eb66309c6c313...
+  source_gap_split.eps -> fig7_source_gap_split.eps  sha256 71ca6a4ad04c4ec0...
+  source_gap_split.svg -> fig7_source_gap_split.svg  sha256 099d2c12ace3d072...
+  source_gap_split.fig.json -> fig7_source_gap_split.fig.json  sha256 543d6c4ea658b5fe...
+  source_gap_split.kanit.json -> fig7_source_gap_split.kanit.json  sha256 a2aa803e2f20c45f...
+  source_gap_split.mm.json -> fig7_source_gap_split.mm.json  sha256 bee0c1f187cc4249...
+installed: fig7_source_gap_split
+[exit 0]
+
+### 2026-12-25T03:08:38 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/visio --figure study_overview --floor 8.0 --json-out paper/figures_v3/qc/study_overview/fig_mm_pdf.json
+PASS  study_overview               page 177.59 x 108.80 mm, min 8.40 pt, faces Open Sans, Open Sans SemiBold
+        ~ T4: token width(s) [0.4] pt never printed
+        ~ T4: arrow head length(s) [2.117] mm against the token 1.83 mm (widths [1.693, 2.117] mm)
+        ~ T6: 2 printed glyph(s) do not reach the text layer: [{'metin': ' ', 'karakter': 'U+0020', 'glif': 555, 'font': 'Open Sans', 'not': "decodes to a space through glyph 555; the font's spaces use glyph 3"}, {'metin': ' ', 'karakter': 'U+0020', 'glif': 555, 'font': 'Open Sans', 'not': "decodes to a space through glyph 555; the font's spaces use glyph 3"}]
+        lines [0.601, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, manifest); heads [[1.693, 1.693], [2.117, 2.117]] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:08:38 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/visio --figure study_overview --uslup H --ajan paper/figures_v3/yapim/visio/study_overview.denge_ajan.json --out paper/figures_v3/qc/study_overview/denge.json
+KURULABILIR  study_overview: 0 violation(s), 0 missing -> paper\figures_v3\qc\study_overview\denge.json
+   F: kar/cm² 3.29 [2.30-4.30] · yazı kutusu 0.21 [0.13-0.28] · sayısal 0.13 · veri alanı 0.62 · derinlik 3 · akış 2/2 etiketli · ton 0.41 [0.06-0.49] · mürekkep 0.162 | beğeniye uzaklık 0.00 (0/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:08:50 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py study_overview --as fig1_study_overview --hedef paper/figures_v3 --yeniden
+  study_overview.pdf -> fig1_study_overview.pdf  sha256 f8978e8ac2741a43...
+  study_overview.png -> fig1_study_overview.png  sha256 57b6cc6ab5e29a4b...
+  study_overview.eps -> fig1_study_overview.eps  sha256 d501fbcc36626299...
+  study_overview.svg -> fig1_study_overview.svg  sha256 26facdca884c1659...
+  study_overview.fig.json -> fig1_study_overview.fig.json  sha256 6470261cf9f65be8...
+  study_overview.kanit.json -> fig1_study_overview.kanit.json  sha256 5dc727fac17079d7...
+  study_overview_mm_kontrol.json -> fig1_study_overview_mm_kontrol.json  sha256 4781e288648133de...
+installed: fig1_study_overview
+[exit 0]
+
+### 2026-12-25T03:08:52 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure source_gap_split --floor 8.0 --json-out paper/figures_v3/qc/source_gap_split/fig_mm_pdf.json
+PASS  source_gap_split             page 177.53 x 61.00 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.5, 0.8] pt match no token [0.4, 0.6, 1.2]
+        lines [0.4, 0.5, 0.6, 0.8, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:08:53 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure source_gap_split --uslup H --ajan paper/figures_v3/yapim/charts/source_gap_split.denge_ajan.json --out paper/figures_v3/qc/source_gap_split/denge.json
+KURULABILIR  source_gap_split: 0 violation(s), 0 missing -> paper\figures_v3\qc\source_gap_split\denge.json
+   F: kar/cm² 4.07 [2.30-4.30] · yazı kutusu 0.23 [0.13-0.28] · sayısal 0.34 · veri alanı 0.48 · derinlik 2 · akış 0/0 etiketli · ton 0.86 [0.86-0.92] · mürekkep 0.100 | beğeniye uzaklık 0.00 (0/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:09:04 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py source_gap_split --as fig7_source_gap_split --hedef paper/figures_v3 --yeniden
+  source_gap_split.pdf -> fig7_source_gap_split.pdf  sha256 4fcba01bd0f2fc0d...
+  source_gap_split.png -> fig7_source_gap_split.png  sha256 9f09d59997fd9745...
+  source_gap_split.eps -> fig7_source_gap_split.eps  sha256 7f441c94c72dc130...
+  source_gap_split.svg -> fig7_source_gap_split.svg  sha256 1e4805e82f38b98a...
+  source_gap_split.fig.json -> fig7_source_gap_split.fig.json  sha256 543d6c4ea658b5fe...
+  source_gap_split.kanit.json -> fig7_source_gap_split.kanit.json  sha256 a2aa803e2f20c45f...
+  source_gap_split.mm.json -> fig7_source_gap_split.mm.json  sha256 bee0c1f187cc4249...
+installed: fig7_source_gap_split
+[exit 0]
+
+### 2026-12-25T03:15:53 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure estimates_forest --floor 8.0 --json-out paper/figures_v3/qc/estimates_forest/fig_mm_pdf.json
+PASS  estimates_forest             page 177.53 x 89.10 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.8, 2.0, 6.0] pt match no token [0.4, 0.6, 1.2]
+        ~ T4: arrow head length(s) [1.27] mm against the token 1.83 mm (widths [1.27] mm)
+        lines [0.4, 0.6, 0.8, 1.2, 2.0, 6.0] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [[1.27, 1.27]] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:15:54 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure estimates_forest --uslup H --ajan paper/figures_v3/yapim/charts/estimates_forest.denge_ajan.json --out paper/figures_v3/qc/estimates_forest/denge.json
+KURULAMAZ    estimates_forest: 0 violation(s), 3 missing -> paper\figures_v3\qc\estimates_forest\denge.json
+   - karakter_cm2 = 4.792 (threshold {'max': 4.5}; İSTEM satır 229: en çok 4.5 karakter/cm²)
+   - yazi_kutusu_alani = 0.2648 (threshold {'max': 0.25}; beğenilen set ölçümü 30.10.2026, MF2 rapor bölüm 1 ve DV-M bölüm 6)
+   - veri_alani_payi = 0.3764 (threshold {'min': 0.45}; İSTEM satır 211 ve 230: veri ekseni şekil genişliğinin en az %45'i)
+   F: kar/cm² 4.79 [2.30-4.30] · yazı kutusu 0.26 [0.13-0.28] · sayısal 0.38 · veri alanı 0.38 · derinlik 1 · akış 1/1 etiketli · ton 0.13 [0.86-0.92] · mürekkep 0.080 | beğeniye uzaklık 0.52 (3/5 beğenilmeyen tarafında) | eşik dışı: karakter_cm2, yazi_kutusu_alani, veri_alani_payi
+[exit 1]
+
+### 2026-12-25T03:15:55 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py estimates_forest --as fig12_estimates_forest --hedef paper/figures_v3 --yeniden
+REFUSED  estimates_forest: balance check says 'kurulamaz': [] ["karakter_cm2 = 4.792 (threshold {'max': 4.5}; İSTEM satır 229: en çok 4.5 karakter/cm²)", "yazi_kutusu_alani = 0.2648 (threshold {'max': 0.25}; beğenilen set ölçümü 30.10.2026, MF2 rapor bölüm 1 ve DV-M bölüm 6)", "veri_alani_payi = 0.3764 (threshold {'min': 0.45}; İSTEM satır 211 ve 230: veri ekseni şekil genişliğinin en az %45'i)"]
+[exit 1]
+
+### 2026-12-25T03:16:57 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure estimates_forest --floor 8.0 --json-out paper/figures_v3/qc/estimates_forest/fig_mm_pdf.json
+PASS  estimates_forest             page 177.53 x 89.10 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.8, 2.0, 6.0] pt match no token [0.4, 0.6, 1.2]
+        ~ T4: arrow head length(s) [1.27] mm against the token 1.83 mm (widths [1.27] mm)
+        lines [0.4, 0.6, 0.8, 1.2, 2.0, 6.0] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [[1.27, 1.27]] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:16:57 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure estimates_forest --uslup H --ajan paper/figures_v3/yapim/charts/estimates_forest.denge_ajan.json --out paper/figures_v3/qc/estimates_forest/denge.json
+KURULAMAZ    estimates_forest: 0 violation(s), 3 missing -> paper\figures_v3\qc\estimates_forest\denge.json
+   - karakter_cm2 = 4.792 (threshold {'max': 4.5}; İSTEM satır 229: en çok 4.5 karakter/cm²)
+   - yazi_kutusu_alani = 0.2648 (threshold {'max': 0.25}; beğenilen set ölçümü 30.10.2026, MF2 rapor bölüm 1 ve DV-M bölüm 6)
+   - veri_alani_payi = 0.3764 (threshold {'min': 0.45}; İSTEM satır 211 ve 230: veri ekseni şekil genişliğinin en az %45'i)
+   F: kar/cm² 4.79 [2.30-4.30] · yazı kutusu 0.26 [0.13-0.28] · sayısal 0.38 · veri alanı 0.38 · derinlik 1 · akış 1/1 etiketli · ton 0.13 [0.86-0.92] · mürekkep 0.080 | beğeniye uzaklık 0.52 (3/5 beğenilmeyen tarafında) | eşik dışı: karakter_cm2, yazi_kutusu_alani, veri_alani_payi
+[exit 1]
+
+### 2026-12-25T03:16:59 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --floor 8.0 --json-out paper/figures_v3/qc/protocol_sets/fig_mm_pdf.json
+PASS  protocol_sets                page 177.53 x 62.00 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.5, 0.8] pt match no token [0.4, 0.6, 1.2]
+        ~ T4: token width(s) [1.2] pt never printed
+        lines [0.4, 0.5, 0.6, 0.8] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:17:00 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --uslup H --ajan paper/figures_v3/yapim/charts/protocol_sets.denge_ajan.json --out paper/figures_v3/qc/protocol_sets/denge.json
+KURULABILIR  protocol_sets: 0 violation(s), 0 missing -> paper\figures_v3\qc\protocol_sets\denge.json
+   F: kar/cm² 3.02 [2.30-4.30] · yazı kutusu 0.18 [0.13-0.28] · sayısal 0.38 · veri alanı 0.80 · derinlik 1 · akış 0/0 etiketli · ton 0.03 [0.86-0.92] · mürekkep 0.104 | beğeniye uzaklık 0.40 (2/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:17:21 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure estimates_forest --floor 8.0 --json-out paper/figures_v3/qc/estimates_forest/fig_mm_pdf.json
+PASS  estimates_forest             page 177.53 x 89.10 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.8, 2.0, 6.0] pt match no token [0.4, 0.6, 1.2]
+        ~ T4: arrow head length(s) [1.27] mm against the token 1.83 mm (widths [1.27] mm)
+        lines [0.4, 0.6, 0.8, 1.2, 2.0, 6.0] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [[1.27, 1.27]] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:17:22 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure estimates_forest --uslup H --ajan paper/figures_v3/yapim/charts/estimates_forest.denge_ajan.json --out paper/figures_v3/qc/estimates_forest/denge.json
+KURULABILIR  estimates_forest: 0 violation(s), 0 missing -> paper\figures_v3\qc\estimates_forest\denge.json
+   F: kar/cm² 4.32 [2.30-4.30] · yazı kutusu 0.24 [0.13-0.28] · sayısal 0.41 · veri alanı 0.47 · derinlik 1 · akış 1/0 etiketli · ton 0.13 [0.86-0.92] · mürekkep 0.076 | beğeniye uzaklık 0.37 (2/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:17:23 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --floor 8.0 --json-out paper/figures_v3/qc/protocol_sets/fig_mm_pdf.json
+PASS  protocol_sets                page 177.53 x 62.00 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.5, 0.8] pt match no token [0.4, 0.6, 1.2]
+        ~ T4: token width(s) [1.2] pt never printed
+        lines [0.4, 0.5, 0.6, 0.8] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:17:24 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --uslup H --ajan paper/figures_v3/yapim/charts/protocol_sets.denge_ajan.json --out paper/figures_v3/qc/protocol_sets/denge.json
+KURULABILIR  protocol_sets: 0 violation(s), 0 missing -> paper\figures_v3\qc\protocol_sets\denge.json
+   F: kar/cm² 3.02 [2.30-4.30] · yazı kutusu 0.18 [0.13-0.28] · sayısal 0.38 · veri alanı 0.80 · derinlik 1 · akış 0/0 etiketli · ton 0.03 [0.86-0.92] · mürekkep 0.104 | beğeniye uzaklık 0.40 (2/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:17:47 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure estimates_forest --floor 8.0 --json-out paper/figures_v3/qc/estimates_forest/fig_mm_pdf.json
+PASS  estimates_forest             page 177.53 x 89.10 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.8, 2.0, 6.0] pt match no token [0.4, 0.6, 1.2]
+        ~ T4: arrow head length(s) [1.27] mm against the token 1.83 mm (widths [1.27] mm)
+        lines [0.4, 0.6, 0.8, 1.2, 2.0, 6.0] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [[1.27, 1.27]] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:17:47 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure estimates_forest --uslup H --ajan paper/figures_v3/yapim/charts/estimates_forest.denge_ajan.json --out paper/figures_v3/qc/estimates_forest/denge.json
+KURULABILIR  estimates_forest: 0 violation(s), 0 missing -> paper\figures_v3\qc\estimates_forest\denge.json
+   F: kar/cm² 4.32 [2.30-4.30] · yazı kutusu 0.24 [0.13-0.28] · sayısal 0.41 · veri alanı 0.47 · derinlik 1 · akış 1/0 etiketli · ton 0.13 [0.86-0.92] · mürekkep 0.076 | beğeniye uzaklık 0.37 (2/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:17:50 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --floor 8.0 --json-out paper/figures_v3/qc/protocol_sets/fig_mm_pdf.json
+PASS  protocol_sets                page 177.53 x 81.96 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.5, 0.7, 0.8, 1.0, 1.4] pt match no token [0.4, 0.6, 1.2]
+        lines [0.4, 0.5, 0.6, 0.7, 0.8, 1.0, 1.2, 1.4] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:17:51 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --uslup H --ajan paper/figures_v3/yapim/charts/protocol_sets.denge_ajan.json --out paper/figures_v3/qc/protocol_sets/denge.json
+KURULAMAZ    protocol_sets: 0 violation(s), 2 missing -> paper\figures_v3\qc\protocol_sets\denge.json
+   - karakter_cm2 = 4.9 (threshold {'max': 4.5}; İSTEM satır 229: en çok 4.5 karakter/cm²)
+   - yazi_kutusu_alani = 0.2741 (threshold {'max': 0.25}; beğenilen set ölçümü 30.10.2026, MF2 rapor bölüm 1 ve DV-M bölüm 6)
+   F: kar/cm² 4.90 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.36 · veri alanı 0.74 · derinlik 1 · akış 0/0 etiketli · ton 0.04 [0.86-0.92] · mürekkep 0.087 | beğeniye uzaklık 0.60 (3/5 beğenilmeyen tarafında) | eşik dışı: karakter_cm2, yazi_kutusu_alani
+[exit 1]
+
+### 2026-12-25T03:18:02 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py estimates_forest --as fig12_estimates_forest --hedef paper/figures_v3 --yeniden
+  estimates_forest.pdf -> fig12_estimates_forest.pdf  sha256 3b2b38656cc4fd28...
+  estimates_forest.png -> fig12_estimates_forest.png  sha256 708778f2f377ac0b...
+  estimates_forest.eps -> fig12_estimates_forest.eps  sha256 02feba1dca56a6ed...
+  estimates_forest.svg -> fig12_estimates_forest.svg  sha256 fc6e1c6cec84a298...
+  estimates_forest.fig.json -> fig12_estimates_forest.fig.json  sha256 d99b5e9d4223ce5f...
+  estimates_forest.kanit.json -> fig12_estimates_forest.kanit.json  sha256 b5ea625c76479115...
+  estimates_forest.mm.json -> fig12_estimates_forest.mm.json  sha256 7c599ebed4a80f66...
+installed: fig12_estimates_forest
+[exit 0]
+
+### 2026-12-25T03:19:02 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --floor 8.0 --json-out paper/figures_v3/qc/protocol_sets/fig_mm_pdf.json
+PASS  protocol_sets                page 177.53 x 81.96 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.5, 0.7, 0.8, 1.0, 1.4] pt match no token [0.4, 0.6, 1.2]
+        lines [0.4, 0.5, 0.6, 0.7, 0.8, 1.0, 1.2, 1.4] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:19:02 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --uslup H --ajan paper/figures_v3/yapim/charts/protocol_sets.denge_ajan.json --out paper/figures_v3/qc/protocol_sets/denge.json
+KURULAMAZ    protocol_sets: 0 violation(s), 2 missing -> paper\figures_v3\qc\protocol_sets\denge.json
+   - karakter_cm2 = 4.9 (threshold {'max': 4.5}; İSTEM satır 229: en çok 4.5 karakter/cm²)
+   - yazi_kutusu_alani = 0.2741 (threshold {'max': 0.25}; beğenilen set ölçümü 30.10.2026, MF2 rapor bölüm 1 ve DV-M bölüm 6)
+   F: kar/cm² 4.90 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.36 · veri alanı 0.74 · derinlik 1 · akış 0/0 etiketli · ton 0.04 [0.86-0.92] · mürekkep 0.087 | beğeniye uzaklık 0.60 (3/5 beğenilmeyen tarafında) | eşik dışı: karakter_cm2, yazi_kutusu_alani
+[exit 1]
+
+### 2026-12-25T03:19:24 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --floor 8.0 --json-out paper/figures_v3/qc/protocol_sets/fig_mm_pdf.json
+PASS  protocol_sets                page 177.53 x 81.96 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.5, 0.7, 0.8, 1.0, 1.4] pt match no token [0.4, 0.6, 1.2]
+        lines [0.4, 0.5, 0.6, 0.7, 0.8, 1.0, 1.2, 1.4] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:19:24 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --uslup H --ajan paper/figures_v3/yapim/charts/protocol_sets.denge_ajan.json --out paper/figures_v3/qc/protocol_sets/denge.json
+KURULAMAZ    protocol_sets: 0 violation(s), 2 missing -> paper\figures_v3\qc\protocol_sets\denge.json
+   - karakter_cm2 = 4.9 (threshold {'max': 4.5}; İSTEM satır 229: en çok 4.5 karakter/cm²)
+   - yazi_kutusu_alani = 0.2741 (threshold {'max': 0.25}; beğenilen set ölçümü 30.10.2026, MF2 rapor bölüm 1 ve DV-M bölüm 6)
+   F: kar/cm² 4.90 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.36 · veri alanı 0.74 · derinlik 1 · akış 0/0 etiketli · ton 0.04 [0.86-0.92] · mürekkep 0.087 | beğeniye uzaklık 0.60 (3/5 beğenilmeyen tarafında) | eşik dışı: karakter_cm2, yazi_kutusu_alani
+[exit 1]
+
+### 2026-12-25T03:19:41 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --floor 8.0 --json-out paper/figures_v3/qc/protocol_sets/fig_mm_pdf.json
+PASS  protocol_sets                page 177.53 x 81.96 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.5, 0.7, 0.8, 1.0, 1.4] pt match no token [0.4, 0.6, 1.2]
+        lines [0.4, 0.5, 0.6, 0.7, 0.8, 1.0, 1.2, 1.4] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:19:42 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --uslup H --ajan paper/figures_v3/yapim/charts/protocol_sets.denge_ajan.json --out paper/figures_v3/qc/protocol_sets/denge.json
+KURULAMAZ    protocol_sets: 0 violation(s), 2 missing -> paper\figures_v3\qc\protocol_sets\denge.json
+   - karakter_cm2 = 4.9 (threshold {'max': 4.5}; İSTEM satır 229: en çok 4.5 karakter/cm²)
+   - yazi_kutusu_alani = 0.2741 (threshold {'max': 0.25}; beğenilen set ölçümü 30.10.2026, MF2 rapor bölüm 1 ve DV-M bölüm 6)
+   F: kar/cm² 4.90 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.36 · veri alanı 0.74 · derinlik 1 · akış 0/0 etiketli · ton 0.04 [0.86-0.92] · mürekkep 0.087 | beğeniye uzaklık 0.60 (3/5 beğenilmeyen tarafında) | eşik dışı: karakter_cm2, yazi_kutusu_alani
+[exit 1]
+
+### 2026-12-25T03:20:00 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --floor 8.0 --json-out paper/figures_v3/qc/protocol_sets/fig_mm_pdf.json
+PASS  protocol_sets                page 177.53 x 81.96 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.5, 0.7, 0.8, 1.0, 1.4] pt match no token [0.4, 0.6, 1.2]
+        lines [0.4, 0.5, 0.6, 0.7, 0.8, 1.0, 1.2, 1.4] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:20:01 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --uslup H --ajan paper/figures_v3/yapim/charts/protocol_sets.denge_ajan.json --out paper/figures_v3/qc/protocol_sets/denge.json
+KURULAMAZ    protocol_sets: 0 violation(s), 2 missing -> paper\figures_v3\qc\protocol_sets\denge.json
+   - karakter_cm2 = 4.9 (threshold {'max': 4.5}; İSTEM satır 229: en çok 4.5 karakter/cm²)
+   - yazi_kutusu_alani = 0.2741 (threshold {'max': 0.25}; beğenilen set ölçümü 30.10.2026, MF2 rapor bölüm 1 ve DV-M bölüm 6)
+   F: kar/cm² 4.90 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.36 · veri alanı 0.74 · derinlik 1 · akış 0/0 etiketli · ton 0.04 [0.86-0.92] · mürekkep 0.087 | beğeniye uzaklık 0.60 (3/5 beğenilmeyen tarafında) | eşik dışı: karakter_cm2, yazi_kutusu_alani
+[exit 1]
+
+### 2026-12-25T03:20:21 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --floor 8.0 --json-out paper/figures_v3/qc/protocol_sets/fig_mm_pdf.json
+PASS  protocol_sets                page 177.53 x 76.50 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.5, 0.7, 0.8, 1.0, 1.4] pt match no token [0.4, 0.6, 1.2]
+        lines [0.4, 0.5, 0.6, 0.7, 0.8, 1.0, 1.2, 1.4] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:20:21 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --uslup H --ajan paper/figures_v3/yapim/charts/protocol_sets.denge_ajan.json --out paper/figures_v3/qc/protocol_sets/denge.json
+KURULAMAZ    protocol_sets: 0 violation(s), 1 missing -> paper\figures_v3\qc\protocol_sets\denge.json
+   - yazi_kutusu_alani = 0.2529 (threshold {'max': 0.25}; beğenilen set ölçümü 30.10.2026, MF2 rapor bölüm 1 ve DV-M bölüm 6)
+   F: kar/cm² 4.48 [2.30-4.30] · yazı kutusu 0.25 [0.13-0.28] · sayısal 0.45 · veri alanı 0.85 · derinlik 1 · akış 0/0 etiketli · ton 0.04 [0.86-0.92] · mürekkep 0.085 | beğeniye uzaklık 0.46 (2/5 beğenilmeyen tarafında) | eşik dışı: yazi_kutusu_alani
+[exit 1]
+
+### 2026-12-25T03:20:40 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --floor 8.0 --json-out paper/figures_v3/qc/protocol_sets/fig_mm_pdf.json
+PASS  protocol_sets                page 177.53 x 76.50 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.5, 0.7, 0.8, 1.0, 1.4] pt match no token [0.4, 0.6, 1.2]
+        lines [0.4, 0.5, 0.6, 0.7, 0.8, 1.0, 1.2, 1.4] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:20:40 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --uslup H --ajan paper/figures_v3/yapim/charts/protocol_sets.denge_ajan.json --out paper/figures_v3/qc/protocol_sets/denge.json
+KURULABILIR  protocol_sets: 0 violation(s), 0 missing -> paper\figures_v3\qc\protocol_sets\denge.json
+   F: kar/cm² 4.42 [2.30-4.30] · yazı kutusu 0.25 [0.13-0.28] · sayısal 0.46 · veri alanı 0.85 · derinlik 1 · akış 0/0 etiketli · ton 0.04 [0.86-0.92] · mürekkep 0.084 | beğeniye uzaklık 0.44 (2/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:21:07 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --floor 8.0 --json-out paper/figures_v3/qc/protocol_sets/fig_mm_pdf.json
+PASS  protocol_sets                page 177.53 x 76.50 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.5, 0.7, 0.8, 1.0, 1.4] pt match no token [0.4, 0.6, 1.2]
+        lines [0.4, 0.5, 0.6, 0.7, 0.8, 1.0, 1.2, 1.4] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:21:08 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --uslup H --ajan paper/figures_v3/yapim/charts/protocol_sets.denge_ajan.json --out paper/figures_v3/qc/protocol_sets/denge.json
+KURULABILIR  protocol_sets: 0 violation(s), 0 missing -> paper\figures_v3\qc\protocol_sets\denge.json
+   F: kar/cm² 4.42 [2.30-4.30] · yazı kutusu 0.25 [0.13-0.28] · sayısal 0.46 · veri alanı 0.85 · derinlik 1 · akış 0/0 etiketli · ton 0.04 [0.86-0.92] · mürekkep 0.084 | beğeniye uzaklık 0.44 (2/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:21:20 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py protocol_sets --as fig14_protocol_sets --hedef paper/figures_v3 --yeniden
+  protocol_sets.pdf -> fig14_protocol_sets.pdf  sha256 447f6260d32630b8...
+  protocol_sets.png -> fig14_protocol_sets.png  sha256 020c24e9a7d3b399...
+  protocol_sets.eps -> fig14_protocol_sets.eps  sha256 6c0fe40bf87a00e0...
+  protocol_sets.svg -> fig14_protocol_sets.svg  sha256 a820bb2bc22a8b30...
+  protocol_sets.fig.json -> fig14_protocol_sets.fig.json  sha256 0c018eae89d741d7...
+  protocol_sets.kanit.json -> fig14_protocol_sets.kanit.json  sha256 ed7e5391bcb695cc...
+  protocol_sets.mm.json -> fig14_protocol_sets.mm.json  sha256 010bf3772d41fd7f...
+installed: fig14_protocol_sets
+[exit 0]
+
+### 2026-12-25T03:26:02 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/visio --figure registry_map --floor 8.0 --json-out paper/figures_v3/qc/registry_map/fig_mm_pdf.json
+PASS  registry_map                 page 177.59 x 169.76 mm, min 8.40 pt, faces Open Sans, Open Sans SemiBold
+        ~ T4: token width(s) [0.4] pt never printed
+        ~ T6: 14 printed glyph(s) do not reach the text layer: [{'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '   ', 'karakter': 'U+0020', 'glif': 561, 'font': 'Open Sans', 'not': "decodes to a space through glyph 561; the font's spaces use glyph 3"}]
+        lines [0.601, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, manifest); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:26:02 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/visio --figure registry_map --uslup H --ajan paper/figures_v3/yapim/visio/registry_map.denge_ajan.json --out paper/figures_v3/qc/registry_map/denge.json
+KURULAMAZ    registry_map: 0 violation(s), 3 missing -> paper\figures_v3\qc\registry_map\denge.json
+   - hizali izgara: Visio controller FAIL, alignment failures 0, grid issues 0
+   - karakter_cm2 = 5.43 (threshold {'max': 4.5}; İSTEM satır 229: en çok 4.5 karakter/cm²)
+   - yazi_kutusu_alani = 0.3213 (threshold {'max': 0.3}; beğenilen set ölçümü 30.10.2026, MF2 rapor bölüm 1 ve DV-M bölüm 6)
+   F: kar/cm² 5.43 [2.30-4.30] · yazı kutusu 0.32 [0.13-0.28] · sayısal 0.20 · veri alanı 0.78 · derinlik 3 · akış 0/0 etiketli · ton 0.73 [0.06-0.49] · mürekkep 0.093 | beğeniye uzaklık 3.09 (1/5 beğenilmeyen tarafında) | eşik dışı: karakter_cm2, yazi_kutusu_alani
+[exit 1]
+
+### 2026-12-25T03:27:00 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/visio --figure registry_map --floor 8.0 --json-out paper/figures_v3/qc/registry_map/fig_mm_pdf.json
+PASS  registry_map                 page 177.59 x 164.25 mm, min 8.40 pt, faces Open Sans, Open Sans SemiBold
+        ~ T4: token width(s) [0.4] pt never printed
+        ~ T6: 14 printed glyph(s) do not reach the text layer: [{'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '   ', 'karakter': 'U+0020', 'glif': 561, 'font': 'Open Sans', 'not': "decodes to a space through glyph 561; the font's spaces use glyph 3"}]
+        lines [0.601, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, manifest); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:27:00 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/visio --figure registry_map --uslup H --ajan paper/figures_v3/yapim/visio/registry_map.denge_ajan.json --out paper/figures_v3/qc/registry_map/denge.json
+KURULAMAZ    registry_map: 0 violation(s), 2 missing -> paper\figures_v3\qc\registry_map\denge.json
+   - hizali izgara: Visio controller FAIL, alignment failures 0, grid issues 0
+   - karakter_cm2 = 4.902 (threshold {'max': 4.5}; İSTEM satır 229: en çok 4.5 karakter/cm²)
+   F: kar/cm² 4.90 [2.30-4.30] · yazı kutusu 0.29 [0.13-0.28] · sayısal 0.20 · veri alanı 0.78 · derinlik 3 · akış 0/0 etiketli · ton 0.73 [0.06-0.49] · mürekkep 0.084 | beğeniye uzaklık 2.96 (1/5 beğenilmeyen tarafında) | eşik dışı: karakter_cm2
+[exit 1]
+
+### 2026-12-25T03:27:48 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/visio --figure registry_map --floor 8.0 --json-out paper/figures_v3/qc/registry_map/fig_mm_pdf.json
+PASS  registry_map                 page 177.59 x 164.25 mm, min 8.40 pt, faces Open Sans, Open Sans SemiBold
+        ~ T4: token width(s) [0.4] pt never printed
+        ~ T6: 14 printed glyph(s) do not reach the text layer: [{'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '   ', 'karakter': 'U+0020', 'glif': 561, 'font': 'Open Sans', 'not': "decodes to a space through glyph 561; the font's spaces use glyph 3"}]
+        lines [0.601, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, manifest); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:27:49 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/visio --figure registry_map --uslup H --ajan paper/figures_v3/yapim/visio/registry_map.denge_ajan.json --out paper/figures_v3/qc/registry_map/denge.json
+KURULAMAZ    registry_map: 0 violation(s), 2 missing -> paper\figures_v3\qc\registry_map\denge.json
+   - hizali izgara: Visio controller FAIL, alignment failures 0, grid issues 0
+   - karakter_cm2 = 4.601 (threshold {'max': 4.5}; İSTEM satır 229: en çok 4.5 karakter/cm²)
+   F: kar/cm² 4.60 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.20 · veri alanı 0.78 · derinlik 3 · akış 0/0 etiketli · ton 0.74 [0.06-0.49] · mürekkep 0.080 | beğeniye uzaklık 2.89 (1/5 beğenilmeyen tarafında) | eşik dışı: karakter_cm2
+[exit 1]
+
+### 2026-12-25T03:28:33 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/visio --figure registry_map --floor 8.0 --json-out paper/figures_v3/qc/registry_map/fig_mm_pdf.json
+PASS  registry_map                 page 177.59 x 164.25 mm, min 8.40 pt, faces Open Sans, Open Sans SemiBold
+        ~ T4: token width(s) [0.4] pt never printed
+        ~ T6: 14 printed glyph(s) do not reach the text layer: [{'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '   ', 'karakter': 'U+0020', 'glif': 561, 'font': 'Open Sans', 'not': "decodes to a space through glyph 561; the font's spaces use glyph 3"}]
+        lines [0.601, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, manifest); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:28:33 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/visio --figure registry_map --uslup H --ajan paper/figures_v3/yapim/visio/registry_map.denge_ajan.json --out paper/figures_v3/qc/registry_map/denge.json
+KURULAMAZ    registry_map: 0 violation(s), 1 missing -> paper\figures_v3\qc\registry_map\denge.json
+   - karakter_cm2 = 4.505 (threshold {'max': 4.5}; İSTEM satır 229: en çok 4.5 karakter/cm²)
+   F: kar/cm² 4.50 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.21 · veri alanı 0.78 · derinlik 3 · akış 0/0 etiketli · ton 0.74 [0.06-0.49] · mürekkep 0.079 | beğeniye uzaklık 2.87 (0/5 beğenilmeyen tarafında) | eşik dışı: karakter_cm2
+[exit 1]
+
+### 2026-12-25T03:29:12 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/visio --figure registry_map --floor 8.0 --json-out paper/figures_v3/qc/registry_map/fig_mm_pdf.json
+PASS  registry_map                 page 177.59 x 164.25 mm, min 8.40 pt, faces Open Sans, Open Sans SemiBold
+        ~ T4: token width(s) [0.4] pt never printed
+        ~ T6: 14 printed glyph(s) do not reach the text layer: [{'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '   ', 'karakter': 'U+0020', 'glif': 561, 'font': 'Open Sans', 'not': "decodes to a space through glyph 561; the font's spaces use glyph 3"}]
+        lines [0.601, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, manifest); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:29:13 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/visio --figure registry_map --uslup H --ajan paper/figures_v3/yapim/visio/registry_map.denge_ajan.json --out paper/figures_v3/qc/registry_map/denge.json
+KURULABILIR  registry_map: 0 violation(s), 0 missing -> paper\figures_v3\qc\registry_map\denge.json
+   F: kar/cm² 4.49 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.21 · veri alanı 0.78 · derinlik 3 · akış 0/0 etiketli · ton 0.74 [0.06-0.49] · mürekkep 0.079 | beğeniye uzaklık 2.86 (0/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:29:57 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/visio --figure registry_map --floor 8.0 --json-out paper/figures_v3/qc/registry_map/fig_mm_pdf.json
+PASS  registry_map                 page 177.59 x 164.25 mm, min 8.40 pt, faces Open Sans, Open Sans SemiBold
+        ~ T4: token width(s) [0.4] pt never printed
+        ~ T6: 14 printed glyph(s) do not reach the text layer: [{'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '   ', 'karakter': 'U+0020', 'glif': 561, 'font': 'Open Sans', 'not': "decodes to a space through glyph 561; the font's spaces use glyph 3"}]
+        lines [0.601, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, manifest); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:29:58 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/visio --figure registry_map --uslup H --ajan paper/figures_v3/yapim/visio/registry_map.denge_ajan.json --out paper/figures_v3/qc/registry_map/denge.json
+KURULAMAZ    registry_map: 0 violation(s), 1 missing -> paper\figures_v3\qc\registry_map\denge.json
+   - karakter_cm2 = 4.505 (threshold {'max': 4.5}; İSTEM satır 229: en çok 4.5 karakter/cm²)
+   F: kar/cm² 4.50 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.21 · veri alanı 0.78 · derinlik 3 · akış 0/0 etiketli · ton 0.74 [0.06-0.49] · mürekkep 0.079 | beğeniye uzaklık 2.87 (0/5 beğenilmeyen tarafında) | eşik dışı: karakter_cm2
+[exit 1]
+
+### 2026-12-25T03:29:58 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py registry_map --as fig5_registry_map --hedef paper/figures_v3 --yeniden
+REFUSED  registry_map: balance check says 'kurulamaz': [] ["karakter_cm2 = 4.505 (threshold {'max': 4.5}; İSTEM satır 229: en çok 4.5 karakter/cm²)"]
+[exit 1]
+
+### 2026-12-25T03:30:21 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/visio --figure study_overview --floor 8.0 --json-out paper/figures_v3/qc/study_overview/fig_mm_pdf.json
+PASS  study_overview               page 177.59 x 108.80 mm, min 8.40 pt, faces Open Sans, Open Sans SemiBold
+        ~ T4: token width(s) [0.4] pt never printed
+        ~ T4: arrow head length(s) [2.117] mm against the token 1.83 mm (widths [1.693, 2.117] mm)
+        ~ T6: 2 printed glyph(s) do not reach the text layer: [{'metin': ' ', 'karakter': 'U+0020', 'glif': 555, 'font': 'Open Sans', 'not': "decodes to a space through glyph 555; the font's spaces use glyph 3"}, {'metin': ' ', 'karakter': 'U+0020', 'glif': 555, 'font': 'Open Sans', 'not': "decodes to a space through glyph 555; the font's spaces use glyph 3"}]
+        lines [0.601, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, manifest); heads [[1.693, 1.693], [2.117, 2.117]] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:30:22 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/visio --figure study_overview --uslup H --ajan paper/figures_v3/yapim/visio/study_overview.denge_ajan.json --out paper/figures_v3/qc/study_overview/denge.json
+KURULABILIR  study_overview: 0 violation(s), 0 missing -> paper\figures_v3\qc\study_overview\denge.json
+   F: kar/cm² 3.33 [2.30-4.30] · yazı kutusu 0.21 [0.13-0.28] · sayısal 0.13 · veri alanı 0.62 · derinlik 3 · akış 2/2 etiketli · ton 0.41 [0.06-0.49] · mürekkep 0.163 | beğeniye uzaklık 0.00 (0/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:30:33 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py study_overview --as fig1_study_overview --hedef paper/figures_v3 --yeniden
+  study_overview.pdf -> fig1_study_overview.pdf  sha256 2824f2854207c057...
+  study_overview.png -> fig1_study_overview.png  sha256 53dce7a19b603ed5...
+  study_overview.eps -> fig1_study_overview.eps  sha256 9ab40c207c7d3f9b...
+  study_overview.svg -> fig1_study_overview.svg  sha256 553db1eb6240478b...
+  study_overview.fig.json -> fig1_study_overview.fig.json  sha256 6470261cf9f65be8...
+  study_overview.kanit.json -> fig1_study_overview.kanit.json  sha256 5dc727fac17079d7...
+  study_overview_mm_kontrol.json -> fig1_study_overview_mm_kontrol.json  sha256 9b023703cf674ef0...
+installed: fig1_study_overview
+[exit 0]
+
+### 2026-12-25T03:31:12 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/visio --figure registry_map --floor 8.0 --json-out paper/figures_v3/qc/registry_map/fig_mm_pdf.json
+PASS  registry_map                 page 177.59 x 164.25 mm, min 8.40 pt, faces Open Sans, Open Sans SemiBold
+        ~ T4: token width(s) [0.4] pt never printed
+        ~ T6: 14 printed glyph(s) do not reach the text layer: [{'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '   ', 'karakter': 'U+0020', 'glif': 561, 'font': 'Open Sans', 'not': "decodes to a space through glyph 561; the font's spaces use glyph 3"}]
+        lines [0.601, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, manifest); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:31:12 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/visio --figure registry_map --uslup H --ajan paper/figures_v3/yapim/visio/registry_map.denge_ajan.json --out paper/figures_v3/qc/registry_map/denge.json
+KURULABILIR  registry_map: 0 violation(s), 0 missing -> paper\figures_v3\qc\registry_map\denge.json
+   F: kar/cm² 4.49 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.21 · veri alanı 0.78 · derinlik 3 · akış 0/0 etiketli · ton 0.74 [0.06-0.49] · mürekkep 0.079 | beğeniye uzaklık 2.87 (0/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:31:25 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py registry_map --as fig5_registry_map --hedef paper/figures_v3 --yeniden
+  registry_map.pdf -> fig5_registry_map.pdf  sha256 f68edef77607e72e...
+  registry_map.png -> fig5_registry_map.png  sha256 0db2fa77d81c5807...
+  registry_map.eps -> fig5_registry_map.eps  sha256 99a75ecd07ee87d2...
+  registry_map.svg -> fig5_registry_map.svg  sha256 d6af981b25a9e9a9...
+  registry_map.fig.json -> fig5_registry_map.fig.json  sha256 8bbdae32cb0150b0...
+  registry_map.kanit.json -> fig5_registry_map.kanit.json  sha256 0b284a22415c37fb...
+  registry_map_mm_kontrol.json -> fig5_registry_map_mm_kontrol.json  sha256 58c6c5b6757887e5...
+installed: fig5_registry_map
+[exit 0]
+
+### 2026-12-25T03:32:43 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig1_study_overview --out paper/figures_v3/qc/study_overview/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure               ayarli   kati  tavan(kati)   verdict  blocking
+fig1_study_overview    93.5   90.1  94.5/96=98.4  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\study_overview\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:32:44 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig5_registry_map --out paper/figures_v3/qc/registry_map/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure             ayarli   kati  tavan(kati)   verdict  blocking
+fig5_registry_map    93.5   90.1  94.5/96=98.4  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\registry_map\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:32:45 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig7_source_gap_split --out paper/figures_v3/qc/source_gap_split/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure                 ayarli   kati  tavan(kati)   verdict  blocking
+fig7_source_gap_split    92.0   92.0  100/100=100.0  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\source_gap_split\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:32:46 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig12_estimates_forest --out paper/figures_v3/qc/estimates_forest/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure                  ayarli   kati  tavan(kati)   verdict  blocking
+fig12_estimates_forest    90.0   90.0  100/100=100.0  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\estimates_forest\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:32:47 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig14_protocol_sets --out paper/figures_v3/qc/protocol_sets/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure               ayarli   kati  tavan(kati)   verdict  blocking
+fig14_protocol_sets    90.0   90.0  100/100=100.0  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\protocol_sets\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:33:22 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig1_study_overview --out paper/figures_v3/qc/study_overview/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure               ayarli   kati  tavan(kati)   verdict  blocking
+fig1_study_overview    95.7   92.2  94.5/96=98.4  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\study_overview\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:33:23 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig5_registry_map --out paper/figures_v3/qc/registry_map/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure             ayarli   kati  tavan(kati)   verdict  blocking
+fig5_registry_map    93.5   90.1  94.5/96=98.4  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\registry_map\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:33:24 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig7_source_gap_split --out paper/figures_v3/qc/source_gap_split/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure                 ayarli   kati  tavan(kati)   verdict  blocking
+fig7_source_gap_split    92.0   92.0  100/100=100.0  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\source_gap_split\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:33:25 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig12_estimates_forest --out paper/figures_v3/qc/estimates_forest/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure                  ayarli   kati  tavan(kati)   verdict  blocking
+fig12_estimates_forest    92.0   92.0  100/100=100.0  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\estimates_forest\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:33:26 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig14_protocol_sets --out paper/figures_v3/qc/protocol_sets/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure               ayarli   kati  tavan(kati)   verdict  blocking
+fig14_protocol_sets    90.0   90.0  100/100=100.0  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\protocol_sets\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:33:47 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig5_registry_map --out paper/figures_v3/qc/registry_map/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure             ayarli   kati  tavan(kati)   verdict  blocking
+fig5_registry_map    93.5   90.1  94.5/96=98.4  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\registry_map\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:33:48 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig7_source_gap_split --out paper/figures_v3/qc/source_gap_split/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure                 ayarli   kati  tavan(kati)   verdict  blocking
+fig7_source_gap_split    94.0   94.0  100/100=100.0  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\source_gap_split\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:33:49 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig14_protocol_sets --out paper/figures_v3/qc/protocol_sets/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure               ayarli   kati  tavan(kati)   verdict  blocking
+fig14_protocol_sets    90.0   90.0  100/100=100.0  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\protocol_sets\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:34:14 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig5_registry_map --out paper/figures_v3/qc/registry_map/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure             ayarli   kati  tavan(kati)   verdict  blocking
+fig5_registry_map    95.7   92.2  94.5/96=98.4  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\registry_map\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:34:15 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig14_protocol_sets --out paper/figures_v3/qc/protocol_sets/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure               ayarli   kati  tavan(kati)   verdict  blocking
+fig14_protocol_sets    92.0   92.0  100/100=100.0  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\protocol_sets\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:35:38 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/visio --figure registry_map --floor 8.0 --json-out paper/figures_v3/qc/registry_map/fig_mm_pdf.json
+PASS  registry_map                 page 177.59 x 164.25 mm, min 8.40 pt, faces Open Sans, Open Sans SemiBold
+        ~ T4: token width(s) [0.4] pt never printed
+        ~ T6: 14 printed glyph(s) do not reach the text layer: [{'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '   ', 'karakter': 'U+0020', 'glif': 561, 'font': 'Open Sans', 'not': "decodes to a space through glyph 561; the font's spaces use glyph 3"}]
+        lines [0.601, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, manifest); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:35:38 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/visio --figure registry_map --uslup H --ajan paper/figures_v3/yapim/visio/registry_map.denge_ajan.json --out paper/figures_v3/qc/registry_map/denge.json
+KURULAMAZ    registry_map: 0 violation(s), 1 missing -> paper\figures_v3\qc\registry_map\denge.json
+   - hizali izgara: Visio controller FAIL, alignment failures 0, grid issues 0
+   F: kar/cm² 4.49 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.21 · veri alanı 0.78 · derinlik 3 · akış 0/0 etiketli · ton 0.74 [0.06-0.49] · mürekkep 0.079 | beğeniye uzaklık 2.87 (0/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 1]
+
+### 2026-12-25T03:35:39 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py registry_map --as fig5_registry_map --hedef paper/figures_v3 --yeniden
+REFUSED  registry_map: controller verdict is 'FAIL', not PASS
+[exit 1]
+
+### 2026-12-25T03:35:40 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig5_registry_map --out paper/figures_v3/qc/registry_map/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure             ayarli   kati  tavan(kati)   verdict  blocking
+fig5_registry_map    95.7   92.2  94.5/96=98.4  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\registry_map\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:36:50 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/visio --figure registry_map --floor 8.0 --json-out paper/figures_v3/qc/registry_map/fig_mm_pdf.json
+PASS  registry_map                 page 177.59 x 164.25 mm, min 8.40 pt, faces Open Sans, Open Sans SemiBold
+        ~ T4: token width(s) [0.4] pt never printed
+        ~ T6: 14 printed glyph(s) do not reach the text layer: [{'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '   ', 'karakter': 'U+0020', 'glif': 561, 'font': 'Open Sans', 'not': "decodes to a space through glyph 561; the font's spaces use glyph 3"}]
+        lines [0.601, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, manifest); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:36:50 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/visio --figure registry_map --uslup H --ajan paper/figures_v3/yapim/visio/registry_map.denge_ajan.json --out paper/figures_v3/qc/registry_map/denge.json
+KURULABILIR  registry_map: 0 violation(s), 0 missing -> paper\figures_v3\qc\registry_map\denge.json
+   F: kar/cm² 4.47 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.21 · veri alanı 0.78 · derinlik 3 · akış 0/0 etiketli · ton 0.74 [0.06-0.49] · mürekkep 0.080 | beğeniye uzaklık 2.86 (0/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:37:01 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py registry_map --as fig5_registry_map --hedef paper/figures_v3 --yeniden
+  registry_map.pdf -> fig5_registry_map.pdf  sha256 89de8dbfa06db98e...
+  registry_map.png -> fig5_registry_map.png  sha256 fb1e927171bbcacd...
+  registry_map.eps -> fig5_registry_map.eps  sha256 fd2e9b8db132ca65...
+  registry_map.svg -> fig5_registry_map.svg  sha256 c9524c778dc69615...
+  registry_map.fig.json -> fig5_registry_map.fig.json  sha256 873f4743404b4ea8...
+  registry_map.kanit.json -> fig5_registry_map.kanit.json  sha256 0b284a22415c37fb...
+  registry_map_mm_kontrol.json -> fig5_registry_map_mm_kontrol.json  sha256 94a9b70a0c4b793e...
+installed: fig5_registry_map
+[exit 0]
+
+### 2026-12-25T03:37:02 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig5_registry_map --out paper/figures_v3/qc/registry_map/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure             ayarli   kati  tavan(kati)   verdict  blocking
+fig5_registry_map    95.7   92.2  94.5/96=98.4  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\registry_map\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:53:06 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure source_gap_split --floor 8.0 --json-out paper/figures_v3/qc/source_gap_split/fig_mm_pdf.json
+PASS  source_gap_split             page 177.53 x 61.00 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.5, 0.8] pt match no token [0.4, 0.6, 1.2]
+        lines [0.4, 0.5, 0.6, 0.8, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:53:07 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure source_gap_split --uslup H --ajan paper/figures_v3/yapim/charts/source_gap_split.denge_ajan.json --out paper/figures_v3/qc/source_gap_split/denge.json
+KURULABILIR  source_gap_split: 0 violation(s), 0 missing -> paper\figures_v3\qc\source_gap_split\denge.json
+   F: kar/cm² 4.07 [2.30-4.30] · yazı kutusu 0.23 [0.13-0.28] · sayısal 0.34 · veri alanı 0.48 · derinlik 2 · akış 0/0 etiketli · ton 0.85 [0.86-0.92] · mürekkep 0.102 | beğeniye uzaklık 0.00 (0/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:53:08 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure estimates_forest --floor 8.0 --json-out paper/figures_v3/qc/estimates_forest/fig_mm_pdf.json
+PASS  estimates_forest             page 177.53 x 89.10 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.8, 2.0, 6.0] pt match no token [0.4, 0.6, 1.2]
+        ~ T4: arrow head length(s) [1.27] mm against the token 1.83 mm (widths [1.27] mm)
+        lines [0.4, 0.6, 0.8, 1.2, 2.0, 6.0] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [[1.27, 1.27]] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:53:08 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure estimates_forest --uslup H --ajan paper/figures_v3/yapim/charts/estimates_forest.denge_ajan.json --out paper/figures_v3/qc/estimates_forest/denge.json
+KURULABILIR  estimates_forest: 0 violation(s), 0 missing -> paper\figures_v3\qc\estimates_forest\denge.json
+   F: kar/cm² 4.32 [2.30-4.30] · yazı kutusu 0.24 [0.13-0.28] · sayısal 0.41 · veri alanı 0.47 · derinlik 1 · akış 1/0 etiketli · ton 0.13 [0.86-0.92] · mürekkep 0.076 | beğeniye uzaklık 0.37 (2/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:53:09 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --floor 8.0 --json-out paper/figures_v3/qc/protocol_sets/fig_mm_pdf.json
+PASS  protocol_sets                page 177.53 x 76.75 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.5, 0.7, 0.8, 1.0, 1.4] pt match no token [0.4, 0.6, 1.2]
+        lines [0.4, 0.5, 0.6, 0.7, 0.8, 1.0, 1.2, 1.4] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:53:10 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure protocol_sets --uslup H --ajan paper/figures_v3/yapim/charts/protocol_sets.denge_ajan.json --out paper/figures_v3/qc/protocol_sets/denge.json
+KURULABILIR  protocol_sets: 0 violation(s), 0 missing -> paper\figures_v3\qc\protocol_sets\denge.json
+   F: kar/cm² 4.41 [2.30-4.30] · yazı kutusu 0.25 [0.13-0.28] · sayısal 0.46 · veri alanı 0.85 · derinlik 1 · akış 0/0 etiketli · ton 0.04 [0.86-0.92] · mürekkep 0.084 | beğeniye uzaklık 0.44 (2/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:53:28 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure estimates_forest --floor 8.0 --json-out paper/figures_v3/qc/estimates_forest/fig_mm_pdf.json
+PASS  estimates_forest             page 177.53 x 89.10 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.8, 2.0, 6.0] pt match no token [0.4, 0.6, 1.2]
+        ~ T4: arrow head length(s) [1.27] mm against the token 1.83 mm (widths [1.27] mm)
+        lines [0.4, 0.6, 0.8, 1.2, 2.0, 6.0] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [[1.27, 1.27]] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:53:29 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure estimates_forest --uslup H --ajan paper/figures_v3/yapim/charts/estimates_forest.denge_ajan.json --out paper/figures_v3/qc/estimates_forest/denge.json
+KURULABILIR  estimates_forest: 0 violation(s), 0 missing -> paper\figures_v3\qc\estimates_forest\denge.json
+   F: kar/cm² 4.32 [2.30-4.30] · yazı kutusu 0.24 [0.13-0.28] · sayısal 0.41 · veri alanı 0.47 · derinlik 1 · akış 1/0 etiketli · ton 0.13 [0.86-0.92] · mürekkep 0.076 | beğeniye uzaklık 0.37 (2/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:53:41 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py source_gap_split --as fig7_source_gap_split --hedef paper/figures_v3 --yeniden
+  source_gap_split.pdf -> fig7_source_gap_split.pdf  sha256 7045c87e6163725d...
+  source_gap_split.png -> fig7_source_gap_split.png  sha256 b96f03e4b13c3d91...
+  source_gap_split.eps -> fig7_source_gap_split.eps  sha256 29ceeed6d0177251...
+  source_gap_split.svg -> fig7_source_gap_split.svg  sha256 842399ff5e65aece...
+  source_gap_split.fig.json -> fig7_source_gap_split.fig.json  sha256 543d6c4ea658b5fe...
+  source_gap_split.kanit.json -> fig7_source_gap_split.kanit.json  sha256 a2aa803e2f20c45f...
+  source_gap_split.mm.json -> fig7_source_gap_split.mm.json  sha256 f325d1373309e3e9...
+installed: fig7_source_gap_split
+[exit 0]
+
+### 2026-12-25T03:53:52 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py estimates_forest --as fig12_estimates_forest --hedef paper/figures_v3 --yeniden
+  estimates_forest.pdf -> fig12_estimates_forest.pdf  sha256 3b2b38656cc4fd28...
+  estimates_forest.png -> fig12_estimates_forest.png  sha256 708778f2f377ac0b...
+  estimates_forest.eps -> fig12_estimates_forest.eps  sha256 02feba1dca56a6ed...
+  estimates_forest.svg -> fig12_estimates_forest.svg  sha256 fc6e1c6cec84a298...
+  estimates_forest.fig.json -> fig12_estimates_forest.fig.json  sha256 d99b5e9d4223ce5f...
+  estimates_forest.kanit.json -> fig12_estimates_forest.kanit.json  sha256 b5ea625c76479115...
+  estimates_forest.mm.json -> fig12_estimates_forest.mm.json  sha256 7c599ebed4a80f66...
+installed: fig12_estimates_forest
+[exit 0]
+
+### 2026-12-25T03:54:05 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py protocol_sets --as fig14_protocol_sets --hedef paper/figures_v3 --yeniden
+  protocol_sets.pdf -> fig14_protocol_sets.pdf  sha256 c2a4396d58caa289...
+  protocol_sets.png -> fig14_protocol_sets.png  sha256 a882c00d35a49325...
+  protocol_sets.eps -> fig14_protocol_sets.eps  sha256 4374203e4d06cb0e...
+  protocol_sets.svg -> fig14_protocol_sets.svg  sha256 5c479293ad22edeb...
+  protocol_sets.fig.json -> fig14_protocol_sets.fig.json  sha256 c5db89de6947e5ef...
+  protocol_sets.kanit.json -> fig14_protocol_sets.kanit.json  sha256 210247b5dc5e69ed...
+  protocol_sets.mm.json -> fig14_protocol_sets.mm.json  sha256 4a4198a2f01421c8...
+installed: fig14_protocol_sets
+[exit 0]
+
+### 2026-12-25T03:55:08 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/visio --figure registry_map --floor 8.0 --json-out paper/figures_v3/qc/registry_map/fig_mm_pdf.json
+PASS  registry_map                 page 177.59 x 164.25 mm, min 8.40 pt, faces Open Sans, Open Sans SemiBold
+        ~ T4: token width(s) [0.4] pt never printed
+        ~ T6: 14 printed glyph(s) do not reach the text layer: [{'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '   ', 'karakter': 'U+0020', 'glif': 561, 'font': 'Open Sans', 'not': "decodes to a space through glyph 561; the font's spaces use glyph 3"}]
+        lines [0.601, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, manifest); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:55:08 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/visio --figure registry_map --uslup H --ajan paper/figures_v3/yapim/visio/registry_map.denge_ajan.json --out paper/figures_v3/qc/registry_map/denge.json
+KURULAMAZ    registry_map: 0 violation(s), 1 missing -> paper\figures_v3\qc\registry_map\denge.json
+   - hizali izgara: Visio controller FAIL, alignment failures 0, grid issues 0
+   F: kar/cm² 4.47 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.21 · veri alanı 0.78 · derinlik 3 · akış 0/0 etiketli · ton 0.74 [0.06-0.49] · mürekkep 0.080 | beğeniye uzaklık 2.86 (0/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 1]
+
+### 2026-12-25T03:55:51 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/visio --figure registry_map --floor 8.0 --json-out paper/figures_v3/qc/registry_map/fig_mm_pdf.json
+PASS  registry_map                 page 177.59 x 164.25 mm, min 8.40 pt, faces Open Sans, Open Sans SemiBold
+        ~ T4: token width(s) [0.4] pt never printed
+        ~ T6: 14 printed glyph(s) do not reach the text layer: [{'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '   ', 'karakter': 'U+0020', 'glif': 561, 'font': 'Open Sans', 'not': "decodes to a space through glyph 561; the font's spaces use glyph 3"}]
+        lines [0.601, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, manifest); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:55:52 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/visio --figure registry_map --uslup H --ajan paper/figures_v3/yapim/visio/registry_map.denge_ajan.json --out paper/figures_v3/qc/registry_map/denge.json
+KURULAMAZ    registry_map: 0 violation(s), 1 missing -> paper\figures_v3\qc\registry_map\denge.json
+   - karakter_cm2 = 4.525 (threshold {'max': 4.5}; İSTEM satır 229: en çok 4.5 karakter/cm²)
+   F: kar/cm² 4.53 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.21 · veri alanı 0.71 · derinlik 3 · akış 0/0 etiketli · ton 0.74 [0.06-0.49] · mürekkep 0.081 | beğeniye uzaklık 2.87 (0/5 beğenilmeyen tarafında) | eşik dışı: karakter_cm2
+[exit 1]
+
+### 2026-12-25T03:55:53 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure estimates_forest --floor 8.0 --json-out paper/figures_v3/qc/estimates_forest/fig_mm_pdf.json
+PASS  estimates_forest             page 177.53 x 89.60 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.8, 2.0, 6.0] pt match no token [0.4, 0.6, 1.2]
+        ~ T4: arrow head length(s) [1.27] mm against the token 1.83 mm (widths [1.27] mm)
+        lines [0.4, 0.6, 0.8, 1.2, 2.0, 6.0] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [[1.27, 1.27]] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:55:54 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure estimates_forest --uslup H --ajan paper/figures_v3/yapim/charts/estimates_forest.denge_ajan.json --out paper/figures_v3/qc/estimates_forest/denge.json
+KURULAMAZ    estimates_forest: 0 violation(s), 2 missing -> paper\figures_v3\qc\estimates_forest\denge.json
+   - karakter_cm2 = 4.545 (threshold {'max': 4.5}; İSTEM satır 229: en çok 4.5 karakter/cm²)
+   - yazi_kutusu_alani = 0.2535 (threshold {'max': 0.25}; beğenilen set ölçümü 30.10.2026, MF2 rapor bölüm 1 ve DV-M bölüm 6)
+   F: kar/cm² 4.54 [2.30-4.30] · yazı kutusu 0.25 [0.13-0.28] · sayısal 0.39 · veri alanı 0.47 · derinlik 1 · akış 1/1 etiketli · ton 0.13 [0.86-0.92] · mürekkep 0.078 | beğeniye uzaklık 0.44 (2/5 beğenilmeyen tarafında) | eşik dışı: karakter_cm2, yazi_kutusu_alani
+[exit 1]
+
+### 2026-12-25T03:56:46 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/visio --figure registry_map --floor 8.0 --json-out paper/figures_v3/qc/registry_map/fig_mm_pdf.json
+PASS  registry_map                 page 177.59 x 164.25 mm, min 8.40 pt, faces Open Sans, Open Sans SemiBold
+        ~ T4: token width(s) [0.4] pt never printed
+        ~ T6: 14 printed glyph(s) do not reach the text layer: [{'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '   ', 'karakter': 'U+0020', 'glif': 561, 'font': 'Open Sans', 'not': "decodes to a space through glyph 561; the font's spaces use glyph 3"}]
+        lines [0.601, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, manifest); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:56:46 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/visio --figure registry_map --uslup H --ajan paper/figures_v3/yapim/visio/registry_map.denge_ajan.json --out paper/figures_v3/qc/registry_map/denge.json
+KURULABILIR  registry_map: 0 violation(s), 0 missing -> paper\figures_v3\qc\registry_map\denge.json
+   F: kar/cm² 4.49 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.21 · veri alanı 0.71 · derinlik 3 · akış 0/0 etiketli · ton 0.74 [0.06-0.49] · mürekkep 0.080 | beğeniye uzaklık 2.86 (0/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:56:59 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py registry_map --as fig5_registry_map --hedef paper/figures_v3 --yeniden
+  registry_map.pdf -> fig5_registry_map.pdf  sha256 8297e1d979656296...
+  registry_map.png -> fig5_registry_map.png  sha256 28f6c4a3bb8da6fd...
+  registry_map.eps -> fig5_registry_map.eps  sha256 c0c8af0aeb8d242f...
+  registry_map.svg -> fig5_registry_map.svg  sha256 672b2678c678916f...
+  registry_map.fig.json -> fig5_registry_map.fig.json  sha256 4a6c80e1191bbcc9...
+  registry_map.kanit.json -> fig5_registry_map.kanit.json  sha256 3218086d2f31d5e4...
+  registry_map_mm_kontrol.json -> fig5_registry_map_mm_kontrol.json  sha256 7a8af984f073fe1d...
+installed: fig5_registry_map
+[exit 0]
+
+### 2026-12-25T03:56:59 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/charts --figure estimates_forest --floor 8.0 --json-out paper/figures_v3/qc/estimates_forest/fig_mm_pdf.json
+PASS  estimates_forest             page 177.53 x 89.60 mm, min 8.00 pt, faces OpenSans-Regular, OpenSans-SemiBold
+        ~ T4: printed width(s) [0.8, 2.0, 6.0] pt match no token [0.4, 0.6, 1.2]
+        ~ T4: arrow head length(s) [1.27] mm against the token 1.83 mm (widths [1.27] mm)
+        lines [0.4, 0.6, 0.8, 1.2, 2.0, 6.0] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, style H); heads [[1.27, 1.27]] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T03:57:00 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/charts --figure estimates_forest --uslup H --ajan paper/figures_v3/yapim/charts/estimates_forest.denge_ajan.json --out paper/figures_v3/qc/estimates_forest/denge.json
+KURULABILIR  estimates_forest: 0 violation(s), 0 missing -> paper\figures_v3\qc\estimates_forest\denge.json
+   F: kar/cm² 4.46 [2.30-4.30] · yazı kutusu 0.25 [0.13-0.28] · sayısal 0.40 · veri alanı 0.47 · derinlik 1 · akış 1/1 etiketli · ton 0.13 [0.86-0.92] · mürekkep 0.077 | beğeniye uzaklık 0.41 (2/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T03:57:12 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py estimates_forest --as fig12_estimates_forest --hedef paper/figures_v3 --yeniden
+  estimates_forest.pdf -> fig12_estimates_forest.pdf  sha256 e8336b202e5f78be...
+  estimates_forest.png -> fig12_estimates_forest.png  sha256 dfe292b5543e24dd...
+  estimates_forest.eps -> fig12_estimates_forest.eps  sha256 c6c85537667a4d0f...
+  estimates_forest.svg -> fig12_estimates_forest.svg  sha256 89b6d118468f5796...
+  estimates_forest.fig.json -> fig12_estimates_forest.fig.json  sha256 d20b03e7aa9b2b1e...
+  estimates_forest.kanit.json -> fig12_estimates_forest.kanit.json  sha256 ccab4793a81fd41c...
+  estimates_forest.mm.json -> fig12_estimates_forest.mm.json  sha256 b4fb1d3d53790427...
+installed: fig12_estimates_forest
+[exit 0]
+
+### 2026-12-25T03:57:57 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig1_study_overview --out paper/figures_v3/qc/study_overview/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure               ayarli   kati  tavan(kati)   verdict  blocking
+fig1_study_overview    93.5   90.1  94.5/96=98.4  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\study_overview\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:57:58 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig5_registry_map --out paper/figures_v3/qc/registry_map/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure             ayarli   kati  tavan(kati)   verdict  blocking
+fig5_registry_map    93.5   90.1  94.5/96=98.4  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\registry_map\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:57:59 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig7_source_gap_split --out paper/figures_v3/qc/source_gap_split/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure                 ayarli   kati  tavan(kati)   verdict  blocking
+fig7_source_gap_split    95.0   95.0  100/100=100.0  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\source_gap_split\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:58:00 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig12_estimates_forest --out paper/figures_v3/qc/estimates_forest/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure                  ayarli   kati  tavan(kati)   verdict  blocking
+fig12_estimates_forest    95.0   95.0  100/100=100.0  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\estimates_forest\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:58:01 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig14_protocol_sets --out paper/figures_v3/qc/protocol_sets/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure               ayarli   kati  tavan(kati)   verdict  blocking
+fig14_protocol_sets    95.0   95.0  100/100=100.0  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\protocol_sets\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:58:03 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig1_study_overview --out paper/figures_v3/qc/study_overview/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure               ayarli   kati  tavan(kati)   verdict  blocking
+fig1_study_overview    95.7   92.2  94.5/96=98.4  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\study_overview\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:58:04 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig5_registry_map --out paper/figures_v3/qc/registry_map/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure             ayarli   kati  tavan(kati)   verdict  blocking
+fig5_registry_map    93.5   90.1  94.5/96=98.4  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\registry_map\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:58:05 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig7_source_gap_split --out paper/figures_v3/qc/source_gap_split/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure                 ayarli   kati  tavan(kati)   verdict  blocking
+fig7_source_gap_split    95.0   95.0  100/100=100.0  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\source_gap_split\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:58:06 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig12_estimates_forest --out paper/figures_v3/qc/estimates_forest/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure                  ayarli   kati  tavan(kati)   verdict  blocking
+fig12_estimates_forest    95.0   95.0  100/100=100.0  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\estimates_forest\qc\report.md
+[exit 0]
+
+### 2026-12-25T03:58:07 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig14_protocol_sets --out paper/figures_v3/qc/protocol_sets/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure               ayarli   kati  tavan(kati)   verdict  blocking
+fig14_protocol_sets    95.0   95.0  100/100=100.0  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\protocol_sets\qc\report.md
+[exit 0]

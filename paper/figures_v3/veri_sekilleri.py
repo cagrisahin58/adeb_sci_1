@@ -21,6 +21,7 @@ from _kart3 import *  # noqa: F401,F403
 from _kart3 import D_, f
 
 SEK = {}
+PAD = 2.1                       # points between tick labels and axis name: their text boxes stay apart (QC D4)
 
 
 def sekil(fn):
@@ -32,7 +33,7 @@ def sekil(fn):
 @sekil
 def source_gap_split():
     D, foy, okunan = _v3.veri_v1("source_gap_split").veri()
-    H = 64.0
+    H, hc = 61.0, 48.0
     cv = tuval("double", H, 4, "serit")
     w = (W2 - 1 - 3) / 3
     ks, deg = [], []
@@ -40,34 +41,45 @@ def source_gap_split():
                                             ("c100", "CIFAR-100", ["seed pair 1", "seed pair 2", "seed pair 3"], "n = 3 seed pairs"),
                                             ("in", "ImageNetV2, descriptive", ["Singh, small", "Singh, base", "Liu, base"], "n = 3"))):
         d = D[k]
-        c = kart(cv, ad, .5 + i * (w + 1.5), .5, w, H - 9.0, tint="k_coz", note=not_)
-        ax = c.axes(left=19.0, right=10.5, top=14.0, bottom=9.5, grid=None)
+        c = kart(cv, ad, .5 + i * (w + 1.5), .5, w, hc, tint="k_coz", note=not_)
+        ax = c.axes(left=19.0, right=10.5, top=12.5, bottom=9.75, grid=None)
         eksen(ax, (0, .5), (2.55, -.55), [0, .1, .2, .3, .4, .5], xl="source gap G (log units)", yt=[0, 1, 2], ylab=sat)
+        ax.xaxis.labelpad = PAD
         for j in range(3):
             s, r, g = d["sym"][j], d["dir"][j], d["D"][j]
             ax.barh(j, s, .33, color=renk("sym"), lw=0, zorder=2)
             if r >= 0:
                 ax.barh(j, r, .33, left=s, color=renk("dir"), lw=0, zorder=2)
             else:
-                ax.barh(j, -r, .33, left=g, facecolor=P.structural["dir_acik"], edgecolor=renk("dir"), lw=.8, zorder=3)
+                # lower than the bar under it, so that the end of the symmetric part (its value) stays in sight
+                ax.barh(j, -r, .15, left=g, facecolor=P.structural["dir_acik"], edgecolor=renk("dir"), lw=.8, zorder=3)
             ax.plot([g, g], [j - .38, j + .38], color=INK, lw=1.2, zorder=5, solid_capstyle="butt")
             kucuk = j in d["payda_kucuk"]
-            q = "not set" if kucuk else f(d["q"][j], 3)
-            cv.text(c.x + c.w - 1.5, c.y + 14.35 + (H - 9.0 - 23.5) * (j + .55) / 3.1, q, fontsize=KF, color=INK if not kucuk else MUTED, ha="right", va="center")
+            assert kucuk == (g <= d["delta"])
+            q = f(d["q"][j], 3) + ("*" if kucuk else "")          # printed, because the stored mean of q (sheet line 1945) contains it
+            cv.text(c.x + c.w - 1.5, c.y + 12.8 + (hc - 22.25) * (j + .55) / 3.1, q, fontsize=KF, color=INK if not kucuk else MUTED, ha="right", va="center")
             for nm, v in (("symmetric part", s), ("directional part", r), ("gap G", g), ("share q", d["q"][j])):
                 deg.append(D_(f"{k} pair {j + 1} {nm}", v, d["path"], f"b2.F_B2.K-a.{dict(zip(('symmetric part', 'directional part', 'gap G', 'share q'), ('simetrik_pay', 'yonlu_pay', 'D', 'q')))[nm]}[{j}]", "read as stored, v1 data rule"))
-        cv.text(c.x + c.w - 1.5, c.y + 11.0, "share q", fontsize=KF, color=MUTED, ha="right", va="center")
+        cv.text(c.x + c.w - 1.5, c.y + 10.0, "share q", fontsize=KF, color=MUTED, ha="right", va="center")
         if k == "in":
             ax.axvline(d["delta"], color=MUTED, lw=LW, ls=(0, (3, 2)), zorder=1)
+            m3, lim = sum(d["q"]) / 3, d["delta"]
+            assert d["payda_kucuk"] == [2] and abs(m3 - yukle(d["path"])["b2"]["F_B2"]["K-a"]["sinama"]["ort"]) < 1e-12
+            deg += [D_("in, registered limit on G", lim, d["path"], "meta.delta", "D_s <= 0.10: q_s not meaningful, K-a undecided (raporlar/konsey_2026-10-29/ON_KAYIT_2026-10-29.md:60)", 1926),
+                    D_("in, stored mean of q, not printed", m3, d["path"], "b2.F_B2.K-a.sinama.ort", "mean of all three pairs, the starred one included; without it (1.364 + 0.682) / 2 = 1.023", 1945)]
         ks.append(c)
     cv.title_strip(ks)
-    lejant(cv, 6.5)
-    anahtar(cv, 3.0, H - 4.0, [("kare", renk("sym"), "symmetric part"), ("kare", renk("dir"), "directional part"), ("kare", P.structural["dir_acik"], "negative directional part"),
-                               ("dik", INK, "total gap G"), ("dikkesik", MUTED, "registered 0.10 floor for q")])
+    lejant(cv, 10.5)
+    x = anahtar(cv, 3.0, H - 3.4, [("dikkesik", MUTED, f"registered limit on G, {f(lim)}")])
+    cv.text(x + .3, H - 3.4, f"*  G at or below {f(lim)}: q not interpreted", fontsize=KF, color=INK, ha="left", va="center")
+    anahtar(cv, 3.0, H - 7.8, [("kare", renk("sym"), "symmetric part"), ("kare", renk("dir"), "directional part"), ("kare", P.structural["dir_acik"], "negative directional part"),
+                               ("dik", INK, "total gap G")])
     son(cv, "source_gap_split", "Most of ViT-Tiny's source gap is symmetric on both CIFAR sets.", [D[k]["path"] for k in D], deg, foy,
-        "Source gap split into its two parts. Bar length gives the symmetric part and the directional part of the gap G per pair "
-        "on CIFAR-10, CIFAR-100 and ImageNetV2 (descriptive); the upright line is G, the right column the symmetric share q. "
-        "A light negative part narrows the gap, so q exceeds one; below the registered floor q is not set.")
+        "Source gap split into its two parts. Bar length gives the symmetric part and the directional part of the gap G per pair; the upright "
+        "line is G, the right column the symmetric share q. A light negative part narrows the gap, so q exceeds one; the starred "
+        "G lies below the registered limit, so its q is not interpreted.")
+
+
 
 
 # ------------------------------------------------------------------ 8
@@ -295,47 +307,167 @@ def gradient_alignment():
 # ------------------------------------------------------------------ 12
 @sekil
 def estimates_forest():
+    """Merged on 25 Dec 2026 with addendum_sensitivity (kept below, no longer installed): every estimate and interval of both."""
     m = _v3.veri_v1("estimates_forest")
     D, foy, okunan = m.veri()
-    H = 69.0
-    cv = tuval("double", H, 4, "serit", "satir_tablosu")
-    w = (W2 - 1 - 4) / 2
-    AD = {"H1, log": "H1, log", "H2, log": "H2, log"}
-    ks, deg, rh = [], [], 4.4
-    for i, (k, ad, xl, xt) in enumerate((("a", "Contrasts on panel similarity σ", (-.63, .52), [-.6, -.4, -.2, 0, .2, .4]),
-                                         ("b", "Directional terms", (-.63, .25), [-.6, -.4, -.2, 0, .2]))):
-        R = D[k]
-        c = kart(cv, ad, .5 + i * (w + 4), .5, w, H - 9.0, note=f"n = {len(R)} estimates", title_rule=False)
-        lab = [ad_kisa(r[0]) for r in R]
-        cy = cv.row_table(c, 9.0, [dict(header="estimate", x_mm=1.0), dict(header="value", x_mm=w - 1.0, align="right")],
-                          [[a, f(r[3]["e"], 3, True)] for a, r in zip(lab, R)], row_h_mm=rh, x0_mm=0.8, x1_mm=w - .8)
-        top = cy[0] - rh / 2 - c.y
-        ax = c.axes(left=26.0, right=11.5, top=top, bottom=c.h - top - rh * len(R) - 1.6, grid=None)
-        eksen(ax, xl, (len(R) - .5 + 1.6 / rh, -.5), xt, xl="log or logit units", yt=[])
-        ax.axvline(0, color=INK, lw=LW, zorder=1)
-        nlog = [j for j, r in enumerate(R) if r[1] == "log"]
-        ax.fill_between([-D["delta"], D["delta"]], min(nlog) - .5, max(nlog) + .5, color=BANT, lw=0, zorder=.4)
-        if k == "a":
-            ax.plot([D["thr"]] * 2, [-.5, .5], color=VURGU, lw=LW, ls=(0, (3, 2)), zorder=1)
-        for j, r in enumerate(R):
-            e, des = r[3], r[2] == "desc"
-            col = GRI if des else INK
-            assert k != "a" or j or (r[0].startswith("H1") and r[1] == "log")
-            ax.plot(e["c95"], [j, j], color=col, lw=LW, zorder=3)
-            ax.plot(e["c90"], [j, j], color=col, lw=1.8, zorder=3, solid_capstyle="butt")
-            ax.plot([e["e"]], [j], ls="none", marker="o" if r[1] == "log" else "D", ms=3.0, mfc=col, mec=col, mew=.4, zorder=4)
-            src = kaynak12(okunan, r[0])
-            for nm, v in (("estimate", e["e"]), ("90% interval", e["c90"]), ("95% interval", e["c95"])):
-                deg.append(D_(f"{r[0]} {nm}", v, src, f"{r[0]}: kestirim, ci90, ci95 (v1 rule)", "read as stored", r[4]))
+    R = {r[0]: r for k in "ab" for r in D[k]}
+    EJ = CUR + "kesif_ek_okumalar.json"
+    J8P = kaynak12(okunan, "ImageNetV2")
+    EK2 = "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md"
+    KOS = [("ε 8/255, PGD-10 (main)", "results/q1/konsey_ayrisim_b4.json", "eps8_secilen"), ("ε 4/255", CUR + "B109_ayrisim_e4.json", "eps4"),
+           ("ε 16/255", CUR + "B109_ayrisim_e16.json", "eps16"), ("PGD-50", CUR + "B109_ayrisim_pgd50.json", "pgd50"), ("last checkpoint", CUR + "B118_ayrisim_son.json", "son")]
+    KV = {k: yukle(p)["b4"]["F_B4"]["karsitliklar"] for _, p, k in KOS}
+    HU = yukle(EJ)["a_hucre_duzeyi"]
+    FS = {(j, f"H{q}"): 2803 + 3 * j + q for j in range(1, 5) for q in (1, 2, 3)}          # checked line by line below
+    FR = {1: 2845, 2: 2849, 3: 2853, 4: 2857}
+    SF = Path("results/C1_REFERANS_FOYU.md").read_text(encoding="utf-8").splitlines()
+
+    def satir(n, bas, v):                                   # the named sheet line must carry the start and the value
+        t = SF[n - 1]
+        if not t.startswith(bas) or f"{v:+.3f}" not in t:
+            raise SystemExit(f"sheet line {n}: {bas!r} {v:+.3f} not in {t[:120]!r}")
+        return n
+    d_ = D["delta"]
+    rh, top, alt, L0, g, VX = 3.9, 8.75, 8.15, 34.0, 2.5, 11.9
+    h1 = top + 6 * rh + alt
+    H = .5 + 2 * h1 + 1.5 + 1.5 + 5.5
+    cv = tuval("double", H, 4, "serit", "acik_panel")
+    w = (W2 - 1 - L0 - 2 * g) / 3
+    deg, fd, sayi = [], [], [0]
+
+    def cizdir(ax, c, y, e, c90, c95, col=INK, mk="o", ph=rh, kalin=False, ms=3.8, yd=None, ic=None):          # ic: value printed inside the axes at this x; yd: row of the printed value when the marks stand off it
+        if c95 is not None:
+            ax.plot(c95, [y, y], color=col, lw=LW, zorder=3)
+        ax.plot(c90, [y, y], color=col, lw=2.0, zorder=3, solid_capstyle="butt")
+        if mk:
+            ax.plot([e], [y], ls="none", marker=mk, ms=ms, mfc=col, mec=col, mew=.8 if mk == "|" else .4, zorder=4)
+        kwt = dict(fontsize=KF, color=col if col == VURGU else INK, va="center", fontweight="semibold" if kalin else "normal")
+        sayi[0] += 1
+        if ic is not None:
+            ax.text(ic, y + .05, f(e, 3, True), ha="center", **kwt)
+            return
+        cv.text(c.x + c.w - 1.9, c.y + top + ph * ((y if yd is None else yd) + .5) + .25, f(e, 3, True), ha="right", **kwt)
+
+    # upper row: the three contrasts of the two-by-two design, one row per condition
+    KK = "results/q1/konsey_kayit_kurallari.json"                 # the registered sizes of H1 and H2 from their own records
+    KS = {q["kimlik"]: (n_, q) for n_, q in enumerate(yukle(KK)["sinamalar"]) if q["blok"] == "B4"}
+    b1, b2 = (KS[k][1]["ongorulen_buyukluk"]["deger"] for k in ("H1", "H2"))
+    assert (b1, b2) == (-.2, .1) and b1 == D["thr"]
+    TAN = [("H1", "H1, A(σ, scr)", (-.63, -.07), [-.6, -.4, -.2], (-.63, b1), (-d_,), (-.15,)),
+           ("H2", "H2, I(σ)", (-.04, .53), [0, .2, .4], (b2, .53), (d_,), (0.0,)),
+           ("H3", "H3, A(ρ)", (-.14, .14), [-.1, 0, .1], (-d_, d_), (-d_, d_), (-d_, d_))]
+    lab = [a for a, *_ in KOS] + ["main, logit"]
+    ks = []
+    for i, (k, ad, xl, xt, bolge, c1, c2) in enumerate(TAN):
+        sol = L0 if i == 0 else 0
+        c = kart(cv, ad, .5 + (0 if i == 0 else L0) + i * (w + g), .5, w + sol, h1, n_exempt="the six rows are conditions of one estimate")
+        ax = c.axes(left=sol + 1.0, right=VX, top=top, bottom=alt, grid=None)
+        eksen(ax, xl, (5.5, -.5), xt, xl="log or logit units", yt=range(6) if i == 0 else [], ylab=lab if i == 0 else [])
+        ax.xaxis.labelpad = PAD
+        ax.fill_between(bolge, -.5, 4.5, color=BANT, lw=0, zorder=.3)
+        for q in c1:                                         # main registration, first row
+            ax.plot([q, q], [-.5, .5], color=VURGU, lw=LK, ls=(0, (2, 1)), zorder=1)
+        for q in c2:                                         # second addendum, rows two to five
+            ax.plot([q, q], [.5, 4.5], color=VURGU, lw=LK, ls=(0, (2, 1)), zorder=1)
+        if k == "H3":
+            ax.axvline(0, color=INK, lw=LW, zorder=1)
+        ax.axhline(4.5, .02, 1, color=KURAL, lw=LW, zorder=.5)
+        for j, (a, p, kk) in enumerate(KOS):
+            q = KV[kk][k]
+            cizdir(ax, c, j, q["kestirim"], q["ci90"], q["ci95"])
+            n = satir(FS[(j, k)], "| " + ("", "eps 4/255", "eps 16/255", "PGD-50", "son kontrol noktasi")[j] + f" | {k} |", q["kestirim"]) if j else satir(1525 + int(k[1]), f"| {k}, ", q["kestirim"])
+            deg.append(D_(f"{k} {a}: estimate, 90%, 95%", [q["kestirim"], *q["ci90"], *q["ci95"]], p, f"b4.F_B4.karsitliklar.{k}.kestirim, ci90, ci95", "read as stored", n))
+            if j:
+                fd.append((f"{k} {a}", q["kestirim"], 3))
+            else:
+                assert [q["kestirim"], *q["ci90"], *q["ci95"]] == [R[f"{k}, log"][3]["e"], *R[f"{k}, log"][3]["c90"], *R[f"{k}, log"][3]["c95"]]
+        r = R[f"{k}, logit"]
+        cizdir(ax, c, 5, r[3]["e"], r[3]["c90"], r[3]["c95"], mk="D", ms=3.5)
+        deg.append(D_(f"{k} main, logit scale: estimate, 90%, 95%", [r[3]["e"], *r[3]["c90"], *r[3]["c95"]], "results/q1/konsey_ayrisim_b4.json", f"b4.duyarlilik.yari_logit.{k}.kestirim, ci90, ci95", "read as stored", r[4]))
         ks.append(c)
+    deg += [D_("H1 registered size", b1, KK, f"sinamalar[{KS['H1'][0]}].ongorulen_buyukluk.deger", "read as stored; ON_KAYIT_2026-10-29.md:70", 2534),
+            D_("H2 registered size", b2, KK, f"sinamalar[{KS['H2'][0]}].ongorulen_buyukluk.deger", "read as stored; ON_KAYIT_2026-10-29.md:72", 2535),
+            D_("refutation limit, main registration: H1, H2 (90% interval inside), H3 (size, 95% interval off zero)", [-d_, d_], "results/q1/konsey_ayrisim_b4.json", "meta.delta", "raporlar/konsey_2026-10-29/ON_KAYIT_2026-10-29.md:70, 72, 74; first row", 2534), D_("margin delta", d_, "results/q1/konsey_ayrisim_b4.json", "meta.delta", "read as stored", 1532),
+            D_("refutation limits, second addendum: H1, H2", [-.15, 0.0], EK2, "sections 11 and 12, column 'H yanlissa'", "lines 140, 141, 156, 157; rows two to five")]
+    E2 = Path(EK2).read_text(encoding="utf-8")
+    for q in ("| ≤ −0,20 | > −0,15 |", "| ≥ +0,10 | ≤ 0 |", "| > −0,15 |"):
+        assert q in E2, q
+
+    # lower row, left: the ViT's own directional term under the five conditions
+    y2 = .5 + h1 + 1.5
+    wa = 77.0
+    a_ = kart(cv, "ρ(V-scr) in five conditions", .5, y2, wa, h1, note="n = 3 seeds")
+    ax = a_.axes(left=L0 - 1.0, right=VX, top=top, bottom=alt, grid=None)
+    YA = [0, 2, 3, 4, 5]
+    eksen(ax, (-.13, .175), (5.5, -.5), [-.1, 0, .1], xl="ρ, log units", yt=YA, ylab=["main (K-b, registered)"] + [q for q, *_ in KOS[1:]])
+    ax.fill_between([-d_, d_], -.5, .37, color=BANT, lw=0, zorder=.3)
+    ax.xaxis.labelpad = PAD
+    for q in (-d_, d_):
+        ax.plot([q, q], [-.5, .37], color=VURGU, lw=LK, ls=(0, (2, 1)), zorder=1)
+        for u in ([1.6, 2.36], [3.62, 5.5]) if q < 0 else ([1.6, 5.5],):          # open where the interval of the 16/255 row is printed
+            ax.plot([q, q], u, color=MUTED, lw=LW, ls=(0, (3, 2)), zorder=.6)
+    q16 = HU["eps16"]["hucreler"]["V-scr"]["rho"]["ci90"]
+    ax.text(-.028, 2.98, f"[{f(q16[0], 3)}, {f(q16[1], 3)}]", ha="center", va="center", fontsize=KF, color=VURGU)
+    for u in ([-.5, .37], [1.6, 2.36], [3.62, 5.5]):
+        ax.plot([0, 0], u, color=INK, lw=LW, zorder=1)
+    cv.text(a_.x + 2.0, a_.y + top + rh * 1.5, "exploratory, not registered", fontsize=KF, color=MUTED, ha="left", va="center")
+    for y, (a, p, kk) in zip(YA, KOS):
+        q = HU[kk]["hucreler"]["V-scr"]["rho"]
+        dis = abs(q["kestirim"]) > d_
+        c95 = R["K-b CIFAR-10, log"][3]["c95"] if not y else None                         # the exploratory record stores 90% intervals only
+        cizdir(ax, a_, y + .18, q["kestirim"], q["ci90"], c95, col=VURGU if dis else INK, mk="|", kalin=dis, ms=4.6, yd=y)
+        isaret(ax, q["tohumlar"], [y - .24] * 3, "vit", 0, 3.6)                               # seeds above their interval, so both show
+        if not y:
+            assert max(abs(u - v) for u, v in zip([q["kestirim"], *q["ci90"]], [R["K-b CIFAR-10, log"][3]["e"], *R["K-b CIFAR-10, log"][3]["c90"]])) < 1e-12
+        n = satir(FR[y - 1], "| " + {1: "eps 4/255", 2: "eps 16/255", 3: "PGD-50", 4: "son kontrol noktasi"}[y - 1], q["kestirim"]) if y else 1588
+        deg.append(D_(f"rho V-scr {a}: estimate, 90%, seeds", [q["kestirim"], *q["ci90"], *q["tohumlar"]], EJ, f"a_hucre_duzeyi.{kk}.hucreler.V-scr.rho", "exploratory; t interval over three seeds" if y else "registered test K-b of the main registration", n))
+        fd.append((f"rho {a}", q["kestirim"], 3))
+    # lower row, middle and right: K-b on two scales and two data sets; the ImageNetV2 pairs
+    wb = 53.0
+    wc = W2 - 1 - wa - wb - 2 * g
+    ph = 6 * rh / 4
+    b = kart(cv, "K-b, two data sets, two scales", .5 + wa + g, y2, wb, h1, n_exempt="three seeds per data set, as in the panel to the left")
+    ax = b.axes(left=17.5, right=2.0, top=top, bottom=alt, grid=None)
+    KB = ["K-b CIFAR-10, log", "K-b CIFAR-100, log", "K-b CIFAR-10, logit", "K-b CIFAR-100, logit"]
+    eksen(ax, (-.63, .28), (3.5, -.5), [-.4, 0], xl="ρ, log or logit", yt=range(4), ylab=[q.replace("K-b CIFAR-", "C") for q in KB])
+    ax.xaxis.labelpad = PAD
+    ax.fill_between([-d_, d_], -.5, 1.5, color=BANT, lw=0, zorder=.3)
+    for q in (-d_, d_):
+        ax.plot([q, q], [-.5, 1.5], color=VURGU, lw=LK, ls=(0, (2, 1)), zorder=1)
+    ax.axvline(0, color=INK, lw=LW, zorder=1)
+    ax.axhline(1.5, color=KURAL, lw=LW, zorder=.5)
+    IN = [(k, "ImageNetV2 " + k) for k in ("pair 1", "pair 2")] + [("mean", next(k for k in R if "mean" in k)), ("Liu", next(k for k in R if "Liu" in k))]
+    c = kart(cv, "ImageNetV2, descriptive", b.x + wb + g, y2, wc, h1, n_exempt="one model pair per row, image bootstrap")
+    cx = c.axes(left=12.0, right=VX, top=top, bottom=alt, grid=None)
+    eksen(cx, (-.27, .06), (3.5, -.5), [-.2, 0], xl="A(σ), log", yt=range(4), ylab=[k for k, _ in IN])
+    cx.xaxis.labelpad = PAD
+    BEK = P.structural["dir_acik"]                  # an expected size without a decision rule: not the tone of a registered region
+    J8 = yukle(J8P)
+    cx.fill_between([-.27, J8["A_sigma_IN"]["beklenti_esigi"]], 1.5, 2.5, color=BEK, lw=0, zorder=.3)
+    cx.fill_between([-.27, J8["A_sigma_scr_Liu"]["beklenti_esigi"]], 2.5, 3.5, color=BEK, lw=0, zorder=.3)
+    cx.axvline(0, color=INK, lw=LW, zorder=1)
+    deg.append(D_("ImageNetV2 expectations, no decision", [J8["A_sigma_IN"]["beklenti_esigi"], J8["A_sigma_scr_Liu"]["beklenti_esigi"]], J8P, "A_sigma_IN.beklenti_esigi, A_sigma_scr_Liu.beklenti_esigi", "read as stored", 1938))
+    for ax_, c_, L in ((ax, b, [(k, k) for k in KB]), (cx, c, IN)):
+        for y, (_, key) in enumerate(L):
+            r = R[key]
+            cizdir(ax_, c_, y, r[3]["e"], r[3]["c90"], r[3]["c95"], col=GRI if r[2] == "desc" else INK, mk="o" if r[1] == "log" else "D", ph=ph, ms=2.4 if ax_ is ax else 3.4, ic=(-.32 if r[1] == "log" else .155) if ax_ is ax else None)
+            yer_ = m.SATIR[key]
+            deg.append(D_(f"{key}: estimate, 90%, 95%", [r[3]["e"], *r[3]["c90"], *r[3]["c95"]], yer_[1], f"{yer_[2]}.{yer_[3]}, {yer_[4]}, {yer_[5]}", "read as stored", r[4]))
+    assert sayi[0] == 6 * 3 + 5 + 4 + 4
     cv.title_strip(ks)
-    lejant(cv, 6.5)
-    anahtar(cv, 2.0, H - 3.5, [("o", INK, "log scale"), ("D", INK, "logit scale"), ("o", GRI, "descriptive, image bootstrap only"),
-                               ("bant", BANT, "±0.10 band, log rows"), ("dikkesik", VURGU, "registered H1 size")], 3.5)
-    son(cv, "estimates_forest", "H1 and H2 hold on both scales; the directional term is near zero only on the log scale on CIFAR-10.", list(okunan), deg, foy,
-        "Registered estimates on two scales. Position gives the estimate; thick and thin rules are 90% and 95% intervals, over images only on "
-        "ImageNetV2 (grey marks). Contrasts on panel similarity σ holds H1, H2 and the descriptive pairs; Directional terms holds K-b and H3. "
-        "The band applies to log rows only.", sablon="tablodan_sekle")
+    cv.title_strip([a_, b, c])
+    lejant(cv, 5.0)
+    x = anahtar(cv, 2.0, H - 2.8, [("bant", BANT, "registered region"), ("bant", BEK, "expected size, no rule"), ("dikkesik", VURGU, "refutation limit"),
+                                   ("cizgi", INK, "90%, thin 95% CI"), ("dikkesik", MUTED, "±0.10, reference"), ("o:^", renk("vit"), "seed"), ("|", INK, "mean")], 1.7)
+    assert x < W2 - 2.0, x
+    f2 = foy_dogrula(fd)
+    foy = {"ana_kayit": foy, "ikinci_ek": f2}
+    son(cv, "estimates_forest", "H1, H2 and H3 keep their registered regions in every condition; the ViT's own directional term leaves the band at 16/255, on CIFAR-100 and on the logit scale.",
+        [p for _, p, _ in KOS] + [EJ] + [q for q in okunan if q != KOS[0][1]], deg, foy,
+        "Estimates by scale and condition. Thick and thin rules are 90% and 95% intervals; circles are log, diamonds logit. In H1, H2 and H3 the refutation limits follow the "
+        "main registration in the first row and the second addendum's own rules below. In ρ(V-scr) in five conditions only the first row is registered. ImageNetV2, descriptive: "
+        "expected sizes, no decision rule.")
+
 
 
 def ad_kisa(s):
@@ -432,51 +564,135 @@ def protocol_settings():
 # ------------------------------------------------------------------ 14
 @sekil
 def protocol_sets():
+    """Merged on 25 Dec 2026 with protocol_settings (kept above, no longer installed): every value of both, on shared protocol rows."""
     m = _v3.veri_v1("protocol_sets")
     MASK = m.MASK
     with tempfile.NamedTemporaryFile("w", suffix=".tex", delete=False) as t:        # only the lookup of a table the text no longer has is skipped
         t.write("\\label{tab:protocol_masks}")
     m.TEX, m.MASK = t.name, {}
-    d, k, foy = m.veri()
+    d, k, foy1 = m.veri()
+    S_, foy2 = _v3.veri_v1("protocol_settings").veri()
     A, P_ = d["ayrisim"], d["protokoller"]
-    H = 62.0
-    cv = tuval("double", H, 5, "harf", "acik_panel")
-    wa = 86.0
-    a = kart(cv, "Conditioning sets", .5, .5, wa, H - 1, harf="a", n_exempt="set sizes are printed on the bars")
-    b = kart(cv, "Measured asymmetry", wa + 5.0, .5, W2 - wa - 5.5, H - 1, note=f"n = {k} seed pairs", harf="b")
-    AC = {"raw": "every test image", "target_correct": "target right on clean", "both_correct": "source right on clean",
-          "successful_source": "own attack succeeds"}
-    ax = a.axes(left=2.5, right=5.5, top=9.5, bottom=11.0, grid=None)
-    eksen(ax, (0, 10000), (3.75, -.62), [0, 2500, 5000, 7500, 10000], xlab=["0", "2,500", "5,000", "7,500", "10,000"], xl="test images kept, N", yt=[])
-    bx = b.axes(left=5.0, right=17.0, top=9.5, bottom=11.0, grid=None)
-    eksen(bx, (0, 22), (3.75, -.62), [0, 5, 10, 15, 20], p=0, xl="CNN to ViT minus ViT to CNN (points)", yt=[])
-    deg = []
+    AC = {"raw": "every test image", "target_correct": "target right on clean", "both_correct": "source right as well",
+          "successful_source": "own attack succeeds as well"}
+    ph, ps, top, alt, lj = 9.6, 1.0, 13.0, 8.25, 5.0            # row pitch, spread row in pitches, mm above and below the axes, key strip
+    ax_h = ph * (4 + ps)
+    hc = top + ax_h + alt
+    H = .5 + hc + 1.5 + lj + .5
+    cv = tuval("double", H, 4, "serit", "acik_panel")
+    g, wa = 2.5, 47.5
+    LIM = {"C10_Linf": (-1.0, 22.6), "C100_Linf": (-1.0, 21.2), "SVHN_Linf": (-1.9, 10.7), "C10_L2": (-1.0, 18.4)}
+    olc = (W2 - 1 - wa - 4 * g - 4 * 2.0) / sum(b_ - a_ for a_, b_ in LIM.values())      # one scale (mm per point) for the four panels
+    a = kart(cv, "Conditioning sets", .5, .5, wa, hc, n_exempt="set sizes are printed on the bars")
+    cv.text(a.x + 2.0, a.y + 10.0, "CIFAR-10", fontsize=KF, color=MUTED, ha="left", va="center")
+    yl = (4 + ps - .5, -.5)
+    ax = a.axes(left=2.0, right=5.5, top=top, bottom=alt, grid=None)
+    eksen(ax, (0, 10000), yl, [0, 5000, 10000], xlab=["0", "5,000", "10,000"], xl="test images kept, N", yt=[])
+    ax.xaxis.labelpad = PAD
+    ty = lambda y: a.y + top + ph * (y + .5)  # noqa: E731
+    x0, x1 = a.x + 2.0, a.x + a.w - 2.0
+    deg, PR = [], list(PROTOKOL)
+    CIFT = [805, 806, 807]                                              # sheet lines of the three CIFAR-10 seed pairs, checked below
+    SF = Path("results/C1_REFERANS_FOYU.md").read_text(encoding="utf-8").splitlines()
+    for n_, ln_ in enumerate(CIFT):
+        t_ = SF[ln_ - 1]
+        assert t_.startswith(f"| cift {n_ + 1} |") and all(f"{P_[p]['asimetri_tohum_degerleri'][n_]:+.2f}" in t_ for p in PR) and f"{S_['C10_Linf']['spread'][n_]:.2f}" in t_, t_
     for j, (p, (ad, col, mk)) in enumerate(PROTOKOL.items()):
         q = P_[p]
         n1, n2 = q["n_CNN_to_ViT"], q["n_ViT_to_CNN"]
-        ax.barh(j + .1, n1, .22, color=col, lw=0, zorder=2)
+        cv.text(x0, ty(j - .33), ad, fontsize=KF, color=INK, ha="left", va="center", fontweight="semibold")
+        cv.text(x1, ty(j - .33), f"{n1:,}" + (f", {n2:,}" if n1 != n2 else ""), fontsize=KF, color=INK, ha="right", va="center")
+        cv.text(x0, ty(j + .04), AC[p], fontsize=KF, color=MUTED, ha="left", va="center")
+        ax.barh(j + .262, n1, .13, color=col, lw=0, zorder=2)
         if n1 != n2:
-            ax.barh(j + .36, n2, .22, color=col, lw=0, alpha=1, zorder=2)
-        yazi(ax, 0, j - .22, f"{ad}", fontweight="semibold")
-        ax.text(1.0, j - .22, f"{n1:,}" + (f" and {n2:,}" if n1 != n2 else ""), transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=KF, color=INK)
-        ax.annotate(AC[p], (0, j - .22), xytext=(ad_en(ad), 0), textcoords="offset points", ha="left", va="center", fontsize=KF, color=MUTED)
-        me, sd = q["asimetri_ort"], q["asimetri_sd"]
-        bx.plot([me - sd, me + sd], [j, j], color=INK, lw=LW, zorder=3)
-        bx.plot(q["asimetri_tohum_degerleri"], [j + .27] * k, ls="none", marker="|", ms=5, mec=MUTED, mew=.8, zorder=3)
-        bx.plot([me], [j], ls="none", marker=mk, ms=6.0, mfc=col, mec=INK, mew=.5, zorder=4)
-        bx.text(1.245, j, f"{f(me)} ± {f(sd)}", transform=bx.get_yaxis_transform(), ha="right", va="center", fontsize=KF, color=INK)
+            ax.barh(j + .402, n2, .13, color=col, lw=0, zorder=2)
         deg += [D_(f"{p} N", [n1, n2], m.DATA, f"protokoller.{p}.n_CNN_to_ViT, n_ViT_to_CNN", "mean over seed pairs", m.FOY_ROW[p][0]),
-                D_(f"{p} asymmetry", [me, sd] + list(q["asimetri_tohum_degerleri"]), m.DATA, f"protokoller.{p}.asimetri_ort, asimetri_sd, asimetri_tohum_degerleri", "read as stored", m.FOY_ROW[p][0])]
-    for a_, b_, key, ln, *_ in m.STEPS:
-        ja, jb = sorted((list(PROTOKOL).index(a_), list(PROTOKOL).index(b_)))
-        pa, pb = [P_[list(PROTOKOL)[q]]["asimetri_ort"] for q in (ja, jb)]
-        bx.plot([pa, pa, pb, pb], [ja + .42, ja + .55, ja + .55, jb - .2], color=MUTED, lw=LW, zorder=1)
-        yazi(bx, max(pa, pb) + 1.1, ja + .5, f(abs(A[key])), c=MUTED)
-        deg.append(D_(key, A[key], m.DATA, f"ayrisim.{key}", "step between two protocols", ln))
-    son(cv, "protocol_sets", "Four nested evaluation sets give four different asymmetries for the same attacks.", [m.DATA, m.SRC], deg, foy,
-        "Conditioning sets and measured asymmetry. (a) Bars give the images each protocol keeps, averaged over seed pairs (upper CNN→ViT, lower "
-        "ViT→CNN where they differ); each set lies inside the one above. (b) Squares give the asymmetry with SD, ticks single pairs, joining "
-        "rules the steps between protocols, the first being the identity term of Equation~\\eqref{eq:raw_identity}.")
+                D_(f"{p} asymmetry mean, SD", [q["asimetri_ort"], q["asimetri_sd"]], m.DATA, f"protokoller.{p}.asimetri_ort, asimetri_sd", "read as stored", m.FOY_ROW[p][0]),
+                D_(f"{p} asymmetry seed pairs", list(q["asimetri_tohum_degerleri"]), m.DATA, f"protokoller.{p}.asimetri_tohum_degerleri", "read as stored", CIFT)]
+    ys = 4 + (ps - 1) / 2                                     # the spread row
+    cv.text(x0, ty(ys - .17), "Spread over the protocols", fontsize=KF, color=INK, ha="left", va="center", fontweight="semibold")
+    cv.text(x0, ty(ys + .2), "largest minus smallest", fontsize=KF, color=MUTED, ha="left", va="center")
+    SAT = {"raw": 159, "target_correct": 160, "both_correct": 161, "successful_source": 162}
+    AD = {"C10_Linf": ("CIFAR-10", "L-inf"), "C100_Linf": ("CIFAR-100", "L-inf"), "SVHN_Linf": ("SVHN", "L-inf"), "C10_L2": ("CIFAR-10, L2", "")}
+    ks, xx, sayi = [a], a.x + wa + g, 0
+    for i, (kk, s) in enumerate(S_.items()):
+        ilk, iki = i == 0, s["n"] < 3
+        lo, hi = LIM[kk]
+        w = 2.0 + olc * (hi - lo)
+        c = kart(cv, AD[kk][0], xx, .5, w, hc, n_exempt="the number of seed pairs is printed below the title")
+        cv.text(c.x + 2.0, c.y + 10.0, (AD[kk][1] + ", " if AD[kk][1] else "") + f"{s['n']} pairs", fontsize=KF, color=MUTED, ha="left", va="center")
+        bx = c.axes(left=1.0, right=1.0, top=top, bottom=alt, grid=None)
+        eksen(bx, (lo, hi), yl, [0, 5] if iki else [q for q in (0, 5, 10, 15, 20) if q < hi], p=0, xl="points", yt=[])
+        bx.xaxis.labelpad = PAD
+        bx.axvline(0, color=INK, lw=LW, zorder=1)
+        bx.axhline(3.5, .01, .99, color=KURAL, lw=LW, zorder=.5)
+        mm = lambda v: c.x + 1.0 + (v - lo) * olc  # noqa: E731,B023
+
+        def cent(v, y, ms=3.6):                                         # ticks closer than 0.35 points step down, across the value axis only
+            on, alt_ = None, 0
+            for q in sorted(v):
+                alt_ = alt_ + 1 if on is not None and q - on < .35 else 0
+                bx.plot([q], [y + .05 * (alt_ % 3)], ls="none", marker="|", ms=ms, mec=INK, mew=.7, zorder=3)  # noqa: B023
+                on = q
+        for j, p in enumerate(PR):
+            col, r = PROTOKOL[p][1], s["rows"][p]
+            v = r["values"]
+            if iki:                                                     # pair 1 above, pair 2 below; no mean of two
+                bx.plot(v, [j - .13, j + .13], ls="none", marker="|", ms=5.5, mec=col, mew=1.4, zorder=3)
+                for n_, q in enumerate(v):
+                    cv.text(mm(9.7), ty(j + (-.19, .19)[n_]), f(q), fontsize=KF, color=INK, ha="right", va="center")
+            else:
+                me, sd = r["mean"], r["sd"]
+                bx.plot([me - sd, me + sd], [j, j], color=INK, lw=LW, zorder=3)
+                cent(v, j + .24)
+                bx.plot([me], [j], ls="none", marker="s", ms=5.0, mfc=col, mec=INK, mew=.5, zorder=4)
+                sol = me > 11.5                                         # the value stands beside its mark, clear of the SD rule
+                yaz = f(me)
+                if ilk:
+                    q = P_[p]
+                    assert abs(q["asimetri_ort"] - me) < .006 and abs(q["asimetri_sd"] - sd) < .006
+                    yaz += f" ± {f(sd)}"
+                kay = max(sd * olc, max(abs(q - me) for q in v) * olc, .9) + 1.6
+                cv.text(mm(me) + (-kay if sol else kay), ty(j), yaz, fontsize=KF, color=INK, ha="right" if sol else "left", va="center")
+                deg.append(D_(f"{s['label']} {p} mean, SD", [me, sd], s["path"], f"protocols.{p}.diff.mean, std", "mean and SD over seed pairs", SAT[p]))
+            deg.append(D_(f"{s['label']} {p} seed pairs", v, s["path"], f"protocols.{p}.diff.values", "read as stored" if ilk or iki else "read as stored; the sheet prints only mean and SD of these pairs", CIFT if ilk else SAT[p] if iki else None))
+            sayi += len(v) + (0 if iki else 2)
+        if ilk:                                                         # steps between neighbouring protocols, printed at their joining rules
+            for a_, b_, key, ln, *_ in m.STEPS:
+                ja, jb = sorted((PR.index(a_), PR.index(b_)))
+                pa, pb = [P_[PR[q]]["asimetri_ort"] for q in (ja, jb)]
+                bx.plot([pa, pa, pb, pb], [ja + .45, ja + .55, ja + .55, jb - .14], color=MUTED, lw=LW, zorder=1)
+                sag = max(pa, pb) < 15
+                cv.text(mm(max(pa, pb)) + 1.9 if sag else mm(min(pa, pb)) - 1.7, ty(ja + .55), f(abs(A[key])), fontsize=KF, color=MUTED, ha="left" if sag else "right", va="center")
+                deg.append(D_(key, A[key], m.DATA, f"ayrisim.{key}", "step between two protocols", ln))
+        S = list(s["spread"])
+        if iki:
+            for n_, v in enumerate(S):
+                y = ys + (-.2, .2)[n_]
+                bx.plot([0, v], [y, y], color=KURAL, lw=LK, zorder=1)
+                bx.plot([v], [y], ls="none", marker="|", ms=5, mec=INK, mew=1.0, zorder=3)
+                cv.text(mm(9.7), ty(y), f(v), fontsize=KF, color=INK, ha="right", va="center")
+        else:
+            me = sum(S) / len(S)
+            bx.plot([0, me], [ys, ys], color=KURAL, lw=LK, zorder=1)
+            cent(S, ys + .24)
+            bx.plot([me], [ys], ls="none", marker="s", ms=5.0, mfc=GRI, mec=INK, mew=.5, zorder=4)
+            cv.text(mm(max(S)) + 1.6, ty(ys), f(me), fontsize=KF, color=INK, ha="left", va="center")
+        sayi += len(S)
+        deg.append(D_(f"{s['label']} spread", S, s["path"], "protocol_spread_pp.values", "per pair, read as stored; printed: mean of three pairs (sheet line 163), SVHN per pair", CIFT if ilk else 163 if iki else None))
+        ks.append(c)
+        xx += w + g
+    assert sayi == 3 * 4 * 5 + 8 + 3 * 3 + 2, sayi
+    cv.title_strip(ks)
+    lejant(cv, lj)
+    anahtar(cv, 2.0, H - 2.8, [("s", GRI, "mean of three pairs"), ("cizgi", INK, "± SD"), ("|", INK, "one pair (SVHN: 1 above, 2 below)")], 4.0)
+    cv.text(W2 - 2.5, H - 2.8, "asymmetry: CNN to ViT minus ViT to CNN", fontsize=KF, color=INK, ha="right", va="center")
+    foy = {"kumeler": foy1, "ayarlar": foy2}
+    son(cv, "protocol_sets", "Four nested evaluation sets give four different asymmetries for the same attacks, in every setting.", [m.DATA, m.SRC] + sorted({s["path"] for s in S_.values()}), deg, foy,
+        "Conditioning sets and measured asymmetry. Conditioning sets: images each protocol keeps (upper bar CNN→ViT), each set inside the one above. CIFAR-10, CIFAR-100, SVHN "
+        "and CIFAR-10, L2: transfer asymmetry on the same rows and scale; squares are means over three pairs with SD, ticks single pairs, grey rules steps, the first the identity "
+        "term of Equation~\\eqref{eq:raw_identity}. Last row: spread.")
+
 
 
 def ad_en(s):

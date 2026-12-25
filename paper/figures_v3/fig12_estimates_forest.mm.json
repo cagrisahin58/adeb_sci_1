@@ -1,35 +1,91 @@
 {
  "canvas_mm": [
   177.53,
-  69.0
+  89.6
  ],
  "cards": [
   {
    "letter": "",
-   "name": "Contrasts on panel similarity σ",
-   "title": "Contrasts on panel similarity σ",
+   "name": "H1, A(σ, scr)",
+   "title": "H1, A(σ, scr)",
    "tint": "kart_beyaz",
    "naming": "strip",
    "badge": false,
    "rect_mm": [
     0.5,
     0.5,
-    86.765,
-    60.5
+    80.343,
+    40.8
    ]
   },
   {
    "letter": "",
-   "name": "Directional terms",
-   "title": "Directional terms",
+   "name": "H2, I(σ)",
+   "title": "H2, I(σ)",
    "tint": "kart_beyaz",
    "naming": "strip",
    "badge": false,
    "rect_mm": [
-    90.765,
+    82.843,
+    0.5,
+    128.687,
+    40.8
+   ]
+  },
+  {
+   "letter": "",
+   "name": "H3, A(ρ)",
+   "title": "H3, A(ρ)",
+   "tint": "kart_beyaz",
+   "naming": "strip",
+   "badge": false,
+   "rect_mm": [
+    131.187,
     0.5,
     177.03,
-    60.5
+    40.8
+   ]
+  },
+  {
+   "letter": "",
+   "name": "ρ(V-scr) in five conditions",
+   "title": "ρ(V-scr) in five conditions",
+   "tint": "kart_beyaz",
+   "naming": "strip",
+   "badge": false,
+   "rect_mm": [
+    0.5,
+    42.3,
+    77.5,
+    82.6
+   ]
+  },
+  {
+   "letter": "",
+   "name": "K-b, two data sets, two scales",
+   "title": "K-b, two data sets, two scales",
+   "tint": "kart_beyaz",
+   "naming": "strip",
+   "badge": false,
+   "rect_mm": [
+    80.0,
+    42.3,
+    133.0,
+    82.6
+   ]
+  },
+  {
+   "letter": "",
+   "name": "ImageNetV2, descriptive",
+   "title": "ImageNetV2, descriptive",
+   "tint": "kart_beyaz",
+   "naming": "strip",
+   "badge": false,
+   "rect_mm": [
+    135.5,
+    42.3,
+    177.03,
+    82.6
    ]
   },
   {
@@ -41,14 +97,14 @@
    "badge": false,
    "rect_mm": [
     0.5,
-    62.0,
+    84.1,
     177.03,
-    68.5
+    89.1
    ]
   }
  ],
- "texts": 54,
- "marks": 47,
+ "texts": 88,
+ "marks": 126,
  "sizes_pt": [
   8.0,
   9.0
@@ -59,17 +115,29 @@
  ],
  "fallback_faces": [],
  "min_text_clearance_mm": {
-  "": 1.666,
-  "Contrasts on panel similarity σ": 1.0,
-  "Directional terms": 1.0
+  "": 0.966,
+  "H1, A(σ, scr)": 0.84,
+  "H2, I(σ)": 0.84,
+  "H3, A(ρ)": 0.84,
+  "ImageNetV2, descriptive": 0.84,
+  "K-b, two data sets, two scales": 0.84,
+  "ρ(V-scr) in five conditions": 0.84
  },
  "min_axes_clearance_mm": {
-  "Contrasts on panel similarity σ": 2.702,
-  "Directional terms": 11.5
+  "H1, A(σ, scr)": 0.84,
+  "H2, I(σ)": 0.84,
+  "H3, A(ρ)": 0.84,
+  "ImageNetV2, descriptive": 0.84,
+  "K-b, two data sets, two scales": 0.84,
+  "ρ(V-scr) in five conditions": 0.84
  },
  "min_mark_clearance_mm": {
-  "Contrasts on panel similarity σ": 1.129,
-  "Directional terms": 1.129
+  "H1, A(σ, scr)": 1.108,
+  "H2, I(σ)": 1.078,
+  "H3, A(ρ)": 1.108,
+  "ImageNetV2, descriptive": 1.129,
+  "K-b, two data sets, two scales": 1.129,
+  "ρ(V-scr) in five conditions": 0.834
  },
  "tolerances_mm": {
   "text_clear": 0.8,
@@ -79,9 +147,9 @@
   "overlap": 0.1
  },
  "a4": {
-  "height_mm": 69.0,
+  "height_mm": 89.6,
   "budget_mm": 165.327,
-  "slack_mm": 96.327,
+  "slack_mm": 75.727,
   "qc_tolerance_pt": 1.0,
   "within_budget": true,
   "passes_qc_only_by_its_tolerance": false
@@ -94,8 +162,12 @@
    "strip"
   ],
   "panels": {
-   "Contrasts on panel similarity σ": "strip",
-   "Directional terms": "strip",
+   "H1, A(σ, scr)": "strip",
+   "H2, I(σ)": "strip",
+   "H3, A(ρ)": "strip",
+   "ρ(V-scr) in five conditions": "strip",
+   "K-b, two data sets, two scales": "strip",
+   "ImageNetV2, descriptive": "strip",
    "": "none"
   },
   "badges": [],
@@ -103,30 +175,43 @@
   "strips": [
    {
     "cards": [
-     "Contrasts on panel similarity σ",
-     "Directional terms"
+     "H1, A(σ, scr)",
+     "H2, I(σ)",
+     "H3, A(ρ)"
     ],
     "baseline_mm": 5.733
+   },
+   {
+    "cards": [
+     "ρ(V-scr) in five conditions",
+     "K-b, two data sets, two scales",
+     "ImageNetV2, descriptive"
+    ],
+    "baseline_mm": 47.533
    }
   ],
   "flows": []
  },
  "sunum": {
-  "kalip": "satir_tablosu",
-  "device": "row_table",
+  "kalip": "acik_panel",
+  "device": "title_rule",
   "drawn": {
-   "row_table": true
+   "title_rule": true
   },
-  "open_panels": 3,
-  "title_rules": 0,
+  "open_panels": 7,
+  "title_rules": 6,
   "rules": 0,
   "outer_frames": 0,
-  "row_tables": 2,
+  "row_tables": 0,
   "stacks": 0
  },
  "sample_size": {
-  "Contrasts on panel similarity σ": "n",
-  "Directional terms": "n",
+  "H1, A(σ, scr)": "exempt: the six rows are conditions of one estimate",
+  "H2, I(σ)": "exempt: the six rows are conditions of one estimate",
+  "H3, A(ρ)": "exempt: the six rows are conditions of one estimate",
+  "ρ(V-scr) in five conditions": "n",
+  "K-b, two data sets, two scales": "exempt: three seeds per data set, as in the panel to the left",
+  "ImageNetV2, descriptive": "exempt: one model pair per row, image bootstrap",
   "": "exempt: key to the marks above"
  },
  "allowed": [],

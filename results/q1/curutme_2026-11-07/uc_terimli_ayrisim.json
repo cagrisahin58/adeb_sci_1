@@ -1,0 +1,469 @@
+{
+ "KESIFSEL_ON_KAYITLI_DEGIL": true,
+ "tarih": "2026-12-25T00:04:44+00:00",
+ "neden": "Iki terimli pay (simetrik / G) her-ikisi-dogru protokolunde gecersizdir: panel uyesinin w'si ortak maskede ese gore degisir ve sadelesmez. raporlar/hakem_2026-12-25/01_hakem_ve_kisaltma_plani.md M1.",
+ "tanimlar": {
+  "G": "ort_c [log T_Rc - log T_Vc]",
+  "simetrik": "sigma_R - sigma_V",
+  "yonlu": "-(rho_R - rho_V) / 2",
+  "panel_kaymasi": "ort_c [log w_c (R ile ortak maske) - log w_c (V ile ortak maske)]",
+  "ozdeslik": "G = simetrik + yonlu + panel_kaymasi",
+  "protokoller": {
+   "hedef_dogru": "T ve w hedefin temiz-dogru maskesinde",
+   "her_ikisi_dogru": "T ve w ciftin ortak temiz-dogru maskesinde",
+   "kayit_tanimli": "T ortak maskede, w hedef-dogru"
+  },
+  "kestirici": "log olcek, oranlar yuzde, bolunmus yari (w cift, T tek indeksli ve tersi), yedi uyeli birincil panel; ortalamalar uc tohum cifti uzerinden"
+ },
+ "girdiler": {
+  "cifar10": [
+   "results/q1/konsey_b4_matris",
+   "raporlar/konsey_2026-10-29/hucre_tablosu.json"
+  ],
+  "cifar100": [
+   "results/q1/konsey_b9_c100/matris",
+   "raporlar/konsey_2026-10-29/hucre_tablosu_b9.json"
+  ]
+ },
+ "cifar10": {
+  "panel": [
+   "Wong2020Fast",
+   "Engstrom2019Robustness",
+   "Carmon2019Unlabeled",
+   "Gowal2020Uncovering_28_10_extra",
+   "Sehwag2021Proxy_R18",
+   "Addepalli2022Efficient_RN18",
+   "Rade2021Helper_R18_ddpm"
+  ],
+  "tohum_ciftleri": [
+   [
+    "ResNet18_AT_s1001",
+    "ViT_Tiny_AT_s2001"
+   ],
+   [
+    "ResNet18_AT_s1002",
+    "ViT_Tiny_AT_s2002"
+   ],
+   [
+    "ResNet18_AT_s1003",
+    "ViT_Tiny_AT_s2003"
+   ]
+  ],
+  "hedef_dogru": {
+   "G": {
+    "tohumlar": [
+     0.39078201317488626,
+     0.3872735645578249,
+     0.38998897064756965
+    ],
+    "ortalama": 0.3893481827934269
+   },
+   "simetrik": {
+    "tohumlar": [
+     0.367501853064629,
+     0.3595098027496789,
+     0.366648184925529
+    ],
+    "ortalama": 0.3645532802466123
+   },
+   "yonlu": {
+    "tohumlar": [
+     0.023280160110257624,
+     0.027763761808146645,
+     0.023340785722040236
+    ],
+    "ortalama": 0.024794902546814834
+   },
+   "panel_kaymasi": {
+    "tohumlar": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ortalama": 0.0
+   },
+   "simetrik_bolu_simetrik_arti_yonlu": {
+    "tohumlar": [
+     0.9404267358133521,
+     0.9283096902319004,
+     0.9401501389044841
+    ],
+    "ortalama": 0.9362955216499121
+   },
+   "simetrik_bolu_G": {
+    "tohumlar": [
+     0.9404267358133531,
+     0.9283096902319019,
+     0.9401501389044831
+    ],
+    "ortalama": 0.9362955216499126
+   },
+   "rho_V": {
+    "tohumlar": [
+     0.024812601580215383,
+     0.007095290278063692,
+     0.003749854943801978
+    ],
+    "ortalama": 0.011885915600693684
+   }
+  },
+  "her_ikisi_dogru": {
+   "G": {
+    "tohumlar": [
+     0.7105186952264859,
+     0.728834299930077,
+     0.7671042282276739
+    ],
+    "ortalama": 0.735485741128079
+   },
+   "simetrik": {
+    "tohumlar": [
+     0.4225744564495175,
+     0.4146524274779205,
+     0.43511178126708916
+    ],
+    "ortalama": 0.42411288839817574
+   },
+   "yonlu": {
+    "tohumlar": [
+     0.09171557416889321,
+     0.09983708618856148,
+     0.10358433345076104
+    ],
+    "ortalama": 0.09837899793607191
+   },
+   "panel_kaymasi": {
+    "tohumlar": [
+     0.19622866460807664,
+     0.21434478626359477,
+     0.2284081135098237
+    ],
+    "ortalama": 0.2129938547938317
+   },
+   "simetrik_bolu_simetrik_arti_yonlu": {
+    "tohumlar": [
+     0.8216656580750568,
+     0.8059492301853194,
+     0.8077128632995343
+    ],
+    "ortalama": 0.8117759171866368
+   },
+   "simetrik_bolu_G": {
+    "tohumlar": [
+     0.5947407989241115,
+     0.568925512311511,
+     0.5672133789072917
+    ],
+    "ortalama": 0.5769598967143047
+   },
+   "rho_V": {
+    "tohumlar": [
+     0.2013215100448675,
+     0.17477767880117703,
+     0.18910132221447165
+    ],
+    "ortalama": 0.1884001703535054
+   }
+  },
+  "kayit_tanimli": {
+   "G": {
+    "tohumlar": [
+     0.7105186952264859,
+     0.728834299930077,
+     0.7671042282276739
+    ],
+    "ortalama": 0.735485741128079
+   },
+   "simetrik": {
+    "tohumlar": [
+     0.5096886115102212,
+     0.5105160588818166,
+     0.5385461778704699
+    ],
+    "ortalama": 0.5195836160875026
+   },
+   "yonlu": {
+    "tohumlar": [
+     0.2008300837162651,
+     0.2183182410482603,
+     0.22855805035720367
+    ],
+    "ortalama": 0.21590212504057638
+   },
+   "panel_kaymasi": {
+    "tohumlar": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ortalama": 0.0
+   },
+   "simetrik_bolu_simetrik_arti_yonlu": {
+    "tohumlar": [
+     0.7173472210294929,
+     0.7004555890561058,
+     0.7020508531346948
+    ],
+    "ortalama": 0.7066178877400978
+   },
+   "simetrik_bolu_G": {
+    "tohumlar": [
+     0.7173472210294932,
+     0.7004555890561058,
+     0.7020508531346945
+    ],
+    "ortalama": 0.7066178877400979
+   },
+   "rho_V": {
+    "tohumlar": [
+     0.49449887596809466,
+     0.47793659105881675,
+     0.5042638839580192
+    ],
+    "ortalama": 0.4922331169949769
+   }
+  },
+  "artis_her_ikisi_dogru_eksi_hedef_dogru": {
+   "G": 0.34613755833465204,
+   "simetrik": 0.059559608151563415,
+   "yonlu": 0.07358409538925707,
+   "panel_kaymasi": 0.2129938547938317
+  },
+  "artis_payi": {
+   "simetrik": 0.1720691867075,
+   "yonlu": 0.2125862785399169,
+   "panel_kaymasi": 0.6153445347525835
+  },
+  "girdi_sha256": "2178cf015668c5843cb452331cc9f9c017fc79e4172da77bad1f29be2ad7b23a",
+  "girdi_dosya_sayisi": 97
+ },
+ "cifar100": {
+  "panel": [
+   "C100_Rice2020Overfitting",
+   "C100_Rade2021Helper_R18_ddpm",
+   "C100_Addepalli2022Efficient_RN18",
+   "C100_Sehwag2021Proxy",
+   "C100_Pang2022Robustness_WRN28_10",
+   "C100_Wang2023Better_WRN-28-10",
+   "C100_Jia2022LAS-AT_34_10"
+  ],
+  "tohum_ciftleri": [
+   [
+    "C100_ResNet18_AT_s1001",
+    "C100_ViT_Tiny_AT_s2001"
+   ],
+   [
+    "C100_ResNet18_AT_s1002",
+    "C100_ViT_Tiny_AT_s2002"
+   ],
+   [
+    "C100_ResNet18_AT_s1003",
+    "C100_ViT_Tiny_AT_s2003"
+   ]
+  ],
+  "hedef_dogru": {
+   "G": {
+    "tohumlar": [
+     0.3880467036990032,
+     0.4585194155509882,
+     0.4475934722507078
+    ],
+    "ortalama": 0.43138653050023307
+   },
+   "simetrik": {
+    "tohumlar": [
+     0.32899224998523147,
+     0.3949599705860063,
+     0.3625121029644124
+    ],
+    "ortalama": 0.3621547745118834
+   },
+   "yonlu": {
+    "tohumlar": [
+     0.0590544537137718,
+     0.0635594449649817,
+     0.08508136928629509
+    ],
+    "ortalama": 0.06923175598834953
+   },
+   "panel_kaymasi": {
+    "tohumlar": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ortalama": 0.0
+   },
+   "simetrik_bolu_simetrik_arti_yonlu": {
+    "tohumlar": [
+     0.8478161181351545,
+     0.8613811262744363,
+     0.8099137396743824
+    ],
+    "ortalama": 0.8397036613613245
+   },
+   "simetrik_bolu_G": {
+    "tohumlar": [
+     0.8478161181351548,
+     0.8613811262744359,
+     0.8099137396743818
+    ],
+    "ortalama": 0.8397036613613241
+   },
+   "rho_V": {
+    "tohumlar": [
+     0.13430050956636608,
+     0.12332239261596849,
+     0.1701834262223194
+    ],
+    "ortalama": 0.142602109468218
+   }
+  },
+  "her_ikisi_dogru": {
+   "G": {
+    "tohumlar": [
+     0.7895537244195312,
+     0.8374824889822632,
+     0.8016928763063778
+    ],
+    "ortalama": 0.8095763632360574
+   },
+   "simetrik": {
+    "tohumlar": [
+     0.3740200993550534,
+     0.43345870000387765,
+     0.3947001240355935
+    ],
+    "ortalama": 0.40072630779817486
+   },
+   "yonlu": {
+    "tohumlar": [
+     0.14894652584959384,
+     0.14469760682992217,
+     0.16032202816525298
+    ],
+    "ortalama": 0.15132205361492299
+   },
+   "panel_kaymasi": {
+    "tohumlar": [
+     0.2665870992148833,
+     0.2593261821484627,
+     0.24667072410553148
+    ],
+    "ortalama": 0.25752800182295915
+   },
+   "simetrik_bolu_simetrik_arti_yonlu": {
+    "tohumlar": [
+     0.7151892325991013,
+     0.7497258005843777,
+     0.7111430101852276
+    ],
+    "ortalama": 0.7253526811229022
+   },
+   "simetrik_bolu_G": {
+    "tohumlar": [
+     0.47371076569872145,
+     0.5175734486468263,
+     0.49233333075639496
+    ],
+    "ortalama": 0.49453918170064765
+   },
+   "rho_V": {
+    "tohumlar": [
+     0.2972319442905119,
+     0.2521054358351891,
+     0.31015311973991516
+    ],
+    "ortalama": 0.2864968332885387
+   }
+  },
+  "kayit_tanimli": {
+   "G": {
+    "tohumlar": [
+     0.7895537244195312,
+     0.8374824889822632,
+     0.8016928763063778
+    ],
+    "ortalama": 0.8095763632360574
+   },
+   "simetrik": {
+    "tohumlar": [
+     0.49154399811282945,
+     0.546335103724884,
+     0.505736080246846
+    ],
+    "ortalama": 0.5145383940281866
+   },
+   "yonlu": {
+    "tohumlar": [
+     0.29800972630670103,
+     0.29114738525737927,
+     0.2959567960595316
+    ],
+    "ortalama": 0.2950379692078707
+   },
+   "panel_kaymasi": {
+    "tohumlar": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ortalama": 0.0
+   },
+   "simetrik_bolu_simetrik_arti_yonlu": {
+    "tohumlar": [
+     0.6225592798947356,
+     0.6523540622190306,
+     0.6308351928695101
+    ],
+    "ortalama": 0.6352495116610921
+   },
+   "simetrik_bolu_G": {
+    "tohumlar": [
+     0.622559279894735,
+     0.6523540622190307,
+     0.63083519286951
+    ],
+    "ortalama": 0.6352495116610919
+   },
+   "rho_V": {
+    "tohumlar": [
+     0.6875889766920913,
+     0.6288000484825351,
+     0.6921892064439316
+    ],
+    "ortalama": 0.6695260772061861
+   }
+  },
+  "artis_her_ikisi_dogru_eksi_hedef_dogru": {
+   "G": 0.37818983273582435,
+   "simetrik": 0.03857153328629148,
+   "yonlu": 0.08209029762657345,
+   "panel_kaymasi": 0.25752800182295915
+  },
+  "artis_payi": {
+   "simetrik": 0.10198987372892894,
+   "yonlu": 0.21706109080916436,
+   "panel_kaymasi": 0.680949035461906
+  },
+  "girdi_sha256": "edb919cb42b5b4162385a0c42e66f23aab3064dce79cace191f2a88570b12503",
+  "girdi_dosya_sayisi": 97
+ },
+ "denetim": {
+  "dosya": "results/q1/curutme_2026-11-07/her_ikisi_tutarli.json",
+  "en_buyuk_mutlak_fark": {
+   "cifar10": {
+    "G": 0.0,
+    "rho_V": 8.326672684688674e-17
+   },
+   "cifar100": {
+    "G": 0.0,
+    "rho_V": 2.7755575615628914e-16
+   }
+  }
+ },
+ "meta": {
+  "betik": "experiments/q1_kesif_uc_terimli_ayrisim.py",
+  "betik_sha256": "dd97834d34128fc14d384178352253907cb54ae32a0a45954127498493761856"
+ }
+}

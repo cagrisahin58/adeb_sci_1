@@ -2,20 +2,20 @@
  "protocol_sets": {
   "page_mm": [
    177.53,
-   62.0
+   76.75
   ],
   "fonts": [
    "OpenSans-Regular",
    "OpenSans-SemiBold"
   ],
   "min_pt": 8.0,
-  "spans": 36,
+  "spans": 80,
   "issues": [],
   "checks": {
    "page_size": {
     "verdict": "PASS",
     "issues": [],
-    "detail": "177.530 x 62.000 mm"
+    "detail": "177.530 x 76.750 mm"
    },
    "fonts": {
     "verdict": "PASS",
@@ -30,7 +30,7 @@
    "text_overlap": {
     "verdict": "PASS",
     "issues": [],
-    "detail": "36 spans"
+    "detail": "80 spans"
    },
    "box_spill": {
     "verdict": "PASS",
@@ -39,10 +39,10 @@
    }
   },
   "inputs": {
-   "page_text_sha256": "6d2610285476d53e6c8088361c5b0b02f829ed40eb34f12d035bff07cf2990ba",
-   "spans": 36,
-   "lines": 34,
-   "drawings": 44,
+   "page_text_sha256": "3eae518b35efca983e93ee0201e013a13a9742cafb4dd207e8018c79a16ae8c0",
+   "spans": 80,
+   "lines": 80,
+   "drawings": 137,
    "closed_boxes": 0
   },
   "verdict": "PASS",
@@ -53,7 +53,11 @@
     0.4,
     0.5,
     0.6,
-    0.8
+    0.7,
+    0.8,
+    1.0,
+    1.2,
+    1.4
    ],
    "tokenlar_pt": {
     "ince": 0.4,
@@ -62,10 +66,14 @@
     "eksen": 0.6
    },
    "basili_uzunluk_mm": {
-    "0.400": 164.03,
-    "0.500": 33.88,
-    "0.600": 243.4,
-    "0.800": 21.12
+    "0.400": 146.53,
+    "0.500": 105.9,
+    "0.600": 531.2,
+    "0.700": 57.15,
+    "0.800": 7.41,
+    "1.000": 3.52,
+    "1.200": 69.58,
+    "1.400": 15.52
    },
    "ok_ucu": {
     "basili_mm": [],
@@ -77,8 +85,7 @@
     "adaylar": []
    },
    "sorunlar": [
-    "printed width(s) [0.5, 0.8] pt match no token [0.4, 0.6, 1.2]",
-    "token width(s) [1.2] pt never printed"
+    "printed width(s) [0.5, 0.7, 0.8, 1.0, 1.4] pt match no token [0.4, 0.6, 1.2]"
    ],
    "uyumlu": false,
    "token_kaynagi": "style H",
@@ -95,8 +102,7 @@
    "metinden_gecen": []
   },
   "uyarilar": [
-   "T4: printed width(s) [0.5, 0.8] pt match no token [0.4, 0.6, 1.2]",
-   "T4: token width(s) [1.2] pt never printed"
+   "T4: printed width(s) [0.5, 0.7, 0.8, 1.0, 1.4] pt match no token [0.4, 0.6, 1.2]"
   ]
  }
 }

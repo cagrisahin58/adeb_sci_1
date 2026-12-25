@@ -1,23 +1,23 @@
 <!-- scoring: ayarli -->
 # Figure QC report
 
-Generated 2026-12-24T18:48:39+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
+Generated 2026-12-25T00:58:02+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
 
 | Figure | Adjusted | Strict | Strict ceiling | Verdict | Strict verdict | Blocking | Warnings |
 |---|---:|---:|---|---|---|---|---:|
-| fig1_study_overview | 94.6 | 91.1 | 94.5/96 = 98.4 (90 = 86.4) | PASS | PASS | - | 0 |
+| fig1_study_overview | 95.7 | 92.2 | 94.5/96 = 98.4 (90 = 86.4) | PASS | PASS | - | 0 |
 
-## fig1_study_overview -- ayarli: 94.6/100 PASS (ceiling 93/93 = 100.0)
+## fig1_study_overview -- ayarli: 95.7/100 PASS (ceiling 93/93 = 100.0)
 
 | Check | Pts | Status | Detail |
 |---|---:|---|---|
 | A1 Placed scale within 2% of 1.000 | 6/6 | PASS | kind double: canvas 503.40pt, venue 503.23pt, scale 0.9997 |
-| A2 Minimum rendered type >= 8pt | 8/8 | PASS | smallest 8.40pt on 'one mark per run' |
-| A3 All sizes on the derived 3-step scale | 2/4 | WARN | printed 8.397->8.4 (style size), 8.422->8.4 (style size), 8.997->9 (Visio lattice 0.6 pt, manifest; venue steps [8.0, 9.0, 10.0]); off-scale [9.597, 9.622] [style H sizes [8.0, 8.4, 9.0]] |
-| A4 Height within the float budget (no tolerance) | 4/4 | PASS | 6.208in vs budget 6.509in |
+| A2 Minimum rendered type >= 8pt | 8/8 | PASS | smallest 8.40pt on 'a' |
+| A3 All sizes on the derived 3-step scale | 3/4 | WARN | printed 8.397->8.4 (style size), 8.422->8.4 (style size) (Visio lattice 0.6 pt, manifest; venue steps [8.0, 9.0, 10.0]); off-scale [9.622] [style H sizes [8.0, 8.4, 9.0]] |
+| A4 Height within the float budget (no tolerance) | 4/4 | PASS | 4.283in vs budget 6.509in |
 | A5 No dead margin band over 6% | 4/4 | PASS | margins balanced |
 | A6 Panel frames aligned | 4/4 | PASS | single panel |
-| B1 Every colour bound in the palette | 5/5 | PASS | 40 colours, all bound |
+| B1 Every colour bound in the palette | 5/5 | PASS | 34 colours, all bound |
 | B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 6.8 (mitigated by marker/linestyle/hatch) |
 | B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 0.9 (mitigated) |
 | B4 Every series has a non-colour channel | 3/3 | PASS | all series redundant |
@@ -31,23 +31,23 @@ Generated 2026-12-24T18:48:39+00:00; verdict from the ayarli scoring; both scori
 | D4 No text-on-text collisions | 5/5 | PASS | clean |
 | D5 No internal experiment codes in the artwork | 3/3 | PASS | clean |
 | D6 Sample size stated once in the schematic, or exempt with a reason | 2/2 | PASS | exempt (n_exempt_reason): a design schematic prints its counts in place |
-| E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 54 words, 0 in mandatory sentences, 54 counted; limit 60 on ieee_access; lead-in yes |
+| E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 53 words, 0 in mandatory sentences, 53 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | A trained pair and a two-by-two design are measured against fixed CNN panels, an... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 11/11 richness items pass; distance to the liked reference 0.0 (0/5 on the disliked side); catalogue 0.02 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 11/11 richness items pass; distance to the liked reference 0.0 (0/5 on the disliked side); catalogue 0.027 |
 | _skipped_ | - | SKIP | D1: manifest is not stamped by figspec.export.save; dual-axis status unverified |
 | _skipped_ | - | SKIP | D2: a Visio schematic has no axes; not applied (İSTEM 5A, adjusted scoring) |
 
-## fig1_study_overview -- kati: 91.1/100 PASS (ceiling 94.5/96 = 98.4)
+## fig1_study_overview -- kati: 92.2/100 PASS (ceiling 94.5/96 = 98.4)
 
 | Check | Pts | Status | Detail |
 |---|---:|---|---|
 | A1 Placed scale within 2% of 1.000 | 6/6 | PASS | kind double: canvas 503.40pt, venue 503.23pt, scale 0.9997 |
-| A2 Minimum rendered type >= 8pt | 8/8 | PASS | smallest 8.40pt on 'one mark per run' |
-| A3 All sizes on the derived 3-step scale | 0/4 | WARN | sizes [8.4, 8.42, 9.0, 9.6, 9.62]; off-scale [8.4, 8.42, 9.6, 9.62] |
-| A4 Height within the float budget (no tolerance) | 4/4 | PASS | 6.208in vs budget 6.509in |
+| A2 Minimum rendered type >= 8pt | 8/8 | PASS | smallest 8.40pt on 'a' |
+| A3 All sizes on the derived 3-step scale | 1/4 | WARN | sizes [8.4, 8.42, 9.62]; off-scale [8.4, 8.42, 9.62] |
+| A4 Height within the float budget (no tolerance) | 4/4 | PASS | 4.283in vs budget 6.509in |
 | A5 No dead margin band over 6% | 4/4 | PASS | margins balanced |
 | A6 Panel frames aligned | 4/4 | PASS | single panel |
-| B1 Every colour bound in the palette | 5/5 | PASS | 40 colours, all bound |
+| B1 Every colour bound in the palette | 5/5 | PASS | 34 colours, all bound |
 | B2 CVD separation, or redundant channels | 5/5 | PASS | worst CVD dE 6.8 (mitigated by marker/linestyle/hatch) |
 | B3 Greyscale separation, or redundant channels | 4/4 | PASS | worst dL* 0.9 (mitigated) |
 | B4 Every series has a non-colour channel | 3/3 | PASS | all series redundant |
@@ -62,12 +62,12 @@ Generated 2026-12-24T18:48:39+00:00; verdict from the ayarli scoring; both scori
 | D4 No text-on-text collisions | 5/5 | PASS | clean |
 | D5 No internal experiment codes in the artwork | 3/3 | PASS | clean |
 | D6 Sample size stated once in the schematic, or exempt with a reason | 2/2 | PASS | exempt (n_exempt_reason): a design schematic prints its counts in place |
-| E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 54 words, 0 in mandatory sentences, 54 counted; limit 60 on ieee_access; lead-in yes |
+| E1 Caption within the venue's word limit, with a bold lead-in | 4/4 | PASS | 53 words, 0 in mandatory sentences, 53 counted; limit 60 on ieee_access; lead-in yes |
 | E2 Manifest states the figure's one-sentence message | 3/3 | PASS | A trained pair and a two-by-two design are measured against fixed CNN panels, an... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 11/11 richness items pass; distance to the liked reference 0.0 (0/5 on the disliked side); catalogue 0.02 |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 11/11 richness items pass; distance to the liked reference 0.0 (0/5 on the disliked side); catalogue 0.027 |
 | _skipped_ | - | SKIP | D1: manifest is not stamped by figspec.export.save; dual-axis status unverified |
 
-F: kar/cm² 3.37 [2.30-4.30] · yazı kutusu 0.21 [0.13-0.28] · sayısal 0.13 · veri alanı 0.21 · derinlik 3 · akış 7/3 etiketli · ton 0.44 [0.06-0.49] · mürekkep 0.135 | beğeniye uzaklık 0.00 (0/5 beğenilmeyen tarafında) | eşikler tamam
+F: kar/cm² 3.33 [2.30-4.30] · yazı kutusu 0.21 [0.13-0.28] · sayısal 0.13 · veri alanı 0.62 · derinlik 3 · akış 2/2 etiketli · ton 0.41 [0.06-0.49] · mürekkep 0.163 | beğeniye uzaklık 0.00 (0/5 beğenilmeyen tarafında) | eşikler tamam
 
 ## Cross-figure consistency: PASS
 - 19 figures share one design system

@@ -1,0 +1,157 @@
+{
+  "stem": "addendum_sensitivity",
+  "builder": "figspec.export.save",
+  "figspec_version": "1.0.0",
+  "venue": "ieee_access",
+  "venue_olcum": "olculdu",
+  "palette": "adeb_v3",
+  "palette_path": "paper/figures_v3/palettes/adeb_v3.yaml",
+  "uslup": "H",
+  "uslup_uc_boyut": "egik 45 x0.5",
+  "uslup_uc_boyut_kaynagi": "proje",
+  "kind": "double",
+  "panels": [
+    1,
+    5
+  ],
+  "panels_n_exempt": {
+    "H1, A(σ, scr)": "the five conditions are the rows",
+    "H2, I(σ)": "the five conditions are the rows",
+    "H3, A(ρ)": "the five conditions are the rows",
+    "": "key to the marks above"
+  },
+  "naming_step": 4,
+  "naming_kind": "serit",
+  "naming": {
+    "step": 4,
+    "kind": "serit",
+    "kind_drawn": "serit",
+    "types": [
+      "strip"
+    ],
+    "panels": {
+      "H1, A(σ, scr)": "strip",
+      "H2, I(σ)": "strip",
+      "H3, A(ρ)": "strip",
+      "Direction ρ of the scratch-trained ViT (V-scr)": "strip",
+      "": "none"
+    },
+    "badges": [],
+    "badge_suppressed": [],
+    "strips": [
+      {
+        "cards": [
+          "H1, A(σ, scr)",
+          "H2, I(σ)",
+          "H3, A(ρ)"
+        ],
+        "baseline_mm": 5.733
+      },
+      {
+        "cards": [
+          "Direction ρ of the scratch-trained ViT (V-scr)"
+        ],
+        "baseline_mm": 53.233,
+        "row_top_mm": 48.0
+      }
+    ],
+    "flows": []
+  },
+  "sunum_kalibi": "acik_panel",
+  "sunum": {
+    "kalip": "acik_panel",
+    "acik_panel": 5,
+    "title_rules": 4,
+    "outer_frames": [],
+    "rules": [],
+    "stacks": [],
+    "row_tables": []
+  },
+  "figsize_in": [
+    6.9893700013837,
+    3.6220472440944884
+  ],
+  "geometry": {
+    "pdf_width_pt": 503.2346400996,
+    "expected_pdf_width_pt": 503.2346400996264,
+    "a1": {
+      "kind": "double",
+      "expected_pt": 503.235,
+      "width_pt": 503.235,
+      "scale": 1.0,
+      "ok": true,
+      "gate_points": 6,
+      "gate_blocks": false
+    }
+  },
+  "type_scale": {
+    "floor": 8.0,
+    "tick": 8.0,
+    "annot": 8.0,
+    "label": 9.0,
+    "title": 10.0,
+    "panel": 10.0
+  },
+  "font_sans": [
+    "Open Sans",
+    "DejaVu Sans"
+  ],
+  "font_fallback": [],
+  "entities": {
+    "vit": "#136868",
+    "vurgu": "#B36C46"
+  },
+  "derived_colours": {
+    "#BBBBBB": {
+      "from": "sunum",
+      "pattern": "acik_panel",
+      "role": "title_rule"
+    }
+  },
+  "errorbar_kinds": [],
+  "provenance": "computed",
+  "sources": [
+    {
+      "path": "results/q1/konsey_ayrisim_b4.json",
+      "exists": true,
+      "sha256": "5c50890819c509b9ef890373797b4f303eea8427d05f3f4025c31019380ca99b"
+    },
+    {
+      "path": "results/q1/curutme_2026-11-08/B109_ayrisim_e4.json",
+      "exists": true,
+      "sha256": "94dc577cb871bf21bf4e323a49c047be5f0addd760ed2ee22a6ada2d8705f8d7"
+    },
+    {
+      "path": "results/q1/curutme_2026-11-08/B109_ayrisim_e16.json",
+      "exists": true,
+      "sha256": "cde30f583b209850bd4de3502f798919a11e6c675d2d8b4700367588840b3ad6"
+    },
+    {
+      "path": "results/q1/curutme_2026-11-08/B109_ayrisim_pgd50.json",
+      "exists": true,
+      "sha256": "8736dd38e9ab24ec25b8099c0fb6d4e380fb6955367ab8a7c7cbad24d51bf68d"
+    },
+    {
+      "path": "results/q1/curutme_2026-11-08/B118_ayrisim_son.json",
+      "exists": true,
+      "sha256": "626c1e75106550578bc2662c3d2541615d67998be9998618efb957145f25db20"
+    },
+    {
+      "path": "results/q1/curutme_2026-11-08/kesif_ek_okumalar.json",
+      "exists": true,
+      "sha256": "8514c73a1a4d82fd9b2d139913d098f33c8371778fde2d10ba12e1d6642b730e"
+    }
+  ],
+  "message": "H1, H2 and H3 hold under four further conditions, while the ViT's own directional term leaves the band at 16/255.",
+  "caption_hint": null,
+  "notes": null,
+  "git_rev": "4a32d33",
+  "formats": {
+    "pdf": "addendum_sensitivity.pdf",
+    "eps": "addendum_sensitivity.eps",
+    "svg": "addendum_sensitivity.svg",
+    "png": "addendum_sensitivity.png"
+  },
+  "sablon": "ortak_satirli_katlar",
+  "altyazi_taslagi": "Sensitivity to budget, attack steps and checkpoint (B1-09, B1-18). Upper row: estimates with 90% intervals of H1, H2 and H3 in five conditions against the registered regions. Lower panel: Direction ρ of V-scr, seeds as triangles; the first row is the registered test K-b, the others are exploratory, and at ε 16/255 ρ lies outside ±0.10."
+}

@@ -83,12 +83,8 @@ def study_overview():
     C, FOY, _ = IC.sayilar()
     other = C["NmodIN"] - C["PanelIN"]
     lo, hi, gl = matris_png()
-    MT = K.dig(K.load_json(J4), "b4.model_tablosu")
-    HUC = {m: v["hucre"] for m, v in K.dig(K.load_json(IC.HT10), "modeller").items()}
-    SIG = {c: {m: MT[m]["yari_log"]["sigma"] for m in MT if HUC.get(m) == c} for c, _ in GRUP[:5]}
-    Q = K.dig(K.load_json(J2), "b2.F_B2.K-a.sinama.ort")
     nimg = K.dig(K.load_json(_v3.sema_v1("prereg_chain").SRC), "matrisler.B8.n_goruntu")
-    vf.reset("study_overview", W, 165.0, naming_step=5, naming_kind="harf")
+    vf.reset("study_overview", W, 112.0, naming_step=5, naming_kind="harf")
     L, R = .5, gf(W - .5)
     # a -------------------------------------------------------------- trained models, one card per architecture
     wa, h1 = 89.0, 47.0
@@ -130,15 +126,14 @@ def study_overview():
             ok([(fx, fy + 15.25), (fx + 13.5, fy + 15.25)], lw=LW)        # a dimension arrow, not a flow
             T(fx + 6.75, fy + 15.5, "224 px", c, color="muted", align="c")
         T(cx + 1.25, h1 - 10.75, [f"{n} robust CNNs", ek], c, color="muted")
-    # links 1: both panels feed the matrices
+    # both panels feed the matrices; one link, so it carries its label and no number
     y2 = .5 + h1 + 8.5
     ym = .5 + h1 + 3.0
     xo = L + 20.0
     cizgi([(xo + 24, .5 + h1 + .5), (xo + 24, ym)], vf.C["arrow"], lw=LV)
     cizgi([(xb + 40, .5 + h1 + .5), (xb + 40, ym), (xo, ym)], vf.C["arrow"], lw=LV)
     ok([(xo, ym), (xo, y2 - .5)])
-    numara(1, xo + 2.0, ym + .4, 4.75)
-    T(xo + 7.75, ym + .75, "PGD-10, every model attacks every other", None, color="muted")
+    T(xo + 2.0, ym + .75, "PGD-10, every model attacks every other", None, color="muted")
     # c -------------------------------------------------------------- matrices
     wc, h2 = 75.0, 52.0
     pan("pC", "c", "Matrices", L, y2, wc, h2, "log similarity, CIFAR-10")
@@ -163,7 +158,7 @@ def study_overview():
     xd = L + wc + 1.5
     wd = R - xd
     pan("pD", "d", "Registered before measurement", xd, y2, wd, h2, "frozen on")
-    KAY = [("29 Oct", [("Panel", ["K-a", "K-b", "K-c"]), ("Two-by-two", ["H1", "H2", "H3"])], [("Attack side", ["B5"]), ("Masking", ["B6"])]),
+    KAY = [("29 Oct", [("Panel", ["K-a", "K-b", "K-c"]), ("Two-by-two", ["H1", "H2", "H3"])], [("Attack checks", ["retention", "masking"])]),
            ("30 Oct", [("Replication", ["K-a", "K-b", "K-c"]), ("Gradient", ["H10", "H10k"])], None),
            ("8 Nov", [("Second addendum", ["A", "B", "C1", "C2", "D", "G"])], [("", ["B1-09", "B1-18"])])]
     y = y2 + 9.25
@@ -189,64 +184,6 @@ def study_overview():
     c = card("cD3", xd + 2.5, y, wd - 5, y2 + h2 - 2.0 - y, "pD", "k_veri")
     T(xd + 4.0, y + .75, [[("Descriptive only: ", "sb"), ("ImageNetV2 panel, four nested", "r")], "conditioning sets"], c) if y2 + h2 - 2.5 - y > 9.5 else \
         T(xd + 4.0, y + 1.0, [[("Descriptive: ", "sb"), ("ImageNetV2, four conditioning sets", "r")]], c)
-    # link 2
-    y3 = y2 + h2 + 7.0
-    ok([(xo, y2 + h2 + .5), (xo, y3 - .5)])
-    numara(2, xo + 2.0, y2 + h2 + 1.0, 4.75)
-    T(xo + 7.75, y2 + h2 + 1.35, "split-half estimate, log scale", None, color="muted")
-    # e -------------------------------------------------------------- the analysis chain
-    h3 = 42.0
-    pan("pE", "e", "Exact split and contrasts", L, y3, R - L, h3, "per ordered pair, then per model")
-    yc, hc = y3 + 9.25, h3 - 11.5
-    ws, gaps = [28.5, 47.0, 42.5, 0], [13.5, 8.0, 8.0]
-    ws[3] = gf(R - L - 5 - sum(ws) - sum(gaps))
-    xs, x = [], L + 2.5
-    for w_, g_ in zip(ws, gaps + [0]):
-        xs.append(gr(x))
-        x += w_ + g_
-    ids = [card(f"cE{i}", xs[i], yc, ws[i], hc, "pE", t) for i, t in enumerate(("k_veri", "k_coz", "k_coz", "k_coz"))]
-    T(xs[0] + 1.25, yc + 1, b("Input gradients"), ids[0])
-    T(xs[0] + 1.25, yc + 1 + LH, "cosine c, clean", ids[0], color="muted")
-    ks, ox, oy = 11.0, xs[0] + 8.0, yc + 24.5
-    vf.seg(ad("k"), (ox, oy), (ox + ks * 1.15, oy), vf.C["vit"], LW, arrow=True)
-    vf.seg(ad("k"), (ox, oy), (ox + ks * .75, oy - ks * .85), vf.C["r224"], LW, arrow=True)
-    p = [(ox + .5 * ks * math.cos(t), oy - .5 * ks * math.sin(t)) for t in [i * math.radians(48.6) / 6 for i in range(7)]]
-    cizgi(p, vf.C["muted"])
-    T(xs[1] + 1.25, yc + 1, b("Exact split per pair"), ids[1])
-    T(xs[1] + 1.25, yc + 1 + LH, f"log T = log w + log {TB} + ½ r", ids[1], size=B)
-    for i, (sy, nm, ent) in enumerate((("w", "vulnerability of target", "vul"), (TB, "symmetric similarity", "sym"), ("r", "direction of the pair", "dir"))):
-        yy = yc + 11.75 + i * 4.75
-        kare(gr(xs[1] + 1.5), gr(yy + 1.0), 2.0, 2.0, vf.C[ent], ids[1])
-        T(xs[1] + 4.75, yy, b(sy), ids[1])
-        T(xs[1] + 8.25, yy, nm, ids[1], color="muted")
-    T(xs[2] + 1.25, yc + 1, b("Panel means per model"), ids[2])
-    T(xs[2] + 1.25, yc + 1 + LH, "σ, ρ and ω; here σ of 12 runs", ids[2], color="muted")
-    lo_, hi_, xa, wa_ = -1.05, -.58, xs[2] + 3.0, ws[2] - 6.0
-    px = lambda v: xa + (v - lo_) / (hi_ - lo_) * wa_  # noqa: E731
-    for j, (cells, ent) in enumerate(((("V-scr", "V-IN"), "vit"), (("R224-scr", "R224-IN"), "r224"), (("C1-R32",), "r32"))):
-        for cc in cells:
-            for q_, v in enumerate(SIG[cc].values()):               # runs of a cell are staggered across the value axis only
-                mark(ent, cc.endswith("IN"), px(v), yc + (11.9, 16.65, 21.35)[j] + ((q_ - (len(SIG[cc]) - 1) / 2) * 1.6 if ent != "r224" else (2 * q_ + (cc == "R224-IN") - 1.5) * 1.25), ids[2], d=1.3)
-    ya = gr(yc + 24.25)
-    cizgi([(xa, ya), (xa + wa_, ya)], vf.C["ink"])
-    for t in (-1.0, -.8, -.6):
-        cizgi([(px(t), ya), (px(t), ya + 1.0)], vf.C["ink"])
-        T(px(t), ya + 1.25, f"−{abs(t):.1f}", ids[2], align="c")
-    T(xs[3] + 1.25, yc + 1, b("Contrasts"), ids[3])
-    T(xs[3] + 1.25, yc + 1 + LH, "source gap G", ids[3], color="muted")
-    bw = ws[3] - 3.0
-    kare(xs[3] + 1.5, yc + 10.5, bw * Q - .15, 3.0, vf.C["sym"], ids[3])
-    kare(xs[3] + 1.5 + bw * Q + .15, yc + 10.5, bw * (1 - Q) - .15, 3.0, vf.C["dir"], ids[3])
-    T(xs[3] + 1.25, yc + 14.25, [[(f"{Q:.3f}", "sb")]], ids[3], color="vurgu")
-    T(xs[3] + 1.25, yc + 14.25 + LH, ["symmetric,", "rest direction"], ids[3], color="muted")
-    yy = gr(yc + hc / 2)
-    cizgi([(xs[0] + ws[0] + .5, yy), (xs[1] - .5, yy)], vf.C["muted"], dash=True)
-    T(xs[0] + ws[0] + 7.0, yy - LH - .25, "Mantel", "pE", color="muted", align="c")
-    T(xs[0] + ws[0] + 7.0, yy + .5, "against", "pE", color="muted", align="c")
-    for i in (1, 2):
-        ok([(xs[i] + ws[i] + .25, yy), (xs[i + 1] - .25, yy)])
-        numara(i + 2, xs[i] + ws[i] + 1.5, yy - 5.75, 4.75)
-        vf.SCENE[-2]["container"] = "pE"
     D = []
     for k, v in C.items():
         fl = IC.HT100 if "Chun" in k else IC.HT8 if k in ("PanelIN", "SecIN", "TransIN", "UnpairedIN", "PairsIN", "NmodIN") else IC.HT10
@@ -254,18 +191,16 @@ def study_overview():
         D.append(D_(k, v, fl, "len(modeller_ortak)" if k.startswith("Nmod") else "count over modeller.<m>.{hucre, birincil_panel, ikincil_panel}", "count, equal to the sheet line in foy_karsilastirmasi"))
     D += [D_("ImageNetV2 models outside the CNN panel", other, IC.M8, "len(modeller_ortak)", "NmodIN minus PanelIN"),
           D_("ImageNetV2 images", nimg, "results/q1/konsey_zaman_cizelgesi.json", "matrisler.B8.n_goruntu", "read as stored"),
-          D_("similarity range of the matrix", [lo, hi], IC.M10, "log_tau_matrisi, off-diagonal minimum and maximum", "colour bar ends"),
-          D_("symmetric share of the source gap", Q, J2, "b2.F_B2.K-a.sinama.ort", "seed mean, printed with three decimals", 1587)]
-    D += [D_(f"sigma {m}", v, J4, f"b4.model_tablosu.{m}.yari_log.sigma", "position on the printed axis") for c_ in SIG.values() for m, v in c_.items()]
+          D_("similarity range of the matrix", [lo, hi], IC.M10, "log_tau_matrisi, off-diagonal minimum and maximum", "colour bar ends")]
     D += [D_(f"{k} test images", [0, 1, 2, 3], IC.GORUNTU[k][0], "b'data'[0:4]", "2x2 mosaic, pixel repetition") for k in IMG]
     E = json.loads(Path(EKJ).read_text(encoding="utf-8"))
     D += [D_("freeze dates", ["2026-10-29", "2026-10-30"], "results/q1/konsey_zaman_cizelgesi.json", "dondurma.on_kayit, dondurma.ek_on_kayit", "commit dates"),
           D_("second addendum freeze", E["dondurma"]["zaman"], EKJ, "dondurma.zaman", E["dondurma"]["kaynak"])]
-    bitir("study_overview", y3 + h3 + .75, "double", "A trained pair and a two-by-two design are measured against fixed CNN panels, and every transfer rate splits exactly into "
-          "vulnerability, similarity and direction under registered rules.", 5, D, FOY,
-          "Study overview. (a) Trained models: open marks from scratch, filled ImageNet; (b) Reference panels: robust CNNs per data set. (c) Matrices: measured "
-          "CIFAR-10 similarity, edge strips color the family; (d) Registered before measurement: tests by freeze date (2026). (e) Exact split and contrasts: "
-          "from pairs to panel means to contrasts, compared with input gradients.", goruntu=4,
+    bitir("study_overview", y2 + h2 + .75, "double", "A trained pair and a two-by-two design are measured against fixed CNN panels, and the tests on the measured matrices were "
+          "registered before the runs they concern.", 4, D, FOY,
+          "Study overview. (a) Trained models: open marks from scratch, filled ImageNet; (b) Reference panels: robust CNNs per data set; the arrow: PGD-10, "
+          "every model attacks every other. (c) Matrices: measured CIFAR-10 similarity, split-half on the log scale, edge strips color the family; (d) Registered before "
+          "measurement: tests by freeze date (2026).", goruntu=4,
           gercek_goruntu=(True, "real CIFAR test images and the measured similarity matrix"), ek={"surec_zinciri": True})
 
 
@@ -506,25 +441,78 @@ def panel_members():
 
 # ================================================================== 5
 def registry_map():
-    RM = _v3.sema_v1("registry_map")
+    """Merged on 25 Dec 2026 with prereg_chain (kept below, no longer installed): time band, test rows of the main registration and the
+    first addendum, one line for the second addendum, and the strip of what stands outside the registrations."""
+    RM, PC = _v3.sema_v1("registry_map"), _v3.sema_v1("prereg_chain")
     foy, _ = RM.foy_checks()
+    PC.foy_checks()
+    get = PC.get
     E = json.loads(Path(EKJ).read_text(encoding="utf-8"))
-    rows = RM.rows()
+    BIR = f"{_v3.V3}/veri/kayit_birlesik.json"
+    Y = json.loads(Path(BIR).read_text(encoding="utf-8"))
     fams = []
-    for r in rows:
+    for r in RM.rows():
         if r[0]:
             fams.append([r[0], r[1], []])
         fams[-1][2].append(r)
-    vf.reset("registry_map", W, 175.0, naming_step=4, naming_kind="serit")
+    vf.reset("registry_map", W, 160.0, naming_step=3, naming_kind="rakam")      # the panels are named 1 to 3, as in the time band
     L, R = .5, gf(W - .5)
-    X = dict(fam=3.0, id=33.5, q=45.0, ax=95.0, lim=126.0, fal=139.0)
-    aw = 30.0
-    sc = lambda v: X["ax"] + (v + .4) / 1.4 * aw  # noqa: E731
-    rh, D = 4.25, []
+    D = []
+    # ---------------------------------------------------------------- time band
+    Z = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00")).replace(tzinfo=None) + timedelta(hours=3)  # noqa: E731
+    d1, d2, d3 = Z(get("dondurma.on_kayit.utc")), Z(get("dondurma.ek_on_kayit.utc")), Z(E["dondurma"]["zaman"][:19]) - timedelta(hours=3)
+    son = lambda L_: max(Z(a["bitis_utc"]) for a in L_ if a.get("bitis_utc"))  # noqa: E731
+    k1 = (Z(get("B2.baslangic_utc")), son(PC.D["konsey_zinciri"]))
+    k2 = (min(Z(a["baslangic_utc"]) for a in PC.D["ek_zincir"]), son(PC.D["ek_zincir"]))
+    k3 = (Z(E["zincir"]["ilk_baslangic_utc"]), Z(E["zincir"]["bitis_utc"]))
+    k4 = (Z(Y["tekrar"]["baslangic_utc"]), Z(Y["tekrar"]["bitis_utc"]))
+    assert d1 < k1[0] and d2 < k2[0] and d3 < k3[0], (d1, k1, d2, k2, d3, k3)
+    t0, t1, u0, u1 = datetime(2026, 10, 29), datetime(2026, 11, 11), datetime(2026, 12, 3), datetime(2026, 12, 4)
+    assert u0 < k4[0] and k4[1] < u1
+    xa, xe, bos = 32.0, R - 3.0, 5.5                               # one scale on both sides of the break
+    gun = (xe - xa - bos) / ((t1 - t0).days + 1)
+    px = lambda t: xa + (t - t0).total_seconds() / 86400 * gun if t <= t1 else xe - gun + (t - u0).total_seconds() / 86400 * gun  # noqa: E731
+    hb = 20.5
+    p = card("zaman", L, .5, R - L, hb, None, "k_veri")
+    T(L + 1.5, 1.75, b("frozen"), p)
+    T(L + 1.5, 7.75, b("run"), p)
+    ya = 14.0
+    cizgi([(xa, ya), (px(t1), ya)], vf.C["ink"], lw=LV)
+    cizgi([(px(u0), ya), (xe, ya)], vf.C["ink"], lw=LV)
+    for xk in (px(t1) + 1.0, px(u0) - 1.75):                      # the break: 11 Nov to 3 Dec
+        cizgi([(xk, ya + .6), (xk + .75, ya - 1.2)], vf.C["ink"])
+    t = t0
+    while t < t1:
+        cizgi([(px(t), ya - .8), (px(t), ya)], vf.C["ink"])
+        if t.day % 2 == 1 and t.month == 10 or t.month == 11 and t.day % 2 == 0:
+            T(px(t), ya + .75, f"{t.day} {'Oct' if t.month == 10 else 'Nov'}", p, color="muted", align="c")
+        t += timedelta(days=1)
+    cizgi([(px(u0), ya - .8), (px(u0), ya)], vf.C["ink"])
+    T(px(u0), ya + .75, "3 Dec", p, color="muted", align="c")
+    for (a, e_), c_ in ((k1, vf.C["kosu"]), (k2, PAL["fills"]["k_veri"][1].lstrip("#")), (k3, PAL["fills"]["k_coz"][1].lstrip("#")), (k4, vf.C["vurgu"])):
+        vf.rect(ad("kos"), px(a), 8.0, px(e_) - px(a), 3.25, fill=c_, line=vf.C["muted"], lw=LW, rnd=0, role="mark", container=p, grid=False)
+    T(px(k2[1]) + 1.25, 7.75, "tests of 1, then of 2", p, color="muted")
+    T(px(k3[0]) - 1.25, 7.75, "blocks of 3", p, color="muted", align="r")
+    T(px(k4[0]) - 1.25, 7.75, "B again", p, color="muted", align="r")
+    don = [(d1, get("dondurma.on_kayit.commit")[:7]), (d2, get("dondurma.ek_on_kayit.commit")[:7]), (d3, E["dondurma"]["commit"][:7])]
+    for i, (d, c) in enumerate(don):
+        cizgi([(px(d), 6.25), (px(d), ya)], vf.C["vurgu"])
+        q = ad("no")
+        vf.oval(q, gr(px(d) - 2.375), 1.5, 4.75, 4.75, fill=vf.C["vurgu"], line=None, role="container", ctype="badge", container=p)
+        vf.text(ad(), gr(px(d) - 2.375), 1.5, 4.75, 4.75, [[(str(i + 1), "sb")]], size=S, color="FFFFFF", align="c", valign="m", container=q)
+    T(px(d1) - 3.0, 1.75, don[0][1], p, color="muted", align="r")          # each commit beside its own freeze
+    T(px(d2) + 3.5, 1.75, don[1][1], p, color="muted")
+    T(px(d3) + 3.5, 1.75, don[2][1], p, color="muted")
+    G_ = Y["gorulen"]
+    # ---------------------------------------------------------------- test rows
+    X = dict(fam=3.0, id=31.0, q=51.0, ax=94.5, lim=128.0, fal=130.0)
+    aw = 23.0
+    sc = lambda v: X["ax"] + (v + .35) / 1.25 * aw  # noqa: E731
+    rh = 4.75
     bant_ = PAL["fills"]["bant"][0].lstrip("#")
 
-    def eksen_satir(y, c, ong, yan, bant, ozel=None):
-        yl = y + 2.25
+    def eksen_satir(y, c, ong, yan, bant):
+        yl = y + 2.75
         cizgi([(X["ax"], yl), (X["ax"] + aw, yl)], vf.C["frame"])
         cizgi([(sc(0), yl - .8), (sc(0), yl + .8)], vf.C["muted"])
         if bant:
@@ -534,87 +522,132 @@ def registry_map():
         if yan is not None:                                   # drawn last and taller than the diamond, so equal values both show
             cizgi([(sc(yan), yl - 1.75), (sc(yan), yl + 1.75)], vf.C["vurgu"], lw=LV)
 
+    def halka(pid):                                              # the level ring takes the filled accent circle of its freeze in the time band
+        o, d_ = [vf.IDS[k] for k in vf.IDS if k.startswith(pid + "_") and k not in (pid + "_title",)][:2]
+        o.update(fill=vf.C["vurgu"], line=None)
+        d_.update(color="FFFFFF")
+
     def blok(pid, title, note, y, famlar, tint):
-        h = 7.5 + sum(max(len(f_[2]), 2 if f_[1] else 1) * rh + 2.5 for f_ in famlar) + .5
-        pan(pid, None, title, L, y, R - L, h, note)
+        yuk = lambda f_: max(len(f_[2]), 2 if f_[1] else 1) * rh + 1.5  # noqa: E731
+        h = 7.5 + sum(yuk(f_) + .5 for f_ in famlar) + 1.0
+        bl.panel(pid, title, gr(L), gr(y), gc(R - L), gc(h), naming="digit", digit=note)
+        vf.IDS[pid + "_title"].update(lines=[[(title, vf.IDS[pid + "_title"]["lines"][0][0][1])]], ls=0.0)
+        vf.IDS[pid].update(fill=None, line=vf.C["frame"], lw=LW, dash=False, rnd=2.0)
+        halka(pid)
+        for k_ in (pid + "_ring", pid + "_digit", pid + "_title"):
+            vf.IDS[k_]["y"] = gr(vf.IDS[k_]["y"] - 1.25)
         yy = y + 7.5
         for f_ in famlar:
-            hf = max(len(f_[2]), 2 if f_[1] else 1) * rh + 2.0
+            hf = yuk(f_)
             c = card(ad("f"), L + 1.5, yy, R - L - 3.0, hf, pid, tint, rnd=.75)
             T(X["fam"], yy + 1.0, b(f_[0]), c)
             if f_[1]:
-                T(X["fam"], yy + 1.0 + LH, f_[1], c, color="muted")
+                T(X["fam"], yy + 1.0 + rh, f_[1], c, color="muted")
             for j, r in enumerate(f_[2]):
-                yr = yy + .5 + j * rh
+                yr = yy + .25 + j * rh
                 if r["id"]:
-                    T(X["id"], yr + .5, b(r["id"]), c)
-                T(X["q"], yr + .5, r["q"], c)
+                    T(X["id"], yr + .75, b(r["id"]), c)
+                T(X["q"], yr + .75, r["q"], c)
                 if r["eks"]:
                     eksen_satir(yr, c, *r["eks"])
                 if r["lim"]:
-                    T(X["fal"] - 2.0, yr + .5, r["lim"], c, align="r")
+                    T(X["lim"], yr + .75, r["lim"], c, align="r")
                 if r["fal"]:
-                    T(X["fal"], yr + .5, r["fal"], c, color="muted")
+                    T(X["fal"], yr + .75, r["fal"], c, color="muted")
             yy += hf + .5
         return h
 
+    # the printed names are written out; block codes (B5, B6, B8) are not printed
+    AD = {"K-a": ("K-a", "symmetric share q of the gap"), "K-b": ("K-b", "directional term ρ(V-scr)"), "K-c": ("K-c", "family minus panel similarity"),
+          "H1": ("H1", "A(σ, scr), ViT minus ResNet"), "H2": ("H2", "I(σ), init. by architecture"), "H3": ("H3", "A(ρ), architecture on ρ"),
+          "B5": ("retention", "gap kept by the best attack"), "B6": ("masking", "PGD-10 minus AutoAttack"),
+          "K-a\u2013c": ("K-a to K-c", "as on CIFAR-10"), "H10": ("H10", f"Spearman of c and log {TB}"), "H10k": ("H10k", "same, model effects out")}
+    KUR = {"90% CI top < 0.5": "90% interval below 0.5", "90% CI top < 0.1": "90% interval below 0.1", "95% CI excludes 0, |mean| > 0.1": "95% excludes 0, |mean| > 0.1",
+           "95% CI excludes 0, |est.| > 0.1": "95% excludes 0, |mean| > 0.1", "90% CI inside ±0.1 †": "90% interval inside ±0.1*", "flagged models out, H1\u2013H3 rerun": "flagged out, H1 to H3 rerun",
+           "same rules": "", "est. ≤ 0.2 and p ≥ 0.2": "≤ 0.2 and p ≥ 0.2", "no decision": "no rule"}
+    b8 = [("IN pairs", "A(σ), mean of two"), ("Liu pair", "A(σ, scr)")]
+
     def v1sat(r):
         fam, holm, i, q, pred, band, fals, lim, txt = r
-        q = q.replace("A\u0304", "A").replace("\u0100", "A").replace("AσIN, mean of the IN pairs", "A(σ, IN), mean of IN pairs")
-        q = q.replace("Aσscr, ViT − ResNet", "A(σ, scr), ViT − ResNet").replace("Iσ, init. × architecture", "I(σ), init. × architecture").replace("Aρ, architecture on ρ", "A(ρ), architecture on ρ") \
-            .replace("Aσscr,Liu, Liu scratch pair", "A(σ, scr), Liu pair").replace("ĀσIN, mean of the IN pairs", "A(σ, IN), mean of IN pairs").replace("\u0100", "A")
+        nm, qq = AD[i] if i != "B8" else b8.pop(0)
+        if txt not in KUR:
+            raise SystemExit(f"{i}: rule text {txt!r} has no printed form")
         ek = (pred[1] if pred else None, fals, .1 if band else None)
-        D.append(D_(f"{i} {q}", [pred, band, fals, lim, txt], RM.SRC if hasattr(RM, "SRC") else "results/q1/konsey_kayit_kurallari.json", f"sinamalar[{i}]", "read by the v1 rule rows()"))
-        if i == "B6":
-            lim = "flag if > 10 pt"
-        return dict(id=i.replace("–", "-"), q={"as the CIFAR-10 panel": "as CIFAR-10"}.get(q, q), eks=ek if any(e is not None for e in ek) else None, lim=lim, fal=txt.replace(" †", "*").replace("flagged models out, H1–H3 rerun", "flagged out, H1–H3 rerun").replace("95% CI excludes 0, |mean| > 0.1", "CI95 off 0, |mean| > 0.1").replace("95% CI excludes 0, |est.| > 0.1", "CI95 off 0, |est.| > 0.1"))
+        D.append(D_(f"{i} ({nm}): {q}", [pred, band, fals, lim, txt], RM.SRC, f"sinamalar[{i}]", f"read by the v1 rule rows(); printed: {qq} | {KUR[txt]}"))
+        return dict(id=nm, q=qq, eks=ek if any(e is not None for e in ek) else None, lim="flag > 10 points" if i == "B6" else lim, fal=KUR[txt])
+    assert [r for f_ in fams for r in f_[2] if r[2] == "B6"][0][7] == "> 10 pt"
     ana = [[f_[0], f_[1], [v1sat(r) for r in f_[2]]] for f_ in fams[:4]]
-    son2 = ana[-2:]                                  # two one-row families share a card: bold and muted line name their own row
-    ana = ana[:-2] + [["attack side, no Holm", "masking rule", son2[0][2] + son2[1][2]]]
-    ek1 = [[f_[0], f_[1], [v1sat(r) for r in f_[2]]] for f_ in fams[4:]]
-    TXT = {"A": ("±0.10", "≥ 0.15, CI90 above 0.10"), "B": ("≤ −0.20", "> −0.15, if matched"), "C1": ("≥ 0.05", "both below 0.05 in size"), "C2": ("±0.05", "≥ 0.10"), "D": ("no flag", "flagged model set apart"),
-           "G": ("≤ −0.15", "> −0.05, or"), "B1-09": ("same", "one condition refutes"), "B1-18": ("same", "H1 > −0.15")}
-    GR = [("Blocks, no Holm", ["A", "B", "C1", "C2", "D", "G", "B1-09", "B1-18"])]
-    ek2 = []
-    for nm, bs in GR:
-        ss = []
-        for k in bs:
-            q = E["bloklar"][k]
-            o, y_, t = q["ongoru"], q["curutme"], q["tur"]
-            eks = (None, y_, o[1]) if t == "band" else (o, y_, None) if t in ("le", "ge") else None
-            ss.append(dict(id=k, q=q["nicelik"].replace("masking check, new models", "masking check").replace("ε 4, 16, PGD-50", "ε 4/255, 16/255, PGD-50"), eks=eks, lim=TXT[k][0], fal=TXT[k][1]))
-            D.append(D_(f"block {k}", [q["nicelik"], o, y_, TXT[k]], EKJ, f"bloklar.{k}", q["kaynak"]))
-            for m_, w_ in enumerate(q["ek_kosullar"]):
-                if k == "B1-18":                              # same test, one more limit: printed in its own row
-                    ss[-1]["lim"] += ", " + w_["ongoru"]
-                    D.append(D_(f"block {k}, further condition", w_["ongoru"], EKJ, f"bloklar.{k}.ek_kosullar[{m_}]", w_["kaynak"]))
-                    continue
-                ss.append(dict(id="", q=w_["nicelik"], eks=None, lim=w_["ongoru"], fal=w_["curutme"]))
-                D.append(D_(f"block {k}, further condition {m_ + 1}", [w_["nicelik"], w_["ongoru"], w_["curutme"]], EKJ, f"bloklar.{k}.ek_kosullar[{m_}]", w_["kaynak"]))
-        ek2.append([nm, "", ss])
-    T(X["id"], .5, "test", None, color="muted")
-    T(X["q"], .5, "quantity", None, color="muted")
-    T(X["fal"] - 2.0, .5, "predicted", None, color="muted", align="r")
-    T(X["fal"], .5, "refuted if", None, color="muted")
-    for t in (0, .4, .8):
-        T(sc(t), .5, f"{t:g}", None, color="muted", align="c")
-    y = 4.5
-    y += blok("p1", "Main registration", "frozen 29 Oct 2026", y, ana, "k_kayit") + 1.0
-    y += blok("p2", "Addendum", "frozen 30 Oct 2026", y, ek1, "k_veri") + 1.0
-    y += blok("p3", "Second addendum", "frozen 8 Nov 2026", y, ek2, "k_coz") + 1.0
+    ana = ana[:-2] + [["Attack checks", "no Holm", ana[-2][2] + ana[-1][2]]]
+    ek1 = [[{"gradient": "Input gradients"}.get(f_[0], f_[0]), f_[1], [v1sat(r) for r in f_[2]]] for f_ in fams[4:]]
+    y = .5 + hb + 1.25
+    T(X["id"], y, "test", None, color="muted")
+    T(X["q"], y, "quantity", None, color="muted")
+    for t_ in (0, .5):
+        T(sc(t_), y, f"{t_:g}", None, color="muted", align="c")
+    T(X["lim"], y, "predicted", None, color="muted", align="r")
+    T(X["fal"] + 1.0, y, "refuted if", None, color="muted")
+    y += LH + .25
+    y += blok("p1", "Main registration", 1, y, ana, "k_kayit") + 1.0
+    y += blok("p2", "Addendum", 2, y, ek1, "k_veri") + 1.0
+    # ---------------------------------------------------------------- the second addendum, one line
+    c = card("p3", L, y, R - L, 7.5, None, "k_coz")
+    bl.ring("p3_n", gr(L + 2.5), gr(y + 1.25), 3, d=4.75, container=c)
+    halka("p3")
+    T(L + 9.0, y + 1.75, b("Second addendum"), c)
+    xx = 41.0
+    for k in E["bloklar"]:
+        xx = cip(xx, y + 1.25, k, c) + 1.0
+    T(R - 2.5, y + 1.75, "rules: second-addendum table", c, color="muted", align="r")
+    y += 7.5 + 1.0
+    # ---------------------------------------------------------------- outside the registrations, one strip of three cards
+    kap = {k: ", ".join(v["kapsam"]) for k, v in E["sapmalar"].items()}
+    td = Y["tekrar"]["temiz_dogrulama"]
+    v1, v2 = (f"{td[t]['deger']:.2f}" for t in ("2401", "2402"))
+    son_, yok_ = Y["kayitli_sonra_hesaplanan"], Y["kayitli_hesaplanmayan"]
+    assert [q_["kume"] for q_ in son_] == ["main", "CIFAR-100", "gradient", "gradient", "gradient"]
+    assert {q_["kume"]: q_["sayi"] for q_ in yok_} == {"CIFAR-100": 1, "ImageNetV2": 4, "gradient": 4}
+    SER = [("Registered, computed later", ["hierarchical bootstrap: K-a, K-b", "CIFAR-100: both-correct set", "gradients: three analyses"]),
+           ("Registered, not computed", ["CIFAR-100: Hodge split", "ImageNetV2: four analyses", "gradients: four analyses"]),
+           ("Deviations, second addendum", [f"S1 matrix step rerun: {kap['S1']}", f"S2 training cut short: {kap['S2']}", f"S3 over time limit: {kap['S3']}",
+                                            f"3 Dec, B again: {v1} and {v2}% clean,", f"{Y['tekrar']['esik']['deger']:.0f}% needed, no estimate"])]
+    hs = 1.0 + LH + 5 * LH + 1.0
+    ws = [54.0, 53.0]
+    ws.append(gf(R - L - sum(ws) - 3.0))
+    xx = L
+    for q_, ((bas, ln), w_) in enumerate(zip(SER, ws)):
+        c = card(f"s{q_}", xx, y, w_, hs, None, "k_vurgu")
+        T(xx + 1.5, y + 1.0, b(bas), c)
+        T(xx + 1.5, y + 1.0 + LH, ln, c)
+        xw = xx + w_ - 3.5                                          # a warning mark: outside the registrations
+        vf.poly(ad("dk"), [(xw, y + 1.25), (xw + 1.75, y + 4.25), (xw - 1.75, y + 4.25), (xw, y + 1.25)], fill=vf.C["vurgu"], line=None, role="mark", container=c)
+        xx += w_ + 1.5
+    y += hs + 1.25
+    # ---------------------------------------------------------------- key
     vf.poly(ad("m"), [(3.5, y + .9), (4.7, y + 2.1), (3.5, y + 3.3), (2.3, y + 2.1), (3.5, y + .9)], fill=vf.C["ink"], line=None, role="mark")
     T(6.0, y, "predicted size", None)
     cizgi([(33.0, y + .7), (33.0, y + 3.5)], vf.C["vurgu"], lw=LV)
     T(34.5, y, "refuting value", None)
     vf.rect(ad("bn"), 62.0, y + 1.4, 5.0, 1.4, fill=bant_, line=None, rnd=0, role="mark", grid=False)
     T(68.5, y, "equivalence band", None)
-    T(101.0, y, "* or a significant reversed sign", None, color="muted")
-    y += LH + 1.0
-    D.append(D_("second freeze", E["dondurma"]["commit"][:7], EKJ, "dondurma.commit", "not printed here; " + E["dondurma"]["kaynak"]))
-    bitir("registry_map", y, "double", "Every test carried its predicted size and its refuting value before the runs it concerns.", 3, D, foy,
-          "Registered tests and decision rules. Rows give the test, its quantity, the predicted size (diamond) and the refuting value (upright line) on the row's own "
-          "scale, and the refutation rule; shaded stretches are equivalence bands; unnamed rows add a condition to the test above. Main registration, "
-          "Addendum and Second addendum follow the freeze dates (2026); ImageNetV2 rows are descriptive.", sablon="tablodan_sekle")
+    T(101.0, y, "* or significantly reversed", None, color="muted")
+    y += LH + .5
+    D += [D_("freeze times and commits", [[str(d), c_] for d, c_ in don[:2]], PC.SRC, "dondurma.on_kayit, dondurma.ek_on_kayit (utc, commit)", "local time, UTC+3"),
+          D_("second freeze", [str(d3), don[2][1]], EKJ, "dondurma.zaman, commit", E["dondurma"]["kaynak"]),
+          D_("run spans of the first two registrations", [str(q) for k in (k1, k2) for q in k], PC.SRC, "B2, konsey_zinciri, ek_zincir", "first start to last end, UTC+3"),
+          D_("run span, second addendum", [str(q) for q in k3], EKJ, "zincir", E["zincir"]["kaynak"]),
+          D_("run span, 3 December repeat of block B", [str(q) for q in k4], BIR, "tekrar.baslangic_utc, bitis_utc", Y["tekrar"]["kaynak"]),
+          D_("repeat: clean validation accuracy, seed 2401", td["2401"]["deger"], BIR, "tekrar.temiz_dogrulama.2401.deger", td["2401"]["kaynak"], int(td["2401"]["foy"].rsplit(":", 1)[1])),
+          D_("repeat: clean validation accuracy, seed 2402", td["2402"]["deger"], BIR, "tekrar.temiz_dogrulama.2402.deger", td["2402"]["kaynak"], int(td["2402"]["foy"].rsplit(":", 1)[1])),
+          D_("repeat: threshold of the clean stage", Y["tekrar"]["esik"]["deger"], BIR, "tekrar.esik.deger", Y["tekrar"]["esik"]["kaynak"], int(Y["tekrar"]["esik"]["foy"].rsplit(":", 1)[1])),
+          D_("seen before each freeze (not printed)", [G_[k]["metin"] for k in "123"], BIR, "gorulen", str([G_[k]["kaynak"] for k in "123"])),
+          D_("blocks of the second addendum", list(E["bloklar"]), EKJ, "bloklar", "; ".join(v["kaynak"] for v in E["bloklar"].values())),
+          D_("deviations and their blocks", kap, EKJ, "sapmalar.<S>.kapsam", "; ".join(v["kaynak"] for v in E["sapmalar"].values())),
+          D_("registered, computed after the results", [[q["kume"], q["metin"]] for q in son_], BIR, "kayitli_sonra_hesaplanan", str([[q["kayit"], q["uretim"]] for q in son_])),
+          D_("registered, not computed", [[q["kume"], q["metin"], q["sayi"]] for q in yok_], BIR, "kayitli_hesaplanmayan", str([[q["kayit"], q["durum"]] for q in yok_]))]
+    bitir("registry_map", y, "double", "Every test carried its predicted size and its refuting value before the runs it concerns; registered analyses that came late or not at all, and deviations, are named.", 7, D, foy,
+          "Registered tests, their dates and their gaps. The time band (2026, UTC+3) sets three numbered freezes, with their commits, against the runs. Rows give each test's "
+          "predicted size (diamond), refuting value (upright line), equivalence band and refutation rule. The strip names registered analyses computed only after the results "
+          "or not computed, and deviations with the 3 December repeat.", sablon="tablodan_sekle")
 
 
 # ================================================================== 6

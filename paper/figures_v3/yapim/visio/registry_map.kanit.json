@@ -3,7 +3,7 @@
   "uslup": "H",
   "degerler": [
     {
-      "etiket": "K-a σ share of the gap, q",
+      "etiket": "K-a (K-a): σ share of the gap, q",
       "deger": [
         [
           "≥",
@@ -16,11 +16,11 @@
       ],
       "kaynak": "results/q1/konsey_kayit_kurallari.json",
       "anahtar_yolu": "sinamalar[K-a]",
-      "hesap": "read by the v1 rule rows()",
+      "hesap": "read by the v1 rule rows(); printed: symmetric share q of the gap | 90% interval below 0.5",
       "kaynak_sha256": "f20158c1189feb2bcd9619491f5a16218c763e65a38530275494b7bb570ee702"
     },
     {
-      "etiket": "K-b ρ(V-scr), log",
+      "etiket": "K-b (K-b): ρ(V-scr), log",
       "deger": [
         null,
         true,
@@ -30,11 +30,11 @@
       ],
       "kaynak": "results/q1/konsey_kayit_kurallari.json",
       "anahtar_yolu": "sinamalar[K-b]",
-      "hesap": "read by the v1 rule rows()",
+      "hesap": "read by the v1 rule rows(); printed: directional term ρ(V-scr) | 95% excludes 0, |mean| > 0.1",
       "kaynak_sha256": "f20158c1189feb2bcd9619491f5a16218c763e65a38530275494b7bb570ee702"
     },
     {
-      "etiket": "K-c Δseed, family vs panel",
+      "etiket": "K-c (K-c): Δseed, family vs panel",
       "deger": [
         [
           "≥",
@@ -47,11 +47,11 @@
       ],
       "kaynak": "results/q1/konsey_kayit_kurallari.json",
       "anahtar_yolu": "sinamalar[K-c]",
-      "hesap": "read by the v1 rule rows()",
+      "hesap": "read by the v1 rule rows(); printed: family minus panel similarity | 90% interval below 0.1",
       "kaynak_sha256": "f20158c1189feb2bcd9619491f5a16218c763e65a38530275494b7bb570ee702"
     },
     {
-      "etiket": "H1 A(σ, scr), ViT − ResNet",
+      "etiket": "H1 (H1): Aσscr, ViT − ResNet",
       "deger": [
         [
           "≤",
@@ -64,11 +64,11 @@
       ],
       "kaynak": "results/q1/konsey_kayit_kurallari.json",
       "anahtar_yolu": "sinamalar[H1]",
-      "hesap": "read by the v1 rule rows()",
+      "hesap": "read by the v1 rule rows(); printed: A(σ, scr), ViT minus ResNet | 90% interval inside ±0.1*",
       "kaynak_sha256": "f20158c1189feb2bcd9619491f5a16218c763e65a38530275494b7bb570ee702"
     },
     {
-      "etiket": "H2 I(σ), init. × architecture",
+      "etiket": "H2 (H2): Iσ, init. × architecture",
       "deger": [
         [
           "≥",
@@ -81,11 +81,11 @@
       ],
       "kaynak": "results/q1/konsey_kayit_kurallari.json",
       "anahtar_yolu": "sinamalar[H2]",
-      "hesap": "read by the v1 rule rows()",
+      "hesap": "read by the v1 rule rows(); printed: I(σ), init. by architecture | 90% interval inside ±0.1*",
       "kaynak_sha256": "f20158c1189feb2bcd9619491f5a16218c763e65a38530275494b7bb570ee702"
     },
     {
-      "etiket": "H3 A(ρ), architecture on ρ",
+      "etiket": "H3 (H3): Aρ, architecture on ρ",
       "deger": [
         null,
         true,
@@ -95,11 +95,11 @@
       ],
       "kaynak": "results/q1/konsey_kayit_kurallari.json",
       "anahtar_yolu": "sinamalar[H3]",
-      "hesap": "read by the v1 rule rows()",
+      "hesap": "read by the v1 rule rows(); printed: A(ρ), architecture on ρ | 95% excludes 0, |mean| > 0.1",
       "kaynak_sha256": "f20158c1189feb2bcd9619491f5a16218c763e65a38530275494b7bb570ee702"
     },
     {
-      "etiket": "B5 retention, best / PGD",
+      "etiket": "B5 (retention): retention, best / PGD",
       "deger": [
         [
           "≥",
@@ -112,11 +112,11 @@
       ],
       "kaynak": "results/q1/konsey_kayit_kurallari.json",
       "anahtar_yolu": "sinamalar[B5]",
-      "hesap": "read by the v1 rule rows()",
+      "hesap": "read by the v1 rule rows(); printed: gap kept by the best attack | 90% interval below 0.5",
       "kaynak_sha256": "f20158c1189feb2bcd9619491f5a16218c763e65a38530275494b7bb570ee702"
     },
     {
-      "etiket": "B6 PGD-10 − AA, points",
+      "etiket": "B6 (masking): PGD-10 − AA, points",
       "deger": [
         null,
         false,
@@ -126,11 +126,11 @@
       ],
       "kaynak": "results/q1/konsey_kayit_kurallari.json",
       "anahtar_yolu": "sinamalar[B6]",
-      "hesap": "read by the v1 rule rows()",
+      "hesap": "read by the v1 rule rows(); printed: PGD-10 minus AutoAttack | flagged out, H1 to H3 rerun",
       "kaynak_sha256": "f20158c1189feb2bcd9619491f5a16218c763e65a38530275494b7bb570ee702"
     },
     {
-      "etiket": "K-a–c as the CIFAR-10 panel",
+      "etiket": "K-a–c (K-a to K-c): as the CIFAR-10 panel",
       "deger": [
         null,
         false,
@@ -140,11 +140,11 @@
       ],
       "kaynak": "results/q1/konsey_kayit_kurallari.json",
       "anahtar_yolu": "sinamalar[K-a–c]",
-      "hesap": "read by the v1 rule rows()",
+      "hesap": "read by the v1 rule rows(); printed: as on CIFAR-10 | ",
       "kaynak_sha256": "f20158c1189feb2bcd9619491f5a16218c763e65a38530275494b7bb570ee702"
     },
     {
-      "etiket": "H10 Spearman(c, log τ̄)",
+      "etiket": "H10 (H10): Spearman(c, log τ̄)",
       "deger": [
         [
           "≥",
@@ -157,11 +157,11 @@
       ],
       "kaynak": "results/q1/konsey_kayit_kurallari.json",
       "anahtar_yolu": "sinamalar[H10]",
-      "hesap": "read by the v1 rule rows()",
+      "hesap": "read by the v1 rule rows(); printed: Spearman of c and log τ̄ | ≤ 0.2 and p ≥ 0.2",
       "kaynak_sha256": "f20158c1189feb2bcd9619491f5a16218c763e65a38530275494b7bb570ee702"
     },
     {
-      "etiket": "H10k same, model effects out",
+      "etiket": "H10k (H10k): same, model effects out",
       "deger": [
         [
           "≥",
@@ -174,11 +174,11 @@
       ],
       "kaynak": "results/q1/konsey_kayit_kurallari.json",
       "anahtar_yolu": "sinamalar[H10k]",
-      "hesap": "read by the v1 rule rows()",
+      "hesap": "read by the v1 rule rows(); printed: same, model effects out | ≤ 0.2 and p ≥ 0.2",
       "kaynak_sha256": "f20158c1189feb2bcd9619491f5a16218c763e65a38530275494b7bb570ee702"
     },
     {
-      "etiket": "B8 A(σ, IN), mean of IN pairs",
+      "etiket": "B8 (IN pairs): ĀσIN, mean of the IN pairs",
       "deger": [
         [
           "≤",
@@ -191,11 +191,11 @@
       ],
       "kaynak": "results/q1/konsey_kayit_kurallari.json",
       "anahtar_yolu": "sinamalar[B8]",
-      "hesap": "read by the v1 rule rows()",
+      "hesap": "read by the v1 rule rows(); printed: A(σ), mean of two | no rule",
       "kaynak_sha256": "f20158c1189feb2bcd9619491f5a16218c763e65a38530275494b7bb570ee702"
     },
     {
-      "etiket": "B8 A(σ, scr), Liu pair",
+      "etiket": "B8 (Liu pair): Aσscr,Liu, Liu scratch pair",
       "deger": [
         [
           "≤",
@@ -208,206 +208,192 @@
       ],
       "kaynak": "results/q1/konsey_kayit_kurallari.json",
       "anahtar_yolu": "sinamalar[B8]",
-      "hesap": "read by the v1 rule rows()",
+      "hesap": "read by the v1 rule rows(); printed: A(σ, scr) | no rule",
       "kaynak_sha256": "f20158c1189feb2bcd9619491f5a16218c763e65a38530275494b7bb570ee702"
     },
     {
-      "etiket": "block A",
+      "etiket": "freeze times and commits",
       "deger": [
-        "ρ of V-IN, XCiT panel",
         [
-          -0.1,
-          0.1
+          "2026-10-29 16:53:52",
+          "e32f2ce"
         ],
-        0.15,
         [
-          "±0.10",
-          "≥ 0.15, CI90 above 0.10"
+          "2026-10-30 07:17:42",
+          "7325419"
         ]
       ],
-      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
-      "anahtar_yolu": "bloklar.A",
-      "hesap": "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:169",
-      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
-    },
-    {
-      "etiket": "block A, further condition 1",
-      "deger": [
-        "σ(V-IN) − σ(R224-IN), XCiT panel",
-        "≥ 0, or ≥ −0.05 with 0 in CI90",
-        "< 0, CI90 below 0"
-      ],
-      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
-      "anahtar_yolu": "bloklar.A.ek_kosullar[0]",
-      "hesap": "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:59",
-      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
-    },
-    {
-      "etiket": "block B",
-      "deger": [
-        "σ(V-scr+) − σ(R224-scr)",
-        -0.2,
-        -0.15,
-        [
-          "≤ −0.20",
-          "> −0.15, if matched"
-        ]
-      ],
-      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
-      "anahtar_yolu": "bloklar.B",
-      "hesap": "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:170",
-      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
-    },
-    {
-      "etiket": "block C1",
-      "deger": [
-        "σ(V-IN21k) − σ(V-IN)",
-        0.05,
-        null,
-        [
-          "≥ 0.05",
-          "both below 0.05 in size"
-        ]
-      ],
-      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
-      "anahtar_yolu": "bloklar.C1",
-      "hesap": "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:171",
-      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
-    },
-    {
-      "etiket": "block C1, further condition 1",
-      "deger": [
-        "ρ(V-IN21k) − ρ(V-IN)",
-        "and ≤ −0.05",
-        ""
-      ],
-      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
-      "anahtar_yolu": "bloklar.C1.ek_kosullar[0]",
-      "hesap": "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:90",
-      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
-    },
-    {
-      "etiket": "block C2",
-      "deger": [
-        "σ(R224-SWSL) − σ(R224-IN)",
-        [
-          -0.05,
-          0.05
-        ],
-        0.1,
-        [
-          "±0.05",
-          "≥ 0.10"
-        ]
-      ],
-      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
-      "anahtar_yolu": "bloklar.C2",
-      "hesap": "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:172",
-      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
-    },
-    {
-      "etiket": "block C2, further condition 1",
-      "deger": [
-        "C1 minus C2 difference in σ",
-        "and > 0",
-        ""
-      ],
-      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
-      "anahtar_yolu": "bloklar.C2.ek_kosullar[0]",
-      "hesap": "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:105",
-      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
-    },
-    {
-      "etiket": "block D",
-      "deger": [
-        "masking check, new models",
-        null,
-        null,
-        [
-          "no flag",
-          "flagged model set apart"
-        ]
-      ],
-      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
-      "anahtar_yolu": "bloklar.D",
-      "hesap": "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:173",
-      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
-    },
-    {
-      "etiket": "block G",
-      "deger": [
-        "ω-adjusted gap, V − R",
-        -0.15,
-        -0.05,
-        [
-          "≤ −0.15",
-          "> −0.05, or"
-        ]
-      ],
-      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
-      "anahtar_yolu": "bloklar.G",
-      "hesap": "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:174",
-      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
-    },
-    {
-      "etiket": "block G, further condition 1",
-      "deger": [
-        "partial Mantel r, CKA given ω",
-        "and r > 0, p < 0.05",
-        "p ≥ 0.05 and |r| < 0.10"
-      ],
-      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
-      "anahtar_yolu": "bloklar.G.ek_kosullar[0]",
-      "hesap": "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:128",
-      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
-    },
-    {
-      "etiket": "block B1-09",
-      "deger": [
-        "H1 to H3 at ε 4, 16, PGD-50",
-        null,
-        null,
-        [
-          "same",
-          "one condition refutes"
-        ]
-      ],
-      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
-      "anahtar_yolu": "bloklar.B1-09",
-      "hesap": "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:175",
-      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
-    },
-    {
-      "etiket": "block B1-18",
-      "deger": [
-        "H1 to H3, last checkpoint",
-        null,
-        null,
-        [
-          "same",
-          "H1 > −0.15"
-        ]
-      ],
-      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
-      "anahtar_yolu": "bloklar.B1-18",
-      "hesap": "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:176",
-      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
-    },
-    {
-      "etiket": "block B1-18, further condition",
-      "deger": "H1 shift < 0.10",
-      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
-      "anahtar_yolu": "bloklar.B1-18.ek_kosullar[0]",
-      "hesap": "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:156",
-      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
+      "kaynak": "results/q1/konsey_zaman_cizelgesi.json",
+      "anahtar_yolu": "dondurma.on_kayit, dondurma.ek_on_kayit (utc, commit)",
+      "hesap": "local time, UTC+3",
+      "kaynak_sha256": "c5d9ee11758dbd9af3d2e937d7bd7f708fc4adb624ca504ae3f1e06aab6eeeda"
     },
     {
       "etiket": "second freeze",
-      "deger": "a65507f",
+      "deger": [
+        "2026-11-08 17:51:23",
+        "a65507f"
+      ],
       "kaynak": "paper/figures_v3/veri/ek_curutme.json",
-      "anahtar_yolu": "dondurma.commit",
-      "hesap": "not printed here; raporlar/curutme_2026-11-07/03_deney_zinciri.md:112",
+      "anahtar_yolu": "dondurma.zaman, commit",
+      "hesap": "raporlar/curutme_2026-11-07/03_deney_zinciri.md:112",
       "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
+    },
+    {
+      "etiket": "run spans of the first two registrations",
+      "deger": [
+        "2026-10-30 04:35:04.900090",
+        "2026-10-30 23:40:46",
+        "2026-10-31 06:58:56",
+        "2026-10-31 07:44:09"
+      ],
+      "kaynak": "results/q1/konsey_zaman_cizelgesi.json",
+      "anahtar_yolu": "B2, konsey_zinciri, ek_zincir",
+      "hesap": "first start to last end, UTC+3",
+      "kaynak_sha256": "c5d9ee11758dbd9af3d2e937d7bd7f708fc4adb624ca504ae3f1e06aab6eeeda"
+    },
+    {
+      "etiket": "run span, second addendum",
+      "deger": [
+        "2026-11-08 17:51:46",
+        "2026-11-10 03:39:54"
+      ],
+      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
+      "anahtar_yolu": "zincir",
+      "hesap": "results/q1/curutme_2026-11-08/zincir_durum.tsv:2, results/q1/curutme_2026-11-08/zincir_durum.tsv:82",
+      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
+    },
+    {
+      "etiket": "run span, 3 December repeat of block B",
+      "deger": [
+        "2026-12-03 13:13:46",
+        "2026-12-03 16:39:06"
+      ],
+      "kaynak": "paper/figures_v3/veri/kayit_birlesik.json",
+      "anahtar_yolu": "tekrar.baslangic_utc, bitis_utc",
+      "hesap": "logs/curutme_2026-11-08/ofis_B/konsol.log:2, logs/curutme_2026-11-08/ofis_B/konsol.log:13",
+      "kaynak_sha256": "6490c406865e77f2ab605260bb94ddd199d05ad5cbe6a823c3bedd8cf5fb0e14"
+    },
+    {
+      "etiket": "repeat: clean validation accuracy, seed 2401",
+      "deger": 83.05,
+      "kaynak": "paper/figures_v3/veri/kayit_birlesik.json",
+      "anahtar_yolu": "tekrar.temiz_dogrulama.2401.deger",
+      "hesap": "results/q1/curutme_2026-11-08/ofis_B/V_scrp_ofis_s2401_manip.json: temiz_dogrulama_en_iyi, epochs_run",
+      "foy_satiri": 3217,
+      "kaynak_sha256": "6490c406865e77f2ab605260bb94ddd199d05ad5cbe6a823c3bedd8cf5fb0e14"
+    },
+    {
+      "etiket": "repeat: clean validation accuracy, seed 2402",
+      "deger": 81.55,
+      "kaynak": "paper/figures_v3/veri/kayit_birlesik.json",
+      "anahtar_yolu": "tekrar.temiz_dogrulama.2402.deger",
+      "hesap": "results/q1/curutme_2026-11-08/ofis_B/V_scrp_ofis_s2402_manip.json: temiz_dogrulama_en_iyi, epochs_run",
+      "foy_satiri": 3221,
+      "kaynak_sha256": "6490c406865e77f2ab605260bb94ddd199d05ad5cbe6a823c3bedd8cf5fb0e14"
+    },
+    {
+      "etiket": "repeat: threshold of the clean stage",
+      "deger": 88.0,
+      "kaynak": "paper/figures_v3/veri/kayit_birlesik.json",
+      "anahtar_yolu": "tekrar.esik.deger",
+      "hesap": "results/q1/curutme_2026-11-08/ofis_B/B_esik.json: esik",
+      "foy_satiri": 3216,
+      "kaynak_sha256": "6490c406865e77f2ab605260bb94ddd199d05ad5cbe6a823c3bedd8cf5fb0e14"
+    },
+    {
+      "etiket": "seen before each freeze (not printed)",
+      "deger": [
+        "3×3 pair and 8×8 pool matrices, trial runs",
+        "CIFAR-10 ρ values",
+        "all earlier results, trial values of A and G"
+      ],
+      "kaynak": "paper/figures_v3/veri/kayit_birlesik.json",
+      "anahtar_yolu": "gorulen",
+      "hesap": "[['raporlar/konsey_2026-10-29/ON_KAYIT_2026-10-29.md:7', 'raporlar/konsey_2026-10-29/ON_KAYIT_2026-10-29.md:9', 'raporlar/konsey_2026-10-29/ON_KAYIT_2026-10-29.md:9'], 'raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:9', ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:7', 'raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:11']]",
+      "kaynak_sha256": "6490c406865e77f2ab605260bb94ddd199d05ad5cbe6a823c3bedd8cf5fb0e14"
+    },
+    {
+      "etiket": "blocks of the second addendum",
+      "deger": [
+        "A",
+        "B",
+        "C1",
+        "C2",
+        "D",
+        "G",
+        "B1-09",
+        "B1-18"
+      ],
+      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
+      "anahtar_yolu": "bloklar",
+      "hesap": "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:169; raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:170; raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:171; raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:172; raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:173; raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:174; raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:175; raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:176",
+      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
+    },
+    {
+      "etiket": "deviations and their blocks",
+      "deger": {
+        "S1": "A",
+        "S2": "B, D, G",
+        "S3": "B, C1, C2, D, G"
+      },
+      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
+      "anahtar_yolu": "sapmalar.<S>.kapsam",
+      "hesap": "raporlar/konsey_2026-10-29/ON_KAYIT_SAPMALAR_CURUTME_2026-11-08.md:11; raporlar/konsey_2026-10-29/ON_KAYIT_SAPMALAR_CURUTME_2026-11-08.md:12; raporlar/konsey_2026-10-29/ON_KAYIT_SAPMALAR_CURUTME_2026-11-08.md:13",
+      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
+    },
+    {
+      "etiket": "registered, computed after the results",
+      "deger": [
+        [
+          "main",
+          "hierarchical bootstrap of K-a and K-b, both CIFAR sets"
+        ],
+        [
+          "CIFAR-100",
+          "both-correct conditioning (S9-4)"
+        ],
+        [
+          "gradient",
+          "partial Mantel test with family terms (S10-3)"
+        ],
+        [
+          "gradient",
+          "both-correct cosines (section 6.1; the subset S10-6 names)"
+        ],
+        [
+          "gradient",
+          "ViT minus ResNet alignment of the seed pairs (S10-2)"
+        ]
+      ],
+      "kaynak": "paper/figures_v3/veri/kayit_birlesik.json",
+      "anahtar_yolu": "kayitli_sonra_hesaplanan",
+      "hesap": "[['raporlar/konsey_2026-10-29/ON_KAYIT_2026-10-29.md:86', 'results/q1_research/ONKAYIT_SAPMALAR.md:67'], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:68', 'results/C1_REFERANS_FOYU.md:2936'], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:167', 'results/q1_research/ONKAYIT_SAPMALAR.md:75'], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:151', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:242'], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:167', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:373']]",
+      "kaynak_sha256": "6490c406865e77f2ab605260bb94ddd199d05ad5cbe6a823c3bedd8cf5fb0e14"
+    },
+    {
+      "etiket": "registered, not computed",
+      "deger": [
+        [
+          "CIFAR-100",
+          "Hodge split (S9-2)",
+          1
+        ],
+        [
+          "ImageNetV2",
+          "intervals of G and q (rest of S8-1), group jackknife (rest of S8-3), four conditioning protocols (S8-7), w beside AutoAttack (S8-8)",
+          4
+        ],
+        [
+          "gradient",
+          "S10-1, S10-4, S10-5, S10-7",
+          4
+        ]
+      ],
+      "kaynak": "paper/figures_v3/veri/kayit_birlesik.json",
+      "anahtar_yolu": "kayitli_hesaplanmayan",
+      "hesap": "[['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:68', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:42'], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:141', ['raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:51', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:53', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:56', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:57']], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:167', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:61']]",
+      "kaynak_sha256": "6490c406865e77f2ab605260bb94ddd199d05ad5cbe6a823c3bedd8cf5fb0e14"
     }
   ],
   "records_sha256": null,
@@ -416,7 +402,7 @@
     "uyusmayan": 0,
     "sonuc": "TAMAM",
     "foy": "results\\C1_REFERANS_FOYU.md",
-    "foy_sha256": "761c5144d4b7ec029d877c8b8348651d30b6cb2980da6e46fab51d4d35a25f21",
+    "foy_sha256": "170db3eddbc792008e84612ec1f3e1ed26d468d4023ed0ca33b579a70349a147",
     "ayrinti": [
       {
         "ad": "M13.2(a) DELTA",
@@ -663,6 +649,8 @@
   "palet_sha256": "52b6656f520e8cef953a0cd322663dc69a7c33744931799a1cdaf23d5eacf853",
   "karantina_denetimi": {
     "paper/figures_v3/veri/ek_curutme.json": "karantinalı yol yok",
-    "results/q1/konsey_kayit_kurallari.json": "karantinalı yol yok"
+    "paper/figures_v3/veri/kayit_birlesik.json": "karantinalı yol yok",
+    "results/q1/konsey_kayit_kurallari.json": "karantinalı yol yok",
+    "results/q1/konsey_zaman_cizelgesi.json": "karantinalı yol yok"
   }
 }

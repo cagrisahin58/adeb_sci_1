@@ -12,34 +12,54 @@
   "kind": "double",
   "panels": [
     1,
-    2
+    6
   ],
   "panels_n_exempt": {
-    "a": "set sizes are printed on the bars"
+    "Conditioning sets": "set sizes are printed on the bars",
+    "CIFAR-10": "the number of seed pairs is printed below the title",
+    "CIFAR-100": "the number of seed pairs is printed below the title",
+    "SVHN": "the number of seed pairs is printed below the title",
+    "CIFAR-10, L2": "the number of seed pairs is printed below the title",
+    "": "key to the marks above"
   },
-  "naming_step": 5,
-  "naming_kind": "harf",
+  "naming_step": 4,
+  "naming_kind": "serit",
   "naming": {
-    "step": 5,
-    "kind": "harf",
-    "kind_drawn": "harf",
+    "step": 4,
+    "kind": "serit",
+    "kind_drawn": "serit",
     "types": [
-      "letter"
+      "strip"
     ],
     "panels": {
-      "a": "letter",
-      "b": "letter"
+      "Conditioning sets": "strip",
+      "CIFAR-10": "strip",
+      "CIFAR-100": "strip",
+      "SVHN": "strip",
+      "CIFAR-10, L2": "strip",
+      "": "none"
     },
     "badges": [],
     "badge_suppressed": [],
-    "strips": [],
+    "strips": [
+      {
+        "cards": [
+          "Conditioning sets",
+          "CIFAR-10",
+          "CIFAR-100",
+          "SVHN",
+          "CIFAR-10, L2"
+        ],
+        "baseline_mm": 5.733
+      }
+    ],
     "flows": []
   },
   "sunum_kalibi": "acik_panel",
   "sunum": {
     "kalip": "acik_panel",
-    "acik_panel": 2,
-    "title_rules": 2,
+    "acik_panel": 6,
+    "title_rules": 5,
     "outer_frames": [],
     "rules": [],
     "stacks": [],
@@ -47,7 +67,7 @@
   },
   "figsize_in": [
     6.9893700013837,
-    2.440944881889764
+    3.0216535433070866
   ],
   "geometry": {
     "pdf_width_pt": 503.2346400996,
@@ -100,12 +120,32 @@
       "path": "results/c1_transfer/c1_transfer_summary.json",
       "exists": true,
       "sha256": "60268615535eb5ca5ab00bdd7db7efb11128364c8e1b4c62ff5220c551f570c1"
+    },
+    {
+      "path": "results/c1_transfer/c1_transfer_summary.json",
+      "exists": true,
+      "sha256": "60268615535eb5ca5ab00bdd7db7efb11128364c8e1b4c62ff5220c551f570c1"
+    },
+    {
+      "path": "results/q1/cifar100/transfer/e1_transfer_summary.json",
+      "exists": true,
+      "sha256": "3a585301057ce126cff7236ec38fdad4db6e8082072bacae8f5160b0fe5ea430"
+    },
+    {
+      "path": "results/q1/cifar10_l2/transfer/e6_l2_transfer_summary.json",
+      "exists": true,
+      "sha256": "700512b9a84a5c1321ed76eab3390682b7979ff414fd926d3abed1572797d672"
+    },
+    {
+      "path": "results/q1/svhn/transfer/e7_transfer_summary.json",
+      "exists": true,
+      "sha256": "9157cef398b671235fa177dc83d51dda525ddf3b55bdfd8eac3ca3bf6c0435b4"
     }
   ],
-  "message": "Four nested evaluation sets give four different asymmetries for the same attacks.",
+  "message": "Four nested evaluation sets give four different asymmetries for the same attacks, in every setting.",
   "caption_hint": null,
   "notes": null,
-  "git_rev": "4a32d33",
+  "git_rev": "b839fb3",
   "formats": {
     "pdf": "fig14_protocol_sets.pdf",
     "eps": "fig14_protocol_sets.eps",
@@ -113,5 +153,5 @@
     "png": "fig14_protocol_sets.png"
   },
   "sablon": "ortak_satirli_katlar",
-  "altyazi_taslagi": "Conditioning sets and measured asymmetry. (a) Bars give the images each protocol keeps, averaged over seed pairs (upper CNN→ViT, lower ViT→CNN where they differ); each set lies inside the one above. (b) Squares give the asymmetry with SD, ticks single pairs, joining rules the steps between protocols, the first being the identity term of Equation~\\eqref{eq:raw_identity}."
+  "altyazi_taslagi": "Conditioning sets and measured asymmetry. Conditioning sets: images each protocol keeps (upper bar CNN→ViT), each set inside the one above. CIFAR-10, CIFAR-100, SVHN and CIFAR-10, L2: transfer asymmetry on the same rows and scale; squares are means over three pairs with SD, ticks single pairs, grey rules steps, the first the identity term of Equation~\\eqref{eq:raw_identity}. Last row: spread."
 }

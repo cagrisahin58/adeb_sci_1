@@ -2,20 +2,20 @@
  "estimates_forest": {
   "page_mm": [
    177.53,
-   69.0
+   89.6
   ],
   "fonts": [
    "OpenSans-Regular",
    "OpenSans-SemiBold"
   ],
   "min_pt": 8.0,
-  "spans": 54,
+  "spans": 88,
   "issues": [],
   "checks": {
    "page_size": {
     "verdict": "PASS",
     "issues": [],
-    "detail": "177.530 x 69.000 mm"
+    "detail": "177.530 x 89.600 mm"
    },
    "fonts": {
     "verdict": "PASS",
@@ -30,20 +30,20 @@
    "text_overlap": {
     "verdict": "PASS",
     "issues": [],
-    "detail": "54 spans"
+    "detail": "88 spans"
    },
    "box_spill": {
     "verdict": "PASS",
     "issues": [],
-    "detail": "0 closed boxes"
+    "detail": "3 closed boxes"
    }
   },
   "inputs": {
-   "page_text_sha256": "cb48b2805b3876653db9dbc1b0ecba381f54a01e752f96ebbb3f3818fc63c2d4",
-   "spans": 54,
-   "lines": 54,
-   "drawings": 72,
-   "closed_boxes": 0
+   "page_text_sha256": "c0540bec7cea7ed1345edfda6f5935962b447d3f05991553ae0f59872658d9b7",
+   "spans": 88,
+   "lines": 88,
+   "drawings": 172,
+   "closed_boxes": 3
   },
   "verdict": "PASS",
   "expected_from": "mm.json",
@@ -53,7 +53,8 @@
     0.4,
     0.6,
     0.8,
-    1.8,
+    1.2,
+    2.0,
     6.0
    ],
    "tokenlar_pt": {
@@ -63,24 +64,32 @@
     "eksen": 0.6
    },
    "basili_uzunluk_mm": {
-    "0.400": 221.16,
-    "0.600": 617.81,
-    "0.800": 15.49,
-    "1.800": 78.02,
-    "6.000": 2.29
+    "0.400": 426.39,
+    "0.600": 675.2,
+    "0.800": 76.02,
+    "1.200": 110.47,
+    "2.000": 203.64,
+    "6.000": 4.58
    },
    "ok_ucu": {
-    "basili_mm": [],
+    "basili_mm": [
+     [
+      1.27,
+      1.27
+     ]
+    ],
     "token_mm": 1.83,
-    "bicim": [],
-    "olculen": 0,
+    "bicim": [
+     "kapali"
+    ],
+    "olculen": 1,
     "beklenen": 0,
     "beklenen_kaynagi": "manifest naming.flows (kind arrow)",
     "adaylar": []
    },
    "sorunlar": [
-    "printed width(s) [0.8, 1.8, 6.0] pt match no token [0.4, 0.6, 1.2]",
-    "token width(s) [1.2] pt never printed"
+    "printed width(s) [0.8, 2.0, 6.0] pt match no token [0.4, 0.6, 1.2]",
+    "arrow head length(s) [1.27] mm against the token 1.83 mm (widths [1.27] mm)"
    ],
    "uyumlu": false,
    "token_kaynagi": "style H",
@@ -97,8 +106,8 @@
    "metinden_gecen": []
   },
   "uyarilar": [
-   "T4: printed width(s) [0.8, 1.8, 6.0] pt match no token [0.4, 0.6, 1.2]",
-   "T4: token width(s) [1.2] pt never printed"
+   "T4: printed width(s) [0.8, 2.0, 6.0] pt match no token [0.4, 0.6, 1.2]",
+   "T4: arrow head length(s) [1.27] mm against the token 1.83 mm (widths [1.27] mm)"
   ]
  }
 }

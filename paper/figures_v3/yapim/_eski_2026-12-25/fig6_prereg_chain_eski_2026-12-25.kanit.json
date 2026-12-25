@@ -1,0 +1,255 @@
+{
+  "stem": "fig6_prereg_chain",
+  "uslup": "H",
+  "degerler": [
+    {
+      "etiket": "freeze times",
+      "deger": [
+        "2026-10-29 16:53:52",
+        "2026-10-30 07:17:42"
+      ],
+      "kaynak": "results/q1/konsey_zaman_cizelgesi.json",
+      "anahtar_yolu": "dondurma.on_kayit.utc, dondurma.ek_on_kayit.utc",
+      "hesap": "local time, UTC+3",
+      "kaynak_sha256": "c5d9ee11758dbd9af3d2e937d7bd7f708fc4adb624ca504ae3f1e06aab6eeeda"
+    },
+    {
+      "etiket": "second freeze",
+      "deger": "2026-11-08 17:51:23",
+      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
+      "anahtar_yolu": "dondurma.zaman",
+      "hesap": "raporlar/curutme_2026-11-07/03_deney_zinciri.md:112",
+      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
+    },
+    {
+      "etiket": "run spans",
+      "deger": [
+        "2026-10-30 04:35:04.900090",
+        "2026-10-30 23:40:46",
+        "2026-10-31 06:58:56",
+        "2026-10-31 07:44:09"
+      ],
+      "kaynak": "results/q1/konsey_zaman_cizelgesi.json",
+      "anahtar_yolu": "B2, konsey_zinciri, ek_zincir",
+      "hesap": "first start to last end",
+      "kaynak_sha256": "c5d9ee11758dbd9af3d2e937d7bd7f708fc4adb624ca504ae3f1e06aab6eeeda"
+    },
+    {
+      "etiket": "run span, second addendum",
+      "deger": [
+        "2026-11-08 17:51:46",
+        "2026-11-10 03:39:54"
+      ],
+      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
+      "anahtar_yolu": "zincir",
+      "hesap": "results/q1/curutme_2026-11-08/zincir_durum.tsv:2, results/q1/curutme_2026-11-08/zincir_durum.tsv:82",
+      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
+    },
+    {
+      "etiket": "seen matrices",
+      "deger": [
+        "3×3",
+        "8×8"
+      ],
+      "kaynak": "raporlar/konsey_2026-10-29/ON_KAYIT_2026-10-29.md",
+      "anahtar_yolu": "line 7",
+      "hesap": "design fact",
+      "kaynak_sha256": "8d8b17b2d094e0d84ef8d018517da551d717483c25f33155beb5d2c76f20ce3d"
+    },
+    {
+      "etiket": "second addendum saw A and G probe values",
+      "deger": true,
+      "kaynak": "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md",
+      "anahtar_yolu": "section 1, lines 5-15",
+      "hesap": "design fact",
+      "kaynak_sha256": "68f7cc0ee9d09559948b646517ba2d2a369579b76ae79f15443f702d0990a3f6"
+    },
+    {
+      "etiket": "supplement saw B2 rho",
+      "deger": true,
+      "kaynak": "raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md",
+      "anahtar_yolu": "{'rho': 9, 'sonra': 9}",
+      "hesap": "design fact",
+      "kaynak_sha256": "56a8141ff7d23e98c007ff1a0a5b20f102772b6d40bec904dd3d40e503160182"
+    },
+    {
+      "etiket": "blocks B2 to B10",
+      "deger": [
+        "14 models, 196 cells",
+        "6 runs, 17.8 h training",
+        "20 models, 400 cells",
+        "MI 228, TGR 95 cells",
+        "AutoAttack, 6 models",
+        "B2, B4, B5: 10,000 images",
+        "B6: 1,000; B5: 19 models",
+        "15 models, 225 cells",
+        "14 models, ε 4/255",
+        "Mantel 20/15/14",
+        "B10: 190/105/91 pairs",
+        "images: 10,000, B8 2,000",
+        "after B2 ran,",
+        "B2 ρ values seen"
+      ],
+      "kaynak": "results/q1/konsey_zaman_cizelgesi.json",
+      "anahtar_yolu": "matrisler.<block>.*, B3_asamalari, egitim_suresi",
+      "hesap": "checked against sheet M13.3",
+      "kaynak_sha256": "c5d9ee11758dbd9af3d2e937d7bd7f708fc4adb624ca504ae3f1e06aab6eeeda"
+    },
+    {
+      "etiket": "deviations and their blocks",
+      "deger": {
+        "S1": "A",
+        "S2": "B, D, G",
+        "S3": "B, C1, C2, D, G"
+      },
+      "kaynak": "paper/figures_v3/veri/ek_curutme.json",
+      "anahtar_yolu": "sapmalar.<S>.kapsam",
+      "hesap": "raporlar/konsey_2026-10-29/ON_KAYIT_SAPMALAR_CURUTME_2026-11-08.md:11; raporlar/konsey_2026-10-29/ON_KAYIT_SAPMALAR_CURUTME_2026-11-08.md:12; raporlar/konsey_2026-10-29/ON_KAYIT_SAPMALAR_CURUTME_2026-11-08.md:13",
+      "kaynak_sha256": "c6fcb90c86bad438aa749882c4aede4eecf2ebaf98cdb8669519b1c4bc064b08"
+    },
+    {
+      "etiket": "registration digest",
+      "deger": "46ab58fb4843a30265f44c04c8fc4831b7a3601df57aa520da1efd7e03a663a5",
+      "kaynak": "results/C1_REFERANS_FOYU.md",
+      "anahtar_yolu": "line 1686",
+      "hesap": "not printed",
+      "kaynak_sha256": "761c5144d4b7ec029d877c8b8348651d30b6cb2980da6e46fab51d4d35a25f21"
+    }
+  ],
+  "records_sha256": null,
+  "foy_karsilastirmasi": {
+    "karsilastirma_sayisi": 16,
+    "uyusmayan": 0,
+    "sonuc": "TAMAM",
+    "foy": "results\\C1_REFERANS_FOYU.md",
+    "foy_sha256": "761c5144d4b7ec029d877c8b8348651d30b6cb2980da6e46fab51d4d35a25f21",
+    "ayrinti": [
+      {
+        "ad": "M13.3(a) On kayit dondurma",
+        "aranan_metin": "| 2026-10-29 13:53:52 |",
+        "foy_satiri": 2580,
+        "capa": "(commit e32f2ce)",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.3(a) Ek on kayit dondurma",
+        "aranan_metin": "| 2026-10-30 04:17:42 |",
+        "foy_satiri": 2592,
+        "capa": "(commit 7325419)",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.3(b) B2",
+        "aranan_metin": "| 10000 | 14 | 196 | 8 |",
+        "foy_satiri": 2631,
+        "capa": "| B2 | pgd |",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.3(b) B4",
+        "aranan_metin": "| 10000 | 20 | 400 | 8 |",
+        "foy_satiri": 2632,
+        "capa": "| B4 | pgd |",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.3(b) B5-MI",
+        "aranan_metin": "| 10000 | 19 | 228 | 8 |",
+        "foy_satiri": 2633,
+        "capa": "| B5-MI | mi |",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.3(b) B5-TGR",
+        "aranan_metin": "| 10000 | 19 | 95 | 8 |",
+        "foy_satiri": 2634,
+        "capa": "| B5-TGR | tgr |",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.3(b) B9",
+        "aranan_metin": "| 10000 | 15 | 225 | 8 |",
+        "foy_satiri": 2635,
+        "capa": "| B9 | pgd |",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.3(b) B8",
+        "aranan_metin": "| 2000 | 14 | 196 | 4 |",
+        "foy_satiri": 2636,
+        "capa": "| B8 | pgd |",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.3(b) B6-AA",
+        "aranan_metin": "| 1000 | 6 |",
+        "foy_satiri": 2637,
+        "capa": "| B6-AA |",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.3(b) B10-cifar10",
+        "aranan_metin": "| 20 | 190 |",
+        "foy_satiri": 2638,
+        "capa": "| B10-cifar10 |",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.3(b) B10-cifar100",
+        "aranan_metin": "| 15 | 105 |",
+        "foy_satiri": 2639,
+        "capa": "| B10-cifar100 |",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.3(b) B10-imagenetv2",
+        "aranan_metin": "| 14 | 91 |",
+        "foy_satiri": 2640,
+        "capa": "| B10-imagenetv2 |",
+        "eslesti": true
+      },
+      {
+        "ad": "M9.1 B3 training hours (line 1470)",
+        "json_degeri": 17.794722222222223,
+        "foy_satiri": 1470,
+        "capa": "Defterdeki temiz ve AT asama",
+        "foy_en_yakin": 17.79,
+        "ondalik": 2,
+        "tolerans": 0.0050000010000000004,
+        "eslesti": true
+      },
+      {
+        "ad": "M13.3(c) deviation 6",
+        "aranan_metin": "ana ön kayıt §7: hiyerarşik bootstrap duyarlılığı sonradan üretildi",
+        "foy_satiri": 2654,
+        "capa": "2026-10-31",
+        "eslesti": true
+      },
+      {
+        "ad": "M13.3(c) deviation 7",
+        "aranan_metin": "ek ön kayıt §12: S10-3 sonradan üretildi",
+        "foy_satiri": 2655,
+        "capa": "2026-10-31",
+        "eslesti": true
+      },
+      {
+        "ad": "M9.8 body SHA-256 row agrees",
+        "aranan_metin": "UYUSUYOR",
+        "foy_satiri": 1686,
+        "capa": "govdesi",
+        "eslesti": true
+      }
+    ]
+  },
+  "betik": "paper/figures_v3/sema_sekilleri.py prereg_chain",
+  "palet": "paper/figures_v3/palettes/adeb_v3.yaml",
+  "palet_sha256": "52b6656f520e8cef953a0cd322663dc69a7c33744931799a1cdaf23d5eacf853",
+  "karantina_denetimi": {
+    "paper/figures_v3/veri/ek_curutme.json": "karantinalı yol yok",
+    "raporlar/konsey_2026-10-29/ON_KAYIT_2026-10-29.md": "karantinalı yol yok",
+    "raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md": "karantinalı yol yok",
+    "raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md": "karantinalı yol yok",
+    "results/C1_REFERANS_FOYU.md": "karantinalı yol yok",
+    "results/q1/konsey_zaman_cizelgesi.json": "karantinalı yol yok"
+  }
+}

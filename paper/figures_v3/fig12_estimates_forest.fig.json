@@ -12,9 +12,14 @@
   "kind": "double",
   "panels": [
     1,
-    3
+    7
   ],
   "panels_n_exempt": {
+    "H1, A(σ, scr)": "the six rows are conditions of one estimate",
+    "H2, I(σ)": "the six rows are conditions of one estimate",
+    "H3, A(ρ)": "the six rows are conditions of one estimate",
+    "K-b, two data sets, two scales": "three seeds per data set, as in the panel to the left",
+    "ImageNetV2, descriptive": "one model pair per row, image bootstrap",
     "": "key to the marks above"
   },
   "naming_step": 4,
@@ -27,8 +32,12 @@
       "strip"
     ],
     "panels": {
-      "Contrasts on panel similarity σ": "strip",
-      "Directional terms": "strip",
+      "H1, A(σ, scr)": "strip",
+      "H2, I(σ)": "strip",
+      "H3, A(ρ)": "strip",
+      "ρ(V-scr) in five conditions": "strip",
+      "K-b, two data sets, two scales": "strip",
+      "ImageNetV2, descriptive": "strip",
       "": "none"
     },
     "badges": [],
@@ -36,50 +45,36 @@
     "strips": [
       {
         "cards": [
-          "Contrasts on panel similarity σ",
-          "Directional terms"
+          "H1, A(σ, scr)",
+          "H2, I(σ)",
+          "H3, A(ρ)"
         ],
         "baseline_mm": 5.733
+      },
+      {
+        "cards": [
+          "ρ(V-scr) in five conditions",
+          "K-b, two data sets, two scales",
+          "ImageNetV2, descriptive"
+        ],
+        "baseline_mm": 47.533
       }
     ],
     "flows": []
   },
-  "sunum_kalibi": "satir_tablosu",
+  "sunum_kalibi": "acik_panel",
   "sunum": {
-    "kalip": "satir_tablosu",
-    "acik_panel": 3,
-    "title_rules": 0,
+    "kalip": "acik_panel",
+    "acik_panel": 7,
+    "title_rules": 6,
     "outer_frames": [],
     "rules": [],
     "stacks": [],
-    "row_tables": [
-      {
-        "card": "Contrasts on panel similarity σ",
-        "rows": 8,
-        "columns": 2,
-        "top_mm": 9.5,
-        "bottom_mm": 49.1,
-        "x_mm": [
-          1.3,
-          85.965
-        ]
-      },
-      {
-        "card": "Directional terms",
-        "rows": 6,
-        "columns": 2,
-        "top_mm": 9.5,
-        "bottom_mm": 40.3,
-        "x_mm": [
-          91.565,
-          176.23
-        ]
-      }
-    ]
+    "row_tables": []
   },
   "figsize_in": [
     6.9893700013837,
-    2.716535433070866
+    3.52755905511811
   ],
   "geometry": {
     "pdf_width_pt": 503.2346400996,
@@ -108,18 +103,14 @@
   ],
   "font_fallback": [],
   "entities": {
+    "vit": "#136868",
     "vurgu": "#B36C46"
   },
   "derived_colours": {
-    "#222222": {
-      "from": "sunum",
-      "pattern": "satir_tablosu",
-      "role": "row_table"
-    },
     "#BBBBBB": {
       "from": "sunum",
-      "pattern": "satir_tablosu",
-      "role": "row_table"
+      "pattern": "acik_panel",
+      "role": "title_rule"
     }
   },
   "errorbar_kinds": [],
@@ -129,6 +120,31 @@
       "path": "results/q1/konsey_ayrisim_b4.json",
       "exists": true,
       "sha256": "5c50890819c509b9ef890373797b4f303eea8427d05f3f4025c31019380ca99b"
+    },
+    {
+      "path": "results/q1/curutme_2026-11-08/B109_ayrisim_e4.json",
+      "exists": true,
+      "sha256": "94dc577cb871bf21bf4e323a49c047be5f0addd760ed2ee22a6ada2d8705f8d7"
+    },
+    {
+      "path": "results/q1/curutme_2026-11-08/B109_ayrisim_e16.json",
+      "exists": true,
+      "sha256": "cde30f583b209850bd4de3502f798919a11e6c675d2d8b4700367588840b3ad6"
+    },
+    {
+      "path": "results/q1/curutme_2026-11-08/B109_ayrisim_pgd50.json",
+      "exists": true,
+      "sha256": "8736dd38e9ab24ec25b8099c0fb6d4e380fb6955367ab8a7c7cbad24d51bf68d"
+    },
+    {
+      "path": "results/q1/curutme_2026-11-08/B118_ayrisim_son.json",
+      "exists": true,
+      "sha256": "626c1e75106550578bc2662c3d2541615d67998be9998618efb957145f25db20"
+    },
+    {
+      "path": "results/q1/curutme_2026-11-08/kesif_ek_okumalar.json",
+      "exists": true,
+      "sha256": "8514c73a1a4d82fd9b2d139913d098f33c8371778fde2d10ba12e1d6642b730e"
     },
     {
       "path": "results/q1/konsey_ayrisim_b2.json",
@@ -146,16 +162,16 @@
       "sha256": "332d30789cc22180eed26f60f8544ef26263cdd32ff4b7255fec598439376da0"
     }
   ],
-  "message": "H1 and H2 hold on both scales; the directional term is near zero only on the log scale on CIFAR-10.",
+  "message": "H1, H2 and H3 keep their registered regions in every condition; the ViT's own directional term leaves the band at 16/255, on CIFAR-100 and on the logit scale.",
   "caption_hint": null,
   "notes": null,
-  "git_rev": "4a32d33",
+  "git_rev": "b839fb3",
   "formats": {
     "pdf": "fig12_estimates_forest.pdf",
     "eps": "fig12_estimates_forest.eps",
     "svg": "fig12_estimates_forest.svg",
     "png": "fig12_estimates_forest.png"
   },
-  "sablon": "tablodan_sekle",
-  "altyazi_taslagi": "Registered estimates on two scales. Position gives the estimate; thick and thin rules are 90% and 95% intervals, over images only on ImageNetV2 (grey marks). Contrasts on panel similarity σ holds H1, H2 and the descriptive pairs; Directional terms holds K-b and H3. The band applies to log rows only."
+  "sablon": "ortak_satirli_katlar",
+  "altyazi_taslagi": "Estimates by scale and condition. Thick and thin rules are 90% and 95% intervals; circles are log, diamonds logit. In H1, H2 and H3 the refutation limits follow the main registration in the first row and the second addendum's own rules below. In ρ(V-scr) in five conditions only the first row is registered. ImageNetV2, descriptive: expected sizes, no decision rule."
 }

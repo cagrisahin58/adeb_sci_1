@@ -20,7 +20,11 @@ V = str(_v3.SKILL).replace("\\", "/")
 SIRA = ["study_overview", "design_recipe", "decomposition_schematic", "panel_members", "registry_map", "prereg_chain", "source_gap_split", "similarity_matrix",
         "cells_interaction", "attack_side", "gradient_alignment", "estimates_forest", "protocol_settings", "protocol_sets", "spread_clean_gap", "epsilon_sweep", "feature_degradation"]
 YENI = ["addendum_sigma_omega", "addendum_sensitivity"]
+# merged into another figure on 25 Dec 2026; their installed files stay in place and are no longer redrawn or packaged:
+CIKAN = {"prereg_chain": "registry_map", "protocol_settings": "protocol_sets", "addendum_sensitivity": "estimates_forest"}
 AD = {**{s: f"fig{i}_{s}" for i, s in enumerate(SIRA, 1)}, **{s: s for s in YENI}}
+AD = {k: v for k, v in AD.items() if k not in CIKAN}
+DUZ = "paper/figures_v3/qc/main_v3_duz_2026-12-25.tex"      # reading copy with 16 figures and the caption drafts (_duz_birlesik.py)
 QC, OZ = Path(_v3.V3) / "qc", Path(_v3.V3) / "qc" / "ozet_v3.json"
 os_env = None
 
@@ -37,8 +41,8 @@ def yer(s):
 
 
 def tsv(s, adim, durum, not_):
-    with io.open("raporlar/sekil_v3_2026-12-24/ilerleme.tsv", "a", encoding="utf-8", newline="\n") as fh:
-        fh.write(f"A2 {s}: {adim}\t{durum}\t{dt.datetime.now():%Y-%m-%d %H:%M}\t{not_}\n")
+    with io.open("raporlar/hakem_2026-12-25/sekil_ilerleme.tsv", "a", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"{dt.datetime.now():%Y-%m-%d %H:%M}\t{s}: {adim}\t{durum}\t{not_}\n")
 
 
 def main():
@@ -67,7 +71,7 @@ def main():
             tsv(s, "kurulum", r["kurulum"][:8], AD[s])
             print(s, r["kurulum"])
         elif is_ == "qc":
-            rc, t = kos([f"{V}/motor/host/fig_qc.py", "--assets", _v3.V3, "--tex", f"{_v3.V3}/qc/main_v3_duz.tex", "--venue", _v3.VENUE, "--figure", AD[s], "--out", f"{q.as_posix()}/qc"])
+            rc, t = kos([f"{V}/motor/host/fig_qc.py", "--assets", _v3.V3, "--tex", DUZ, "--venue", _v3.VENUE, "--figure", AD[s], "--out", f"{q.as_posix()}/qc"])
             m = re.search(re.escape(AD[s]) + r"\s+([\d.]+)\s+([\d.]+)\s+(\S+)\s+(\S+)\s+(.*)", t)
             md = (q / "qc" / "report.md").read_text(encoding="utf-8") if (q / "qc" / "report.md").is_file() else ""
             k = re.search(r"\| " + re.escape(AD[s]) + r" \| [\d.]+ \| [\d.]+ \| [^|]+ \| (\w+) \| (\w+) \| ([^|]*)", md)

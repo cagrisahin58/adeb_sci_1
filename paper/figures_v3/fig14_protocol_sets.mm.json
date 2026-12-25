@@ -1,40 +1,96 @@
 {
  "canvas_mm": [
   177.53,
-  62.0
+  76.75
  ],
  "cards": [
   {
-   "letter": "a",
-   "name": "a",
+   "letter": "",
+   "name": "Conditioning sets",
    "title": "Conditioning sets",
    "tint": "kart_beyaz",
-   "naming": "letter",
+   "naming": "strip",
    "badge": false,
    "rect_mm": [
     0.5,
     0.5,
-    86.5,
-    61.5
+    48.0,
+    69.75
    ]
   },
   {
-   "letter": "b",
-   "name": "b",
-   "title": "Measured asymmetry",
+   "letter": "",
+   "name": "CIFAR-10",
+   "title": "CIFAR-10",
    "tint": "kart_beyaz",
-   "naming": "letter",
+   "naming": "strip",
    "badge": false,
    "rect_mm": [
-    91.0,
+    50.5,
+    0.5,
+    86.18,
+    69.75
+   ]
+  },
+  {
+   "letter": "",
+   "name": "CIFAR-100",
+   "title": "CIFAR-100",
+   "tint": "kart_beyaz",
+   "naming": "strip",
+   "badge": false,
+   "rect_mm": [
+    88.68,
+    0.5,
+    122.362,
+    69.75
+   ]
+  },
+  {
+   "letter": "",
+   "name": "SVHN",
+   "title": "SVHN",
+   "tint": "kart_beyaz",
+   "naming": "strip",
+   "badge": false,
+   "rect_mm": [
+    124.862,
+    0.5,
+    144.844,
+    69.75
+   ]
+  },
+  {
+   "letter": "",
+   "name": "CIFAR-10, L2",
+   "title": "CIFAR-10, L2",
+   "tint": "kart_beyaz",
+   "naming": "strip",
+   "badge": false,
+   "rect_mm": [
+    147.344,
     0.5,
     177.03,
-    61.5
+    69.75
+   ]
+  },
+  {
+   "letter": "",
+   "name": "",
+   "title": "",
+   "tint": "kart_beyaz",
+   "naming": null,
+   "badge": false,
+   "rect_mm": [
+    0.5,
+    71.25,
+    177.03,
+    76.25
    ]
   }
  ],
- "texts": 36,
- "marks": 20,
+ "texts": 80,
+ "marks": 99,
  "sizes_pt": [
   8.0,
   9.0
@@ -45,15 +101,25 @@
  ],
  "fallback_faces": [],
  "min_text_clearance_mm": {
-  "a": 1.103,
-  "b": 1.313
+  "": 0.966,
+  "CIFAR-10": 0.94,
+  "CIFAR-10, L2": 0.94,
+  "CIFAR-100": 0.94,
+  "Conditioning sets": 0.94,
+  "SVHN": 0.94
  },
  "min_axes_clearance_mm": {
-  "a": 1.103,
-  "b": 1.313
+  "CIFAR-10": 0.94,
+  "CIFAR-10, L2": 0.94,
+  "CIFAR-100": 0.94,
+  "Conditioning sets": 0.94,
+  "SVHN": 0.94
  },
  "min_mark_clearance_mm": {
-  "b": 1.422
+  "CIFAR-10": 0.858,
+  "CIFAR-10, L2": 0.868,
+  "CIFAR-100": 0.868,
+  "SVHN": 1.129
  },
  "tolerances_mm": {
   "text_clear": 0.8,
@@ -63,27 +129,42 @@
   "overlap": 0.1
  },
  "a4": {
-  "height_mm": 62.0,
+  "height_mm": 76.75,
   "budget_mm": 165.327,
-  "slack_mm": 103.327,
+  "slack_mm": 88.577,
   "qc_tolerance_pt": 1.0,
   "within_budget": true,
   "passes_qc_only_by_its_tolerance": false
  },
  "naming": {
-  "step": 5,
-  "kind": "harf",
-  "kind_drawn": "harf",
+  "step": 4,
+  "kind": "serit",
+  "kind_drawn": "serit",
   "types": [
-   "letter"
+   "strip"
   ],
   "panels": {
-   "a": "letter",
-   "b": "letter"
+   "Conditioning sets": "strip",
+   "CIFAR-10": "strip",
+   "CIFAR-100": "strip",
+   "SVHN": "strip",
+   "CIFAR-10, L2": "strip",
+   "": "none"
   },
   "badges": [],
   "badge_suppressed": [],
-  "strips": [],
+  "strips": [
+   {
+    "cards": [
+     "Conditioning sets",
+     "CIFAR-10",
+     "CIFAR-100",
+     "SVHN",
+     "CIFAR-10, L2"
+    ],
+    "baseline_mm": 5.733
+   }
+  ],
   "flows": []
  },
  "sunum": {
@@ -92,16 +173,20 @@
   "drawn": {
    "title_rule": true
   },
-  "open_panels": 2,
-  "title_rules": 2,
+  "open_panels": 6,
+  "title_rules": 5,
   "rules": 0,
   "outer_frames": 0,
   "row_tables": 0,
   "stacks": 0
  },
  "sample_size": {
-  "a": "exempt: set sizes are printed on the bars",
-  "b": "n"
+  "Conditioning sets": "exempt: set sizes are printed on the bars",
+  "CIFAR-10": "exempt: the number of seed pairs is printed below the title",
+  "CIFAR-100": "exempt: the number of seed pairs is printed below the title",
+  "SVHN": "exempt: the number of seed pairs is printed below the title",
+  "CIFAR-10, L2": "exempt: the number of seed pairs is printed below the title",
+  "": "exempt: key to the marks above"
  },
  "allowed": [],
  "issues": [],

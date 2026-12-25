@@ -48,11 +48,14 @@ def main():
         (PKG / d).mkdir(parents=True)
     rows, au = [], {}
     nums = {}
-    aux = Path("paper/manuscript_v3/main_v3.aux").read_text(encoding="utf-8", errors="replace")
+    aux = Path("paper/manuscript/main.aux").read_text(encoding="utf-8", errors="replace")
     import re
     for s in AD:
         m = re.search(r"\\newlabel\{fig:" + s + r"\}\{\{(\d+)\}", aux)
-        nums[s] = int(m.group(1)) if m else 0
+        if not m:
+            sys.exit(f"fig:{s} has no number in paper/manuscript/main.aux")
+        nums[s] = int(m.group(1))
+    assert sorted(nums.values()) == list(range(1, 17)), nums          # 16 figures since the merge of 25 Dec 2026
     for s, name in sorted(AD.items(), key=lambda k: nums[k[0]]):
         y = HERE / "yapim" / yer(s)
         if sha(y / f"{s}.pdf") != sha(HERE / f"{name}.pdf"):
@@ -77,10 +80,11 @@ def main():
     _v3.yaz(PKG / "README.md", f"""# Drawing drafts (figure set v3)
 
 This supplementary package holds the drawing files of figure set v3 of the manuscript "{TITLE}".
-The six schematics (visio/) were drawn in Microsoft Visio as vector shapes; the coordinates were read back from
+The five schematics (visio/) were drawn in Microsoft Visio as vector shapes; the coordinates were read back from
 Visio by a millimetre controller before export, and the PDF exported with each draft is byte-identical to the
-installed figure. The thirteen data figures (charts/) were drawn by a script from the result files on a millimetre
-card layout; charts/ gives the vector drawing, the manifest and the millimetre check of each. File names keep the build order of the set; the table gives the number each figure has in the built
+installed figure. The eleven data figures (charts/) were drawn by a script from the result files on a millimetre
+card layout; charts/ gives the vector drawing, the manifest and the millimetre check of each. File names keep the build order of the set, in which three figures were later merged into others (numbers 6 and 13 are
+not used); the table gives the number each figure has in the built
 manuscript. Manifests are .fig.json files (size, panels, colours); evidence/ holds the evidence file of every figure
 (.kanit.json: printed values with source file and key) and the manifests of the schematics. For double-blind review the author fields of the
 document properties (docProps/core.xml) were emptied in these .vsdx copies; every other part is byte-identical to

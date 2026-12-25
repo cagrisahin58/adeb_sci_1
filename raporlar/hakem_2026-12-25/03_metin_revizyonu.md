@@ -1,0 +1,207 @@
+# Metin revizyonu raporu (Metin kolu, 25.12.2026)
+
+Bu dosya `02_birlesik_plan.md` planının metin tarafını izler ve her aşamada ilerletilir. Aşama 1 (taban ölçümü, D1-D12, föy M17) ve aşama 2 (kaynakça K1-K4, kısaltma, şekil birleştirmelerinin metin tarafı) bitmiştir. Aşama 3 (Türkçe aynanın son denetimi, D13, tam kapı zinciri) henüz yapılmamıştır. 2. bölümdeki alıntılar aşama 1 sonundaki metne aittir; aşama 2'de kısaltılan yerler 7. bölümde yazılıdır. Kısaltmalar: 01-07 ve 04z `paper/manuscript/sections/`, main `paper/manuscript/main.tex`; Türkçe karşılıklar aynı değişikliği `paper/manuscript_tr` altında taşır.
+
+## 1. Ölçümler
+
+Ölçüm aracı `raporlar/hakem_2026-12-25/metin_olcum.py` (konteynerde, PyMuPDF ile). Yorumlar sayılmaz, matematik tek sözcük sayılır, şekil ve tablo ortamları düzyazıdan ayrılır. "Önce" sütunu b839fb3 kaydıdır.
+
+| Ölçü | EN önce | EN aşama 1 | EN aşama 2 | TR önce | TR aşama 1 | TR aşama 2 |
+|---|---|---|---|---|---|---|
+| Toplam sayfa | 32 | 32 | 27 | 34 | 34 | 28 |
+| Kaynakçanın bittiği sayfa | 32 | 32 | 27 | 34 | 34 | 28 |
+| Sonuç bölümünün başladığı sayfa | 27 | 28 | 22 | 29 | 29 | 23 |
+| Sonuç bölümünün bittiği, eklerin başladığı sayfa | 28 | 28 | 23 | 29 | 30 | 24 |
+| Düzyazı sözcüğü, toplam | 16.766 | 17.335 | 13.164 | 15.087 | 15.560 | 11.664 |
+| Altyazı sözcüğü, toplam | 1.986 | 2.016 | 1.887 | 1.997 | 2.013 | 1.817 |
+| Özet (kapının sayımı) | 249 | 250 | 250 | 238 | 245 | 245 |
+| Şekil / tablo | 19 / 15 | 19 / 15 | 16 / 15 | 19 / 15 | 19 / 15 | 16 / 15 |
+| Atıf yapılan kaynak (.bib girdisi) | 80 (94) | 80 (94) | 91 (91) | 80 | 80 | 91 |
+
+Bölüm başına düzyazı sözcüğü:
+
+| Bölüm | EN önce | EN aşama 2 | Hakem hedefi (A+B) | TR önce | TR aşama 2 |
+|---|---|---|---|---|---|
+| I Giriş | 1.440 | 1.005 | | 1.275 | 861 |
+| II İlgili çalışmalar | 1.124 | 1.006 | 695 | 1.022 | 880 |
+| III Yöntem | 4.012 | 3.623 | 3.045 | 3.706 | 3.324 |
+| IV Deneyler | 6.061 | 4.379 | | 5.418 | 3.857 |
+| IV-K Hesaplama | 325 | 267 | | 295 | 239 |
+| V Tartışma | 2.355 | 1.697 | 1.195 | 2.064 | 1.445 |
+| VI Sonuç | 445 | 280 | | 398 | 245 |
+| Ekler | 1.004 | 907 | | 909 | 813 |
+
+Föy önce 3.239 satırdı (sha256 e46131ed2696a0b7...); aşama 1 sonunda 3.288 satırdır (sha256 170db3eddbc79200...).
+
+Makalede ekler kaynakçadan önce gelir. Bu yüzden ekler ana gövdeden düşse de "kaynakçanın sonuna kadar" ölçüsünü azaltmaz; ana gövdenin ölçüsü bu nedenle Sonuç bölümünün bittiği sayfadır.
+
+## 2. İçerik düzeltmeleri
+
+### D1. Her-ikisi-doğru protokolündeki simetrik pay
+
+Yeni keşifsel betik `experiments/q1_kesif_uc_terimli_ayrisim.py`, sonuç dosyası `results/q1/curutme_2026-11-07/uc_terimli_ayrisim.json` (`KESIFSEL_ON_KAYITLI_DEGIL: true`). Betik örnek bazlı kayıtları doğrudan okur, dondurulmuş betikleri içe aktarmaz; özdeşliği her tohum çiftinde 1e-9 içinde denetler; G ve ρ(V-scr) değerleri `her_ikisi_tutarli.json` ile en çok 3e-16 farklıdır.
+
+| Veri | Protokol | G | Simetrik | Yönlü | Panel kayması | Simetrik/(simetrik + yönlü) |
+|---|---|---|---|---|---|---|
+| CIFAR-10 | hedef doğru | 0,389 | 0,365 | 0,025 | 0,000 | 0,936 |
+| CIFAR-10 | tutarlı her ikisi doğru | 0,735 | 0,424 | 0,098 | 0,213 | 0,812 |
+| CIFAR-10 | ön kayıt tanımlı | 0,735 | 0,520 | 0,216 | 0,000 | 0,707 |
+| CIFAR-100 | hedef doğru | 0,431 | 0,362 | 0,069 | 0,000 | 0,840 |
+| CIFAR-100 | tutarlı her ikisi doğru | 0,810 | 0,401 | 0,151 | 0,258 | 0,725 |
+| CIFAR-100 | ön kayıt tanımlı | 0,810 | 0,515 | 0,295 | 0,000 | 0,635 |
+
+Hakem raporundaki 0,812 ve 0,725 tutmaktadır. CIFAR-10'daki 0,346'lık artışın 0,213'ü panel kaymasından, 0,074'ü yönlü, 0,060'ı simetrik terimden gelir (hakemin 0,073 ve 0,059'u yuvarlama farkıdır). Ön kayıt tanımlı sürümde panel kayması sıfır olduğundan 0,707 ve 0,635 geçerlidir.
+
+Metinde 04 (IV-H, "The headline also depends on the conditioning protocol") önce: "most of the growth is directional: q falls from 0.936 to 0.577". Sonra: "the remaining 0.213, most of the growth, is the panel shift. The symmetric part is 0.812 of the symmetric and directional parts together, against 0.936 under target-correct scoring, and 0.725 on CIFAR-100." Girişte (01, ikinci katkı) pay kalkmış, yalnız ρ = +0,188 kalmıştır.
+
+Karar: IV-H'de üç terim ve pay verildi, girişte hiç verilmedi, çünkü açığın 0,39'dan 0,74'e çıkması açıklamasız kalırsa yanıltıcıdır; giriş için ise ρ yeter.
+
+### D2. Artık farkının adı
+
+Özet, giriş (üçüncü katkı), IV-I ve V-A'da "vulnerability-adjusted difference" ve "shrinks to" ifadeleri "residual difference" ve "differ in their mean residuals" oldu. IV-I'ye tek yerde şu eklendi: ortak uydurmanın artık ortalamaları aile ile ω ilişkiliyken farkı küçük gösterir, ω ile birlikte kestirilen aile terimi −0,043'tür, artık farkı H1'in düzeltilmiş hâli değildir (H1 iki hücre, G 15 model) ve bu modeller gürbüzlük ile aileyi ayıramaz. Kayıtlı hüküm ifadesi ve kural değişmedi.
+
+### D3. Kaynak açığı şekli (fig7)
+
+Föy 1930-1932 ve 1945: 0,864 = (1,364 + 0,682 + 0,547)/3, yani Liu çifti ortalamaya girmektedir; payda kuralı D ≤ 0,10 üzerinedir (Liu 0,0999). Altyazı önce: "below the registered floor q is not set". Sonra: "The registered floor of 0.10 applies to G and not to q: K-a gives no decision for a pair whose G does not exceed it, as for the Liu pair (G = 0.0999)." IV-F dipnotu üç q değerini ve kuralı açık yazar. Şekle dokunulmadı; birleştirilmiş yeni şekil ve altyazısı aşama 2'de karşılaştırılıp işlenmiştir (8. bölüm).
+
+### D4-D12
+
+| Kalem | Yer | Önce | Sonra |
+|---|---|---|---|
+| D4 | 04, IV-D köprü paragrafı | "This bridge ... is what H1 tests" | "H1 does not test the bridge; it contrasts V-scr with R224-scr ..." |
+| D5 | 05, V-B | "rescored with Equation (7), their ... pair moves by −0.59 points" | "Equation (7) predicts that unconditioned scoring would move ... by −0.59 points ... under the assumption p = 1" |
+| D6 | 04, IV-J ikinci, üçüncü, dördüncü ve beşinci paragraf | "Most of that range is arithmetic"; "The identity does not cover ..."; "the three protocols that the identity covers"; p = 0,877 ile 1,58 puan tek hedefte | yalnız hedef doğru ile koşulsuz arasındaki adım aritmetiktir; özdeşlik yalnız bu ikisini bağlar; 57/60 noktada her ikisi doğru değeri arada kalır; 0,877 standart WideResNet'e, 1,58 puan temiz ViT-Tiny'ye bağlandı |
+| D7 | 03, III-J; 01, kayıt paragrafı | "extend the first seed ..."; görülen verinin kısmi listesi | ana kayıttan ve birinci ekten önce görülenlerin tam listesi (ön kayıt belgelerinin §1'leri), "extend these observations to full-sample matrices of three seeds and seven panel members" |
+| D8 | 07, Ek C | "margins below the 0.18 to 1.83 points" | "margins within the 0.18 to 1.83 points ..., so neither endpoint is a sharp test" |
+| D9 | 04, IV-A | "the factorization is exact, 85.78×0.442 = 37.93 ..." | her koşuda tam, yuvarlanmış ortalamalardan ≈ 37,9 ve ≈ 29,1; aşama 2'de cümle tümüyle kesildi |
+| D10 | 03, III-C sonu (yeni kısa paragraf, iki cümle) | yoktu | iki tohum çifti, ε = 8/255 PGD-10, 26.032 test görüntüsü (föy 1346), 50 epok sınırı, 10 epok bütçe ısınması, çevirme kapalı, 2.000 görüntüde PGD-10 ile seçim |
+| D11 | 01, 05 | "weak source" iki anlamda; "which the directional term bounds here" | bir kez tanımlandı; küçük ρ'nun kaynağa içkin katkıyı tek başına sınırlamadığı girişte ve V-A'da yazıldı; saldırı çıkarımı yumuşatıldı |
+| D11 | 03, III-I | "The results below narrow it ..." | çıkarıldı |
+| D11 | 04, Tablo 8 | Liu satırı iki kez | tek satır, A(σ; scr,Liu) adıyla |
+| D11 | 04, Tablo 9, Şekil 8 ve 11 altyazıları | τ̄ çizgisi harfe biniyor | yeni `\simtc` makrosu (`macros_konsey.tex`); PDF'te doğrulandı |
+| D11 | 04, Tablo 1 | son sütun aşırı geniş | `tabular*` ve tablo dışında dipnot; PDF'te doğrulandı |
+| D11 | 05, sınırlılıklar | "Our leakage ablation" | ne yapıldığı tanımlandı; "weaker question" ifadesi kaldı |
+| D11 | 03, III-J | −0,029 iki kez | ikisi de doğru: ek ön kayıt §1'de A için σ_T farkı −0,029 [−0,042; −0,014], G için artık farkı −0,029 [−0,045; −0,016]; değişiklik gerekmedi |
+| D11 | 04, IV-D | H2 için Welch-Holm p yalnız ileride | havuzlanmış p'nin yanında 0,0415 (föy 3144, keşifsel) |
+| D11 | 03, III-J | B2-B10 kodları tanımsız | blok adlarının yanına yazıldı; yeni şekillerde kodlar geçmediği için aşama 2'de metinden çıkarıldı |
+| D12 | main, özet; 05, V-A | kapsam dağınık | özette tek kapsam cümlesi; V-A'da "Different" sözcüğünün okunuşuna tek cümle; başlık aynı |
+
+Planda adı geçmeyen ama aynı okumalarda doğrulanan sekiz olgu düzeltmesi ve kanıtları aşağıdadır. Föy satırları `results/C1_REFERANS_FOYU.md` dosyasına aittir ve aşama 2'de yeniden açılarak okunmuştur.
+
+| Yer | Düzeltme | Kanıt |
+|---|---|---|
+| 04, IV-B | Toplamsal bölüşümün +1,30 puanlık artığı yazıldı; önce yalnız +5,13 ve −2,03 veriliyordu | föy 390 (+5,13; −2,03; +1,30; iki terim +4,41'lik farkı artıkla birlikte verir) |
+| 04, Tablo 2 (tab:pair_decomposition) | Potansiyel payı için "undefined" yerine "not reported" | föy 1577-1578: iki tohumda değer vardır (0,037 ve 1,896), yalnız payda sıfıra yakın olduğu için kararsızdır |
+| 04, tab:panel_tests notu (K-c; aşama 1'de Tablo 4, şimdi Tablo 3) | Bootstrap'ta 284 yeniden çekim | föy 1595 (CIFAR-10) ve 1850 (CIFAR-100); raporlanma koşulu `raporlar/konsey_2026-10-29/ON_KAYIT_2026-10-29.md` satır 64 |
+| 04, IV-D | "No ViT at native resolution was trained" yerine "The design has no ViT at native resolution" | föy 260-263: Ek A'da kullanılan yerel çözünürlüklü tek ViT kontrol noktası vardır |
+| 05, sınırlılıklar | "Every model is trained" yerine "Every model we train" | föy 1905 ve model tablosu: ImageNetV2 modelleri dışarıdan alınmıştır ve ε = 4/255 bütçesiyle değerlendirilmiştir |
+| 07, Ek C | L2'deki üçüncü öngörü için "cannot fail" yerine "nearly guaranteed", koşuluyla | makaledeki eq:raw_identity denklemi (eğim 1 − r olur, yalnız r hedefler arasında az değişirse); föy 1172 (eğim 0,914) |
+| 04, IV-I | A bloğunda "the title stands" yerine bloğun yönlü terim hipotezinin karşılandığı | `ON_KAYIT_EK_CURUTME_2026-11-08.md` §5 (satır 61, karar kuralı); föy 2688 (+0,026 [−0,004; +0,056]) ve 2697 (hüküm: ρ satırı eşdeğer, σ satırı negatif; ikisi de metinde ve Tablo 8'de yazılıdır) |
+| 03, III-J | Her ikisi doğru Mantel sınamasının kayıtlı çıktısı yok, sonradan keşifsel hesabı var | `results/q1_research/ONKAYIT_SAPMALAR.md` satır 60; `raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md` §7 |
+
+Karar: SVHN tarifindeki 50 ve 10 epok sayıları föyde olmadığı için `results/q1_research/E7_KOSUM_ONCESI_KONTROL.md` ve `Q1_ARASTIRMA_RAPORU.md` belgelerine KAYNAK yorumuyla bağlandı, çünkü bunlar tasarım sabitidir; değerler ayrıca eğitim günlükleriyle (`logs/Q1_svhn_at_*.log`) karşılaştırıldı ve tuttu.
+
+Karar: üretilmeyen çözümlemeler paragrafında (03, III-J sonu) her ikisi doğru Mantel testinin sonradan keşifsel olarak yeniden hesaplandığı yazıldı, çünkü sapma kaydı (`ONKAYIT_SAPMALAR.md` satır 60) kayıtlı çıktının üretilmediğini ama keşifsel yeniden hesabın bulunduğunu söylemektedir. Değerleri föyde olmadığı için sayı verilmedi.
+
+## 3. Föy M17
+
+`scripts/build_reference_sheet.py` M15.1'deki dört pay satırının etiketine "(bu protokolde iki terimli pay tanimi gecersizdir, bkz. M17)" notunu ekler ve M16 ile Sabit dizgeler arasına M17 bölümünü üretir. Satır aralığı 3229-3277'dir (M17.1 değerleri 3240-3245, M17.2 değerleri 3254-3263, M17.3 değerleri 3272-3273). Diff doğrulaması: ilk 3.228 satırda yalnız 2919, 2920, 2924 ve 2925 değişmiş, hiçbir satır kaymamış, 49 satır eklenmiş, Sabit dizgeler bölümünün içeriği aynı kalmıştır. Bölüm başlığı 3229'dan 3278'e geçmiştir; iki dilde de metinde o satırlara FOY atfı olmadığından güncelleme gerekmemiştir.
+
+## 4. Kapılar (aşama 1 sonu)
+
+Sayı kapısı geçti (EN eksik 0; TR 38 eksik, hepsi önceden var olan ve yalnız bilgi veren satırlar). İddia kapısı geçti (45/45). Özet, TR ondalık, EN/TR ayna ve PDF render kapıları da geçti. PDF dizgi kapısı kaldı: 16. sayfa yalnız yüzen ögelerden oluştuğu için (Şekil 8, Tablo 5, Şekil 9) denetleyici tam genişlik tablonun satırlarını sol sütun taşması sayıyor ve sayfada 16,3 pt'lik dikey taşma var. Aşama 2'de düzen değişince bu durum kalkmıştır (9. bölüm). Kapı sabitlerinde değişiklik yapılmadı. Türkçe dosyalarda üslup taraması kesin ihlal bulmadı.
+
+## 5. Kaynakça (K1-K4)
+
+Künyeler Crossref ve arXiv arayüzlerinden, genel istemci adıyla ve e-posta parametresi olmadan doğrulandı. `atif-kontrol` becerisinin hazır betiği `bib_dogrula.py` istemci adında kullanıcının e-postasını gönderdiği için kullanılmadı. Toplam 13 girdi eklendi, 16 girdi silindi; .bib 94'ten 91'e indi ve hepsi iki dilde de anılmaktadır.
+
+K1'deki altı cümle düzeltildi: `pinto2022impartial` (II-A), `tramer2020adaptive` (II-D), `zhang2023tgr` (V, sınırlılıklar), `zhao2025revisiting`, `hurley2009comparing` (Ek A) ve `chen2023understanding`. Hepsinde iddia kaynağın kendi söylediği kapsama çekildi.
+
+| Kalem | Girdi | Yer | Dayanak |
+|---|---|---|---|
+| K2 | `muller2021trivialaugment` | III, tasarım | künye doğrulandı |
+| K2 | `schuirmann1987comparison` | III, eşdeğerlik sınaması | künye doğrulandı |
+| K2 | `mcnemar1947note` | IV-A | DOI 10.1007/BF02295996 |
+| K2 | `efron1979bootstrap` | III, bootstrap | DOI 10.1214/aos/1176344552 |
+| K3 | `hwang2024similarity`, `maho2023choose` | II-B (yeni paragraf), hwang ayrıca V-A | tam metin okundu |
+| K3 | `west2026adversarial`, `klause2025exploring` | IV-I, gradyan bloğu | tam metin okundu |
+| K3 | `wang2024revisiting` | V | tam metin okundu |
+| K3 | `li2023efficacy` (arXiv 2310.11597) | II, V | tam metin okundu |
+| K3 | `bartoldson2024adversarial` | II | özet okundu |
+| K3 | `hofman2023preregistration` | III | özet okundu |
+| K3 | `aldahdooh2026adversarial` | I, V | künye Crossref'te doğrulandı; dergi özeti açılamadı (aşağıda) |
+
+Hâlihazırda kaynakçada bulunan `mo2022adversarial` V. bölümde ek bir cümlede de kullanıldı (ImageNet-21k ön eğitiminin kazanç vermediği; kaynağın 3.1. bölümü okundu).
+
+Aldahdooh ve arkadaşlarının dergi sayfası açılmadı ve özet açık dizinlerde yoktu. Metindeki cümle, aynı yazarların 2021 ön baskısındaki ifadeye (arXiv 2106.03734) ve atıf denetçisinin dergi özetini okumasına dayanmaktadır. Gönderimden önce dergi sürümünün bir kez açılıp okunması gerekir, çünkü cümle bizim bulgumuzun tersini söyleyen bir sonucu anmaktadır.
+
+K4'te silinen 14 girdi: wang2020improving, tramer2018ensemble, guo2018countering, cohen2019certified, zagoruyko2016wide, xie2020adversarial, paul2022vision, moosavi2017universal, zhu2024enhancing, lyu2024adaptive, chalasani2020concise, tsipras2019robustness, fu2022patchfool, gu2022vision. Cümleleri kesildiği için wu2020skip ve xie2020intriguing de silindi.
+
+Önerilip eklenmeyenler: Holm 1979 (Crossref'te kayıt bulunamadı), Hoyer 2004 ve Jones 2022 (yayımcı sayfaları var, DOI ya da arXiv kimlikleri yok; kural gereği alınmadı), 2311.06423 ve 2501.01015 (gerçek kaynaklar, destekleyecekleri cümle yok), Bradley-Terry ve Bai 2022 (gerek görülmedi), yazar adı yanlış verilen Fourier önerisi ile Aldahdooh 2021 (planda reddedildi). Karar: Jones 2022 iletişim boşluğu tartışmasını desteklese de alınmadı, çünkü bağlayıcı kural kimliği doğrulanmayan kaynağı dışarıda tutmaktadır; üst oturum PMLR sayfasını yeterli kimlik sayarsa tek cümleyle eklenebilir.
+
+## 6. Şekiller ve altyazılar
+
+Üç şekil ortamı kalktı ve atıfları birleşik şekillere yönlendirildi: kayıt zinciri `fig:registry_map`'e, ikinci ekin duyarlılık şekli `fig:estimates_forest`'e, protokol ayarları `fig:protocol_sets`'e. Şekil sayısı 19'dan 16'ya indi; içerik birleşik şekillerde durmaktadır, hiçbir şekil ek dosyaya atılmamıştır. `paper/figures_v3/altyazi_birlesik_2026-12-25.md` dosyasındaki beş altyazı taslağı, beş görüntü tek tek açılıp karşılaştırıldıktan sonra iki dile işlendi: `fig1_study_overview`, `fig5_registry_map`, `fig7_source_gap_split`, `fig12_estimates_forest`, `fig14_protocol_sets`. Bekleyen altyazı yoktur.
+
+Karar: V-scr+ tekrarının temiz doğrulukları (83,05; 81,55; eşik 88,00) altyazıya yazılmadı, çünkü hem şeklin içinde hem IV-I metninde vardır.
+
+## 7. Kesimler
+
+Hakem listesinden uygulananlar: A3-A26 ile B10-B15. B8 ve B9'daki iki tablo silinmedi, eke taşındı (`tab:external_pool` Ek D'ye, `tab:attack_side` Ek A'ya). A1, A2, B3 ve B4 şekil kolunun birleştirmesiyle karşılandı; A1'in şekli A2'nin şekline katıldı, ikisi de silinmedi. B1'in şekli de aynı yolla `fig:registry_map` içindedir.
+
+Uygulanmayanlar: B2, B5, B6, B7 ve C1-C5. Karar: bunlar şekil ya da tablo çıkarmayı gerektirir ve kullanıcı şekillerden vazgeçilmemesini, sayfanın metinden kazanılmasını istemiştir.
+
+Hakem listesinin dışındaki ek kesimler aşağıdadır. Son sütun, çıkarılan bilginin hâlâ nerede bulunduğunu gösterir.
+
+| No | Yer | Ne çıktı | Bilgi nerede kaldı |
+|---|---|---|---|
+| E1 | I, II | Komşu paragraflar birleşti | içerik aynı |
+| E2 | III-E | Maskelerin ikinci açıklaması | protokol kümeleri şekli |
+| E3 | III-I | Aralık karşılaştırma cümlesi | Tablo 8 notu |
+| E4 | IV-B | Görüntü bootstrap cümlesi; masa çözümlemesinin σ değerleri | Tablo 2 notu; ilgili tablo |
+| E5 | IV-C | K-c'de hücreler arası keşifsel benzerlikler; panel üyesi seçimini taşıyan keşifsel aralık | föy ve sonuç dosyaları |
+| E6 | IV-C, IV-D | z değerleri | p değerleri ve aralıklar metinde, z föyde |
+| E7 | IV-J | Sekiz modelli havuzun eğimleri, 3,91 puanlık fark, MI-FGSM denetimi | föy; seçim kuralı ve −2,16 ± 0,93 Ek B'de |
+| E8 | IV-D | H1 ve H2'nin h ölçeğindeki değerleri | föy |
+| E9 | IV-I | G bloğunun −0,15 eşiğinin metindeki tekrarı | Tablo 8 |
+| E10 | IV-I | V-scr+ tekrarının öyküsü sıkıştırıldı | eşik, iki doğruluk ve kestirim çıkmadığı metinde |
+| E11 | V-A, V-D | Bulguların yinelenen okunuşu | IV. bölüm |
+| E12 | IV-K | Kısa paragraflar birleşti | içerik aynı |
+| E13 | Tablo ve şekil altyazıları | tab:pair_decomposition, tab:cells, tab:mantel, tab:addendum_blocks, fig:addendum_sigma_omega kısaldı | metin ve tablo notları |
+| E14 | III-J | B2-B10 blok kodları | blok adları metinde |
+
+E5, E7 ve E8 ile çıkan keşifsel sayılar artık yalnız föyde ve sonuç dosyalarındadır. Bunların hiçbiri kayıtlı bir hükmün dayanağı değildir. Olumsuz ya da sınırlayıcı sonuçlar ana metinde durmaktadır: K-b'nin CIFAR-100'de yinelenmemesi, H3'ün dar okunması gerektiği, ikinci ekin kararsız ya da betimsel kalan blokları, V-scr+ tekrarının temiz doğruluk eşiğini geçememesi ve sınırlılıklar listesi. Tohumların neredeyse yineleme olduğunu söyleyen sınırlılık cümlesi önce kesilmiş, içerik kaybı sayıldığı için geri konmuştur. "Weak source" tanımı girişte ve V-A'da durmaktadır.
+
+Karar: 27 sayfada duruldu, çünkü 26 için yaklaşık 0,8 sayfa (yaklaşık 850 sözcük) daha gerekmektedir ve kalan metin adayları yöntemin yeniden üretilebilirliğini ya da ön kayıt beyanlarını inceltmektedir.
+
+## 8. Kalan en büyük kesim adayları
+
+| Aday | Yaklaşık kazanç | Bedel |
+|---|---|---|
+| Tablo 14, basit etkiler (C5) | 8 cm | H3'ün dar okuması IV-D'de kalır |
+| Ek A'nın iki tablosu (B5'in tablo kısmı) | 15-20 cm (tahmin) | davranışsal okumaların değerleri ana PDF'ten çıkar |
+| Şekil 14, `fig:spread_clean_gap` (B6) | 18 cm | şekil gider, kullanıcı kararı gerekir |
+| Şekil 9, `fig:attack_side` (B7) | 10 cm | şekil gider, kullanıcı kararı gerekir |
+| II. bölüm | yaklaşık 310 sözcük | yeni eklenen kaynakların bağlamı daralır |
+| III. bölüm, özellikle ön kayıt anlatımı | yaklaşık 580 sözcük | beyan ayrıntısı eke gider |
+| V. bölüm | yaklaşık 500 sözcük | sınırlılıkların açıklaması daralır |
+
+## 9. Kapılar (aşama 2 sonu)
+
+İki dilde de latexmk hatasız bitti; tanımsız atıf ve başvuru yoktur. Kalan taşma uyarıları sınıf dosyasından gelen ve revizyondan önce de var olan satırlardır (çıktı sırasında 505,12 pt uyarısı ve main.tex 147. satırda iki kez 9,27 pt). Aşama 1'de görülen 16,3 pt'lik dikey taşma ile Türkçedeki 18,07 pt'lik taşma kalkmıştır.
+
+| Kapı | Sonuç |
+|---|---|
+| Sayı (EN ve TR, manşet dahil) | geçti; EN 123 grup, eksik 0; TR 122 grup, 35 bilgi satırı (aşama 1'de 38) |
+| İddia | geçti |
+| Özet uzunluğu | geçti |
+| TR ondalık yazımı | geçti |
+| EN/TR ayna | geçti |
+| PDF render | geçti |
+| PDF dizgi | geçti |
+
+Dizgi kapısı ara derlemede 19. sayfada takıldı: denetleyici, tam genişlik tablonun sütun sonuna yakın biten kısa satırını gövde metni sayıyordu. Tablo 8'in altyazısı ve bir hücresi kısaltılınca geçti; kapı sabitlerine dokunulmadı. Üslup taraması son Türkçe düzenlemelerden önceki turda sekiz dosyada kesin ihlal bulmadı, son hâl aşama 3'te yeniden taranacaktır.
+
+Kayıt için not: föy M17'nin kaynağı olan `results/q1/curutme_2026-11-07/uc_terimli_ayrisim.json` ile onu üreten `experiments/q1_kesif_uc_terimli_ayrisim.py` henüz git kaydında değildir; kaydı yapacak oturum ikisini de eklemelidir.
+
+Bu aşamada koşulmayanlar: `scripts/kapilar.sh` zincirinin tamamı, öz sınama, bildiri ve gönderim kapıları. Hepsi aşama 3'tedir. Geçici görüntü klasörü `logs/_kisalt_gecici` aşama 3 sonunda silinecektir.
