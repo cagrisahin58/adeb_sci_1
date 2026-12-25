@@ -19,7 +19,7 @@
 ## 0. Upload Precondition
 
 - [ ] **No upload before both of these arrive:** the second author's written approval of the submitted version (the cover letter states that both authors have approved it) and the second author's confirmation of the funding statement (`declarations.txt` §6, "no specific grant").
-- [ ] **Açık depo ikinci sürümle güncellenmeden (push) gönderim yapılmaz; adres açılıp ikinci ek belgelerinin göründüğü doğrulanır.** (Repository: https://github.com/cagrisahin58/cnn-vit-robustness-protocols. The manuscript, the cover letter and `declarations.txt` §2-3 already state that the registration text, deviation records, cell tables, scripts, verdict table and analysis outputs of the second addendum and the scripts and outputs of the exploratory analyses are there; the manuscript and `declarations.txt` also list the current reference sheet.)
+- [ ] **Açık depo ikinci sürümle güncellenmeden (push) gönderim yapılmaz; adres açılıp ikinci ek belgelerinin göründüğü doğrulanır.** (Repository: https://github.com/cagrisahin58/cnn-vit-robustness-protocols. The manuscript, the cover letter and `declarations.txt` §2-3 already state that the registration text, deviation records, cell tables, scripts, verdict table and analysis outputs of the second addendum and the scripts and outputs of the exploratory analyses are there; the manuscript and `declarations.txt` also list the reference sheet from which the reported numbers are taken.)
 
 ---
 

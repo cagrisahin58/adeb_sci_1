@@ -113,7 +113,7 @@ Sabit bir yörüngeden son kontrol noktasının yalnız nasıl seçildiği deği
 Seçilenlerden yirmi epok sonraki son kontrol noktalarında üç eğitim çiftinin dört protokollü yayılımı $12{,}84\pm0{,}34$ puan olarak ölçülmüş, CNN$\rightarrow$ViT işareti her protokolde korunmuş ve özdeşlik öncülü bozulmamıştır ($p \geq 0{,}9915$).
 
 % FOY:TabloI:16,17 ; TabloIII:159,160,161,162,163 ; M8.8:1295-1309 ; M10.7:2049,2050 (saldiri tohumu SD'si, egitim tohumu SD'siyle ayni bolen, ddof=1: CNN 0.06, ViT 0.00 puan; artefakt alani ddof=0) ; Secim kurali B:817
-Karşılaştırmaları dört varyans kaynağı etkilemektedir. Bir tohum çiftinin ilk $1.000$ test görüntüsünde üç saldırı tohumu üzerinden hesaplanan gürbüz doğruluk standart sapması en çok $0{,}06$ puandır. Eğitim koşuları doğruluğu en çok $0{,}55$ puanlık bir standart sapmayla, transfer asimetrisini ise protokole bağlı olarak $0{,}23$ ile $1{,}27$ puan arasında oynatmaktadır. Sabit bir tohum çiftinde protokol asimetriyi $15{,}01\pm0{,}84$ puan, seçim kuralı ise dört protokollü yayılımı asimetrinin işaretini değiştirmeden $-2{,}16\pm0{,}93$ puan oynatmaktadır. Yalnız iki serbestlik derecesi bulunduğundan protokol yayılımının koşu yayılımına oranı kanıt olarak kullanılmamıştır.
+Karşılaştırmaları dört varyans kaynağı etkilemektedir. Bir tohum çiftinin ilk $1.000$ test görüntüsünde üç saldırı tohumu üzerinden hesaplanan gürbüz doğruluk standart sapması en çok $0{,}06$ puandır. Eğitim koşuları doğruluğu en çok $0{,}55$ puanlık bir standart sapmayla, transfer asimetrisini ise protokole bağlı olarak $0{,}23$ ile $1{,}27$ puan arasında değiştirmektedir. Sabit bir tohum çiftinde protokol asimetriyi $15{,}01\pm0{,}84$ puan, seçim kuralı ise dört protokollü yayılımı asimetrinin işaretini değiştirmeden $-2{,}16\pm0{,}93$ puan değiştirmektedir. Yalnız iki serbestlik derecesi bulunduğundan protokol yayılımının koşu yayılımına oranı kanıt olarak kullanılmamıştır.
 
 \section{CIFAR-100 ve \texorpdfstring{$L_2$}{L2} Bütçesi için Kayıtlı Öngörüler}
 \label{app:registrations}
@@ -144,7 +144,7 @@ Tablo~\ref{tab:simple_effects} ve~\ref{tab:reduced_panel} ile verilen yeniden ç
 % FOY:RobustBench havuzu:946 (56 yon, p ve artik)
 \begin{table}[!t]
 \centering
-\caption{Sekiz modelli CIFAR-10 havuzu (PGD-10, $\eps = 8/255$, tam test kümesi). $p_{\min}$, hedefe giren yönlerde Denklem~\eqref{eq:general_identity} öncülü $p$'nin en küçük değeridir. $\sigma$ ve $\rho$, havuzdaki dört gürbüz CNN'e (ön kayıttan önceki masa çözümlemesi) ve yedi üyeli kayıtlı panele karşı bölünmüş yarı log kestirimleridir.}
+\caption{Sekiz modelli CIFAR-10 havuzu (PGD-10, $\eps = 8/255$, tam test kümesi). $p_{\min}$, Denklem~\eqref{eq:general_identity} içindeki $p$'nin hedefe giren yönlerdeki en küçük değeridir. $\sigma$ ve $\rho$, havuzdaki dört gürbüz CNN'e (ön kayıttan önceki masa çözümlemesi) ve yedi üyeli kayıtlı panele karşı bölünmüş yarı log kestirimleridir.}
 \label{tab:external_pool}
 \scriptsize
 \setlength{\tabcolsep}{2pt}

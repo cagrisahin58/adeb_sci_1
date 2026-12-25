@@ -62,7 +62,7 @@ Seçenekler: (1) Karar gelince künye, dört belgedeki ifade ve `BILINEN_FARKLAR
 
 Not (25.12.2026): Dış modellerin iki üyesi künyenin "in Proc. ATEEC 2026" biçimiyle "submitted" notunun çeliştiğini yazdı. Künye, kabul beklenmeden, "submitted to ATEEC 2026; preliminary version of the present study" biçimine çevrildi (kayıt 5b2b3a2); metindeki "was submitted to ATEEC 2026" cümlesi ve kapı dizesi değişmedi.
 
-Cevap: (bekliyor; bildirinin bugünkü durumu kullanıcıdan)
+Cevap (kullanıcı, 25.12.2026; sözü "ateec sunuldu ieee de yayınlanacak"): Seçenek 1 uygulandı (kayıt 2408542). Giriş cümlesi "was presented at ATEEC 2026", künye "in Proc. ATEEC 2026, to be published", kapak mektubu, beyanların 4. maddesi, kontrol listesi ve `scripts/bildiri_tutarlilik.py` içindeki aranan dize aynı kayıtta değişti. Bildiri kitabı yayımlanınca künyeye kitap adı, sayfa ve DOI eklenecek; derginin konferans bildirisini genişleten makaleler için kuralına gönderimden önce bakılacak (kontrol listesinde).
 
 ## K6. İddia kapısında korunan TR ifade
 
@@ -134,7 +134,7 @@ Seçenekler: (1) Gönderimden önce eklenir, paragraf ve beyan genişletilir. (2
 
 Öneri: Seçenek 1, çünkü ikinci ekin hükümleri özete girmiştir ve hakem kayıtları görmek isteyecektir.
 
-Cevap (kullanıcı, 25.12.2026; sözü "evet, ikinci ek kayıtlarını açık depoya ekle"): Seçenek 1. Uygulama: veri erişimi paragrafı, beyanlar, kapak mektubu ve kontrol listesi güncellendi (kayıt 5b2b3a2). Açık deponun ikinci sürümü yerelde hazır (`teslim/acik_depo/cnn-vit-robustness-protocols`, kayıt 328703c, ilk sürümün üstüne ikinci kayıt; 2.715 dosya, 89 MB). İçerik: ikinci ekin kayıt metni, sapma kayıtları, hücre tabloları, dondurulmuş betikleri, hüküm tablosu ve çözümleme çıktıları, 7 Kasım keşifsel çözümlemeleri ve üç terimli ayrışım, güncel föy, ilk iki kayıtlı aşamanın örnek bazındaki kayıtları (yaklaşık 61 MB; makale bunların depoda olduğunu söylüyordu, ilk sürümde yoktu), şekil veri ve kanıt dosyaları. Dışarıda: ikinci ekin örnek bazındaki kayıtları (160 MB), kontrol noktaları. GÖNDERİLMEDİ: kullanıcıya içerik listesi gösterildikten sonra "gönder" onayı bekleniyor. Açık depo güncellenmeden makale gönderilmez.
+Cevap (kullanıcı, 25.12.2026; sözü "evet, ikinci ek kayıtlarını açık depoya ekle"): Seçenek 1. Uygulama: veri erişimi paragrafı, beyanlar, kapak mektubu ve kontrol listesi güncellendi (kayıt 5b2b3a2). Açık deponun ikinci sürümü yerelde hazır (`teslim/acik_depo/cnn-vit-robustness-protocols`, kayıt 328703c, ilk sürümün üstüne ikinci kayıt; 2.715 dosya, 89 MB). İçerik: ikinci ekin kayıt metni, sapma kayıtları, hücre tabloları, dondurulmuş betikleri, hüküm tablosu ve çözümleme çıktıları, 7 Kasım keşifsel çözümlemeleri ve üç terimli ayrışım, güncel föy, ilk iki kayıtlı aşamanın örnek bazındaki kayıtları (yaklaşık 61 MB; makale bunların depoda olduğunu söylüyordu, ilk sürümde yoktu), şekil veri ve kanıt dosyaları. Dışarıda: ikinci ekin örnek bazındaki kayıtları (160 MB), kontrol noktaları. Kullanıcı 25.12.2026'da "gönder" dedi; ikinci sürüm aynı gün gönderildi ve adresin 200 döndüğü, ikinci ek belgelerinin ve föyün (özel depodakiyle aynı özetle) erişilebildiği doğrulandı.
 
 ## K13. Yapay zekâ kullanım beyanı ile yazar katkı beyanının örtüşmesi
 

@@ -482,7 +482,8 @@ Code, evaluation records, pre-registration documents and verification scripts fo
 
 ## Summary
 
-Adversarially trained ViTs look like weak transfer sources against CNNs, but
+Adversarially trained vision transformers (ViTs) look like weak transfer
+sources against CNNs, but
 two models cannot split this asymmetry between source and target. The paper
 factors transfer rates into target vulnerability, symmetric similarity and
 directional residual, averaged over seven robust ResNet-family CNNs (the
@@ -496,13 +497,13 @@ the ViT's directional term (+0.012) is equivalent to zero within +/-0.10. In an
 architecture-by-initialization design, the scratch-trained ViT is less similar
 to the panel than the ResNet (-0.364 [-0.415, -0.314]), but it is also less
 accurate and more vulnerable. Across the 224-pixel models, the residual
-ViT-ResNet difference after a common vulnerability fit is -0.021; by the
+ViT-ResNet difference after a common vulnerability fit is -0.021. By the
 registered rule, the dissimilarity is largely explained by robustness level.
-ImageNet-1k initialization narrows the contrast more for the ViT (+0.260);
+ImageNet-1k initialization raises the ViT's similarity more (+0.260);
 larger pre-training did not extend this. Averaged over initialization,
 architecture leaves
 the directional term within +/-0.10 (+0.003). Under each source's best attack,
-0.960 of the source gap remains.
+0.960 of the gap remains.
 
 On CIFAR-100 (own panel), the symmetric share (0.840) replicates, but
 directional equivalence is refuted (+0.143). The directional term exceeds the
