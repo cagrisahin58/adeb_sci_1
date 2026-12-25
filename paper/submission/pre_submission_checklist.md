@@ -26,14 +26,14 @@
 
 - [x] IEEE Access LaTeX template (`ieeeaccess.cls`, mandatory)
 - [x] Title matches across manuscript, cover letter, highlights, declarations and this list (gate 7)
-- [x] Abstract within the 250-word limit: 250 words (EN), checked by `scripts/check_abstract_body.py` on 2026-12-25
+- [x] Abstract within the 250-word limit: 248 words (EN), checked by `scripts/check_abstract_body.py` on 2026-12-25
 - [x] Abstract and Index Terms render in the PDF (gate 8, `check_pdf_render.py`)
 - [x] Index terms: 7 (adversarial robustness, transfer attacks, transferability, Vision Transformer, convolutional neural networks, pre-registration, evaluation methodology)
 - [x] Sections: Introduction, Related Work, Methodology, Experiments, Computational Details, Discussion, Conclusion, Appendix; Data and Code Availability; Acknowledgment
 - [x] Generative AI use disclosed in the Acknowledgment and in the cover letter
 - [ ] **Author biographies complete.** Two `IEEEbiographynophoto` blocks are present; the second author's degrees and years are missing (reviewer panel A13). Photos and the `IEEEbiography` environment are added after acceptance.
 - [ ] **ORCID iDs for all authors** (the submitting author must have ORCID linked to the IEEE account)
-- [x] References in IEEE style (`IEEEtran.bst`): 91 entries in `main.bbl` (2026-12-25), conference and journal names abbreviated in IEEE style
+- [x] References in IEEE style (`IEEEtran.bst`): 92 entries in `main.bbl` (2026-12-25), conference and journal names abbreviated in IEEE style
 
 ## 2. Length
 
@@ -77,7 +77,7 @@ The Turkish mirror (`paper/manuscript_tr`) uses the same 16 figure files with En
 
 - [x] No unresolved citations in the last compilation (2026-12-25)
 - [x] Citation check of 2026-10-31 (`raporlar/atif_2026-10-31/rapor.md`); `sahin2026behavioral` (ATEEC 2026) cannot be verified externally until the proceedings appear
-- [ ] `aldahdooh2026adversarial`: only the abstract of the journal version could be read; the full text is to be read once before submission
+- [ ] `aldahdooh2026adversarial`: only the abstract of the journal version could be read (2026-12-25; it states the cited finding); the full text is to be read once before submission
 - [ ] Reviewer panel B12: the keys of Awad, Springer and Zhang to be confirmed in the next citation round
 - [ ] DOIs added where available (recommended)
 
@@ -117,11 +117,11 @@ The Turkish mirror (`paper/manuscript_tr`) uses the same 16 figure files with En
 
 | File | Format | Status |
 |---|---|---|
-| Manuscript PDF | PDF | [x] compiled 2026-12-24 |
+| Manuscript PDF | PDF | [x] compiled 2026-12-25 |
 | LaTeX source | ZIP (main.tex, macros_konsey.tex, sections/, references.bib, class files, figures) | [ ] figure paths to be flattened (A13) |
-| Cover letter | PDF from `cover_letter.tex` | [x] revised 2026-12-24 |
-| Highlights | TXT | [x] revised 2026-12-24 (optional for IEEE Access) |
-| Declarations | TXT | [x] revised 2026-12-24 (statements 1 to 3) |
+| Cover letter | PDF from `cover_letter.tex` | [x] revised 2026-12-25 |
+| Highlights | TXT | [x] revised 2026-12-25 (optional for IEEE Access) |
+| Declarations | TXT | [x] revised 2026-12-25 (statements 1 to 3) |
 | Suggested reviewers | portal entry | [ ] re-check contact data |
 
 ## 10. Final Review Before Submit
@@ -129,6 +129,6 @@ The Turkish mirror (`paper/manuscript_tr`) uses the same 16 figure files with En
 - [x] Title identical across manuscript and submission documents (gate 7)
 - [ ] Author names and order consistent in manuscript, portal and cover letter
 - [ ] Upload precondition of §0 met (second author's approval and funding confirmation)
-- [ ] No TODO comments in the manuscript (reviewer panel A14: two `TODO(foy)` comments in `sections/07_appendix.tex`)
+- [x] No open TODO in the manuscript (reviewer panel A14: the only remaining match, in `sections/07_appendix.tex`, records a closed item)
 - [ ] The reviewer panel's open items that need the reference sheet (A2-A6, A9, A10) are either completed or their sentences stay without numbers
 - [x] All gates run by `bash scripts/kapilar.sh`; see `raporlar/hakem_konsey_2026-10-31/gonderim_paketi_notu.md` for the 2026-10-31 state

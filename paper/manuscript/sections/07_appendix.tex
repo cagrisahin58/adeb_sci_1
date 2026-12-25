@@ -43,7 +43,7 @@ Input gradients of per-sample losses were measured on $500$ test images per run.
 % FOY:C5:125,131,132,133,134 ; Tablo 9 ek sutunlari:279,280,281,282 (fark SD, Holm p)
 \begin{table}[!t]
 \centering
-\caption{Input-gradient sparsity, alignment and spatial locality ($n=500$ images per run; mean$\pm$SD over three runs). Native: one CIFAR-native ViT checkpoint (4$\times$4 patches) that predates the fixed-split protocol. $p$: one-sample $t$-test on the three per-run paired differences, Holm-corrected over the four spatial measures.}
+\caption{Input-gradient sparsity, alignment and spatial locality ($n=500$ images per run; mean$\pm$SD over three runs). Alignment: cosine between gradients of different images within one model. Native: one CIFAR-native ViT checkpoint (4$\times$4 patches) that predates the fixed-split protocol. $p$: one-sample $t$-test on the three per-run paired differences, Holm-corrected over the four spatial measures.}
 \label{tab:gradient}
 \scriptsize
 \setlength{\tabcolsep}{1.2pt}
@@ -70,7 +70,7 @@ Moran's $I$ & 0.4141$\pm$0.0132 & 0.3941$\pm$0.0024 & $+$0.0200$\pm$0.0156 & 0.4
 % KAYNAK: eski 03_methodology.tex (Token Aggregation, Attention Metrics, Feature Degradation Metrics)
 % FOY:C4:110,111,113,120,122,123 ; Tablo 10:288-323 ; Dikkat entropisi:348,350
 % FOY:Dikkat entropisi TOST:1113,1138,1139
-Feature drift is the clean-to-adversarial cosine at each residual block output under the model's own PGD-10 attack ($n = 1{,}000$ per run). In the ViT it is gradual and leaves feature norms within $0.45\%$; in the CNN it concentrates in the first block of the last stage, with a cosine of $0.8777$ and a $-13.14\pm1.89\%$ norm change. The entropy of the head-averaged CLS attention does not change: the largest per-layer change is $0.0045$ nats against clean values of $4.61$ to $5.11$, and run-level TOST at $\pm0.05$ nats accepts equivalence in all $12$ layers (Figure~\ref{fig:feature_degradation}). Attention displacement grows from $0.028$ to $0.084$ with depth, so the attack redirects attention without broadening it.
+Feature drift is the clean-to-adversarial cosine at each residual block output under the model's own PGD-10 attack ($n = 1{,}000$ per run). In the ViT it is gradual and leaves feature norms within $0.45\%$; in the CNN it concentrates in the first block of the last stage, with a cosine of $0.8777$ and a $-13.14\pm1.89\%$ norm change. The entropy of the head-averaged CLS attention does not change: the largest per-layer change is $0.0045$ nats against clean values of $4.61$ to $5.11$, and run-level TOST at $\pm0.05$ nats accepts equivalence in all $12$ layers (Figure~\ref{fig:feature_degradation}). Attention displacement grows from $0.028$ to $0.084$ with depth, so the attack redirects attention without broadening it. Drift in the last block does not separate flipped from unflipped images (run-level $p = 0.20$ for the ViT and $0.080$ for the CNN). Table~\ref{tab:attack_side} gives the attack-side test of Section~\ref{subsec:attack_side}.
 
 % FOY:Dikkat entropisi TOST:1113 ; Dikkat entropisi:334-345,350
 \begin{figure}[!t]
@@ -137,7 +137,7 @@ Under an $L_2$ budget of $\eps = 0.5$ on the same CIFAR-10 checkpoints, the prot
 
 % Kaynak notu (FOY grubu degil): foy M12.1 satir 2218-2220 ve M12.3 satir 2302-2320 (etiket, tanim, mimari
 % dogrulama); sapma kaydi results/q1_research/ONKAYIT_SAPMALAR.md satir 89 ve sonrasi. 2026-10-31 son gecis.
-The re-analyses of Tables~\ref{tab:simple_effects} and~\ref{tab:reduced_panel} were specified after the results and an internal review had been seen, reuse the frozen functions unchanged and enter no decision family. The first splits the two-by-two contrasts into simple effects. The second drops the four panel members with the eight-block ResNet-18 layout; the three left are fewer than the registered minimum of five, so the frozen script was run with its optional three-member flag.
+Table~\ref{tab:external_pool} lists the pool of Section~\ref{subsec:pair_decomposition}. The re-analyses of Tables~\ref{tab:simple_effects} and~\ref{tab:reduced_panel} were specified after the results had been seen, reuse the frozen functions unchanged and enter no decision family. The first splits the two-by-two contrasts into simple effects. The second drops the four panel members with the eight-block ResNet-18 layout; the three left are fewer than the registered minimum of five, so the frozen script was run with its optional three-member flag.
 
 % FOY:RobustBench havuzu:937,938,939,940,941,942,943,944 (temiz, p min)
 % FOY:M9.9:1745,1746,1747,1748,1749,1750,1751 (sigma, rho; masa 4 CNN ve B4 7 uyeli panel)

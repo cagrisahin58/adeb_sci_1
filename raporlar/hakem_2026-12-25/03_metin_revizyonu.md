@@ -1,6 +1,6 @@
 # Metin revizyonu raporu (Metin kolu, 25.12.2026)
 
-Bu dosya `02_birlesik_plan.md` planının metin tarafını izler ve her aşamada ilerletilir. Aşama 1 (taban ölçümü, D1-D12, föy M17) ve aşama 2 (kaynakça K1-K4, kısaltma, şekil birleştirmelerinin metin tarafı) bitmiştir. Aşama 3 (26 sayfaya iniş, son denetimler, altyazılar, D13, tam kapı zinciri) de bitmiştir ve 10-17. bölümlerde yazılıdır. 1-9. bölümler aşama 2 sonundaki durumu anlatır; sonradan değişen yerlerde ilgili bölüme gönderme vardır. 2. bölümdeki alıntılar aşama 1 sonundaki metne aittir; aşama 2'de kısaltılan yerler 7. bölümde yazılıdır. Kısaltmalar: 01-07 ve 04z `paper/manuscript/sections/`, main `paper/manuscript/main.tex`; Türkçe karşılıklar aynı değişikliği `paper/manuscript_tr` altında taşır.
+Bu dosya `02_birlesik_plan.md` planının metin tarafını izler ve her aşamada ilerletilir. Aşama 1 (taban ölçümü, D1-D12, föy M17) ve aşama 2 (kaynakça K1-K4, kısaltma, şekil birleştirmelerinin metin tarafı) bitmiştir. Aşama 3 (26 sayfaya iniş, son denetimler, altyazılar, D13, tam kapı zinciri) de bitmiştir ve 10-17. bölümlerde yazılıdır. Çürütücü ve dış konsey bulgularının kapanışı ile en son ölçümler 18-22. bölümlerdedir. 1-9. bölümler aşama 2 sonundaki durumu anlatır; sonradan değişen yerlerde ilgili bölüme gönderme vardır. 2. bölümdeki alıntılar aşama 1 sonundaki metne aittir; aşama 2'de kısaltılan yerler 7. bölümde yazılıdır. Kısaltmalar: 01-07 ve 04z `paper/manuscript/sections/`, main `paper/manuscript/main.tex`; Türkçe karşılıklar aynı değişikliği `paper/manuscript_tr` altında taşır.
 
 ## 1. Ölçümler
 
@@ -268,9 +268,9 @@ Bu eklemeler metni 27 (TR 28) sayfaya çıkarmıştır. Geri kazanım için kesi
 | H5 | IV-G | Tablo 7 alt bloğuna gönderme | tablo altyazısı |
 | H6 | Tablo 8 altyazısı | Blokların Holm ailesine girmediği | III-I |
 | H7 | VI | ImageNet ölçeğinde açık soru | V-A ve V-E |
-| H8 | TR ekler | On cümle kısaltıldı, bilgi çıkmadı | aynı yerde |
+| H8 | TR ekler, V, VI, IV-H | Yirmiye yakın cümle ve altyazı kısaltıldı (yeni Şekil 5 3,8 mm uzun olduğu için ikinci bir geçişle), bilgi çıkmadı | aynı yerde |
 
-Tablo 9'un ortamı kaynakta iki paragraf yukarı alınmıştır, çünkü tablo 20. sayfaya kaydığında dizgi kapısı kalıyordu; tablonun içeriği ve numarası aynıdır.
+Tartışma başlığı 19. sayfanın dibinde yalnız kaldığından İngilizce metne sayı taşımayan bir sayfa kırma tercihi (`\filbreak`) konmuştur. Tablo 9'un ortamı kaynakta beş paragraf yukarı alınmıştır, çünkü tablo 20. sayfaya kaydığında dizgi kapısı kalıyordu; tablonun içeriği ve numarası aynıdır.
 
 ### 10.3. Hakem listesinden uygulananlar ve bilginin yeri
 
@@ -332,17 +332,17 @@ Okuma düzeyleri ilk on iki satırda önceki oturumun kaydıdır, bu oturumda ya
 
 ## 13. Altyazıların son durumu
 
-Altyazılar PNG'lerle ve güncel taslaklarla karşılaştırılmıştır. Şekil kolu bu sırada üçüncü bir dar düzeltme turunda çalışmıştır; fig12'nin son görüntüsü (15:03) yeniden açılıp karşılaştırılmıştır.
+Altyazılar PNG'lerle ve güncel taslaklarla karşılaştırılmıştır. Şekil kolu bu sırada çalışmayı sürdürdüğü için fig12 iki kez daha değişmiştir; son görüntüsü (15:10) yeniden açılıp altyazı ona göre yazılmıştır.
 
 | Şekil | Yer (EN; TR) | Ne değişti |
 |---|---|---|
 | fig5_registry_map | 03:280; 03:275 | Alt kartlar artık şekildeki üç adla anlatılır (sonradan hesaplananlar, hesaplanmayanlar, sapmalar ve 3 Aralık tekrarı). Önceki altyazı "sonuçlardan sonra eklenen" ve "üretilmeyen" diyordu ve şekille çelişiyordu |
 | fig7_source_gap_split | 04:158; 04:159 | Değişmedi. Sınırın G'ye konduğu, yıldızlı Liu çiftinin q değerinin yorumlanmadığı yazılıdır. Dipnot üç q değerini ve 0,864'ü birlikte verir (föy 1930-1932, 1945) |
-| fig12_estimates_forest | 04:439; 04:440 | H1 ve H2 için iki kaydın çürütme sınırlarının farklı olduğu ve ImageNetV2'deki gri alanın karar kuralı taşımayan öngörülen büyüklük olduğu eklendi |
+| fig12_estimates_forest | 04:439; 04:440 | Gri (öngörülen büyüklük) ile bej (H3 ve K-b'nin eşdeğerlik bandı) ayrıldı, H1 ve H2'de çürütme sınırının ilk satırda ana kayda, altta ikinci eke ait olduğu ve ImageNetV2'nin karar kuralı taşımadığı yazıldı. Eski altyazı bütün gölgeleri kayıtlı bölge sayıyordu |
 | fig14_protocol_sets | 04:599; 04:599 | Değişmedi, şekille tutuyor |
 | fig1_study_overview | 03:35; 03:30 | Değişmedi; (e) paneli anılmıyor |
 
-Taslakla şekil arasında bir çelişki bulunmuştur. Şekil 5'in "Registered, not computed" kartında ImageNetV2 için dört çözümleme yazılıdır; bunlardan biri olan w ile RobustBench AutoAttack dökümü üretilmiştir ve makalede Tablo 6'dır. Doğru sayım üçtür. Metin (03:313) doğru ayrımı taşır, altyazı sayı vermez. Şeklin düzeltilmesi şekil kolundadır.
+Taslakla şekil arasında bir çelişki bulunmuş ve gün içinde kapanmıştır. Şekil 5'in "Registered, not computed" kartı ImageNetV2 için dört çözümleme yazıyordu; bunlardan biri olan w ile RobustBench AutoAttack dökümü üretilmiştir ve makalede Tablo 6'dır. Şekil ayrıca ImageNetV2 satırlarında kaydı olmayan bir eşdeğerlik bandı çiziyordu. Şekil kolu düzeltilmiş şekli kurmuştur (üç çözümleme, bant yok; son kurulum 15:23, kalite denetimi geçti); son PNG açılıp altyazı ve 03:313 ile karşılaştırılmış, ikisi de tutmuştur.
 
 ## 14. Gönderim malzemeleri
 
@@ -355,8 +355,8 @@ Taslakla şekil arasında bir çelişki bulunmuştur. Şekil 5'in "Registered, n
 | Toplam sayfa | 32 | 26 | 34 | 27 |
 | Kaynakçanın bittiği sayfa | 32 | 26 | 34 | 27 |
 | Sonuç bölümünün bittiği, eklerin başladığı sayfa | 28 | 22 | 29 | 23 |
-| Düzyazı sözcüğü, toplam | 16.766 | 12.501 | 15.087 | 11.085 |
-| Altyazı sözcüğü, toplam | 1.986 | 1.875 | 1.997 | 1.812 |
+| Düzyazı sözcüğü, toplam | 16.766 | 12.501 | 15.087 | 11.079 |
+| Altyazı sözcüğü, toplam | 1.986 | 1.872 | 1.997 | 1.806 |
 | Özet | 249 | 250 | 238 | 245 |
 | Şekil / tablo | 19 / 15 | 16 / 14 | 19 / 15 | 16 / 14 |
 | Atıf yapılan kaynak | 80 | 91 | 80 | 91 |
@@ -366,10 +366,10 @@ Taslakla şekil arasında bir çelişki bulunmuştur. Şekil 5'in "Registered, n
 | I Giriş | 1.440 | 988 | 1.275 | 850 |
 | II İlgili çalışmalar | 1.124 | 936 | 1.022 | 819 |
 | III Yöntem | 4.012 | 3.594 | 3.706 | 3.326 |
-| IV Deneyler | 6.061 | 4.149 | 5.418 | 3.639 |
+| IV Deneyler | 6.061 | 4.149 | 5.418 | 3.635 |
 | IV-K Hesaplama | 325 | 287 | 295 | 260 |
-| V Tartışma | 2.355 | 1.452 | 2.064 | 1.241 |
-| VI Sonuç | 445 | 242 | 398 | 213 |
+| V Tartışma | 2.355 | 1.452 | 2.064 | 1.240 |
+| VI Sonuç | 445 | 242 | 398 | 212 |
 | Ekler | 1.004 | 853 | 909 | 737 |
 
 ## 16. Kapılar (son hâl)
@@ -395,8 +395,152 @@ Türkçe üslup taramasında kesin ihlal çıkmamıştır. Norm dışı kalan ö
 
 ## 17. Açık sorunlar
 
-1. Şekil 5'in "Registered, not computed" kartındaki "ImageNetV2: four analyses" yazısı üç olmalıdır (13. bölüm). Şekil değişirse boyu aynı kalmalı, makale bir kez daha derlenip dizgi kapısı koşulmalıdır.
+1. Şekil 5 ya da Şekil 11 yeniden kurulursa makale bir kez daha derlenmelidir. Türkçe sürüm sayfa sınırındadır: Şekil 5 gün içinde 3,8 mm uzayınca bir sayfa taşmış ve metinden birkaç satır kısaltılmıştır.
 2. Aldahdooh ve arkadaşlarının dergi sürümünün tam metni gönderimden önce okunmalıdır; kontrol listesinde açık maddedir.
 3. Ana metin 22. sayfada bitmektedir ve dergi 20 sayfanın altını önermektedir. Yayın yönetmenine ön soru yazısı kontrol listesinde açık durur.
 4. Türkçe metinde "test" ile "sınama", "analiz" ile "çözümleme" bölümler arasında karışık kullanılmaktadır. Revizyondan önce de böyleydi, bu turda dokunulmadı.
 5. Son sayfalar doludur: İngilizcede yaklaşık dört, Türkçede birkaç satırlık yer vardır. Metne eklenecek her cümle sayfa sayısını artırabilir.
+
+## 18. Çürütücü okuması ve düzeltme turu
+
+Çürütücünün raporu `04_metin_curutucu.md` dosyasındadır (24 bulgu, beşi major). Hepsi kaynağında açılmış, yirmi dördü de doğru bulunup kapatılmıştır; reddedilen ya da kapanmayan bulgu yoktur. Satırlar düzeltmeden sonraki İngilizce dosyalara aittir, Türkçe karşılıklar aynı değişikliği taşır. 10-17. bölümlerdeki satır numaraları önceki hâle aittir ve birkaç satır kaymış olabilir.
+
+| No | Durum | Yer | Ne yapıldı |
+|---|---|---|---|
+| 1 | kapandı | main:138 | "larger pre-training did not extend this"; özet 248 sözcük. Türkçe özet zaten doğruydu |
+| 2 | kapandı | 03:299 | Hofman atfı özet eşleştirmesinden ayrılıp ön kayda bağlandı |
+| 3 | kapandı | 04:512 | West'teki ters dönüşün son evrişim aşamasında, yani ölçülen katmana en yakın yerde ve keskin olduğu yazıldı (arXiv 2612.15845, §4.1: r = −0,804; tam metinden okundu) |
+| 4 | kapandı | 01:39 | Üç okuma adıyla yazıldı |
+| 5 | kapandı | 03:201 | Normalizasyonun her RobustBench modelinde olduğu gibi bırakıldığı ve Singh çiftlerinde yalnız ViT-S'nin model içinde uyguladığı (`ONKAYIT_SAPMALAR.md`, not 8) |
+| 6 | kapandı | 06:12 | Hüküm bütün 224 piksellik modellere bağlandı; çürütücünün −0,267 ve −0,097 hesabı föyde olmadığı için girmedi |
+| 7 | kapandı | 04:110 | "On this panel and at ε = 8/255" kaydı eklendi |
+| 8 | kapandı | 04:192 | Zıt işaretin yalnız log ölçeğinde olduğu yazıldı (Tablo 13) |
+| 9 | kapandı | 03:313 | İlk iki kayıtla sınırlandı |
+| 10 | kapandı | 03:313 | S9-4'ün K-c'siz olduğu ve S8-6'da yalnız yönlü artığın hesaplandığı yazıldı; pay değeri girmedi |
+| 11 | kapandı | 03:299 | S10-3'ün tek cümleyle kaydedildiği, tam belirtimin sonuçlardan sonra yapıldığı |
+| 12 | kapandı | 03:306 | 7 Kasım çözümlemeleri "protocol and scale" diye adlandırıldı, IV-H'ye bağlandı |
+| 13 | kapandı | 07:73, 07:140; 04:70, 192, 201, 289; 05:60 | Tablo 11 ve 12 eklerde tanıtıldı; gövdede "Appendix X, Table Y" biçimi |
+| 14 | kapandı | 03:219, 268, 313; Tablo 2 altyazısı | Öne giden şekil ve tablo atıfları bölüm atfı oldu. Gövde tabloları ve şekilleri artık ilk anılış sırasında; ek tabloları (10-14) gövdede numaralarından önce anılır, bu ek düzeninin sonucudur |
+| 15 | kapandı | 04:571 | "Comparable spread" yerine 13,83 ve 10,92 (föy 163) |
+| 16 | kapandı | 07:46 | Hizalanma, tek model içinde farklı görüntülerin gradyan kosinüsü olarak tanımlandı |
+| 17 | kapandı | 03:35 | Şekil 1(a) çiftin ve 2×2 tasarımın modelleri |
+| 18 | kapandı | 04:451, 07:140, 03:299, 03:306 | "Internal review" dört yerden de çıktı; görülmüş veri beyanı kaldı |
+| 19 | kapandı | 02:41 | Paragraf ayrıldı |
+| 20 | kapandı | 05:19 | Aralığın görüntü bootstrap'i olduğu yazıldı |
+| 21 | kapandı | 04:197; Tablo 8 notu | S3 etkileşimi −0,096 [−0,151; −0,041] (föy 1566); A, B ve G'nin kayıtlı ikincilleri (föy 2691, 2715, 2716, 2782). A'nınki (−0,313) çürütücünün listesinde yoktu, kaynakta görülünce eklendi |
+| 22 | kapandı | 02:41 | Tarama Ekim 2026, güncelleme Aralık 2026 (`02_literatur.md`; `atif_2026-12-25/rapor.md` satır 160, 189). Güncelleme eksiksiz sayılmadığı için ifade "we did not find" düzeyinde kaldı |
+| 23 | kapandı | 04:289; Şekil 9 altyazısı; 05:60 | TGR'nin uyarlama olduğu ve yayımlanmış kazancına karşı doğrulanmadığı |
+| 24 | kapandı | `paper/submission/highlights_kaynak_notu.md` | İç notlar ayrı dosyaya alındı, föy sürümü güncellendi |
+
+Çürütücünün "doğrulanamayan" notundaki 02:19 cümlesi değişti: RobustBench birinciliği iddiası çıktı, ölçekleme çalışmasının CIFAR-10'da ek kazanç bildirdiği kaldı. İkinci makinenin PyTorch 2.14.1 ve timm 1.0.30 sürümleri koşu günlüğünün ilk satırında doğrulandı (`logs/curutme_2026-11-08/ofis_B/ofis_b.log`); torchvision 0.29.1 yalnız sapma kaydında ve karar tablosunda yazılıdır.
+
+Süreç sözcükleri taramasında "internal review", "smoke run", "launch script" ve "pipeline test" çıkarıldı. Bir CIFAR-100 kaynağının transfer oranlarının çözümlemeden önce görüldüğü ve A ile G'nin kör olmadığı bilgisi duruyor. A ve G eşiklerinin deneme koşusundan önce belirlendiği cümlesi ikinci ekin §1'ine dayanır: eşikler 7 Kasım raporundandır, deneme 8 Kasım'da yapılmıştır.
+
+### 18.1. Taşmayı karşılayan yineleme kesimleri
+
+Eklemeler İngilizceyi 27, Türkçeyi 28 sayfaya çıkardı. Yalnız başka yerde de duran cümleler çıkarılarak 26 ve 27 sayfaya dönüldü.
+
+| No | Yer | Ne çıktı | Bilgi nerede |
+|---|---|---|---|
+| J1-J3 | V-D | V-scr+ öyküsünün, TGR uyarlamasının ve başlatma demetinin uzun anlatımı; kısa hâlleri kaldı | IV-I; III-B; III-D |
+| J4 | IV-A, IV-D | İki yol gösterici cümle | giriş; IV-I |
+| J5, J6 | IV-I | Modellerin gürbüzlük ile aileyi ayıramadığı cümlesi; A ve C2'nin koşu aralıkları metinden nota taşındı | V-A; Tablo 8 notu |
+| J7, J15 | Tablo 5, 6 altyazıları | O1 bölgesi; karar ailesi bulunmadığı | IV-D; IV-F |
+| J8 | I, ikinci katkı | Ayrışımın muhasebe özdeşliği olduğu | III-E |
+| J9 | IV-G | Sorunun ikinci kurulumu | III-H |
+| J10, J11 | V-D | Welch aralıkları ve S1; kısmi istatistiğin sınırı | IV-D (iki paragraf); III-H |
+| J12, J13 | IV-E, III-J | İkinci ek modellerinin maskeleme sonucu; sapmalı blokların listesi | IV-I, D bloğu; Tablo 8 notu |
+| J14 | VI | Raporlama önerisi kısaldı | V-C |
+| J16, J17 | V-A, V-D | ImageNet ölçeği açık sorusu; yönlü terimin koşullu olduğu | V-E; V-A |
+| J18, J19 | III-I, IV girişi | Blok kurallarının ikinci tarifi | IV-I ve Tablo 8 |
+| J20-J23 | I (dördüncü katkı), IV-D, IV-K, Şekil 1 ve 10 altyazıları | h ölçeği cümlesi, tasarım sorusu, kartın paylaşıldığı, p tabanı | Önerme 2 ve IV-J; III-D; IV-I; Tablo 7 |
+
+## 19. Kayıtlı çözümlemelerin sayımı (03:313)
+
+Sayım ana ön kayıttan (satır 62-90), birinci ekten (satır 68, 141, 151, 167), `11_sonuc_b8_b10.md` §0 tablosundan, `ONKAYIT_SAPMALAR.md` kayıtlarından ve föy M10.4'ten yeniden yapıldı.
+
+| Sınıf | Çözümlemeler | Sayı |
+|---|---|---|
+| Sonuçlardan sonra hesaplanan | K-a ve K-b hiyerarşik bootstrap'ı; S9-4 (K-c'siz); S8-8; S10-2; S10-3; her ikisi doğru Mantel (§6.1 ve S10-6) | 6 |
+| Hiç hesaplanmayan | S9-2; S8-1'in G ve q aralıkları; S8-3'ün Salman grubu; S8-7; S10-1; S10-4; S10-5; S10-7 | 8 |
+| Uygulanmayan | S8-4 (işaretli model yok) | 1 |
+| Kısmen | S8-6: yönlü artık var, potansiyel payı yok | 1 |
+
+Çürütücünün ve şekil kolunun sayımıyla fark yoktur. Tek ayrılık S8-6'dadır: şekil kolu onu eksik saymamış, çürütücü payın hesaplanmadığının yazılmasını istemiştir. Metin çürütücünün hükmünü izler, Şekil 5'in kartı S8-6'yı anmaz; sayı verilmediği için iki yer çelişmez.
+
+## 20. Dış konsey üçüncü üye (Gemini)
+
+Kaynak: `raporlar/konsey_dis_2026-12-25/yanitlar/MAKALE1G_antigravity-gemini-4-neon.md`; numaralar derlemenin 10.3 bölümündendir.
+
+| No | Durum |
+|---|---|
+| Y1 | Metin tarafı kapandı: V-A'daki tek cümle başlığı G, A ve B hükümleriyle birlikte okutuyor (05:21). Başlığın kendisi ve yeni V-scr+ koşusu kullanıcı kararı bekliyor |
+| Y2 | Kullanıcı kararı bekliyor (ikinci ek kayıtlarının açık depoya girmesi, K12) |
+| Y3 | Kapandı: koşu üzerinden keşifsel t aralıkları Tablo 8 notunda (föy 2887-2889), sınır IV-I'de (04:451) |
+| Y4 | Kısmen: 32 sayfadan 26'ya inildi; 17-19 sayfa önerisi bu turda uygulanmadı, kullanıcı kararı bekliyor |
+| Y5 | Kapandı (01:39) |
+| Y6 | Kapandı: şekil kolu gölgeleri ayırdı; altyazı şekil kolunun son kurulumunu bekliyor |
+| Y7 | Kapandı, kısmen: süreç sözcükleri çıktı; sapma beyanı, kesinti kaydı ve özet karmaları kesilemeyecekler arasında olduğu için kaldı |
+| Y8 | Kapandı: PDF 26 sayfa, mektup 26 diyor |
+| Y9 | Kapandı (07:73, 07:140) |
+| Y10 | Kapandı (03:201) |
+| Y11 | Reddedildi: özet sınırda; A'nın negatif sonucu V-A'da, IV-I'de ve kapak mektubunda |
+| Y12 | Kapandı (04:289, Şekil 9 altyazısı) |
+| Y13 | Kapandı: şekil kolu düzeltti |
+| Y14 | Metin tarafı kapandı (03:35); (d) ile kapsam farkı şekil kolunun işi |
+| Y15 | Şekil 11 kapandı; Şekil 4, 9, 12(b) ve 13'ün önerileri şekil kolunun işi |
+| Y16 | Kapandı: Tablo 4 altyazısı V-scr için Tablo 1'e gönderiyor. Tablo 5'in %95, Tablo 13'ün %90 Welch aralığı sütun adında yazılı, değiştirilmedi |
+| Y17 | Kapandı (02:41) |
+| Y18 | Kapandı: çürütücü cümleyi tam metnin §4.5.1'inde buldu |
+| Y19 | Kullanıcı kararı bekliyor (ATEEC durumu, K5) |
+| Y20 | Kısmen: özdeşlik cümlesi girişten çıktı, V-D kısaldı. Kapsam cümlesi birleşik planın 5. bölümü gereği özet, V-A, V-D ve sonuçta kalıyor |
+| Y21 | Kapandı (18. bölüm, bulgu 14) |
+| Y22 | Kapandı: 248 sözcük. Sayım boşluğa göredir; tireli sözcükleri ayıran bir araçta sınır aşılabilir |
+| Y23 | Kapandı: PyTorch ve timm günlükte, torchvision yalnız kayıtta |
+| Y24 | Kapandı |
+
+Kaynak önerileri: dört aday `bib_dogrula` ile doğrulandı (e-posta göndermeyen sürüm).
+
+| Kaynak | Karar |
+|---|---|
+| Xie ve ark. 2019, girdi çeşitliliği | Eklendi (05:60). Saldırı metinde adıyla geçiyor ve kaynağı yoktu; DOI 10.1109/CVPR.2019.00284 |
+| Tramèr ve ark. 2017 | Eklenmedi: transferin varlığını söyleyen cümle papernot2016 ile destekli |
+| Ilyas ve ark. 2019 | Eklenmedi: metinde destekleyeceği bir cümle yok |
+| Paul ve Chen 2022 | Eklenmedi: doğal bozulma gürbüzlüğünü inceliyor, II-A'nın cümleleri çekişmeli gürbüzlük hakkında |
+| wu2020skip | Dışarıda: cümlesi aşama 2'de kesilmişti |
+
+## 21. Düzeltme turundan sonra ölçümler ve kapılar
+
+Bu tablo 15. bölümdeki "son" sütunlarının yerine geçer.
+
+| Ölçü | EN | TR |
+|---|---|---|
+| Toplam sayfa | 26 | 27 |
+| Kaynakçanın bittiği sayfa | 26 | 27 |
+| Sonuç bölümünün bittiği, eklerin başladığı sayfa | 22 | 23 |
+| Düzyazı sözcüğü | 12.394 | 10.978 |
+| Altyazı sözcüğü | 1.868 | 1.810 |
+| Özet | 248 | 245 |
+| Şekil / tablo / kaynak | 16 / 14 / 92 | 16 / 14 / 92 |
+
+| Bölüm | EN | TR |
+|---|---|---|
+| I Giriş | 956 | 831 |
+| II İlgili çalışmalar | 941 | 826 |
+| III Yöntem | 3.632 | 3.344 |
+| IV Deneyler | 4.122 | 3.595 |
+| IV-K Hesaplama | 280 | 254 |
+| V Tartışma | 1.364 | 1.170 |
+| VI Sonuç | 237 | 211 |
+| Ekler | 862 | 747 |
+
+İki dil sıfırdan derlendi; tanımsız atıf ve başvuru, yeni taşma yoktur. `kapilar.sh` on kapının onunu geçti (öz sınama, sayılar, iddialar, özet, TR ondalık, bildiri, EN/TR ayna, gönderim, PDF render, PDF dizgi); kapı sabitleri ve föy değişmedi. Türkçe taramada kesin ihlal yoktur.
+
+Kaynak sayısı 92'dir: taban 94, eklenen 14, silinen 16. Bu turda eklenen tek girdi xie2019improving'dir.
+
+## 22. Bu turdan sonra açık kalanlar
+
+1. `fig:registry_map` ve `fig:estimates_forest` altyazıları şekil kolunun son kurulumunu bekliyor. Bugünkü metin 15:23 ve 15:10 kurulumlarıyla tutuyor.
+2. Aldahdooh ve arkadaşlarının dergi tam metni okunamadı; cümle özetle sınırlı.
+3. Kullanıcı kararı bekleyenler: ikinci ek kayıtlarının açık depoya eklenmesi (K12), ATEEC bildirisinin durum ifadesi (K5), başlık, daha fazla kısaltma, yayın yönetmenine ön soru yazısı.
+4. Şekil kolunun işi: Şekil 1 (d), 4, 9, 12(b) ve 13 için Gemini önerileri.
