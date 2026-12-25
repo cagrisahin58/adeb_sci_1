@@ -77,7 +77,7 @@ The Turkish mirror (`paper/manuscript_tr`) uses the same 16 figure files with En
 ## 4. References
 
 - [x] No unresolved citations in the last compilation (2026-12-25)
-- [x] Citation check of 2026-10-31 (`raporlar/atif_2026-10-31/rapor.md`); `sahin2026behavioral` (listed as unpublished, submitted to ATEEC 2026) cannot be verified externally until the proceedings appear
+- [x] Citation check of 2026-10-31 (`raporlar/atif_2026-10-31/rapor.md`); `sahin2026behavioral` (presented at ATEEC 2026, listed as "to be published") cannot be verified externally until the proceedings appear
 - [ ] `aldahdooh2026adversarial`: only the abstract of the journal version could be read (2026-12-25; it states the cited finding); the full text is to be read once before submission
 - [ ] Reviewer panel B12: the keys of Awad, Springer and Zhang to be confirmed in the next citation round
 - [ ] DOIs added where available (recommended)
@@ -97,8 +97,10 @@ The Turkish mirror (`paper/manuscript_tr`) uses the same 16 figure files with En
 
 ## 6. Conference Extension and Overlap
 
-- [x] **Conference extension declared.** A preliminary version (CIFAR-10, the ResNet-18 and ViT-Tiny pair only) has been submitted to ATEEC 2026 and is under review. The manuscript cites it (Introduction, last paragraph), the cover letter and `declarations.txt` §4 declare it, and the manuscript corrects one claim of it. The portal's prior-publication field must be filled at upload.
-- [ ] If the ATEEC decision arrives before or during review: update `sahin2026behavioral` (status, proceedings data) and the sentence "submitted to ATEEC 2026" in the manuscript, the cover letter and `declarations.txt` together.
+- [x] **Conference extension declared.** A preliminary version (CIFAR-10, the ResNet-18 and ViT-Tiny pair only) was presented at ATEEC 2026 and will appear in its proceedings, to be published by IEEE (author's statement, 2026-12-25). The manuscript cites it (Introduction, last paragraph), the cover letter and `declarations.txt` §4 declare it, and the manuscript corrects one claim of it. The portal's prior-publication field must be filled at upload.
+- [x] ATEEC status updated on 2026-12-25 (presented; proceedings to be published by IEEE): `sahin2026behavioral`, the sentence "presented at ATEEC 2026" in the manuscript, the cover letter, `declarations.txt` §4 and the string in `scripts/bildiri_tutarlilik.py` were changed together.
+- [ ] When the proceedings appear: add the proceedings title, pages and DOI to `sahin2026behavioral`.
+- [ ] Check the journal's current rule for articles that extend a conference paper (summary of differences, uploading the conference paper as a supporting file); `paper/bildiri/bildiri.pdf` is ready to upload.
 - [ ] Similarity check (iThenticate) to be read against the conference version
 - [x] Consistency between the conference paper and the manuscript is monitored by `scripts/bildiri_tutarlilik.py` (gate 5); the conference paper itself is not edited.
 

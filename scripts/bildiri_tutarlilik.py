@@ -191,13 +191,14 @@ for konu, anahtar in [("SVHN", "SVHN"), ("CIFAR-100", "CIFAR-100"),
     print(f"  bildiri={'VAR' if anahtar in b else 'YOK':4s} "
           f"makale={'VAR' if anahtar in en else 'YOK':4s}  {konu}")
 
-# 2026-10-31 BILINEN FARKLAR: bildiri (ATEEC 2026, degerlendirmede, DOKUNULMAZ)
+# 2026-10-31 BILINEN FARKLAR: bildiri (ATEEC 2026; 2026-12-25: sunuldu, bildiri
+# kitabi IEEE tarafindan yayimlanacak, aranan dize "presented at" oldu; DOKUNULMAZ)
 # makalenin ONCEKI surumuyle yazildi; makalenin 31.10 O1 surumu onunla su
 # noktalarda bilerek ayrilir. Her fark, makalede onu beyan eden dizeyle
 # eslenir; dize makaleden duserse fark beyansiz kalir ve kapi KALIR.
 #   (fark, makalede aranan dize, gerekce)
 BILINEN_FARKLAR = [
-    ("onsurum beyani", "submitted to ATEEC 2026",
+    ("onsurum beyani", "presented at ATEEC 2026",
      "makale bildiriyi onsurum olarak anar (giris son paragraf)"),
     ("atif", "sahin2026behavioral",
      "makale bildiriye atif yapar"),
