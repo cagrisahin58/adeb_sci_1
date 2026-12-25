@@ -1,0 +1,120 @@
+0.4
+0.6
+gradient cosine c
+−1.0
+−0.5
+log similarity
+r = 0.943
+0.0
+0.2
+0.4
+c, main effects removed
+0.0
+0.5
+residual
+r = 0.944
+0.2
+0.4
+0.6
+gradient cosine c
+−1.0
+−0.5
+r = 0.981
+0.0
+0.2
+0.4
+c, main effects removed
+0.0
+0.5
+r = 0.912
+0.2
+0.4
+gradient cosine c
+−1.5
+−1.0
+−0.5
+r = 0.694
+0.0
+0.1
+c, main effects removed
+0.0
+0.5
+r = 0.893
+CIFAR-10
+n = 190 pairs
+CIFAR-10, residual
+n = 190 pairs
+CIFAR-100
+n = 105 pairs
+CIFAR-100, residual
+n = 105 pairs
+ImageNetV2
+n = 91 pairs
+ImageNetV2, residual
+n = 91 pairs
+CNN and CNN
+transformer and transformer
+mixed pair
+every permutation p is at its floor
+FIGURE 10. Input-gradient alignment against similarity. Each point is a model pair of the matrices registered in October: cosine c between input
+gradients on clean images against log τ on CIFAR-10, CIFAR-100 and ImageNetV2; the lower row removes additive model main effects from both. Panels
+print the Spearman r.
+and no longer cancels from the source gap, which acquires
+a third term, the shift in panel vulnerability between the two
+sources. On CIFAR-10 the mean gap grows from 0.389 to
+0.735, and most of the growth, 0.213, is this panel shift;
+the symmetric part (0.424) remains 0.812 of the symmetric
+and directional parts together, against 0.936 under target-
+correct scoring, and on CIFAR-100 the share is 0.725. H1
+(−0.431) and H2 (+0.317) grow, but ρ(V-scr) rises to +0.188
+([+0.166, +0.211]) and H3 to +0.100 ([+0.081, +0.119],
+TOST p = 0.501), so neither equivalence survives, and on
+CIFAR-100 ρ is +0.286. The variant named in the registra-
+tion, which leaves w target-correct so that the panel term can-
+cels again, departs further: ρ(V-scr) is +0.492 (q = 0.707)
+and H3 +0.244 ([+0.221, +0.266]) on CIFAR-10, and ρ
+is +0.670 ([+0.610, +0.729]) on CIFAR-100. Under both-
+correct conditioning, then, the ViT is also a directionally
+weaker source.
+The directional term depends, finally, on the panel. Leaving
+out any one member moves ρ(V-scr) only between +0.001
+and +0.022 on CIFAR-10, but against the XCiT-S12 alone it
+is +0.198 to +0.204 (three XCiT models: Section IV-I).
+I. BLOCKS OF THE SECOND ADDENDUM
+The eight blocks of the second addendum test the objections
+most likely to overturn the reading above (Table 8). They
+leave the earlier decisions as they were but limit their reading.
+The intervals of blocks A to G cover image sampling only,
+so their verdicts hold for the trained checkpoints and do not
+extend to new training runs.
+The most consequential result limits our own headline.
+Block G regressed σ on ω = log w over the 15 trained
+models that read 224-pixel inputs and compared the mean
+residual of the ViTs with that of the ResNets (Figure 12).
+The raw difference in σ is −0.251 (descriptive); the regis-
+tered residual difference is −0.0210, and its 90% interval,
+[−0.0352, −0.0108], excludes zero. Because the estimate lies
+above the registered bound of −0.05, the verdict is that the
+dissimilarity is largely explained by the robustness level. The
+second part of the block, a partial Mantel test between log ¯τ
+and the linear centered kernel alignment (CKA) [87] of penul-
+timate features on the first 5,000 clean test images, is positive
+given ω (0.231, one-sided p = 0.0058), but the rule needs
+only one of its two conditions. This value should not be read
+beyond the one layer it was measured on, since elsewhere the
+relation between CKA and transfer has been uneven: among
+robust CIFAR-10 models it is positive at most depths but
+reverses sharply at the last convolutional stage, the one closest
+to the features used here [88], and among standard CNNs no
+attack shows a consistent correlation across models [89].
+Exploratory readings qualify that verdict. Vulnerability and
+family are entangled in this set of models. Seven of the nine
+ViTs lie outside the ω range of the ResNets, and the common
+slope of −2.073 is close to the slope within the ViTs (−2.096)
+and far from that within the ResNets (−0.626); from the line
+through the ResNets alone, extrapolated beyond their range,
+the ViTs lie −0.182 off. Part of the slope is also arithmetic, as
+σ contains −ω/2 by definition. Comparing the mean residu-
+als of a common fit, finally, understates a family difference
+16
+VOLUME 14, 2026

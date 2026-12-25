@@ -1,0 +1,129 @@
+−0.05
+0.00
+0.05
+nat
+±0.05
+margin
+0.00
+0.05
+0.10
+TV
+CLS
+attention
+1
+2
+3
+4
+5
+6
+7
+8
+9 10 11 12
+ViT-Tiny block
+0.96
+0.98
+1.00
+cosine
+patch mean
+all tokens
+CLS token
+Entropy change
+n = 3 runs
+Attention displacement
+n = 3 runs
+Block-output cosine
+n = 3 runs
+FIGURE 16. Feature degradation of ViT-Tiny under its own PGD-10.
+Panels share the block axis, means over three runs. Entropy change: CLS
+attention entropy with 90% intervals of the run-level TOST inside the
+shaded ±0.05-nat margin; Attention displacement: total variation of CLS
+attention. Block-output cosine: CLS token, patch-token mean and all
+tokens; the last two panels show SD.
+TABLE 11. Attack-side test: source gap between the 32-pixel ResNet-18
+and the scratch-trained ViT-Tiny under PGD-10 and under each source’s
+best attack (log units, panel mean), with hierarchical-bootstrap intervals
+that repeat the selection in every copy; design pairs are descriptive.
+Quantity
+Value
+GPGD [90% CI]
+0.3893 [0.370, 0.409]
+Gbest
+0.3738
+Retained fraction Gbest/GPGD
+0.960
+90% CI; 95% CI
+[0.941, 0.976]; [0.937, 0.981]
+Decision (threshold 0.5); full-sample ratio
+support; 0.960
+R224-scr / V-scr: GPGD, Gbest, ratio
+0.399, 0.383, 0.959
+R224-IN / V-IN: GPGD
+0.072 (no ratio, GPGD ≤0.10)
+Bootstrap copies: 2000, all valid. TGR selected for 0 of 5 ViT sources.
+a −13.14 ± 1.89% norm change. The entropy of the head-
+averaged CLS attention does not change: the largest per-layer
+change is 0.0045 nats against clean values of 4.61 to 5.11, and
+run-level TOST at ±0.05 nats accepts equivalence in all 12
+layers (Figure 16). Attention displacement grows from 0.028
+to 0.084 with depth, so the attack redirects attention without
+broadening it. Drift in the last block does not separate flipped
+from unflipped images (run-level p = 0.20 for the ViT and
+0.080 for the CNN). Table 11 gives the attack-side test of
+Section IV-E.
+APPENDIX B CHECKPOINT SELECTION AND SOURCES OF
+VARIANCE
+Varying only how the final checkpoint is chosen from a fixed
+trajectory (validation split, patience and curve smoothing;
+eighteen combinations) moves PGD-10 accuracy by 2.62 to
+2.85 points per seed for the ResNet and 1.58 to 2.09 for the
+ViT. This dispersion is quoted in points and deliberately not
+as a ratio to seed-level dispersion, which would depend on the
+reference cell (0.67 to 3.38 for the ResNet, 0.63 to 7.38 for
+the ViT). Selection paths can be unstable while outcomes are
+not: on CIFAR-100 the selected epoch varies by 25 epochs
+across ResNet seeds, yet the test PGD-10 standard deviation
+is 0.32 points.
+At their last checkpoints, twenty epochs after the selected
+ones, the three training pairs have a four-protocol spread of
+12.84 ± 0.34 points, with the CNN→ViT sign kept under
+every protocol and the identity premise intact (p ≥0.9915).
+The comparisons face four sources of variance. Over three
+attack seeds on the first 1,000 test images of one seed pair,
+robust accuracy has a standard deviation of at most 0.05
+points. Training runs move accuracy by a standard deviation
+of at most 0.55 points and the transfer asymmetry by 0.23
+to 1.27 points, depending on the protocol. Within a fixed
+seed pair the protocol moves the asymmetry by 15.01 ± 0.84
+points, and the selection rule moves the four-protocol spread
+by −2.16 ± 0.93 points without changing the direction. With
+two degrees of freedom the ratio of protocol to run dispersion
+is not used as evidence.
+APPENDIX C REGISTERED PREDICTIONS FOR CIFAR-100
+AND THE L2 BUDGET
+Three directional predictions and three endpoint bands were
+registered before any CIFAR-100 measurement. The pre-
+dicted sign held in all twelve measurements. The predicted
+larger spread than on CIFAR-10 named the CIFAR-10 spread,
+then quoted as 10.45 points; the measured 13.83 exceeds that
+number but not the spread under the strict successful-source
+reading (15.01), and the prediction counts as failed. The third
+prediction, a deviation of unconditioned from conditioned
+rates growing with target clean error, gave a positive slope
+(+0.656, rP = 0.931), but two of the three targets have
+almost equal clean errors (36.15 and 36.36%), so it is not
+testable in this design.
+The clean-accuracy band for the ViT (33 to 40%) was
+missed at 43.17 ± 1.10%, because the ViT kept 0.885 of its
+clean pre-training accuracy under adversarial training against
+0.802 for the ResNet. Both adversarial endpoints fell inside
+their bands, by 0.22 points (AutoAttack) and 0.48 points
+(PGD-10), margins within the 0.18 to 1.83 points by which
+checkpoint selection moves PGD-10 accuracy on this dataset
+(Appendix B), so neither endpoint is a sharp test.
+Under an L2 budget of ϵ = 0.5 on the same CIFAR-10
+checkpoints, the protocol spread fell to 10.92 ± 0.82 points
+with the sign positive in all twelve measurements, so two of
+three registered predictions hold. The third is nearly guaran-
+teed by Equation (7) when rcond varies little across targets: the
+VOLUME 14, 2026
+23

@@ -1,0 +1,150 @@
+TABLE 3. Registered panel tests for ViT-Tiny against the seven-member CNN panel on CIFAR-10 and, as a binding replication, on CIFAR-100 (split-half, log
+scale; Holm within each dataset). K-a: symmetric share q; K-b: the ViT’s directional term, TOST at ±0.10; K-c: within-family similarity, hierarchical
+bootstrap. K-a and K-b use t intervals over three seeds, conditional on the fixed test images and panel; the K-c bootstrap and the hierarchical-bootstrap
+row also resample images.
+CIFAR-10
+CIFAR-100
+Test
+Estimate
+90% CI
+95% CI
+Holm p
+Decision Estimate
+90% CI
+95% CI
+Holm p
+Decision
+K-a, q
+0.936
+[0.925, 0.948]
+[0.919, 0.953]
+1.26 × 10−4
+support
+0.840
+[0.795, 0.885]
+[0.773, 0.906]
+2.05 × 10−3
+support
+K-b, ρ(V-scr)
++0.012
+[−0.007, +0.031] [−0.016, +0.040] 2.73 × 10−3
+support
++0.143
+[+0.101, +0.184] [+0.082, +0.203]
+0.953
+refuted (+)
+K-c, ∆seed
++0.566
+[+0.537, +0.604] [+0.533, +0.608] 1.00 × 10−3
+support
++0.519
+[+0.469, +0.599] [+0.463, +0.604] 1.50 × 10−3
+support
+Predicted size met K-a (qs ≥0.75), K-b, K-c (∆seed ≥0.30): yes
+K-a, K-c: yes; K-b (90% CI in ±0.10): no
+Sensitivities
+δ = 0.06
+all three supported
+K-a, K-c supported; K-b refuted (+)
+2q −1, derived
++0.873 [+0.849, +0.896]
++0.679 [+0.589, +0.769]
+Full sample, log
+q 0.937; ρ +0.012 [−0.007, +0.031]
+q 0.840; ρ +0.143 [+0.101, +0.184]
+Logit scale
+q 1.101; ρ −0.304 [−0.320, −0.289]
+q 1.026; ρ −0.413 [−0.546, −0.280]
+Ratio scale
+q 1.542; ρ −14.66 pts [−14.93, −14.39]
+q 1.216; ρ −14.61 pts [−17.32, −11.89]
+Hier. bootstrap
+90% CI: q [0.894, 0.981]; ρ [−0.021, +0.046]; same decisions
+90% CI: q [0.800, 0.880]; ρ [+0.106, +0.178]; same decisions
+Panel jackknife
+q 0.931 to 0.941; ρ +0.001 to +0.022
+q 0.831 to 0.847; ρ +0.127 to +0.150
+Secondary panel
+XCiT-S12: qs 0.899, 0.825, 0.842; ρ +0.198, +0.202, +0.204
+XCiT-S12, Hendrycks: qs 0.799, 0.834, 0.771; ρ +0.129, +0.136, +0.221
+Hierarchical bootstrap: runs resampled within cells, images shared, B = 2,000, produced after registration (Section III-J). 2q −1 is a linear transform of K-a, not a test. In
+the K-c bootstrap 284 draws that held a single distinct seed were redrawn on each dataset.
+0.0 0.1 0.2 0.3 0.4 0.5
+source gap G (log units)
+seed pair 1
+seed pair 2
+seed pair 3
+0.0 0.1 0.2 0.3 0.4 0.5
+source gap G (log units)
+seed pair 1
+seed pair 2
+seed pair 3
+0.0 0.1 0.2 0.3 0.4 0.5
+source gap G (log units)
+Singh, small
+Singh, base
+Liu, base
+CIFAR-10
+n = 3 seed pairs
+0.940
+0.928
+0.940
+share q
+CIFAR-100
+n = 3 seed pairs
+0.848
+0.861
+0.810
+share q
+ImageNetV2, descriptive
+n = 3
+1.364
+0.682
+0.547*
+share q
+registered limit on G, 0.10
+*  G at or below 0.10: q not interpreted
+symmetric part
+directional part
+negative directional part
+total gap G
+FIGURE 6. Source gap split into its two parts. Bar length gives the symmetric part and the directional part of the gap G per pair on CIFAR-10, CIFAR-100
+and ImageNetV2 (descriptive); the upright line is G and the right column the symmetric share q. A negative directional part, drawn light over the end of
+the symmetric part, narrows the gap, so q exceeds one. For the starred Liu pair G = 0.0999 does not exceed the registered limit of 0.10 on G (dashed line),
+so its q is shown but not interpreted.
+Welch interval for σ ([−0.120, +0.119]) would not establish
+equivalence (S1). The design has no ViT at native resolution,
+so this bridge covers the CNN side only. H1 does not test the
+bridge, which only relates its contrast to the gap seen before
+registration. Initialization changes the ViT’s log vulnerability
+by −0.114 ([−0.151, −0.077]) and the ResNet’s by −0.018,
+an interaction of −0.096 ([−0.151, −0.041]; S3). The seed-
+matched pairs repeat the pair’s potential share in the scratch
+row (0.504 and 0.534; S4, Table 2). Against the XCiT-S12 as
+a secondary panel both σ contrasts keep their signs (−0.284
+and +0.254; S6), and in the 20-model residual matrix a Hodge
+decomposition places 0.919 of the directional structure in
+model-level potentials, against 0.100 at random (S7).
+Support for H1 establishes the size of the contrast and not
+its cause, and one alternative explanation cannot be separated
+by the design. The scratch-trained ViT has both the lowest
+clean accuracy and the highest vulnerability, so part of Aσ
+scr
+may reflect a less converged solution. How large a part, the
+data do not settle, because exploratory fits of σ on clean
+accuracy extrapolate far below the accuracies they were fitted
+on and disagree widely (residuals of −0.220 to −0.193 or
+of −0.043 on average, depending on the CNNs fitted). The
+ImageNet-initialized ViT comes close to the ResNet cells in
+clean accuracy, yet its panel similarity stays below that of
+R224-IN by −0.104. This contrast, derived after the results
+were seen, is separated from zero under pooled variances but
+not in its Welch interval (Appendix D, Table 13).
+E. ATTACK SIDE AND GRADIENT MASKING
+A source gap measured with one attack could reflect how well
+PGD-10 suits each source, so the gap is recomputed under
+each source’s best attack, chosen by the cross-fitted selection
+of Section III-B (Appendix A, Table 11). The gap between
+the 32-pixel ResNet-18 and the scratch-trained ViT falls from
+12
+VOLUME 14, 2026

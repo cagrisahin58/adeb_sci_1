@@ -1,0 +1,132 @@
+of ImageNetV2 enters both w and T. The gradient cosine is
+measured at one clean point, and the analyses that control
+the family split were specified after the results were seen.
+Every model we train sees L∞attacks at ϵ = 8/255, so
+matrices at other budgets test the attack and not the training
+budget, and the L2 result probes the protocol and not L2
+robustness. The mechanism account of the protocol spread is
+incomplete: the composition of marginal subsets covers three
+of the four protocols, and the successful-source protocol adds
+a second driver tied to the source’s own robustness. Finally,
+our check of whether selecting checkpoints on images already
+seen in clean pre-training changes the result answers a weaker
+question than the one posed, since the identity of the split and
+the leakage are not separable in its design, and no result here
+rests on it.
+E. FUTURE DIRECTIONS
+The first need is a set of models in which robustness and archi-
+tecture vary separately, such as scratch-trained ViTs that reach
+the ResNet’s accuracy and vulnerability with a completed
+adversarial stage. A two-by-two design at the next size, ViT-
+Small against ResNet-50, and same-recipe pairs trained from
+scratch at ImageNet scale would show whether the pattern
+holds beyond these small models.
+VI. CONCLUSION
+We asked whether an adversarially trained ViT that looks like
+a weak transfer source against CNNs crafts weaker examples
+or is simply different from the models it attacks. Measured
+against a fixed panel of robust CNNs, with the vulnerability
+of each target taken out, most of ViT-Tiny’s source gap on
+CIFAR-10 is symmetric: the ViT and the CNNs transfer
+poorly to each other in both directions. Trained from scratch
+on a matched pipeline, the ViT is less similar to the panel than
+the ResNet, and a registered analysis over all our 224-pixel
+models finds the ViT-ResNet dissimilarity largely explained
+by the robustness level, while the cell meant to match the two
+models in accuracy missed its targets and decides nothing.
+ImageNet-1k initialization removes more of the dissimilarity
+for the ViT than for the ResNet, a pattern that larger pre-
+training did not extend, and averaged over initialization, ar-
+chitecture leaves the directional term within the margin. The
+directional term of the scratch-trained ViT itself is small only
+under the target-correct protocol, on the log scale, against a
+CNN panel and on CIFAR-10 at ϵ = 8/255; on CIFAR-100
+its equivalence is refuted.
+Input-gradient alignment tracks pairwise similarity on
+CIFAR-10, CIFAR-100 and ImageNetV2, an association a
+gradient-alignment account requires and not a mechanism. A
+cross-architecture transfer comparison should state its condi-
+tioning set and its scale, and separate each target’s vulnerabil-
+ity from the similarity between models against models outside
+the compared pair.
+clean
+2/255
+4/255
+8/255 16/255
+PGD-10 budget ε (L-infinity)
+0
+25
+50
+75
+100
+accuracy (%)
+WRN-28-10 47.4%
+ResNet-18 20.4%
+ViT-Tiny 12.2%
+Robust accuracy under PGD-10
+n = 3 seed pairs
+FIGURE 15. Robust accuracy under PGD-10. Lines give accuracy against
+the budget ϵ on the CIFAR-10 test set, mean and SD over three seed pairs
+with bars narrower than most marks; clean is zero budget and WRN-28-10
+is a single robust RobustBench model. This evaluation differs from Table 1
+by at most 0.08 points at 8/255.
+TABLE 10. Input-gradient sparsity, alignment and spatial locality (n = 500
+images per run; mean±SD over three runs). Alignment: cosine between
+gradients of different images within one model. Native: one CIFAR-native
+ViT checkpoint (4×4 patches) that predates the fixed-split protocol. p:
+one-sample t-test on the three per-run paired differences,
+Holm-corrected over the four spatial measures.
+Measure
+ResNet-18
+ViT-Tiny
+ViT (native)
+Hoyer sparsity
+0.4928±0.0120 0.4561±0.0055
+0.4046
+Gini coefficient
+0.6498±0.0089 0.6099±0.0051
+0.5712
+Fraction <1% of max 0.3477±0.0210 0.2682±0.0090
+0.1785
+Alignment (absolute) 0.0378±0.0009 0.0562±0.0004
+0.0794
+Alignment (signed)
+0.0010±0.0003 0.0004±0.0001
+–
+Diff. (R−V)
+p (Holm)
+Area for 50% energy
+0.0378±0.0017 0.0397±0.0010 −0.0019±0.0027
+0.54
+Area for 90% energy
+0.2345±0.0078 0.2570±0.0067 −0.0224±0.0133
+0.40
+Spatial entropy (nat)
+5.2014±0.0387 5.2524±0.0197 −0.0509±0.0580
+0.54
+Moran’s I
+0.4141±0.0132 0.3941±0.0024 +0.0200±0.0156
+0.47
+APPENDIX A BEHAVIORAL MEASUREMENTS OF THE
+PAIR
+The CNN’s margin over the ViT is widest at small perturba-
+tion budgets (77.30 against 64.10% at 2/255) and narrows at
+16/255 (20.38 against 12.16%; Figure 15).
+Input gradients of per-sample losses were measured on 500
+test images per run. Sparsity is scored with Hoyer sparsity, the
+Gini coefficient [92] and the fraction of components below
+1% of the per-sample maximum, and spatial locality on the
+normalized channel-summed energy map. CNN gradients are
+sparser on all three measures in every run (Table 10), but at
+the run level, the unit an architectural claim needs, Holm cor-
+rection leaves p = 0.108. Adversarial training produces the
+ordering: clean-trained, the ViT is the sparser model (Hoyer
+0.380 against 0.347). No spatial descriptor differs at the run
+level, so the sparser CNN gradients are not more localized.
+Feature drift is the clean-to-adversarial cosine at each
+residual block output under the model’s own PGD-10 attack
+(n = 1,000 per run). In the ViT it is gradual and leaves
+feature norms within 0.45%; in the CNN it concentrates in
+the first block of the last stage, with a cosine of 0.8777 and
+22
+VOLUME 14, 2026

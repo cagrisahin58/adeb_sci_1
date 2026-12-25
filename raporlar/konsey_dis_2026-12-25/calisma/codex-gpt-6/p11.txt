@@ -1,0 +1,185 @@
+TABLE 1. Robustness of the ResNet-18 and ViT-Tiny pair on CIFAR-10 (ϵ = 8/255, full test set), mean±SD over three independent training runs per
+architecture. The last two columns give the conditional fooling rate, the share of correctly classified test images that the attack flips; under PGD-10 this is
+the white-box vulnerability w used throughout.
+Model
+Defense
+Params
+Clean
+FGSM
+PGD-10
+AA
+Cond. PGD-10 (w)
+Cond. AA
+ResNet-18
+None
+11.2M
+95.25±0.15
+40.29±1.77
+0.03±0.03
+–
+–
+–
+ResNet-18
+AT
+11.2M
+85.78±0.36
+53.46±0.08
+44.11±0.50
+37.93±0.14
+48.58±0.80
+55.78±0.23
+WRN-28-10
+AT†
+36.5M
+89.48
+70.91
+66.92
+62.76
+–
+–
+ViT-Tiny
+None
+5.5M
+80.09±0.60
+6.10±1.47
+0.05±0.05
+–
+–
+–
+ViT-Tiny
+AT
+5.5M
+73.53±0.55
+36.31±0.42
+32.69±0.22
+29.14±0.40
+55.53±0.50
+60.37±0.33
+†Robust checkpoint of Gowal et al. [72] via RobustBench [13], a single external checkpoint; clean, FGSM and PGD-10 are our full-test evaluations, AA is the RobustBench-reported
+figure.
+TABLE 2. Log-scale decomposition of the target-correct asymmetry between ResNet-18 and ViT-Tiny. Upper block: the three seed pairs, mean (run-to-run
+standard deviation), from a separate three-model attack run, hence +4.41 here against +4.36 in Section IV-J. Lower block: seed-matched pairs of the
+two-by-two design (S4, descriptive, full sample). The potential share, the potential component divided by the log ratio, is not reported (–) when the log
+ratio is near zero.
+Setting
+Asymmetry (pts)
+log(TRV /TVR)
+log(wV /wR)
+rRV
+log ¯τRV
+Potential share
+CIFAR-10, selected checkpoint
++4.41 (0.45)
++0.251 (0.032)
++0.136 (0.023)
++0.115 (0.010)
+−1.083 (0.022)
+0.541 (0.029)
+CIFAR-10, last checkpoint
++4.64 (0.56)
++0.273 (0.029)
++0.144 (0.034)
++0.129 (0.044)
+−1.170 (0.021)
+0.531 (0.134)
+CIFAR-100, selected checkpoint
++4.96 (1.02)
++0.215 (0.048)
++0.061 (0.020)
++0.154 (0.041)
+−1.138 (0.023)
+0.283 (0.087)
+Two-by-two design, seed-matched pairs (ResNet / ViT)
+R224-scr s1201 / V-scr s2001
++4.18
++0.248
++0.125
++0.123
+−1.141
+0.504
+R224-scr s1202 / V-scr s2002
++4.43
++0.266
++0.142
++0.124
+−1.142
+0.534
+R224-IN s1301 / V-IN s2101
+−1.28
+−0.056
+−0.002
+−0.054
+−0.753
+–
+R224-IN s1302 / V-IN s2102
++0.78
++0.036
++0.068
+−0.032
+−0.825
+–
+Image-bootstrap standard deviation for seed pair 1 (CIFAR-10, selected; B = 300): rRV 0.030, log ¯τRV 0.016.
+block as tight as the ResNet-18 runs, with a mean pairwise
+log ¯τ of −0.443 against −0.489 (Figure 7). The test does not
+show a trait of transformers as a family, since the ImageNet-
+initialized ViT is about as close to the scratch-trained one
+(−0.798) as to the two 224-pixel ResNet cells (−0.842 and
+−0.787; exploratory).
+The same family was registered as a binding replication on
+CIFAR-100, with a seven-member CIFAR-100 panel. K-a and
+K-c are supported again (q = 0.840, [0.795, 0.885]; ∆seed =
++0.519, [0.469, 0.599]), but K-b does not replicate. The di-
+rectional term is +0.143 ([+0.101, +0.184]), its 95% interval
+excludes zero and the estimate exceeds 0.10, so equivalence
+is refuted in the positive direction, and on CIFAR-100 the
+ViT is also a directionally weaker source. ViT-Tiny reaches
+only 41.94 to 44.06% clean accuracy there, against 53.82 to
+72.57% for the panel, so its w rests on a smaller and easier
+subset of images and part of its directional term may reflect
+clean accuracy; holding that subset fixed does not remove the
+term, however, but enlarges it (Section IV-H).
+D. ARCHITECTURE BY INITIALIZATION
+The six runs trained for the two-by-two design of Fig-
+ure 2 passed the registered manipulation checks, with a first-
+epoch advantage of 48.40 to 69.38 points for the ImageNet-
+initialized ones. Only the scratch-trained ViT stands apart on
+clean accuracy and on vulnerability (Table 4). On panel simi-
+larity the two ResNet cells are nearly identical, and ImageNet
+initialization moves mainly the ViT (Figure 8).
+Each test of the registered two-by-two family is supported
+(Table 5). With a matched input pipeline and training from
+scratch, the ViT is less similar to the CNN panel than the
+ResNet (Aσ
+scr = −0.364, 90% interval [−0.415, −0.314]),
+beyond the predicted size of −0.20 (H1). ImageNet initial-
+ization narrows that difference more for the ViT than for the
+ResNet (I σ = +0.260, [+0.186, +0.335], Holm p = 9.0 ×
+10−4, or 0.0415 with Welch degrees of freedom, exploratory),
+and the interaction stays positive on the logit scale, as the
+support rule requires (H2). The architecture main effect on
+the directional term is equivalent to zero (Aρ = +0.003,
+[−0.020, +0.026]; H3). This combination is the registered
+outcome region O1 defined in Section III-I, and it stands after
+the masking rule and at the tighter margin δ = 0.06.
+The H1 estimate holds under every registered sensitivity
+(Table 5). Welch intervals, which drop the pooling across
+cells, are much wider because the new cells have two runs
+each ([−0.569, −0.160] for H1), yet they still exclude zero
+for H1 and H2, with a thin margin for H2.
+H3 needs a narrower reading than its decision suggests. It
+is an equivalence averaged over the two initialization rows
+and does not imply a small directional term in every cell. The
+ImageNet-initialized ViT has a cell mean of ρ = −0.118, out-
+side the band, and initialization changes the ViT’s directional
+term by −0.130 ([−0.161, −0.099]; secondary analysis S2,
+as predicted), so the architecture effects of the two rows have
+opposite signs, though on the log scale only (Appendix D,
+Table 13). On the logit scale H3 is −0.087 and its 95% interval
+excludes zero, so the registered rule would return neither
+support nor refutation on that scale.
+The 32-pixel ResNet-18 of the pair and the 224-pixel
+ResNet-18 of the design relate to the panel in the same
+way: σ(R224-scr) −σ(R32) = −0.0003 ([−0.035, +0.034])
+and the ρ difference is −0.021 ([−0.064, +0.023]), though a
+VOLUME 14, 2026
+11

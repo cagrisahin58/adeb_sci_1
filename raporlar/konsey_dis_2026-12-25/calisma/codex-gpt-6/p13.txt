@@ -1,0 +1,201 @@
+V-scr
+V-IN
+R224-scr
+R224-IN
+R32
+panel
+secondary
+ViT
+ResNet
+panel
+secondary
+transformer
+CNN
+panel
+secondary
+CIFAR-10
+n = 20 models
+CIFAR-100
+n = 15 models
+ImageNetV2
+n = 14 models
+−1.70 to −1.10
+−1.10 to −0.85
+−0.85 to −0.70
+−0.70 to −0.55
+−0.55 to −0.20
+log similarity, darker is closer
+FIGURE 7. Pairwise symmetric similarity. Cell shade gives log τ (split-half) for every model pair of the matrices registered in October on CIFAR-10,
+CIFAR-100 and ImageNetV2, in five steps near the joint quintiles, bounds rounded; the diagonal is undefined and left white. Edge strips color the model
+family. Seeds of the scratch-trained ViT-Tiny form a dark block, pale against the CNN panel.
+TABLE 4. Runs of the two-by-two design on CIFAR-10, with cell means. Clean accuracy and w are on the full test set, ω = log w with w in %, and σ and ρ
+are split-half log estimates against the seven-member panel. The last three columns are the masking check on the first 1,000 test images (flag at 10
+points), which covers the six runs trained for this design; V-scr has full-test AutoAttack in Table 1.
+Cell
+Seed
+Clean (%)
+w (%)
+ω
+σ
+ρ
+PGD-10, 1k (%)
+AA, 1k (%)
+PGD−AA (pts)
+V-scr
+2001
+74.10
+55.91
+4.024
+−1.015
++0.025
+–
+–
+–
+V-scr
+2002
+73.47
+55.86
+4.023
+−1.000
++0.007
+–
+–
+–
+V-scr
+2003
+73.01
+55.12
+4.009
+−1.011
++0.004
+–
+–
+–
+V-scr
+mean (n = 3)
+73.53
+55.63
+4.019
+−1.009
++0.012
+V-IN
+2101
+83.39
+48.24
+3.876
+−0.702
+−0.131
+43.30
+40.10
+3.20
+V-IN
+2102
+83.47
+51.11
+3.934
+−0.776
+−0.105
+42.20
+38.80
+3.40
+V-IN
+mean (n = 2)
+83.43
+49.68
+3.905
+−0.739
+−0.118
+R224-scr
+1201
+86.35
+49.33
+3.899
+−0.625
+−0.038
+43.90
+39.50
+4.40
+R224-scr
+1202
+85.11
+48.47
+3.881
+−0.664
+−0.079
+45.10
+41.10
+4.00
+R224-scr
+mean (n = 2)
+85.73
+48.90
+3.890
+−0.645
+−0.058
+R224-IN
+1301
+85.76
+48.34
+3.878
+−0.642
+−0.056
+45.80
+38.40
+7.40
+R224-IN
+1302
+86.25
+47.73
+3.866
+−0.628
+−0.052
+47.40
+41.80
+5.60
+R224-IN
+mean (n = 2)
+86.00
+48.04
+3.872
+−0.635
+−0.054
+0.389 to 0.374 log units, a retained fraction of 0.960 (90%
+interval [0.941, 0.976]), far above the registered threshold of
+0.5, and the test is supported. Momentum PGD was chosen for
+all three ViT sources and one of the three ResNet sources. Our
+TGR adaptation, not validated against its published gain, was
+never selected for any of the five ViT sources and transfers
+worse than PGD-10 from every one of them, by −0.218 to
+−0.147 log units (Figure 9).
+AutoAttack was run on the first 1,000 test images of the six
+models trained for the design to check for gradient masking
+(Table 4). PGD-10 exceeds AutoAttack accuracy by 3.20 to
+7.40 points, below the registered 10-point flag, so no model
+is flagged. A preset flag on a thousand images does not prove
+that masking is absent, and the panel members were not
+checked.
+F. A DESCRIPTIVE IMAGENETV2 PANEL
+A registered but descriptive panel on ImageNetV2 [14] asks
+whether the initialized row has a counterpart among indepen-
+dently trained ImageNet models; it has no decision family and
+cannot confirm or refute the CIFAR tests. All fourteen models
+(Table 6) passed the registered preprocessing check, with a
+largest clean-accuracy difference of 0.95 points between the
+common pipeline and a model’s own.
+The initialized row is represented by two pairs from
+Singh et al. [24], a ConvNeXt and a ViT with convolu-
+tional stems trained with the same recipe from clean Ima-
+geNet checkpoints. In both the transformer is less similar
+to the CNN panel, and their mean contrast, ¯Aσ
+IN = −0.142
+([−0.197, −0.090]), meets the registered expectation of at
+most −0.10. Unlike the CIFAR-100 pair, these pairs are
+matched in clean accuracy and vulnerability to within two
+points. In the first, where vulnerability is equal (+0.001 log
+units), the lower similarity of the transformer is therefore not a
+matter of vulnerability; in the second, a contribution from the
+more vulnerable transformer cannot be excluded. With two
+pairs, the intervals cover image sampling only.
+The scratch row has one pair, a ConvNeXt-B and a Swin-
+VOLUME 14, 2026
+13

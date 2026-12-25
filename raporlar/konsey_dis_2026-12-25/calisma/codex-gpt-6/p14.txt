@@ -1,0 +1,170 @@
+−1.0 −0.9 −0.8 −0.7 −0.6
+σ, mean log similarity to the CNN panel
+ViT-Tiny, scratch
+ViT-Tiny, ImageNet
+ResNet-18, scratch
+ResNet-18, ImageNet
+R32, scratch
+A(σ, scr) = −0.364
+−0.1
+0.0
+0.1
+ρ, log scale
+±0.10
+band
+3.9
+4.0
+ω = log w, w in %
+a
+Panel similarity σ
+n = 12 runs
+shift +0.270
+shift +0.009
+difference
+I(σ) +0.260
+b
+Direction ρ
+n = 12
+c
+Vulnerability ω
+n = 9
+FIGURE 8. Two-by-two cells on CIFAR-10. Marks are single runs (open from scratch, filled ImageNet), upright rules cell means and joined rules one
+architecture, split-half on the log scale. (a) Panel similarity σ with A(σ, scr) (H1) and I(σ) (H2), the difference of the two shifts; (b) Direction ρ with the
+equivalence band; (c) Vulnerability ω, without R32, which lies outside the design.
+TABLE 5. Registered two-by-two family on CIFAR-10 (split-half, log scale;
+pooled variance over the four cells, 5 degrees of freedom; Holm
+correction). H1: Aσ
+scr = σ(V-scr) −σ(R224-scr), one-sided; H2: the
+interaction Iσ, two-sided; H3: the architecture main effect on ρ, TOST at
+±0.10. No sensitivity below the rule changes a decision.
+H1, Aσ
+scr
+H2, I σ
+H3, Aρ
+Estimate
+−0.364
++0.260
++0.003
+90% CI
+[−0.415, −0.314] [+0.186, +0.335]
+[−0.020, +0.026]
+95% CI
+[−0.428, −0.300] [+0.165, +0.355]
+[−0.026, +0.033]
+t (df 5)
+−14.60
++7.03
++0.29
+Raw p
+1.36 × 10−5
+9.00 × 10−4
+1.89 × 10−4 (TOST)
+Holm p
+4.09 × 10−5
+9.00 × 10−4
+3.79 × 10−4
+Decision
+support
+support
+support (equiv.)
+Predicted size met
+yes (≤−0.20)
+yes (≥+0.10)
+–
+Logit estimate
+−0.498
++0.354
+−0.087
+90% CI
+[−0.570, −0.426] [+0.247, +0.461]
+[−0.110, −0.064]
+Ratio estimate (pts)
+−8.50
++5.85
+−4.13
+90% CI
+[−9.85, −7.14]
+[+3.83, +7.86]
+[−4.90, −3.37]
+Welch 95% CI
+[−0.569, −0.160] [+0.029, +0.491]
+[−0.052, +0.059]
+Welch df
+1.10
+1.63
+1.95
+Panel jackknife
+−0.376, −0.346
++0.249, +0.266
++0.001, +0.006
+Hier. bootstrap 90% [−0.393, −0.335] [+0.204, +0.316]
+[−0.024, +0.031]
+δ = 0.06, Holm p
+4.09 × 10−5
+1.80 × 10−3
+2.13 × 10−3
+decision
+support
+support
+support
+Pooled SD: 0.0273 (σ contrasts), 0.0169 (Aρ).
+B from Liu et al. [37] counted as trained from scratch
+on indirect evidence. Its contrast, Aσ
+scr,Liu
+=
+−0.055
+([−0.137, +0.022]), is uncertain, and the large scratch-row
+dissimilarity found on CIFAR should not be carried to
+this scale. No transformer-specific direction appears, as the
+within-pair contrasts in ρ differ in sign (Table 6). A Hodge
+decomposition of the 14-model residual matrix places 0.890
+of the directional structure in model potentials, against 0.143
+at random.1
+1The frozen panel script, run on these matrices for completeness, returns
+a descriptive mean symmetric share of 0.864 ([0.126, 1.603]) over all three
+pairs (1.364, 0.682 and 0.547). The last belongs to the Liu pair, whose gap
+of 0.0999 does not exceed the registered floor of 0.10, so under the rule of
+K-a the mean would carry no decision.
+2.2
+2.4
+2.6
+2.8
+L(m), mean over the panel (T in %)
+V-scr  2001
+V-scr  2002
+V-scr  2003
+V-IN  2101
+V-IN  2102
+R224-scr  1201
+R224-scr  1202
+R224-IN  1301
+R224-IN  1302
+R32  1001
+R32  1002
+R32  1003
+Panel-mean log transfer by attack
+n = 12 sources
+PGD-10
+momentum PGD
+TGR (ViT only)
+attack kept by cross-fitted selection
+TGR kept: 0 of 5
+FIGURE 9. Transfer by attack, per source. Position gives the panel-mean
+log transfer L(m) of each source under PGD-10, momentum PGD and, for
+ViT sources, our unvalidated adaptation of token gradient regularization
+(TGR); color gives the model family. Rings mark the attack kept by
+cross-fitted selection, and TGR is never kept.
+G. INPUT-GRADIENT ALIGNMENT
+A registered family tested whether the symmetric term tracks
+the input-gradient cosine cij of Equation (8), which involves
+no attack. In every dataset the rank correlation between cij and
+log ¯τij over all model pairs is high, both raw (H10) and after
+additive model main effects are removed from both matrices
+(H10k; Table 7, Figure 10), where rS is 0.944 on CIFAR-10,
+0.912 on CIFAR-100 and 0.893 on ImageNetV2. Every one-
+sided Mantel p sits at the permutation floor of 10−4, and all
+six tests exceed their predicted sizes and are supported after
+Holm correction.
+An exploratory check outside the family points the same
+14
+VOLUME 14, 2026

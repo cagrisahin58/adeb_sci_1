@@ -1,0 +1,135 @@
+frozen
+run
+29 Oct
+31 Oct
+2 Nov
+4 Nov
+6 Nov
+8 Nov
+10 Nov
+3 Dec
+tests of 1, then of 2
+blocks of 3
+B again
+1
+2
+3
+e32f2ce
+7325419
+a65507f
+test
+quantity
+0
+0.5
+predicted
+refuted if
+1
+Main registration
+CIFAR-10 panel
+Holm, 3 tests
+K-a
+symmetric share q of the gap
+  0.75 90% interval below 0.5
+K-b
+directional term ρ(V-scr)
+±0.1 95% excludes 0, |mean| > 0.1
+K-c
+family minus panel similarity
+  0.3 90% interval below 0.1
+2 × 2 design
+Holm, 3 tests
+H1
+A(σ, scr), ViT minus ResNet
+   0.2 90% interval inside ±0.1*
+H2
+I(σ), init. by architecture
+  0.1 90% interval inside ±0.1*
+H3
+A(ρ), architecture on ρ
+±0.1 95% excludes 0, |mean| > 0.1
+Attack checks
+no Holm
+retention
+gap kept by the best attack
+  0.5 90% interval below 0.5
+masking
+PGD-10 minus AutoAttack
+flag > 10 points flagged out, H1 to H3 rerun
+2
+Addendum
+CIFAR-100
+Holm, 3 tests
+K-a to K-c
+as on CIFAR-10
+Input gradients
+Holm, 6 tests
+H10
+Spearman of c and log
+  0.5   0.2 and p   0.2
+H10k
+same, model effects out
+  0.3   0.2 and p   0.2
+ImageNetV2
+descriptive
+IN pairs
+A(σ), mean of two
+   0.1 no rule
+Liu pair
+A(σ, scr)
+   0.2 no rule
+3
+Second addendum
+A
+B
+C1
+C2
+D
+G
+B1-09
+B1-18
+rules in its table
+Registered, computed later
+hierarchical bootstrap: K-a, K-b
+CIFAR-100: both-correct set
+ImageNetV2: w beside AutoAttack
+gradients: three analyses
+Registered, not computed
+CIFAR-100: Hodge split
+ImageNetV2: three analyses
+gradients: four analyses
+Deviations, second addendum
+S1 matrix step rerun: A
+S2 training cut short: B, D, G
+S3 over time limit: B, C1, C2, D, G
+3 Dec, B: 83.05, 81.55% clean (88 needed), no estimate
+predicted size
+refuting value
+equivalence band
+* or significantly reversed
+FIGURE 5. Registered tests, their dates, and departures from them. The time band (2026, UTC+3) sets the three freezes, numbered with their commits,
+against the runs. Rows of the Main registration and the Addendum give each test’s predicted size (diamond), refuting value (upright line) and any
+equivalence band on one axis in the row’s own units, with the refutation rule at the right; Table 8 has the rules of the Second addendum. The cards below
+name the registered analyses computed only after the results, those not computed, and the deviations of the second addendum, with the 3 December
+repeat of block B.
+was thus known when the H1 prediction was written, but
+no full-recipe run of a new cell had been seen. Two rules
+changed after data had been seen. The refutation criterion
+of K-b was widened to both signs, which makes refutation
+easier, although the CIFAR-100 refutation also follows from
+the original rule, and the clean-phase check was moved to the
+first epoch with a single R224-scr run as reference, on which
+no decision depended. Whether the attack-side prediction
+predates the small momentum and TGR matrices cannot be
+verified from the file history. Before the first addendum was
+frozen, the directional values of the CIFAR-10 panel table and
+the accuracies of the CIFAR-100 pair had also been looked at;
+its CIFAR-100 predictions were copied from the frozen ones.
+The transfer rates of one CIFAR-100 source were seen before
+the analysis, which is a single call that leaves no choices.
+A second addendum was frozen on 8 November 2026
+(commit a65507f), after all of these results and the ex-
+ploratory protocol and scale analyses of 7 November (Sec-
+tion IV-H) were known and before any of its full runs; only
+short test runs of the new code had been made. Its eight
+VOLUME 14, 2026
+9

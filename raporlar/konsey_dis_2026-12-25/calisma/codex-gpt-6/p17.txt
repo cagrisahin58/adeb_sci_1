@@ -1,0 +1,195 @@
+−0.6
+−0.4
+−0.2
+log or logit units
+ε 8/255, PGD-10 (main)
+ε 4/255
+ε 16/255
+PGD-50
+last checkpoint
+main, logit
+0.0
+0.2
+0.4
+log or logit units
+−0.1
+0.0
+0.1
+log or logit units
+−0.1
+0.0
+0.1
+ρ, log units
+main (K-b, registered)
+ε 4/255
+ε 16/255
+PGD-50
+last checkpoint
+−0.4
+0.0
+ρ, log or logit
+C10, log
+C100, log
+C10, logit
+C100, logit
++0.012
++0.143
+−0.304
+−0.413
+−0.2
+0.0
+A(σ), log
+pair 1
+pair 2
+mean
+Liu
+H1, A(σ, scr)
+−0.364
+−0.323
+−0.348
+−0.369
+−0.345
+−0.498
+H2, I(σ)
++0.260
++0.249
++0.248
++0.262
++0.212
++0.354
+H3, A(ρ)
++0.003
++0.032
++0.027
++0.028
++0.041
+−0.087
+ρ(V-scr) in five conditions
+n = 3 seeds
+[0.146, 0.154]
+exploratory, not registered
++0.012
+−0.021
++0.150
++0.064
++0.028
+K-b, two data sets, two scales
+ImageNetV2, descriptive
+−0.167
+−0.118
+−0.142
+−0.055
+predicted size
+equivalence band ±0.10
+refuted beyond
+90%, thin 95% CI
+±0.10, reference
+seed
+mean
+FIGURE 11. Estimates by scale and condition. Circles are log and diamonds logit estimates, with 90% (thick) and 95% (thin) intervals. Grey areas are
+predicted sizes and beige areas the equivalence band of H3 and K-b; dashed lines are the refutation limits, for H1 and H2 those of the main registration in
+the first row and of the second addendum in the four rows below. In ρ(V-scr) in five conditions only the first row is registered (K-b); the others are
+exploratory, triangles are seeds, and +0.150 at ϵ = 16/255 lies outside ±0.10. K-b, two data sets, two scales adds CIFAR-100 and the logit scale, where no
+band is registered; ImageNetV2, descriptive has intervals over images only and no decision rule.
+TABLE 8. Blocks of the second addendum: primary quantity, estimate with 90% interval, the regions registered for and against the block’s hypothesis, and
+the verdict. σT and ρT are averaged over the three-member XCiT panel, all other σ and ρ over the seven-member CNN panel.
+Block Primary quantity
+Estimate
+90% interval
+Hypothesis holds if
+Hypothesis fails if
+Verdict
+A
+ρT (V-IN)
++0.026
+[−0.004, +0.056]
+≤+0.10, interval in ±0.10
+≥+0.15, interval above +0.10 equivalent
+σT (V-IN) −σT (R224-IN)
+−0.034
+[−0.048, −0.019]
+≥0, or ≥−0.05 with 0 in interval
+< 0, interval below 0
+negative
+B†
+σ(V-scr+) −σ(R224-scr)
+−0.323
+[−0.337, −0.308]
+matched and ≤−0.20
+matched and > −0.15
+descriptive, not matched
+C1
+σ(V-IN21k) −σ(V-IN)
++0.014
+[+0.002, +0.026]
+≥+0.05
+below 0.05 in size
+no effect
+ρ(V-IN21k) −ρ(V-IN)
+−0.011
+[−0.035, +0.013]
+≤−0.05
+below 0.05 in size
+C2
+σ(R224-SWSL) −σ(R224-IN)
++0.038
+[+0.026, +0.048]
+at most 0.05 in size
+≥+0.10
+intermediate
+scale interaction, C1 minus C2 in σ
+−0.024
+[−0.039, −0.007]
+> 0
+read from the row above
+D†
+largest PGD-10 minus AutoAttack (pts)
+6.60
+–
+no model above 10
+any model above 10
+no model flagged
+G†
+residual of σ on ω, ViT minus ResNet
+−0.0210 [−0.0352, −0.0108]
+≤−0.15
+> −0.05, or
+largely explained by
+partial Mantel r of CKA given ω
++0.231
+p = 0.0058
+and r > 0, p < 0.05
+p ≥0.05 and |r| < 0.10
+the robustness level
+B1-09 H1 to H3 at 4/255, 16/255, PGD-50 (Table 9)
+≤−0.20; ≥+0.10; in ±0.10
+> −0.15; ≤0; ‡
+holds in all conditions
+B1-18 H1 to H3, last checkpoint (Table 9)
+the same, H1 shift below 0.10
+the same
+holds
+Two kinds of interval that cannot be compared with each other. A to G: image bootstrap (B = 2,000), which carries no run-to-run variation; exploratory t intervals over runs
+include zero for the σT row of A ([−0.145, +0.078]) and for both rows of C2 ([−0.028, +0.103] and [−0.116, +0.068]). B1-09 and B1-18: t intervals over runs (5 degrees
+of freedom), conditional on images and panel. ‡H3 fails if its 95% interval excludes zero and its size exceeds 0.10. †Contains the two V-scr+ runs whose adversarial training was
+cut at the time limit. A, B, C1, the C2 interaction, D and G are post-deviation results (Section III-J). Registered secondary estimates: for A, σT (V-scr)−σT (R224-scr) = −0.313
+([−0.330, −0.295]); for B, ρ(V-scr+)−ρ(R224-scr) = +0.056 ([+0.027, +0.086]) and σ(V-scr+)−σ(V-scr) = +0.042 ([+0.028, +0.055]); for G, partial Mantel
+r = +0.232 (p = 0.0043) with CKA on PGD inputs.
+when family and ω are correlated; fitted jointly with ω, the
+family term is −0.043. The residual difference is therefore
+not H1 corrected for vulnerability, since H1 contrasts two
+cells and block G compares all 15 models. Without the two
+truncated V-scr+ runs the residual difference is −0.0220
+([−0.0375, −0.0105]) and stays in the same region, while the
+partial Mantel correlation falls to 0.171 (p = 0.0621). In the
+four cell pairs that meet both matching conditions of block B,
+none with a scratch-trained ViT, σ still differs by −0.104 to
+−0.081, where the common slope predicts −0.069 to −0.024;
+the two pairs with R224-SWSL, which miss the condition on
+w, differ by less than predicted.
+Block B was meant to remove the accuracy confound
+with V-scr+, a scratch-trained ViT-Tiny whose stronger clean
+recipe should have matched R224-scr within 6 points of clean
+accuracy and 2 points of w. Neither condition held, with
+VOLUME 14, 2026
+17

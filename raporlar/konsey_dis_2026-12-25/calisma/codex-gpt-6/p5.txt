@@ -1,0 +1,130 @@
+tion IV-J, with two seed pairs attacked by PGD-10 at ϵ =
+8/255 and scored on the full test set of 26,032 images. The
+pairs follow the recipe above, except that adversarial fine-
+tuning is capped at 50 epochs, its budget rises linearly from
+zero over the first 10 epochs and horizontal flips are off; the
+selected checkpoint is again the one with the highest PGD-10
+accuracy on 2,000 held-out training images.
+D. ARCHITECTURE-BY-INITIALIZATION DESIGN
+A ViT-Tiny trained from scratch differs from R32 in architec-
+ture, in input pipeline and possibly in training adequacy, since
+adversarial training of ViTs depends on pre-training [22]. The
+design of Figure 2 separates these factors. R224-scr shares
+the input pipeline and clean-phase command of the ViT-Tiny
+runs (V-scr), and the ImageNet row starts both architectures
+from ImageNet weights. V-scr also differs from the other cells
+in training campaign and adversarial-epoch cap. Initialization
+bundles the weights, a shorter AdamW clean phase and in-
+model normalization, and the ImageNet recipes behind the
+two sets of weights differ (DeiT for the ViT, A1 for the
+ResNet). The bundle therefore cancels from the interaction
+contrast only if its effect depends neither on architecture nor
+on that difference in recipe.
+Each ImageNet-initialized run had to beat, after its first
+clean epoch, the mean first-epoch validation accuracy of the
+random-initialized runs of its architecture by 5 points, a check
+on loading and normalization. A validation PGD accuracy
+below 15% at the fifth adversarial epoch would have lowered
+the learning rate of the ImageNet row, and no run is excluded
+on its results. The registered contrasts use the cell means of σ
+and ρ (Equation (5)):
+Aσ
+scr = σ(V-scr) −σ(R224-scr),
+I σ = [σ(V-IN) −σ(V-scr)]
+−[σ(R224-IN) −σ(R224-scr)],
+Aρ = 1
+2{[ρ(V-scr) −ρ(R224-scr)]
++ [ρ(V-IN) −ρ(R224-IN)]}.
+The second addendum (Section III-J) adds three cells of
+two runs each. V-scr+ is a ViT-Tiny trained from scratch
+with a stronger 200-epoch clean stage, AdamW at learn-
+ing rate 10−3 with the random erasing, mixup, CutMix and
+label smoothing of DeiT [60] and TrivialAugment [66] in
+place of RandAugment. V-IN21k and R224-SWSL repeat
+the ImageNet-initialized cells with weights pre-trained on far
+more data and fine-tuned on ImageNet-1k, the ImageNet-21k
+AugReg weights [67] for the ViT and billion-image semi-
+weakly supervised weights [68] for the ResNet. All three
+follow the adversarial recipe of the original four, under wall-
+clock limits for both stages together of 5.0, 3.7 and 2.5 hours
+per run in that order. A run that reached its limit kept its best
+validation checkpoint and stayed in the analysis, flagged as
+possibly truncated if that checkpoint lay within five epochs
+of the end.
+E. VULNERABILITY, SIMILARITY AND DIRECTION
+Robust accuracy counts clean-misclassified images as non-
+robust, so it factorizes exactly as clean accuracy times con-
+ditioned survival; the complement of the latter is the white-
+box conditioned fooling rate wj of model j. For transfer from
+source i to target j, the target-correct rate is the fraction
+of images that j classifies correctly and misclassifies on the
+example crafted on i,
+Tij =
+P
+x 1[fj(x) = y] 1[fj(x(i)
+adv) ̸= y]
+P
+x 1[fj(x) = y]
+,
+(1)
+so that wj = Tjj.
+For two models with target-correct rates Tij, Tji and white-
+box rates wi, wj, define
+log ¯τij = 1
+2 [log(TijTji) −log(wiwj)] ,
+(2)
+rij = log(Tij/Tji) −log(wj/wi).
+(3)
+Then, exactly,
+log Tij = log wj + log ¯τij + 1
+2rij,
+(4)
+where the similarity ¯τij = ¯τji is shared by both directions and
+the directional residual rij = −rji is the log asymmetry left af-
+ter the vulnerability ratio is removed (Figure 3). Equation (4)
+is an accounting identity; its content lies in the measured
+sizes of the terms and in how they respond to the design. The
+surrogate complexity of Demontis et al. [29] has no term of
+its own and is absorbed as Proposition 1(d) describes.
+Model-level quantities average over a fixed panel P of
+external models,
+σm = 1
+|P|
+X
+c∈P
+log ¯τmc,
+ρm = 1
+|P|
+X
+c∈P
+rcm,
+ωm = log wm.
+(5)
+A high σm means that m shares adversarial directions with
+the panel; a positive ρm means that m receives more from the
+panel than it sends beyond what vulnerability explains, that is,
+m is a directionally weak source. Rates enter the logarithm in
+percent, so ω and Lk below carry an additive constant log 100
+that cancels from every contrast, and σm also takes up half of
+any model main effect not captured by w. For models R and
+V the panel source gap
+G = 1
+|P|
+X
+c∈P
+[log TRc −log TVc] = (σR −σV) −1
+2(ρR −ρV)
+measures how much weaker a source V is than R against
+third models; under the target-correct protocol the panel’s
+own vulnerabilities cancel from it. Its symmetric share is q =
+(σR−σV)/G, written qs for seed pair s and q for the mean over
+pairs. A pure source effect gives q = 1/2, the null value of K-
+a, so a larger q measures dissimilarity beyond a source effect.
+For source attack k, Lk(m) = |P|−1 P
+c∈P log Tk(m →c)
+is the panel-mean log transfer of source m, Gk is the source
+gap between the R32 and ViT-Tiny runs under attack k, and
+Gbest/GPGD is the fraction of the gap retained under each
+source’s best attack. Within-family similarity ∆seed is the
+VOLUME 14, 2026
+5

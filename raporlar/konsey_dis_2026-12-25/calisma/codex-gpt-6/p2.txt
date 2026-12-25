@@ -1,0 +1,115 @@
+identified (Proposition 1). Separating them requires models
+outside the pair.
+We train ResNet-18 and ViT-Tiny adversarially on CIFAR-
+10 [12], three runs each, and measure both against a fixed
+panel of seven robust CNNs from RobustBench [13]. Each
+log target-correct transfer rate is split into the target’s white-
+box vulnerability wj, a symmetric pairwise similarity ¯τij
+and a directional residual rij, and the last two are averaged
+over the panel into a model’s similarity σ and direction ρ
+(Section III-E). Six new runs complete a two-by-two de-
+sign that crosses architecture with initialization, random or
+ImageNet, at a matched input pipeline and training recipe
+(Section III-D). Further blocks vary the source attack, check
+for gradient masking, replicate the panel tests on CIFAR-100,
+describe independently trained ImageNet models on Ima-
+geNetV2 [14], and ask whether input-gradient alignment [15]
+predicts pairwise similarity. Predictions and decision rules
+were registered before these blocks were run, although part of
+the CIFAR-10 data had been seen, and a second addendum,
+registered once the first results were known, tests the most
+serious objections to them (Sections III-J and IV-I).
+The first contribution is an identifiability result. With a
+single ViT in the family an additive source-plus-target fit
+loads the similarity among the CNNs onto the ViT’s source
+and target terms, so a source effect read from such a fit may
+be a similarity effect under another name. A fixed external
+panel combined with a multiplicative decomposition makes
+vulnerability, similarity and direction identifiable for each
+model (Proposition 1).
+The second contribution is the decomposition, log Tij =
+log wj+log ¯τij+ 1
+2rij, and the sizes it measures. On CIFAR-10
+at ϵ = 8/255 a share of 0.936 of ViT-Tiny’s panel source gap
+relative to ResNet-18 is symmetric, against one half for a pure
+source effect, and the ViT’s directional term, ρ = +0.012,
+lies within the registered equivalence bound of ±0.10. On
+CIFAR-100 the symmetric share replicates at 0.840, but the
+directional term rises to +0.143 and the registered equiva-
+lence is refuted (Section IV-C). A small ρ does not by itself
+exclude a weakness intrinsic to the source, which would lower
+similarity as well (Section V-A).
+The third contribution is an intervention on the pair itself.
+Trained from scratch on the same input pipeline, the ViT is
+less similar to the panel than the ResNet (Aσ
+scr = −0.364), Im-
+ageNet initialization raises the ViT’s similarity more than the
+ResNet’s (interaction I σ = +0.260), and, averaged over the
+two initializations, the effect of architecture on the directional
+term is equivalent to zero (Aρ = +0.003). All three registered
+tests are supported (Section IV-D), but the first has to be read
+narrowly. When similarity is regressed on vulnerability over
+our fifteen 224-pixel models, the mean residuals of ViTs and
+ResNets differ by only −0.021, and by the registered rule
+the dissimilarity is largely explained by the robustness level
+(Section IV-I). A fraction of 0.960 of the gap is retained when
+each source uses its best permitted attack (Section IV-E).
+The fourth contribution concerns the measurement layer
+underneath. The conditioning protocol, that is, which samples
+enter the denominator of a transfer rate, moves the asymmetry
+of the same models from +4.36 to +19.37 points across four
+protocols (Section IV-J). Unconditioned and target-correct
+rates are linked through the probability p that a sample the
+target already misclassifies stays misclassified, which is at
+least 0.989 on our adversarially trained targets.
+These results hold within limits taken up in Sections IV-H
+and V-D. The small directional term is a finding under the
+target-correct protocol, on the log scale, against a CNN panel
+and on CIFAR-10 at ϵ = 8/255, the design cannot separate
+architecture from the lower accuracy and higher vulnerability
+of the scratch-trained ViT, and the ImageNetV2 panel is
+descriptive. Absolute robustness favors the CNN under every
+attack (Table 1), and the three behavioral readings that such
+comparisons readily suggest, about gradient locality, attention
+under attack and transformer-specific attacks, do not hold
+under direct measurement (Section IV-E, Appendix A).
+A preliminary version of this study was submitted to
+ATEEC 2026 [16]. That version reports the conditional de-
+composition, the four-protocol comparison and the gradient
+and drift measurements on CIFAR-10 alone. The present
+paper adds the vulnerability-similarity-direction decompo-
+sition with its fixed panel, the architecture-by-initialization
+design, the CIFAR-100 and ImageNetV2 panels, the gradient-
+alignment test, the protocol identity with its measured
+premise, and the registered predictions with their two ad-
+denda. It also corrects one claim of the earlier version: the
+direction of the asymmetry is not stable once the architectures
+are matched in clean accuracy (Section IV-J, Table 2).
+II. RELATED WORK
+A. CNN AND VIT ROBUSTNESS
+Adversarial training [17] remains the reference empirical de-
+fense, and wide residual networks lead the CIFAR-10 ranking
+of RobustBench [13], where a scaling study of adversarial
+training reported further gains [18]. Vision Transformers [3],
+built on self-attention [4], form internal representations that
+differ measurably from those of CNNs [19], and whether this
+makes them more robust has been answered both ways. They
+were found at least as robust as ResNets when pre-trained
+on enough data [20], more robust in white-box and transfer
+settings [9], and distinct in their frequency preferences [7].
+Bai et al. [6] trained both families under matched recipes
+and found transformers no more adversarially robust than
+CNNs, although more robust under distribution shift. Outside
+the adversarial setting, with each family trained by its own
+standard recipe, Pinto et al. [21] find no clear winner between
+recent CNNs and transformers.
+Much of the disagreement concerns training. Adversarial
+training of ViTs depends on pre-training [22], which makes a
+ViT trained adversarially from scratch a known weak point,
+and lighter recipes exist for robust XCiT models [23]. Singh
+et al. [24] show that a convolutional stem and the training
+scheme change ViT robustness considerably and release ViT
+and ConvNeXt models trained with the same recipe, which
+we use as matched pairs. Softmax underflow in attention
+2
+VOLUME 14, 2026

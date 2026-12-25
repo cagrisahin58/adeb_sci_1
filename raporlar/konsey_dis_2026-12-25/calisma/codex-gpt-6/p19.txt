@@ -1,0 +1,114 @@
+([−0.039, −0.007]), negative where ViT specificity required
+a positive value. The reading that initialization helps the ViT
+more, which H2 supports for ImageNet-1k weights, therefore
+does not extend to larger pre-training. Nor is the reverse
+shown, because over runs the interaction is not separated from
+zero either, and the pre-training recipes differ along with the
+amount of data.
+Block D repeated the masking check on the six runs of the
+addendum. PGD-10 exceeds AutoAttack accuracy by 2.80 to
+6.60 points, below the 10-point flag, so every block keeps all
+of its models. In the resulting 28-model matrix input-gradient
+cosine still tracks similarity (0.905 raw, 0.947 after additive
+main effects are removed).
+The last two blocks varied the attack and the checkpoint
+(Table 9, Figure 11). At ϵ = 4/255, at 16/255 and under
+PGD-50 all nine estimates of H1 to H3 fall in the registered re-
+gions, as do the three at the last checkpoint, where H1 moves
+by +0.020, and at the epochs shared by the checkpointed
+runs the ImageNet-initialized ViT stays below its ResNet
+counterpart in σ. A cell-level look, exploratory and outside
+the rules, is less favorable. At ϵ = 16/255 the scratch-trained
+ViT has ρ = +0.150 ([+0.146, +0.154] over three seeds),
+entirely outside ±0.10. At 4/255 it is −0.021, but two other
+cells leave the band, V-IN at −0.136 and R224-scr at −0.125.
+H3 shows neither, because it contrasts cells and averages over
+the two initialization rows.
+J. THE CONDITIONING-PROTOCOL LAYER
+The same attack runs can be scored under every protocol
+of Figure 13, and on the pair the choice alone moves the
+asymmetry from +4.36 ± 0.44 points under target-correct
+to +19.37 ± 1.27 under successful-source, a mean per-pair
+spread of 15.01 ± 0.84 points. The direction is positive under
+all four protocols in all three seed pairs. The CIFAR-100
+and L2 settings show the same sign, with spreads of 13.83
+and 10.92 points, and the predictions registered for them are
+evaluated in Appendix C.
+One step of that range, between target-correct and un-
+conditioned scoring, is arithmetic, by Equation (6). Over 36
+off-diagonal directions on adversarially trained targets (two
+datasets, three seed pairs) the premise p is at least 0.989 (mean
+0.997) against its upper bound of 1.000, and the p = 1 form,
+Equation (7), reproduces every unconditioned rate to within
+0.41 points. The premise weakens on standard-trained targets:
+p falls to 0.877 on the standard WideResNet, and on the clean
+ViT-Tiny, the target with the largest clean error, the p = 1
+form misses by up to 1.58 points.
+On the scale h, by Proposition 2, the two rates should differ
+only through a target-side potential. In the pool the largest
+calibration term is |g| = 0.0044, and the difference between
+unconditioned and target-correct source effects is 0.016 of the
+target-correct source standard deviation, against 0.316 on the
+ratio scale and 1.655 on the logit scale.
+The other two protocols select further on the source. Im-
+ages that the target solves on clean input but the source
+does not are three to four times more fragile than jointly
+solved ones, and these marginal subsets differ five-fold in size
+(1,517 ± 102 against 291 ± 16). Target-correct admits both
+subsets, whose unequal sizes pull the two directions together;
+both-correct excludes them. Successful-source selects on the
+source’s own robustness, which does not follow the clean-
+accuracy gap, so it contributes a second and partly opposing
+term.
+Figure 14 places every measured pair on the clean-accuracy
+gap. The spread over the unconditioned, target-correct and
+both-correct protocols rises with the gap (slope +0.796,
+Pearson correlation rP
+=
+0.957 over 60 pairs). At 57
+of the 60 points it equals the unconditioned-minus-target-
+correct difference, which the identity tracks to within 1.09
+points. The four-protocol spread does not follow the gap
+(slope +0.092, rP = 0.053). Out of sample, the two-by-
+two pairs deviate from the line by −0.181 points on average
+([−0.500, +0.138]), inside the registered ±1.5-point band
+(S5).
+SVHN shows what happens when the pair is matched in
+clean accuracy. With clean gaps of 1.94 and 1.74 points in the
+two seed pairs, the sign of the asymmetry becomes a property
+of the protocol: target-correct gives −1.16 and −0.85 points
+and successful-source +2.98 and +2.41, while under both-
+correct TOST accepts equivalence at margins of ±1 to ±3
+points. Two seed pairs cannot bound run-to-run variation, but
+reported under one protocol only, this pair could crown either
+architecture as the stronger source.
+K. COMPUTATIONAL DETAILS
+The three CIFAR-10 training pairs of the original cell and
+their evaluations ran on an NVIDIA RTX 5060 Ti (16 GB),
+and everything else, except the repeat of block B, on an RTX
+5090 (32 GB). Code ran in a container built on NVIDIA’s Py-
+Torch 25.01 image (PyTorch 2.6.0a0, CUDA 12.8) with timm
+1.0.27, NumPy 1.26.4 and RobustBench commit 78fcc9e,
+under deterministic cuDNN settings and seed 42. The regis-
+tered CIFAR-100, ImageNetV2 and gradient blocks reused
+existing checkpoints and ran from a committed snapshot of
+the rebuilt container, with a forked copy of the transfer-matrix
+script that reproduced the original outputs exactly. In all, the
+registered blocks scored 196 and 400 cells on CIFAR-10 for
+14 and 20 models, 228 momentum and 95 TGR cells, 225
+cells on CIFAR-100 and 196 on ImageNetV2, and the Mantel
+tests use 190, 105 and 91 model pairs.
+The second addendum ran between 8 and 10 November
+2026. The four runs of V-IN21k and R224-SWSL stopped
+early after 36 to 46 epochs. The repeat of V-scr+ on 3 De-
+cember 2026 ran outside the container, on a second machine
+with an RTX 5060 Ti (16 GB), Windows 11, PyTorch 2.14.1,
+torchvision 0.29.1 and timm 1.0.30.
+AutoAttack ran on the full test set in seeded 1,000-image
+chunks for the original pair and on the first 1,000 test images
+for the twelve models trained later. The three-seed training
+pipeline of the original pair took 21.7 GPU-hours and the
+six runs that complete the two-by-two design 17.79 hours,
+on a GPU at times shared with another process. Adversarial
+VOLUME 14, 2026
+19

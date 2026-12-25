@@ -1,0 +1,186 @@
+TABLE 12. The eight-model CIFAR-10 pool (PGD-10, ϵ = 8/255, full test
+set). pmin is the smallest premise p of Equation (6) over directions into
+each target. σ and ρ are split-half log estimates against the four robust
+CNNs of the pool (desk analysis, seen before registration) and against the
+seven-member registered panel.
+4-CNN panel
+7-member panel
+Model
+Clean
+pmin
+σ
+ρ
+σ
+ρ
+ResNet-18 AT (ours)
+85.37 0.9911 −0.694 −0.018 −0.648
+−0.022
+ViT-Tiny AT (ours)
+74.10 0.9919 −1.086 +0.043 −1.015
++0.025
+Standard WRN-28-10
+94.78 0.9330
+–
+–
+–
+–
+Wong2020 PRN-18
+83.34 0.9892 −0.656 −0.033 −0.576
+−0.033
+Engstrom2019 RN-50
+87.03 0.9846 −0.566 −0.058 −0.508
+−0.055
+Carmon2019 WRN-28-10
+89.69 0.9884 −0.519 +0.008 −0.472
+−0.009
+Gowal2020 WRN-28-10
+89.48 0.9895 −0.521 +0.083 −0.467
++0.065
+Debenedetti2022 XCiT-S12 90.06 0.9940 −0.609 −0.096 −0.561
+−0.095
+Over all 56 directions p lies in [0.9330, 1.0000] and the p = 1 residual is at most
+0.35 points.
+TABLE 13. Simple effects of the two-by-two design on CIFAR-10
+(split-half, log scale; exploratory): architecture (Arch.) is ViT minus ResNet
+within a row, initialization (Init.) ImageNet minus scratch within an
+architecture; registered counterparts in parentheses. Pooled intervals as
+in Table 5; Welch intervals use only the cells of the contrast.
+Contrast
+Estimate
+Pooled 90% CI
+Welch 90% CI
+Logit
+Panel similarity σ
+Arch., scratch (H1)
+−0.364
+[−0.415, −0.314] [−0.472, −0.256] −0.498
+Arch., ImageNet
+−0.104
+[−0.159, −0.049] [−0.318, +0.109] −0.144
+Init., ViT
++0.270
+[+0.219, +0.320] [+0.043, +0.496] +0.372
+Init., ResNet
++0.009
+[−0.046, +0.065] [−0.084, +0.102] +0.018
+Interaction (H2)
++0.260
+[+0.186, +0.335] [+0.113, +0.407] +0.354
+Arch. main effect
+−0.234
+[−0.271, −0.197] [−0.308, −0.161] −0.321
+Directional term ρ
+Arch., scratch
++0.070
+[+0.039, +0.101] [−0.031, +0.172] −0.061
+Arch., ImageNet
+−0.064
+[−0.098, −0.030] [−0.140, +0.013] −0.112
+Init., ViT (S2)
+−0.130
+[−0.161, −0.099] [−0.182, −0.078] −0.034
+Init., ResNet
++0.004
+[−0.030, +0.038] [−0.122, +0.130] +0.017
+Interaction
+−0.134
+[−0.180, −0.088] [−0.208, −0.060] −0.051
+Arch. main effect (H3)
++0.003
+[−0.020, +0.026] [−0.034, +0.041] −0.087
+fitted slope of +0.914 estimates 1 −rcond, and we report the
+slope rather than a correlation, because the eighteen directions
+take only seven distinct target-error values. The CNN keeps
+its absolute advantage (McNemar p ≤2.729×10−58 per seed
+pair).
+APPENDIX D EXPLORATORY RE-ANALYSES OF THE
+CIFAR-10 FAMILIES
+Table 12 lists the pool of Section IV-B. The re-analyses of
+Tables 13 and 14 were specified after the results had been
+seen, reuse the frozen functions unchanged and enter no
+decision family. The first splits the two-by-two contrasts into
+simple effects. The second drops the four panel members with
+the eight-block ResNet-18 layout; the three left are fewer than
+the registered minimum of five, so the frozen script was run
+with its optional three-member flag.
+DATA AND CODE AVAILABILITY
+The CIFAR-10 and CIFAR-100 [12], SVHN [65] and Ima-
+geNetV2 MatchedFrequency [14] datasets are public. Panel
+checkpoints come from RobustBench [13], and the Ima-
+geNet initializations are the public DeiT-Tiny [60], ResNet-
+18 A1 [61], AugReg ViT-Tiny [67] and semi-weakly su-
+TABLE 14. CIFAR-10 families with the registered panel and, exploratorily,
+without its ResNet-18 variants (Engstrom2019 RN-50, Carmon2019 and
+Gowal2020 WRN-28-10), under the frozen rules; intervals as in Tables 3
+and 5. The H2 logit estimate stays positive (+0.390), and both panels give
+region O1.
+Seven members
+Three members
+Test Estimate
+90% CI
+Estimate
+90% CI
+Decision
+H1
+−0.364 [−0.415, −0.314] −0.412 [−0.465, −0.359] support
+H2
++0.260 [+0.186, +0.335] +0.295 [+0.216, +0.373] support
+H3
++0.003 [−0.020, +0.026] +0.004 [−0.021, +0.029]
+equiv.
+K-a
+0.936
+[0.925, 0.948]
+0.921
+[0.905, 0.936]
+support
+K-b
++0.012 [−0.007, +0.031] +0.018 [−0.008, +0.044]
+equiv.
+K-c
++0.566 [+0.537, +0.604] +0.673 [+0.641, +0.714] support
+pervised ResNet-18 [68] weights from timm. For the main
+registration, the first addendum and the analyses that precede
+them, the analysis pipeline, the scripts behind the tables and
+figures, the per-sample evaluation records, the validation-
+split indices and the seed lists are available at https://github.
+com/cagrisahin58/cnn-vit-robustness-protocols. The reposi-
+tory also holds the pre-registration documents with their
+freeze records, the frozen analysis script, the cell tables whose
+SHA-256 digests the analysis outputs record, and a machine-
+read copy of Tables 1 and 2 of Mahmood et al. [8] with
+the scripts that re-score them. The registration documents,
+the frozen analysis script and the cell tables are also time-
+stamped in the development repository (commits e32f2ce
+and 7325419, and a65507f for the second addendum). Since
+every protocol and decomposition term is computed from the
+released records, the numbers reported for these stages can be
+reproduced without retraining, and their trained checkpoints
+are available from the authors on request. The registration
+text, records, scripts and checkpoints of the second addendum
+and the exploratory analyses of 7 November 2026 are not part
+of that release. Checkpoints initialized from the semi-weakly
+supervised weights are not distributed, because those weights
+carry a non-commercial license.
+ACKNOWLEDGMENT
+The authors acknowledge the computational resources pro-
+vided by the Department of Software Engineering, Fırat Uni-
+versity.
+The authors used Claude (Anthropic) during the prepara-
+tion of this work. The tool assisted with drafting and revising
+the manuscript text in all sections, and with implementing the
+analysis and verification scripts. The study design, the exper-
+imental protocol, and all conclusions are the authors’, who
+verified every reported number against the analysis records.
+REFERENCES
+[1] C. Szegedy, W. Zaremba, I. Sutskever, J. Bruna, D. Erhan, I. Goodfellow,
+and R. Fergus, ‘‘Intriguing properties of neural networks,’’ in Proc. Int.
+Conf. Learn. Represent. (ICLR), 2014.
+[2] I. J. Goodfellow, J. Shlens, and C. Szegedy, ‘‘Explaining and harnessing
+adversarial examples,’’ in Proc. Int. Conf. Learn. Represent. (ICLR), 2015.
+[3] A. Dosovitskiy, L. Beyer, A. Kolesnikov, D. Weissenborn, X. Zhai, T. Un-
+terthiner, M. Dehghani, M. Minderer, G. Heigold, S. Gelly, J. Uszkoreit,
+and N. Houlsby, ‘‘An image is worth 16x16 words: Transformers for image
+recognition at scale,’’ in Proc. Int. Conf. Learn. Represent. (ICLR), 2021.
+24
+VOLUME 14, 2026

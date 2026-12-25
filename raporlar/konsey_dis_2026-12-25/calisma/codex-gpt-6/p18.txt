@@ -1,0 +1,148 @@
+3.8
+3.9
+4.0
+vulnerability ω = log w (w in %)
+−1.1
+−1.0
+−0.9
+−0.8
+−0.7
+−0.6
+panel similarity σ
+V-scr
+V-scr+
+V-scr+
+V-IN
+V-IN
+V-IN21k
+R224-scr
+R224-IN
+R224-SWSL
+registered residual gap, V − R:
+−0.021 [−0.035, −0.011], 90%
+exploratory family term: −0.043
+−0.2
+−0.1
+0.0
+difference in σ
+V-IN − R224-scr
+V-IN − R224-IN
+V-IN − R224-SWSL
+V-IN21k − R224-scr
+V-IN21k − R224-IN
+V-IN21k − R224-SWSL
+a Similarity against vulnerability
+n = 15 models
+b ViT minus ResNet cells
+exploratory
+expected from ω alone
+90% interval
+accuracy and w matched
+w not matched
+common line
+within family
+truncated AT
+ink edge: larger pre-training
+FIGURE 12. Similarity against robustness level (block G). (a) Similarity against vulnerability: σ and ω of 15 CIFAR-10 models with the common line;
+V-scr+ is slashed (truncated AT). The families barely overlap in ω, and the exploratory family term, −0.043, is the V minus R coefficient when σ is fitted on
+ω and family together. (b) ViT minus ResNet cells: exploratory differences with 90% image-bootstrap intervals.
+TABLE 9. H1 to H3 under other attack budgets, a longer attack and the last checkpoint (blocks B1-09 and B1-18), with 90% t intervals over runs (pooled
+variance, 5 degrees of freedom), conditional on images and panel. The first column repeats Table 5. The last two lines are exploratory, not registered and
+part of no verdict: the directional term of the scratch-trained ViT, with a t interval over its three seeds.
+ϵ = 8/255, PGD-10, selected
+ϵ = 4/255
+ϵ = 16/255
+PGD-50
+Last checkpoint
+H1, Aσ
+scr
+−0.364
+−0.323
+−0.348
+−0.369
+−0.345
+90% CI
+[−0.415, −0.314]
+[−0.388, −0.258]
+[−0.382, −0.314]
+[−0.420, −0.317]
+[−0.426, −0.264]
+H2, I σ
++0.260
++0.249
++0.248
++0.262
++0.212
+90% CI
+[+0.186, +0.335]
+[+0.153, +0.346]
+[+0.198, +0.298]
+[+0.186, +0.339]
+[+0.092, +0.332]
+H3, Aρ
++0.003
++0.032
++0.027
++0.028
++0.041
+90% CI
+[−0.020, +0.026]
+[−0.004, +0.067]
+[+0.016, +0.038]
+[+0.005, +0.052]
+[+0.018, +0.064]
+ρ(V-scr), exploratory
++0.012
+−0.021
++0.150
++0.064
++0.028
+90% CI
+[−0.007, +0.031]
+[−0.054, +0.012]
+[+0.146, +0.154]
+[+0.051, +0.078]
+[−0.012, +0.068]
+differences of −11.48 points in clean accuracy and +7.47
+points in w. By rule the block is then descriptive and carries no
+verdict, so its contrast, σ(V-scr+) −σ(R224-scr) = −0.323
+([−0.337, −0.308]), supports neither reading, and block G
+becomes the primary one. Both adversarial stages ended at
+the wall-clock limit. One seed, after an interruption of the
+machine, kept the checkpoint of epoch 2; the other, slowed
+by a shared GPU, kept epoch 31 of 34. The interruption alone
+does not explain the mismatch, since the uninterrupted seed
+also misses both conditions (−6.92 and +5.61 points), and
+the effect of the time limit is unknown. An independent repeat
+on a second machine, from scratch with the same two seeds,
+recipe and code (Section III-J), produced no estimate. At the
+speed of that machine the registered time budget allowed 83
+clean epochs instead of 200, both seeds stayed below the
+registered validation threshold of 88.00 (83.05 and 81.55,
+against 91.45 and 91.10 in the original runs), and by rule the
+adversarial stage was not run.
+Block A replaced the single transformer reference with
+three XCiT models. Against them the ImageNet-initialized
+ViT has ρT
+= +0.026 ([−0.004, +0.056]), equivalent to
+zero, as the block’s hypothesis for the directional term re-
+quires. The similarity contrast went against the hypothesis:
+σT(V-IN) −σT(R224-IN) = −0.034 ([−0.048, −0.019]) is
+negative, so the ViT is farther than the ResNet from a panel
+of transformers as well, and the results cannot be read as one
+family set against the other. That sign was known for the
+one-member panel before registration and rests on one of the
+two V-IN seeds, and over runs it is not separated from zero
+(Table 8, note). For the scratch-trained ViT, descriptively, ρT
+is +0.213 ([+0.173, +0.255]), close to half of which is not
+specific to the ViT, since the ResNet cells are also positive
+(+0.097 and +0.095).
+Blocks C1 and C2 asked whether the initialization effect
+grows with the scale of pre-training and whether it is specific
+to the ViT. ImageNet-21k weights change the σ of the ViT by
++0.014 and its ρ by −0.011 relative to ImageNet-1k weights,
+both below the registered 0.05, and the verdict is no effect.
+Billion-scale weights move the ResNet by +0.038, an inter-
+mediate verdict, and the interaction at this scale is −0.024
+18
+VOLUME 14, 2026

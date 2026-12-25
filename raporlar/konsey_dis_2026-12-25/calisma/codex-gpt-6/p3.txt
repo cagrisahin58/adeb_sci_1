@@ -1,0 +1,106 @@
+can mask gradients in ViTs [25], a caveat for PGD-only
+evaluations, and with diffusion-augmented adversarial train-
+ing ViTs have been reported to surpass wide ResNets on
+small datasets [26]. A recent study in this journal compares
+the adversarial robustness of the two families directly [27];
+the comparison here concerns their behavior as sources and
+targets of transfer.
+B. WHAT MAKES A SOURCE AND A TARGET
+Adversarial examples transfer between models, which makes
+black-box attacks possible [28]. Demontis et al. [29] trace
+transferability to the intrinsic vulnerability of the target, to the
+alignment between the input gradients of surrogate and target,
+which is symmetric in the two models, and to the complexity
+of the surrogate. Between two models of the same architecture
+the asymmetry has been attributed to a difference in gradient
+norms [30], and Zhang et al. [15] explain transferability as a
+trade-off between gradient similarity and model smoothness,
+which accounts for the observation that slightly robust surro-
+gates transfer well [31]. Across 36 CNNs and ViTs evaluated
+on ImageNet, adversarially trained surrogates transfer better
+than standard ones in all four directions between the fami-
+lies [32].
+A second line asks whether ViT sources are weak because
+of the attack. Naseer et al. [11] attribute the poor transfer of
+conventional attacks crafted on ViTs to suboptimal attack pro-
+cedures and improve it with self-ensembles and token refine-
+ment. Later attacks bypass attention gradients [33], suppress
+extreme token gradients, as Token Gradient Regularization
+(TGR) [34] does, integrate gradients with momentum [35], or
+attack the inductive bias the two families share and suppress
+the part unique to ViTs [36]. On the measurement side, Mah-
+mood et al. [8] report low transfer between CNNs and ViTs
+under a both-correct protocol, Shao et al. [9] find ImageNet-
+21k pre-trained ViTs to be strong sources against CNNs, and
+source-by-target tables exist for adversarially trained Ima-
+geNet models [37] and for 24 source models [38].
+Three measures come close to the terms used here. Li et
+al. [39] summarize how well a model transfers as a source
+and as a target in two separate scores. Hwang et al. [40]
+score the similarity of two models by the log of their transfer
+rates averaged over both directions, on images both classify
+correctly, and find that among standard ImageNet models a
+difference in architecture lowers it more than a difference in
+training. Maho et al. [41] place transfer between the black-
+box and white-box distortion curves of the target. None of
+the three separates vulnerability, similarity and direction from
+one another. In a search of the transfer literature since 2017,
+run in October 2026 and updated in December 2026, we did
+not find a study that separates a transfer rate into the target’s
+white-box vulnerability, a similarity shared by both directions
+and a directional remainder.
+C. ASYMMETRIC MATRICES AND THEIR
+DECOMPOSITIONS
+For square tables such as a transfer matrix Caussinus [42]
+introduced the quasi-symmetry model, πij = aibjψij with ψ
+symmetric. The form of Section III-E before the directional
+residual is added, Tij = wj¯τij, is that model with the row
+effect fixed at one and the column effect replaced by the
+target’s measured white-box vulnerability. The antisymmetric
+part of a pairwise matrix splits orthogonally into a potential, a
+difference of model scores, and a circulation. This is the com-
+binatorial Hodge decomposition behind HodgeRank [43],
+which Balduzzi et al. [44] use to show when Elo-type ratings
+are adequate. Correspondence between two matrices over the
+same objects is tested with the Mantel permutation test [45],
+which Smouse et al. [46] extended to partial correlation.
+D. EVALUATION PROTOCOLS FOR TRANSFER
+How robustness is measured often decides what is concluded.
+Carlini et al. [47] catalog the failure modes of robustness eval-
+uation, which the Carlini–Wagner attack [48] and AutoAt-
+tack [49] address from the attack side, and Tramèr et al. [50]
+circumvent thirteen published defenses, nearly all of which
+had already been evaluated with adaptive attacks. A second
+choice, the set of samples a transfer rate is conditioned on, has
+received less attention. Transfer studies restrict evaluation to
+correctly classified samples [51], [52], to samples that all of
+their CNN models classify correctly [53], or to samples both
+models of a pair classify correctly [8], [54]. TA-Bench [55]
+fixes the scoring rule and varies the attack and the model
+pool, Yu et al. [56] vary how an outcome over several targets
+is aggregated, and Waseda et al. [57] separate transfers that
+reproduce the source’s error from those that fail differently.
+The protocol layer of this paper varies the conditioning set
+on fixed models instead. Over a single model, the relation
+between the unconditioned and the conditioned rate is the
+natural-plus-boundary decomposition of TRADES [58]; in
+transfer its premise has to be measured (Section III-G).
+III. METHODOLOGY
+The study centers on one adversarially trained pair, a ResNet-
+18 and a ViT-Tiny with three seeds each, whose transfer
+rates are factored against a fixed panel of robust CNNs that
+contains neither model (Figure 1).
+A. THREAT MODEL AND MODELS
+All attacks are untargeted and bounded in L∞norm, Bϵ(x) =
+{x′ : ∥x′ −x∥∞≤ϵ}, with ϵ = 8/255 on CIFAR-10 and
+CIFAR-100 [12] and ϵ = 4/255 on ImageNetV2.
+The CIFAR ResNet-18 [5], called R32 here, has a
+3 × 3 stem, 11.2M parameters and 32 × 32 inputs. ViT-
+Tiny (timm [59]; 5.5M parameters, 16 × 16 patches, 12
+blocks of width 192 with 3 heads) and R224, the timm
+resnet18 with its 7 × 7 stem, read inputs upsampled
+bilinearly from 32 to 224 pixels. ImageNet weights come
+from deit_tiny_patch16_224.fb_in1k [60] and
+resnet18.a1_in1k [61]. Models initialized from them
+VOLUME 14, 2026
+3

@@ -1,0 +1,111 @@
+CIFAR-10 and CIFAR-100
+C10
+C100
+R18
+Addepalli2022Efficient_RN18
+Rade2021Helper_R18_ddpm
+Wong2020Fast
+Engstrom2019Robustness
+Carmon2019Unlabeled
+Gowal2020Uncovering_28_10_extra
+Sehwag2021Proxy_R18
+Rice2020Overfitting
+Sehwag2021Proxy
+Pang2022Robustness_WRN28_10
+Wang2023Better_WRN-28-10
+Jia2022LAS-AT_34_10
+Debenedetti2022Light_XCiT-S12
+Hendrycks2019Using
+ImageNetV2, descriptive
+CNN panel
+Salman2020Do_R18
+Salman2020Do_R50
+Salman2020Do_50_2
+Engstrom2019Rob.
+Chen2024Data_WRN_50_2
+Peng2023Robust
+Debenedetti_XCiT-S12
+Counts
+CIFAR-10
+7 + 1
+CIFAR-100
+7 + 2
+ImageNetV2
+6 + 1
+Singh, IN-init., CvSt
+ConvNeXt-T, ViT-S
+ConvNeXt-B, ViT-B
+Liu, scratch
+ConvNeXt-B, Swin-B
+Mo, unpaired
+ViT-B
+panel CNN
+secondary CNN
+XCiT, secondary
+CNN of a pair
+transformer
+R18: ResNet-18 variant
+FIGURE 4. Reference panel members. CIFAR-10 and CIFAR-100: RobustBench identifiers with their role in the C10 and C100 columns; bold names with a
+dot in R18 are ResNet-18 variants. ImageNetV2, descriptive: the CNN panel with XCiT-S12 as secondary, the same-recipe pairs of a CNN and a transformer,
+and the unpaired ViT-B of Mo et al.; filled pair marks are ImageNet-initialized, open ones from scratch.
+of the source gap on CIFAR-10, and every equivalence is
+repeated at δ = 0.06, the value for CNN pairs alone. For the
+σ contrasts (H1, H2, K-c) it is a convention without a separate
+empirical basis. The blocks of the second addendum belong
+to no family and carry rules of their own, written beforehand
+(Section IV-I).
+Support is read from Holm-adjusted p < 0.05, refutation
+and the equivalence arms of H1 and H2 from raw intervals,
+and equivalence support for K-b and H3 from Holm-adjusted
+TOST p, with refutation checked first. K-a is undecided if
+any seed pair has Gs ≤δ; the retained fraction is undecided
+if GPGD ≤δ, supported if its 90% lower bound reaches 0.5
+and refuted if its upper bound falls below it; H2 support also
+needs a positive logit estimate. A test that cannot be computed
+counts as p = 1, and predicted sizes are reported without
+being criteria. A headline was written in advance for every
+combination of H1 to H3 outcomes, and the masking rule
+applies after the region is chosen. In region O1, where H1
+and H2 are supported and H3 is equivalent, it attributes the
+ViT’s weak-source appearance to a symmetric, architectural
+dissimilarity that ImageNet initialization reduces more for the
+ViT, with a small directional term independent of architecture.
+Secondary analyses S1 to S7 are exploratory and uncorrected,
+and protocol equivalence is tested by TOST at ±1 and ±3
+points.
+J. PRE-REGISTRATION
+The main registration (panel tests, two-by-two design, attack
+side, masking) was frozen on 29 October 2026 before any of
+these runs, and a first addendum (CIFAR-100, ImageNetV2,
+gradient alignment) on 30 October 2026 before any of its
+matrices or gradients was computed (Figure 5). The regis-
+tered tests ran through the frozen analysis script (SHA-256
+4bce2c983ace...) or, for the first addendum, through
+a wrapper around it and a gradient script. The digests of
+the scripts, the cell tables and the registration texts match
+the records written at the time. Pre-registration itself has
+been proposed for predictive modeling as a guard against
+data-dependent decisions [85]. The main registration has one
+implementation deviation: the frozen script had no code for
+its hierarchical-bootstrap sensitivity of K-a and K-b, which
+a separate script, loading the frozen functions unchanged,
+computed after the results had been seen. The first addendum
+has none; its exploratory S10-3, a partial Mantel test with
+family indicators registered in one sentence, was specified in
+full only after the results had been seen.
+Data seen before registration are not tests. Before the main
+registration they were the three-model matrices of all three
+seed pairs on CIFAR-10, at the selected and last checkpoints,
+and on CIFAR-100; the single-seed matrix of the eight-model
+pool; desk analyses of these, of the SVHN pairs, of the
+training trajectories and of the published matrix of Mahmood
+et al. [8]; a mock run of the two-by-two code on real pair
+matrices with one panel member, which gave the directional
+terms of all three ViT seeds; matrices of at most 200 images,
+among them the first ViT seed against all seven panel mem-
+bers, trials of momentum PGD and TGR, and briefly trained
+versions of the design cells; and the clean accuracies and
+a small AutoAttack check of those briefly trained models.
+The σ gap between the pair’s ViT and its 32-pixel ResNet
+8
+VOLUME 14, 2026

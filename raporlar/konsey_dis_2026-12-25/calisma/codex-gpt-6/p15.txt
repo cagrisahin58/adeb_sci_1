@@ -1,0 +1,316 @@
+TABLE 6. ImageNetV2 panel, descriptive (2,000 images, PGD-10, ϵ = 4/255, common BicubicRes256Crop224 pipeline). Upper block: the fourteen models
+by RobustBench identifier; clean and PGD-10 robust accuracy in the common pipeline, w, and split-half log σ and ρ against the six-member CNN panel;
+the last two columns are reported by RobustBench. Lower block: CNN-transformer pairs k (Section III-F); intervals cover image sampling only (image
+bootstrap, B = 2000).
+Model
+Role
+Family
+Clean
+PGD-10
+w
+σ
+ρ
+RB clean
+RB AA
+Singh2023Revisiting_ConvNeXt-T-ConvStem
+pair 1, IN
+CNN
+60.90
+39.85
+34.56
+−0.963
+−0.122
+72.72
+49.46
+Singh2023Revisiting_ViT-S-ConvStem
+pair 1, IN
+ViT
+61.00
+39.90
+34.59
+−1.130
+−0.211
+72.56
+48.08
+Singh2023Revisiting_ConvNeXt-B-ConvStem
+pair 2, IN
+CNN
+63.20
+44.05
+30.30
+−1.118
+−0.298
+75.90
+56.14
+Singh2023Revisiting_ViT-B-ConvStem
+pair 2, IN
+ViT
+64.85
+44.20
+31.84
+−1.237
+−0.188
+76.30
+54.66
+Liu2023Comprehensive_ConvNeXt-B
+pair 3, scr
+CNN
+65.50
+45.65
+30.38
+−1.148
+−0.140
+76.02
+55.82
+Liu2023Comprehensive_Swin-B
+pair 3, scr
+Swin
+64.80
+45.40
+29.94
+−1.203
+−0.049
+76.16
+56.16
+Mo2022When_ViT-B
+unpaired
+ViT
+56.75
+28.05
+50.57
+−1.184
++0.024
+68.38
+34.40
+Salman2020Do_R18
+panel
+CNN
+41.35
+22.90
+44.62
+−1.070
++0.202
+52.92
+25.32
+Salman2020Do_R50
+panel
+CNN
+51.90
+29.80
+42.58
+−0.819
++0.003
+64.02
+34.96
+Salman2020Do_50_2
+panel
+CNN
+56.75
+31.30
+44.85
+−0.895
+−0.120
+68.46
+38.14
+Engstrom2019Robustness
+panel
+CNN
+51.05
+25.65
+49.76
+−0.890
+−0.043
+62.56
+29.22
+Chen2024Data_WRN_50_2
+panel
+CNN
+57.60
+35.90
+37.67
+−0.813
++0.025
+68.76
+40.60
+Peng2023Robust
+panel
+CNN
+60.45
+40.45
+33.09
+−1.039
+−0.067
+73.44
+48.94
+Debenedetti2022Light_XCiT-S12
+secondary
+XCiT
+60.35
+35.60
+41.01
+−1.112
+−0.194
+72.34
+41.78
+Pair (row)
+Aσ
+k
+90% CI
+95% CI
+Aσ
+k logit
+Aρ
+k ; Aω
+k
+1: ConvNeXt-T / ViT-S (IN)
+−0.167
+[−0.234, −0.096]
+[−0.246, −0.084]
+−0.193
+−0.089; +0.001
+2: ConvNeXt-B / ViT-B (IN)
+−0.118
+[−0.202, −0.038]
+[−0.217, −0.023]
+−0.147
++0.110; +0.050
+3: ConvNeXt-B / Swin-B (scr), Aσ
+scr,Liu
+−0.055
+[−0.137, +0.022]
+[−0.153, +0.034]
+−0.061
++0.091; −0.015
+¯Aσ
+IN, pairs 1–2
+−0.142
+[−0.197, −0.090]
+[−0.207, −0.081]
+consistent with expectation
+way: partial Mantel tests that control for both models’ log
+vulnerability give 0.936, 0.954 and 0.532, and with the 28
+CIFAR-10 models of the second addendum the first value is
+0.844.
+Alignment measured at one clean point is associated with
+similar transfer but is not evidence of a mechanism, and since
+mixed pairs are the least aligned on both CIFAR datasets,
+part of the association could reflect the split between CNNs
+and transformers. Exploratory analyses that remove or respect
+this split leave the association high. With pair-type indicators
+added to the additive fit (S10-3), rS is 0.917, 0.882 and
+0.878 on CIFAR-10, CIFAR-100 and ImageNetV2, residuals
+restricted to CNN pairs give 0.963, 0.929 and 0.842, and
+permuting models only within their family leaves all six
+registered statistics at the permutation floor, although seeds
+of one architecture are close to replicates, which strains the
+exchangeability that the test assumes. The ResNet-18 and
+ResNet-50 of Salman et al. [80] have the smallest cosine of
+the 91 ImageNetV2 pairs (c = 0.0034), yet their log ¯τ =
+−0.936 ranks 55th from the bottom, so for this measure a
+near-zero cosine does not rule out similar transfer.
+H. DEPENDENCE ON SCALE, PROTOCOL, PANEL AND
+DATASET
+The symmetric findings do not depend on the scale on which
+rates are compared (Figure 11). On the logit and ratio scales
+the symmetric share exceeds one on both CIFAR datasets,
+which means that the directional part narrows the gap there
+(Table 3), and H1 and H2 keep their signs (Table 5). The
+directional term does depend on scale. On the logit scale
+the ViT’s ρ is −0.304 ([−0.320, −0.289]) on CIFAR-10 and
+−0.413 ([−0.546, −0.280]) on CIFAR-100, which makes the
+ViT the directionally stronger source on that scale and on
+CIFAR-100 reverses a positive log estimate. The log scale is
+primary because the form Tij = wj¯τij is additive on it and
+TABLE 7. Registered gradient family: Mantel tests of input-gradient
+cosine cij against log τ ij (Spearman rS, one-sided, 9,999 permutations;
+Holm over six tests). Raw rows are test H10; residual rows, with additive
+model main effects removed from both matrices, are test H10k. S10-3
+adds pair-type indicators and is exploratory, outside the family. Lower
+block: mean cij by pair type (number of pairs), descriptive.
+Data
+Test
+K / pairs
+rS
+p
+Holm p
+Size met
+Decision
+CIFAR-10
+raw
+20 / 190 +0.943 10−4 6 × 10−4 yes (≥0.50) support
+CIFAR-10
+residual 20 / 190 +0.944 10−4 6 × 10−4 yes (≥0.30) support
+CIFAR-100
+raw
+15 / 105 +0.981 10−4 6 × 10−4
+yes
+support
+CIFAR-100
+residual 15 / 105 +0.912 10−4 6 × 10−4
+yes
+support
+ImageNetV2 raw
+14 / 91
++0.694 10−4 6 × 10−4
+yes
+support
+ImageNetV2 residual
+14 / 91
++0.893 10−4 6 × 10−4
+yes
+support
+CIFAR-10
+S10-3
+20 / 190 +0.917 10−4
+–
+–
+–
+CIFAR-100
+S10-3
+15 / 105 +0.882 10−4
+–
+–
+–
+ImageNetV2 S10-3
+14 / 91
++0.878 10−4
+–
+–
+–
+Data
+All
+CNN–CNN
+Transf.–transf.
+Mixed
+CIFAR-10
+0.460
+0.543 (91)
+0.464 (15)
+0.370 (84)
+CIFAR-100
+0.376
+0.462 (55)
+0.359 (6)
+0.271 (44)
+ImageNetV2 0.218
+0.187 (36)
+0.318 (10)
+0.221 (45)
+because the registration fixed it before any of these runs.
+How narrow the equivalence is shows in an exploratory
+family of scales, log x −κ log(1 −x), that runs from log
+(κ = 0) to logit (κ = 1). On CIFAR-10 the 90% interval
+of ρ(V-scr) stays within ±0.10 only for κ between −0.20
+and +0.25, while that of H3 does so between −0.70 and
++0.90. The equivalence of the ViT’s own directional term
+is therefore a statement about the log scale and its close
+neighborhood. On the scale h of Proposition 2 the term is
+−0.316 ([−0.327, −0.306]), and H1 and H2 shrink to −0.134
+and +0.094, but the product wj¯τij is not additive there, so that
+scale does not take out the target’s vulnerability.
+The directional term also depends on the conditioning
+protocol. An exploratory re-scoring computes all four rates
+of a pair on the images both models classify correctly. The
+vulnerability of a panel member then varies with its partner
+VOLUME 14, 2026
+15

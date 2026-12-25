@@ -1,0 +1,138 @@
+from scratch
+ImageNet init.
+ViT-Tiny
+patch 16
+32 to 224 px
+V-scr
+seeds 2001–2003 batch 128
+200 epochs, lr 0.001
+V-IN
+seeds 2101–2102 batch 128
+30 epochs, lr 0.0001
+ResNet-18
+7×7 stem
+32 to 224 px
+R224-scr
+seeds 1201–1202 batch 128
+200 epochs, lr 0.001
+R224-IN
+seeds 1301–1302 batch 128
+30 epochs, lr 0.0001
+ResNet-18
+3×3 stem
+32 px
+R32
+seeds 1001–1003 batch 128
+200 epochs, lr 0.1
+Bridge recipe
+clean: SGD, mom. 0.9
+AT: SGD 0.001
+batch 128, cap 100
+Adversarial training
+shared by the four 2×2 cells
+attack
+PGD-10
+ε 8/255
+α 2/255
+loss
+clean and adversarial, mix 0.5
+optimizer
+AdamW
+lr 0.001
+wd 0.05
+batch 64
+stopping
+patience 20
+cap 80 epochs
+V-scr 100
+FIGURE 2. Architecture-by-initialization design. On CIFAR-10 the rows ViT-Tiny and ResNet-18 cross the columns from scratch and ImageNet init.; bar
+length gives the epochs of the clean stage, marks are the runs (open from scratch, filled ImageNet). The R32 bridge keeps its own recipe; the card on the
+right lists the adversarial training shared by the four cells.
+Transfer rates T, w
+Exact split of log T(i, j)
+Panel means
+Source gap G
+source i (row), target j
+w on the diagonal
+8.5
+55.9%
+j
+i
+log w(j)
+white-box rate of j
+vulnerability
++ log
+(i, j)
+½ log[T(i, j) T(j, i)
+/ w(i) w(j)]
+similarity
++ ½ r(i, j)
+r = log[T(i, j) w(i)
+/ T(j, i) w(j)]
+direction
+σ(m)
+similarity
+mean over c in P
+of log
+(m, c)
+ρ(m)
+direction
+mean over c in P
+of r(c, m)
+R minus V
+share 0.936
+symmetric
+σ(R)   σ(V)
+directional
+ ½[ρ(R)   ρ(V)]
+1
+per
+pair
+2
+panel
+mean
+3
+R   V
+FIGURE 3. Decomposition used throughout. Cell shade gives the measured CIFAR-10 rates. Numbered steps: (1) per pair, the marked cells and diagonal
+rates w split log T exactly into vulnerability, similarity and direction; (2) panel means give σ and ρ; (3) R minus V splits the source gap G, bar length its
+measured CIFAR-10 share. The seven boxes stand for panel members, and T (i, j) is Tij .
+mean log ¯τ over pairs of ViT seeds minus the mean of their
+σ.
+Proposition 1 (Identifiability): Let ℓij = log Tij for i ̸= j.
+(a) With two models, the antisymmetric part of ℓis the single
+number ℓ12 −ℓ21, and an additive fit ℓij = µ + αi + βj + sij
+with symmetric s identifies only (α1 −α2) −(β1 −β2), not
+its split between source and target. (b) If ℓij contains a family
+term γ 1[i, j ∈C] and the design has a single model V /∈C,
+the additive fit absorbs the term into the source and target
+effects of V with equal weight −γ, leaving the asymmetry
+unchanged. (c) Any symmetric term in ℓij, the family term
+included, cancels from rij and enters log ¯τij in full; over a
+fixed panel it moves σm and leaves ρm unchanged. (d) A
+source main effect αi in ℓij enters rij as the potential difference
+αi−αj and log ¯τij as 1
+2(αi+αj); with no symmetric difference
+between R and V it gives q = 1/2.
+Part (a) is the degree-of-freedom count of the Hodge de-
+composition, K −1 potential and (K −1)(K −2)/2 circulation
+degrees of freedom for K models [43]; (b) follows from
+1[i, j ∈C] = 1 −1[i = V] −1[j = V] for i ̸= j, and (c)
+and (d) from substitution into Equations (2) and (3).
+Estimates are split-half: w comes from the even-indexed
+test images and T from the odd-indexed ones and vice versa,
+and the halves are averaged, so a diagonal and an off-diagonal
+cell never share images; ω uses the full-sample w. A panel
+member’s own σ and ρ leave that member out. The natural
+logarithm is primary; as sensitivities, the logit scale replaces
+log x by log[x/(1 −x)], and the ratio scale uses the rates
+themselves.
+F. REFERENCE PANELS
+Panel members come from RobustBench [13] and were
+frozen before their transfer cells were computed; Figure 4 lists
+those registered before the second addendum by identifier,
+the CIFAR members from [23], [62], [69]–[79]. On CIFAR-
+10 the primary panel P holds seven L∞-robust CNNs of the
+ResNet family, four of them (PreAct) ResNet-18 variants,
+trained without ImageNet pre-training, and the ImageNet
+6
+VOLUME 14, 2026

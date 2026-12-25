@@ -1,0 +1,150 @@
+0
+5,000
+10,000
+test images kept, N
+0
+5
+10
+15
+20
+points
+0
+5
+10
+15
+20
+points
+0
+5
+points
+0
+5
+10
+15
+points
+Conditioning sets
+CIFAR-10
+Unconditioned
+10,000
+every test image
+Target-correct
+7,353, 8,579
+target right on clean
+Both-correct
+7,061
+source right as well
+Successful-source
+2,831, 3,814
+own attack succeeds as well
+Spread over the protocols
+largest minus smallest
+CIFAR-10
+L-inf, 3 pairs
+13.57 ± 0.33
+4.36 ± 0.44
+8.27 ± 0.23
+19.37 ± 1.27
+9.21
+3.91
+11.10
+15.01
+CIFAR-100
+L-inf, 3 pairs
+18.53
+4.96
+10.92
+17.50
+13.83
+SVHN
+L-inf, 2 pairs
+0.33
+0.45
+−1.16
+−0.85
+−0.34
+−0.36
+2.98
+2.41
+4.14
+3.26
+CIFAR-10, L2
+3 pairs
+13.03
+2.12
+4.07
+12.06
+10.92
+mean of three pairs
+± SD
+one pair (SVHN: 1 above, 2 below)
+asymmetry: CNN to ViT minus ViT to CNN
+FIGURE 13. Conditioning sets and measured asymmetry. Conditioning sets: bars give the CIFAR-10 test images each protocol keeps, averaged over seed
+pairs (upper bar CNN→ViT, lower ViT→CNN where they differ); each set lies inside the one above. The other panels give the transfer asymmetry (CNN→ViT
+minus ViT→CNN, points, PGD-10) in four settings: squares are means over three seed pairs with SD, ticks single pairs, and SVHN has two pairs and no
+mean. Grey rules on CIFAR-10 mark the steps between protocols, the first being the identity term of Equation (7); the last row gives the spread per pair.
+0
+5
+10
+15
+20
+clean-accuracy gap of the pair (points)
+0
+5
+10
+15
+20
+spread (points)
+0
+5
+10
+15
+20
+clean-accuracy gap of the pair (points)
+−30
+−20
+−10
+0
+10
+20
+difference (points)
+Three-protocol spread
+n = 60 pairs
+Successful-source minus both-correct
+n = 60 pairs
+CIFAR-10 pair
+CIFAR-10, L2
+CIFAR-100
+SVHN
+identity prediction at p = 1, left panel
+RobustBench pool
+with WRN-28-10
+last checkpoint
+standard training
+FIGURE 14. Protocol spread against the clean-accuracy gap. Each mark is one of 60 model pairs. Three-protocol spread: unconditioned, target-correct
+and both-correct, with the identity prediction of Equation (7) joined to its pair. Successful-source minus both-correct: the term the first panel leaves out;
+no line is fitted, as pairs share models.
+training stopped early in each of these six, after 36 to 58 of at
+most 80 epochs.
+V. DISCUSSION
+A. WHAT THE MEASUREMENTS SHOW
+Against a fixed panel of robust ResNet-family CNNs, the ad-
+versarially trained ViT-Tiny looks like a weak source mostly
+because it is unlike the panel, and the unlikeness runs both
+ways: once each target’s white-box vulnerability is divided
+out, panel examples transfer into the ViT about as poorly as
+its own examples transfer out. Being unlike the panel, in turn,
+goes largely with being less robust. When panel similarity is
+regressed on vulnerability over all our 224-pixel models, the
+mean residuals of ViTs and ResNets differ by only −0.021
+(90% image-bootstrap interval [−0.035, −0.011]), and by the
+registered rule the dissimilarity is largely explained by the
+robustness level. These models cannot separate robustness
+from family, however. The directional term of the scratch-
+trained ViT is small only under the target-correct protocol,
+on the log scale, against the CNN panel and on CIFAR-10
+at ϵ = 8/255 and, in an exploratory reading, at 4/255. On
+CIFAR-100 its equivalence is refuted, on the images that
+both models solve the ViT is a directionally weaker source as
+well, and on the logit scale it is the directionally stronger one
+20
+VOLUME 14, 2026

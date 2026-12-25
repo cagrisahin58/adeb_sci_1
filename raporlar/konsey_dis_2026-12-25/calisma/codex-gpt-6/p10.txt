@@ -1,0 +1,110 @@
+blocks, each with regions for and against its hypothesis, are a
+three-member transformer panel (A), V-scr+ (B), larger pre-
+training for the ViT (C1) and the ResNet (C2), a masking
+check on the new models (D), similarity adjusted for vulnera-
+bility (G), other budgets and a longer attack (B1-09), and the
+last checkpoint (B1-18). Blocks A and G were not blind: a
+trial run of the analysis code had shown, with the XCiT-S12
+as the only panel member, an equivalent ρT and a negative
+σT contrast (−0.029) for A, and for G a residual difference
+of −0.029 ([−0.045, −0.016]) over the nine models then
+available. The thresholds for σ, ρ and the residual difference
+had been set before that run and were not changed; the Mantel
+criteria of G and the regions against the hypothesis in B1-09
+and B1-18 were set in the addendum itself.
+Three deviations from the second addendum are on record.
+A matrix step of block A reached its time limit and was
+repeated once, as the rules provide. An interruption of the
+machine counted against the time limit of one V-scr+ run and
+cut its adversarial stage after the second epoch. The training
+script computed the remaining time before it waited for GPU
+memory, so both V-scr+ runs and one V-IN21k run exceeded
+their limits. The affected results are marked in Section IV-I,
+and no verdict turns on a deviation except possibly that of B.
+A repeat of block B on a second machine was recorded on 3
+December 2026 as a further, separate deviation, before any of
+its results were seen. It kept the registered time budget of the
+clean stage, waived the limit on the two stages together, and
+ended at the check of its clean stage (Section IV-I).
+Besides the hierarchical bootstrap, some analyses of the
+first two registrations were computed only after the results
+had been seen: the both-correct analysis of CIFAR-100, in
+two variants and without K-c (Section IV-H), the listing of w
+beside the reported AutoAttack accuracies on ImageNetV2
+(Section IV-F), and three on gradients, namely S10-3, the
+Mantel tests on images that both models classify correctly,
+and the ViT-minus-ResNet difference in panel alignment.
+Others were not computed: the Hodge analysis of CIFAR-
+100; for ImageNetV2, intervals for G and q, a jackknife that
+drops the Salman et al. models together and the four con-
+ditioning protocols; and four exploratory gradient analyses,
+on panel-level alignment, gradient norms and |rij|. For one
+ImageNetV2 pair across sizes, a ResNet-18 and the ViT-
+S, only the directional residual was computed and not its
+potential share. No registered decision depends on any of
+these. The ImageNet top-1 accuracy of the two initialization
+checkpoints was not recorded.
+IV. EXPERIMENTS
+Unless stated otherwise, estimates are target-correct, split-
+half and on the log scale, and the decision rules are those of
+Figure 5.
+A. ROBUSTNESS OF THE PAIR
+The CNN holds the absolute advantage under every attack
+(Table 1). Under AutoAttack ResNet-18 AT keeps 37.93 ±
+0.14% of the test set against 29.14 ± 0.40% for ViT-Tiny AT,
+and McNemar’s test [86], paired by image, favors the CNN
+in each of the three seed pairs (p ≤1.2 × 10−84). Clean
+accuracy accounts for part of the gap. The rest is conditional:
+of the images each model classifies correctly, PGD-10 flips
+48.58 ± 0.80% for the CNN and 55.53 ± 0.50% for the
+ViT, so as a target the ViT is the more vulnerable model.
+On the 7,061 ± 68 images that both models classify correctly
+the CNN retains 59.86 ± 0.35% under PGD-10 and the ViT
+46.11 ± 0.59%.
+B. FROM AN ADDITIVE SPLIT TO A DECOMPOSITION
+Under the target-correct protocol the pair’s asymmetry,
+CNN→ViT minus ViT→CNN, is positive (Table 2), and an
+additive source-plus-target fit to the three-model matrices that
+include the WideResNet reference assigns +5.13 points of it
+to the source and −2.03 to the target and leaves +1.30 as
+residual. By Proposition 1(b) that split cannot be read as a
+source effect.
+The pair itself already separates two of the three terms.
+Its log asymmetry, log(TRV/TVR) = +0.251, is the sum
+of a potential component log(wV/wR) = +0.136, which
+comes from the ViT being the more vulnerable target, and a
+directional residual rRV = +0.115 with a run-to-run standard
+deviation of 0.010. Target vulnerability thus carries about
+half of the pair’s direction on CIFAR-10, a potential share of
+0.541, and less on CIFAR-100, where the share is 0.283. The
+CIFAR-10 residual lies above the margin of 0.10 but belongs
+to this pair, since against the panel the ViT’s directional term
+is equivalent to zero (Section IV-C).
+Before the registration was frozen, a desk analysis of the
+eight-model CIFAR-10 pool (Appendix D, Table 12) took its
+four robust CNNs as a panel. Against that panel the ViT’s
+source gap relative to ResNet-18 was 0.422 log units with a
+symmetric share of 0.928; these values shaped the predictions
+and are not tests.
+C. PANEL TESTS ON CIFAR-10 AND CIFAR-100
+The registered panel family on CIFAR-10 has three tests, all
+supported after Holm correction (Table 3). The first, K-a, asks
+what share of the ViT’s source gap against the seven-member
+CNN panel is symmetric. The mean symmetric share is q =
+0.936 with a 90% interval of [0.925, 0.948], and every seed
+clears the predicted 0.75 (Figure 6).
+The second test, K-b, asks whether the ViT is a direc-
+tionally weak source once similarity and vulnerability are
+removed. Its directional term is ρ(V-scr) = +0.012, with
+a 90% interval of [−0.007, +0.031] well inside the ±0.10
+equivalence band. On this panel and at ϵ = 8/255, then,
+ViT-Tiny’s weak-source appearance against CNNs is carried
+by its dissimilarity to them, which holds in both directions
+and which, by the registered rule of Section IV-I, is largely
+explained by the robustness level.
+The third test, K-c, asks whether that dissimilarity belongs
+to the family or to individual seeds. The three ViT seeds are
+much more similar to one another than to the panel (∆seed =
++0.566, bootstrap 90% interval [0.537, 0.604]) and form a
+10
+VOLUME 14, 2026
