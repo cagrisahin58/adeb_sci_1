@@ -2,7 +2,7 @@
  "registry_map": {
   "page_mm": [
    177.588,
-   164.253
+   165.312
   ],
   "fonts": [
    "Open Sans",
@@ -15,7 +15,7 @@
    "page_size": {
     "verdict": "PASS",
     "issues": [],
-    "detail": "177.588 x 164.253 mm"
+    "detail": "177.588 x 165.312 mm"
    },
    "fonts": {
     "verdict": "PASS",
@@ -35,15 +35,15 @@
    "box_spill": {
     "verdict": "PASS",
     "issues": [],
-    "detail": "3 closed boxes"
+    "detail": "2 closed boxes"
    }
   },
   "inputs": {
-   "page_text_sha256": "520545056b3b744deddb92347dde3c81d70c911261fdcc3b47ffb8ff3cfb77fb",
+   "page_text_sha256": "e9bea5839da1282dd237fa6fd8a4a599680485b26217857edd191dca7f8c62c3",
    "spans": 120,
    "lines": 108,
-   "drawings": 102,
-   "closed_boxes": 3
+   "drawings": 100,
+   "closed_boxes": 2
   },
   "verdict": "PASS",
   "expected_from": "visio report",
@@ -60,7 +60,7 @@
     "eksen": 0.6
    },
    "basili_uzunluk_mm": {
-    "0.601": 4921.53,
+    "0.601": 4897.53,
     "1.200": 156.8
    },
    "ok_ucu": {
@@ -140,9 +140,23 @@
     {
      "metin": "  ",
      "karakter": "U+0020",
+     "glif": 562,
+     "font": "Open Sans",
+     "not": "decodes to a space through glyph 562; the font's spaces use glyph 3"
+    },
+    {
+     "metin": "  ",
+     "karakter": "U+0020",
      "glif": 561,
      "font": "Open Sans",
      "not": "decodes to a space through glyph 561; the font's spaces use glyph 3"
+    },
+    {
+     "metin": "  ",
+     "karakter": "U+0020",
+     "glif": 562,
+     "font": "Open Sans",
+     "not": "decodes to a space through glyph 562; the font's spaces use glyph 3"
     },
     {
      "metin": "  ",
@@ -201,7 +215,7 @@
   },
   "uyarilar": [
    "T4: token width(s) [0.4] pt never printed",
-   "T6: 14 printed glyph(s) do not reach the text layer: [{'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': \"decodes to a space through glyph 562; the font's spaces use glyph 3\"}, {'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': \"decodes to a space through glyph 562; the font's spaces use glyph 3\"}, {'metin': '   ', 'karakter': 'U+0020', 'glif': 561, 'font': 'Open Sans', 'not': \"decodes to a space through glyph 561; the font's spaces use glyph 3\"}]"
+   "T6: 16 printed glyph(s) do not reach the text layer: [{'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': \"decodes to a space through glyph 562; the font's spaces use glyph 3\"}, {'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': \"decodes to a space through glyph 562; the font's spaces use glyph 3\"}, {'metin': '   ', 'karakter': 'U+0020', 'glif': 561, 'font': 'Open Sans', 'not': \"decodes to a space through glyph 561; the font's spaces use glyph 3\"}]"
   ]
  }
 }

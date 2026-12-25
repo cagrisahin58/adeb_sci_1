@@ -609,8 +609,8 @@ def registry_map():
     ana = [[f_[0], f_[1], [v1sat(r) for r in f_[2]]] for f_ in fams[:4]]
     ana = ana[:-2] + [["Attack checks", "no Holm", ana[-2][2] + ana[-1][2]]]
     ek1 = [[{"gradient": "Input gradients"}.get(f_[0], f_[0]), f_[1], [v1sat(r) for r in f_[2]]] for f_ in fams[4:]]
-    ara = .75                                                       # added to the gaps between the blocks: the strip's sixth later item keeps the character density under 4.5 per cm2
-    y = .5 + hb + 1.25 + ara
+    ara = [.75, 1.25, 1.0, 1.0, 1.0]                                                       # added to the gaps between the blocks; this split prints both panel titles at one size (QC A3); the page stays between the character density (4.5 per cm2) and the height budget (165.33 mm)
+    y = .5 + hb + 1.25 + ara[0]
     T(X["id"], y, "test", None, color="muted")
     T(X["q"], y, "quantity", None, color="muted")
     for t_ in (0, .5):
@@ -618,8 +618,8 @@ def registry_map():
     T(X["lim"], y, "predicted", None, color="muted", align="r")
     T(X["fal"] + 1.0, y, "refuted if", None, color="muted")
     y += LH + .25
-    y += blok("p1", "Main registration", 1, y, ana, "k_kayit") + 1.0 + ara
-    y += blok("p2", "Addendum", 2, y, ek1, "k_veri") + 1.0 + ara
+    y += blok("p1", "Main registration", 1, y, ana, "k_kayit") + 1.0 + ara[1]
+    y += blok("p2", "Addendum", 2, y, ek1, "k_veri") + 1.0 + ara[2]
     # ---------------------------------------------------------------- the second addendum, one line
     c = card("p3", L, y, R - L, 7.5, None, "k_coz")
     bl.ring("p3_n", gr(L + 2.5), gr(y + 1.25), 3, d=4.75, container=c)
@@ -628,8 +628,8 @@ def registry_map():
     xx = 41.0
     for k in E["bloklar"]:
         xx = cip(xx, y + 1.25, k, c) + 1.0
-    T(R - 2.5, y + 1.75, "rules: second-addendum table", c, color="muted", align="r")
-    y += 7.5 + 1.0 + ara
+    T(R - 2.5, y + 1.75, "rules in its table", c, color="muted", align="r")
+    y += 7.5 + 1.0 + ara[3]
     # ---------------------------------------------------------------- outside the registrations, one strip of three cards
     kap = {k: ", ".join(v["kapsam"]) for k, v in E["sapmalar"].items()}
     td = Y["tekrar"]["temiz_dogrulama"]
@@ -640,9 +640,9 @@ def registry_map():
     SER = [("Registered, computed later", ["hierarchical bootstrap: K-a, K-b", "CIFAR-100: both-correct set", "ImageNetV2: w beside AutoAttack", "gradients: three analyses"]),
            ("Registered, not computed", ["CIFAR-100: Hodge split", "ImageNetV2: three analyses", "gradients: four analyses"]),
            ("Deviations, second addendum", [f"S1 matrix step rerun: {kap['S1']}", f"S2 training cut short: {kap['S2']}", f"S3 over time limit: {kap['S3']}",
-                                            f"3 Dec, B again: {v1} and {v2}% clean,", f"{Y['tekrar']['esik']['deger']:.0f}% needed, no estimate"])]
-    hs = 1.0 + LH + 5 * LH + 1.0
-    ws = [54.0, 53.0]
+                                            f"3 Dec, B: {v1}, {v2}% clean ({Y['tekrar']['esik']['deger']:.0f} needed), no estimate"])]
+    hs = 1.0 + LH + max(len(q_[1]) for q_ in SER) * LH + 1.0
+    ws = [50.0, 45.0]
     ws.append(gf(R - L - sum(ws) - 3.0))
     xx = L
     for q_, ((bas, ln), w_) in enumerate(zip(SER, ws)):
@@ -652,7 +652,7 @@ def registry_map():
         xw = xx + w_ - 3.5                                          # a warning mark: outside the registrations
         vf.poly(ad("dk"), [(xw, y + 1.25), (xw + 1.75, y + 4.25), (xw - 1.75, y + 4.25), (xw, y + 1.25)], fill=vf.C["vurgu"], line=None, role="mark", container=c)
         xx += w_ + 1.5
-    y += hs + 1.25 + ara
+    y += hs + 1.25 + ara[4]
     # ---------------------------------------------------------------- key
     vf.poly(ad("m"), [(3.5, y + .9), (4.7, y + 2.1), (3.5, y + 3.3), (2.3, y + 2.1), (3.5, y + .9)], fill=vf.C["ink"], line=None, role="mark")
     T(6.0, y, "predicted size", None)

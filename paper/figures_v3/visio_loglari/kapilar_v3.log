@@ -5110,3 +5110,131 @@ consistency: PASS
 
 report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\estimates_forest\qc\report.md
 [exit 0]
+
+### 2026-12-25T15:16:08 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/visio --figure registry_map --floor 8.0 --json-out paper/figures_v3/qc/registry_map/fig_mm_pdf.json
+PASS  registry_map                 page 177.59 x 168.06 mm, min 8.40 pt, faces Open Sans, Open Sans SemiBold
+        ~ T4: token width(s) [0.4] pt never printed
+        ~ T6: 16 printed glyph(s) do not reach the text layer: [{'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '   ', 'karakter': 'U+0020', 'glif': 561, 'font': 'Open Sans', 'not': "decodes to a space through glyph 561; the font's spaces use glyph 3"}]
+        lines [0.601, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, manifest); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T15:16:08 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/visio --figure registry_map --uslup H --ajan paper/figures_v3/yapim/visio/registry_map.denge_ajan.json --out paper/figures_v3/qc/registry_map/denge.json
+KURULABILIR  registry_map: 0 violation(s), 0 missing -> paper\figures_v3\qc\registry_map\denge.json
+   F: kar/cm² 4.48 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.21 · veri alanı 0.71 · derinlik 3 · akış 0/0 etiketli · ton 0.72 [0.06-0.49] · mürekkep 0.080 | beğeniye uzaklık 2.62 (0/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T15:16:16 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py registry_map --as fig5_registry_map --hedef paper/figures_v3 --yeniden
+REFUSED  fig5_registry_map.kanit.json is tracked by git (an original manuscript file); refusing to write it
+[exit 1]
+
+### 2026-12-25T15:16:18 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig5_registry_map --out paper/figures_v3/qc/registry_map/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure             ayarli   kati  tavan(kati)   verdict  blocking
+fig5_registry_map    93.5   90.1  94.5/96=98.4  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\registry_map\qc\report.md
+[exit 0]
+
+### 2026-12-25T15:17:56 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py registry_map --as fig5_registry_map --hedef paper/figures_v3 --yeniden
+  registry_map.pdf -> fig5_registry_map.pdf  sha256 b23863c4fc14a7ca...
+  registry_map.png -> fig5_registry_map.png  sha256 d716ce7c48510157...
+  registry_map.eps -> fig5_registry_map.eps  sha256 58bbd5ef1df108bb...
+  registry_map.svg -> fig5_registry_map.svg  sha256 583699fe97c3ce92...
+  registry_map.fig.json -> fig5_registry_map.fig.json  sha256 2e6a39138e47b4bc...
+  registry_map.kanit.json -> fig5_registry_map.kanit.json  sha256 6ddf8b5cb088e771...
+  registry_map_mm_kontrol.json -> fig5_registry_map_mm_kontrol.json  sha256 2f8371c9081f1f2a...
+installed: fig5_registry_map
+[exit 0]
+
+### 2026-12-25T15:18:16 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig5_registry_map --out paper/figures_v3/qc/registry_map/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure             ayarli   kati  tavan(kati)   verdict  blocking
+fig5_registry_map    88.2   84.9  94.5/96=98.4  BLOCK    -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\registry_map\qc\report.md
+[exit 1]
+
+### 2026-12-25T15:23:22 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_mm_pdf.py --assets paper/figures_v3/yapim/visio --figure registry_map --floor 8.0 --json-out paper/figures_v3/qc/registry_map/fig_mm_pdf.json
+PASS  registry_map                 page 177.59 x 165.31 mm, min 8.40 pt, faces Open Sans, Open Sans SemiBold
+        ~ T4: token width(s) [0.4] pt never printed
+        ~ T6: 16 printed glyph(s) do not reach the text layer: [{'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '  ', 'karakter': 'U+0020', 'glif': 562, 'font': 'Open Sans', 'not': "decodes to a space through glyph 562; the font's spaces use glyph 3"}, {'metin': '   ', 'karakter': 'U+0020', 'glif': 561, 'font': 'Open Sans', 'not': "decodes to a space through glyph 561; the font's spaces use glyph 3"}]
+        lines [0.601, 1.2] pt (tokens {'ince': 0.4, 'normal': 0.6, 'vurgu': 1.2, 'eksen': 0.6}, manifest); heads [] mm (token 1.83)
+
+printed-figure check: 1 figure(s), 0 failing
+[exit 0]
+
+### 2026-12-25T15:23:23 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/denge.py --assets paper/figures_v3/yapim/visio --figure registry_map --uslup H --ajan paper/figures_v3/yapim/visio/registry_map.denge_ajan.json --out paper/figures_v3/qc/registry_map/denge.json
+KURULABILIR  registry_map: 0 violation(s), 0 missing -> paper\figures_v3\qc\registry_map\denge.json
+   F: kar/cm² 4.50 [2.30-4.30] · yazı kutusu 0.27 [0.13-0.28] · sayısal 0.21 · veri alanı 0.71 · derinlik 3 · akış 0/0 etiketli · ton 0.71 [0.06-0.49] · mürekkep 0.080 | beğeniye uzaklık 2.52 (0/5 beğenilmeyen tarafında) | eşikler tamam
+[exit 0]
+
+### 2026-12-25T15:23:34 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py registry_map --as fig5_registry_map --hedef paper/figures_v3 --yeniden
+  registry_map.pdf -> fig5_registry_map.pdf  sha256 cff379f28eb12c58...
+  registry_map.png -> fig5_registry_map.png  sha256 3bba56c7d6e63674...
+  registry_map.eps -> fig5_registry_map.eps  sha256 a2157b109e7c4b51...
+  registry_map.svg -> fig5_registry_map.svg  sha256 67677ec18afb7750...
+  registry_map.fig.json -> fig5_registry_map.fig.json  sha256 0b24a8c13cb7687e...
+  registry_map.kanit.json -> fig5_registry_map.kanit.json  sha256 6ddf8b5cb088e771...
+  registry_map_mm_kontrol.json -> fig5_registry_map_mm_kontrol.json  sha256 49382a0a2c865be2...
+installed: fig5_registry_map
+[exit 0]
+
+### 2026-12-25T15:23:36 python C:/Users/cagri/.claude/skills/visio-cizici/motor/host/fig_qc.py --assets paper/figures_v3 --tex paper/figures_v3/qc/main_v3_duz_2026-12-25.tex --venue ieee_access --figure fig5_registry_map --out paper/figures_v3/qc/registry_map/qc
+scoring: ayarli (verdict); adjusted and strict side by side
+figure             ayarli   kati  tavan(kati)   verdict  blocking
+fig5_registry_map    93.5   90.1  94.5/96=98.4  PASS     -
+
+consistency: PASS
+  - 19 figures share one design system
+
+report: \\wsl.localhost\Ubuntu-22.04\home\firat\projects\adeb_sci_1\paper\figures_v3\qc\registry_map\qc\report.md
+[exit 0]
+
+### 2026-12-25T15:23:44 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py source_gap_split --as fig7_source_gap_split --hedef paper/figures_v3 --yeniden
+REFUSED  fig7_source_gap_split.kanit.json is tracked by git (an original manuscript file); refusing to write it
+[exit 1]
+
+### 2026-12-25T15:23:52 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py protocol_sets --as fig14_protocol_sets --hedef paper/figures_v3 --yeniden
+REFUSED  fig14_protocol_sets.kanit.json is tracked by git (an original manuscript file); refusing to write it
+[exit 1]
+
+### 2026-12-25T15:24:04 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py estimates_forest --as fig12_estimates_forest --hedef paper/figures_v3 --yeniden
+  estimates_forest.pdf -> fig12_estimates_forest.pdf  sha256 ea9f6e78dc982600...
+  estimates_forest.png -> fig12_estimates_forest.png  sha256 6f2775edc47bec89...
+  estimates_forest.eps -> fig12_estimates_forest.eps  sha256 db5ee140366eb9f5...
+  estimates_forest.svg -> fig12_estimates_forest.svg  sha256 f97f0af4001f5122...
+  estimates_forest.fig.json -> fig12_estimates_forest.fig.json  sha256 5e387b052d2a07fa...
+  estimates_forest.kanit.json -> fig12_estimates_forest.kanit.json  sha256 a1a242736f341a0f...
+  estimates_forest.mm.json -> fig12_estimates_forest.mm.json  sha256 6db0c18d2664c133...
+installed: fig12_estimates_forest
+[exit 0]
+
+### 2026-12-25T15:30:12 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py source_gap_split --as fig7_source_gap_split --hedef paper/figures_v3 --yeniden
+  source_gap_split.pdf -> fig7_source_gap_split.pdf  sha256 7045c87e6163725d...
+  source_gap_split.png -> fig7_source_gap_split.png  sha256 b96f03e4b13c3d91...
+  source_gap_split.eps -> fig7_source_gap_split.eps  sha256 29ceeed6d0177251...
+  source_gap_split.svg -> fig7_source_gap_split.svg  sha256 842399ff5e65aece...
+  source_gap_split.fig.json -> fig7_source_gap_split.fig.json  sha256 543d6c4ea658b5fe...
+  source_gap_split.kanit.json -> fig7_source_gap_split.kanit.json  sha256 8f0d3f78d0fdf752...
+  source_gap_split.mm.json -> fig7_source_gap_split.mm.json  sha256 f325d1373309e3e9...
+installed: fig7_source_gap_split
+[exit 0]
+
+### 2026-12-25T15:30:23 python C:/Users/cagri/.claude/skills/visio-cizici/motor/visio/install.py protocol_sets --as fig14_protocol_sets --hedef paper/figures_v3 --yeniden
+  protocol_sets.pdf -> fig14_protocol_sets.pdf  sha256 c2a4396d58caa289...
+  protocol_sets.png -> fig14_protocol_sets.png  sha256 a882c00d35a49325...
+  protocol_sets.eps -> fig14_protocol_sets.eps  sha256 4374203e4d06cb0e...
+  protocol_sets.svg -> fig14_protocol_sets.svg  sha256 5c479293ad22edeb...
+  protocol_sets.fig.json -> fig14_protocol_sets.fig.json  sha256 c5db89de6947e5ef...
+  protocol_sets.kanit.json -> fig14_protocol_sets.kanit.json  sha256 d0e7287e0c89b810...
+  protocol_sets.mm.json -> fig14_protocol_sets.mm.json  sha256 4a4198a2f01421c8...
+installed: fig14_protocol_sets
+[exit 0]

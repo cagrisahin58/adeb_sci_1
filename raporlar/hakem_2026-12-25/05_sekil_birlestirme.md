@@ -358,3 +358,55 @@ fig12'nin ilk notunda gölge cümlesi de değişti. ESKİ: ImageNetV2 panelindek
 YENİ: Gölgenin iki tonu iki ayrı şeydir. Gri ("predicted size") öngörülen büyüklüktür: H1 ≤ −0,20 ve H2 ≥ +0,10 (`ON_KAYIT_2026-10-29.md:70`, `:72`), ImageNetV2'de ortalama ≤ −0,10 ve Liu çifti ≤ −0,20 (föy 1938, 1939; ek ön kayıt satır 122, 126). Ana kayıtta öngörülen büyüklük karar ölçütü değildir (`ON_KAYIT_2026-10-29.md:54`), ImageNetV2'de karar kuralı hiç yoktur; ikinci ek aynı büyüklükleri alttaki dört satırda "H doğruysa" bölgesi olarak kullanır (`ON_KAYIT_EK_CURUTME_2026-11-08.md:144`). Bej ("equivalence band ±0.10") H3 ile K-b'nin eşdeğerlik bandıdır (`ON_KAYIT_2026-10-29.md:74`, `:62`). Kesik çizgi ("refuted beyond") çürütme sınırıdır; H3 ve K-b'de bandın kenarıyla çakışır, çürütme için %95 aralığın sıfırı dışlaması da gerekir.
 
 Makaledeki iki altyazı (`03_methodology.tex` ve `04_experiments.tex`, fig:registry_map ve fig:estimates_forest) metin kolunca bu metinlerle karşılaştırılmalıdır; bu geçişte makaleye dokunulmadı.
+
+
+### Son geçiş (fig5 boy ve QC, kanıt atıfları)
+
+fig5 yeniden kuruldu ve QC'den geçti. Bu bölüm, yukarıdaki "Kapılar ve paket", "Takıldım" ve "bekleyen komutlar" bölümlerindeki fig5 kayıtlarının yerine geçer. Oturum artık 120 DPI (`GetDeviceCaps`, ölçüldü).
+
+**Neden BLOCK verdi.** İki madde birlikte puanı 93,5'ten 88,2'ye indirmişti:
+
+- A4 (yükseklik): `ieee_access` sınırı 6,509 inç, yani 165,33 mm ve tolerans yok. Önceki kurulum 168,06 mm idi. Bu hata bu kolundur: boy uzatılırken yalnız karakter yoğunluğuna bakılmış, A4 sınırı denetlenmemişti.
+- A3 (punto): basılan ayrı boy sayısını sayar. Panel başlıkları 9,6 pt'dir; Visio bunu düşey konuma göre 9,6 ya da 9,625 basar. Önceki kurulumda bir başlık 9,6, öteki 9,625 çıktığı için ölçek dışı boy sayısı bir arttı (ayarlı 3/4'ten 2/4'e, katı 1/4'ten 0/4'e). Blok aralarının bölünüşü değiştirildi, iki başlık da 9,625 basıldı ve A3 eski puanına döndü. Kalan bir puan, 9,6'nın Üslup H punto listesinde (8,0; 8,4; 9,0) olmamasındandır; fig1'de de aynıdır.
+
+**Ne kısaldı.** Boy iki sınırın arasında kalmak zorundaydı: A4 en çok 165,33 mm, karakter yoğunluğu en çok 4,5 karakter/cm². 164,25 mm'ye inmek 26 karakter daha silmeyi gerektirirdi. Yapılanlar:
+
+- 3 Aralık kaydı iki satırdan bire indi: "3 Dec, B: 83.05, 81.55% clean (88 needed), no estimate". Hiçbir alan düşmedi; kartlar bir satır (4 mm) kısaldı.
+- Üç kartın genişliği 50,0, 45,0 ve 78,5 mm oldu.
+- İkinci ek satırının sağındaki "rules: second-addendum table" yazısı "rules in its table" oldu; aynı satır zaten "Second addendum" diye başlıyor. Karar: bu yazı kısaltıldı, çünkü yalnız boş payı almak yoğunluğu 4,5'in üstüne çıkarıyordu.
+
+Yeni boy 165,31 mm, 1320 karakter, 4,496 karakter/cm². İki sınıra da pay çok azdır: şekle yeni yazı eklenirse biri aşılır.
+
+| Şekil | Boy (mm) | Kontrolcü | fig_mm_pdf | Denge | QC ayarlı / katı | Bloklayıcı | Kurulum |
+|---|---|---|---|---|---|---|---|
+| fig5_registry_map | 177,59 × 165,31 | PASS | PASS | kurulabilir | 93,5 / 90,1 | yok | kuruldu |
+| fig12_estimates_forest | 177,53 × 89,60 | PASS | PASS | kurulabilir | 94,0 / 94,0 | yok | kuruldu, dosyalar aynı |
+| fig7_source_gap_split | 177,53 × 61,00 | PASS | PASS | kurulabilir | 95,0 / 95,0 | yok | kurulum betiği reddetti, içerik güncel |
+| fig14_protocol_sets | 177,53 × 76,75 | PASS | PASS | kurulabilir | 95,0 / 95,0 | yok | kurulum betiği reddetti, içerik güncel |
+
+Yollar: `paper/figures_v3/fig5_registry_map_mm_kontrol.json`, `fig{7,12,14}_*.mm.json`, `qc/<kök>/fig_mm_pdf.json`, `qc/<kök>/denge.json`, `qc/<kök>/qc/report.json`, `qc/ozet_v3.json`. QC bu geçişte yalnız fig5 için koşuldu; ötekilerin puanı önceki koşudandır, PDF'leri o günden beri değişmedi. fig5 PNG'si gözle denetlendi: çakışma, taşma yok.
+
+**Kanıt atıfları.** Dört şeklin atıflarının hepsi yapım betiğinden üretiliyor; kurulu kanıt dosyası, yapım kanıtının yalnız `stem` adı değişmiş hâline bayt bayt eşit.
+
+| Şekil | Üreten yer | Föy satırı taşıyan kayıt |
+|---|---|---|
+| fig5 | `sema_sekilleri.py` (`kural_yeri`), `_birlesik_veri.py` | 17/26: 13 kural satırı, 83,05 → 3217, 81,55 → 3221, 88,00 → 3216, sonradan hesaplananlar → 1909, 2076, 2119, 2936. Kalan dokuzu tarih, blok ve sapma kaydıdır, kendi kaynak satırını taşır |
+| fig7 | `veri_sekilleri.py` (`foy7`) | 38/38 |
+| fig12 | `veri_sekilleri.py` | 36/37; kalan ikinci ekin sınırlarıdır, ön kayıt satırlarını taşır |
+| fig14 | `veri_sekilleri.py` (`tohum_yeri`) | 38/47; dokuz değer föyde yok |
+
+**Bekleyen git işlemi.** fig7 ve fig14'ün kanıt dosyaları üçüncü düzeltmede kurulum betiğiyle değil, `stem` adı değiştirilerek doğrudan kopyalanmış ve 30e13ea kaydına öyle girmişti. Bu yüzden kurulum betiği onları kendi çıktısı saymıyor. İçerik doğrudur, eksik olan yalnız kurulum kaydıdır. Gereken sıra:
+
+1. `paper/figures_v3/fig7_source_gap_split.kanit.json` ve `paper/figures_v3/fig14_protocol_sets.kanit.json` c0db7fd hâline döndürülüp kaydedilir (özetleri kurulum günlüğündeki son çıktıyla aynı: a2aa803e…, 210247b5…).
+2. `python -B -X utf8 paper/figures_v3/_hepsi_v3.py kur source_gap_split protocol_sets`
+3. `python -B -X utf8 paper/figures_v3/_paket_v3.py`
+
+Sonuçta bugünkü dosyaların aynısı çıkar. Yapılmazsa bugün bozuk bir şey yoktur; yalnız bu iki şeklin bir sonraki kurulumu reddedilir.
+
+**Paket.** 16 şekil, 61 dosya, 59/59 özet tuttu, yol ve ad taraması 0. Beş .vsdx kopyasında `docProps/core.xml` içindeki `dc:creator` ve `cp:lastModifiedBy` ile `app.xml` içindeki `Manager` ve `Company` boş. Paket betiğinin yazdırdığı adlar yalnız `yapim/visio` altındaki taslaklara aittir.
+
+**fig12 kısa altyazısı** (68 sözcük; uzun sürüm dosyada duruyor):
+
+**Estimates by scale and condition.** Grey is the predicted size, beige the equivalence band ±0.10. Dashed lines are limits, refuted beyond: in H1, H2 and H3 the main registration's in the first row, the second addendum's in the next four. In ρ(V-scr) in five conditions only the first row is registered; $+0.150$ [föy 2849] at $\varepsilon = 16/255$ lies outside $\pm0.10$ [föy 1532]. Thick and thin bars are 90% and 95% intervals.
+
+**Takıldım.** Yok; bekleyen tek iş yukarıdaki git sırasıdır.

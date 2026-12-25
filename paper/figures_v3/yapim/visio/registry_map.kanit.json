@@ -165,7 +165,7 @@
         ],
         false,
         0.2,
-        "0.5",
+        "≥ 0.5",
         "est. ≤ 0.2 and p ≥ 0.2"
       ],
       "kaynak": "results/q1/konsey_kayit_kurallari.json",
@@ -187,7 +187,7 @@
         ],
         false,
         0.2,
-        "0.3",
+        "≥ 0.3",
         "est. ≤ 0.2 and p ≥ 0.2"
       ],
       "kaynak": "results/q1/konsey_kayit_kurallari.json",
@@ -207,7 +207,7 @@
           "≤",
           -0.1
         ],
-        true,
+        false,
         null,
         "≤ −0.1",
         "no decision"
@@ -225,7 +225,7 @@
           "≤",
           -0.2
         ],
-        true,
+        false,
         null,
         "≤ −0.2",
         "no decision"
@@ -297,7 +297,7 @@
       "kaynak": "paper/figures_v3/veri/kayit_birlesik.json",
       "anahtar_yolu": "tekrar.baslangic_utc, bitis_utc",
       "hesap": "logs/curutme_2026-11-08/ofis_B/konsol.log:2, logs/curutme_2026-11-08/ofis_B/konsol.log:13",
-      "kaynak_sha256": "6490c406865e77f2ab605260bb94ddd199d05ad5cbe6a823c3bedd8cf5fb0e14"
+      "kaynak_sha256": "707d751b8f489b603fdeaa0df878bf46db3c8c38ee9e52a8c04878f12f84b076"
     },
     {
       "etiket": "repeat: clean validation accuracy, seed 2401",
@@ -306,7 +306,7 @@
       "anahtar_yolu": "tekrar.temiz_dogrulama.2401.deger",
       "hesap": "results/q1/curutme_2026-11-08/ofis_B/V_scrp_ofis_s2401_manip.json: temiz_dogrulama_en_iyi, epochs_run",
       "foy_satiri": 3217,
-      "kaynak_sha256": "6490c406865e77f2ab605260bb94ddd199d05ad5cbe6a823c3bedd8cf5fb0e14"
+      "kaynak_sha256": "707d751b8f489b603fdeaa0df878bf46db3c8c38ee9e52a8c04878f12f84b076"
     },
     {
       "etiket": "repeat: clean validation accuracy, seed 2402",
@@ -315,7 +315,7 @@
       "anahtar_yolu": "tekrar.temiz_dogrulama.2402.deger",
       "hesap": "results/q1/curutme_2026-11-08/ofis_B/V_scrp_ofis_s2402_manip.json: temiz_dogrulama_en_iyi, epochs_run",
       "foy_satiri": 3221,
-      "kaynak_sha256": "6490c406865e77f2ab605260bb94ddd199d05ad5cbe6a823c3bedd8cf5fb0e14"
+      "kaynak_sha256": "707d751b8f489b603fdeaa0df878bf46db3c8c38ee9e52a8c04878f12f84b076"
     },
     {
       "etiket": "repeat: threshold of the clean stage",
@@ -324,7 +324,7 @@
       "anahtar_yolu": "tekrar.esik.deger",
       "hesap": "results/q1/curutme_2026-11-08/ofis_B/B_esik.json: esik",
       "foy_satiri": 3216,
-      "kaynak_sha256": "6490c406865e77f2ab605260bb94ddd199d05ad5cbe6a823c3bedd8cf5fb0e14"
+      "kaynak_sha256": "707d751b8f489b603fdeaa0df878bf46db3c8c38ee9e52a8c04878f12f84b076"
     },
     {
       "etiket": "seen before each freeze (not printed)",
@@ -336,7 +336,7 @@
       "kaynak": "paper/figures_v3/veri/kayit_birlesik.json",
       "anahtar_yolu": "gorulen",
       "hesap": "[['raporlar/konsey_2026-10-29/ON_KAYIT_2026-10-29.md:7', 'raporlar/konsey_2026-10-29/ON_KAYIT_2026-10-29.md:9', 'raporlar/konsey_2026-10-29/ON_KAYIT_2026-10-29.md:9'], 'raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:9', ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:7', 'raporlar/konsey_2026-10-29/ON_KAYIT_EK_CURUTME_2026-11-08.md:11']]",
-      "kaynak_sha256": "6490c406865e77f2ab605260bb94ddd199d05ad5cbe6a823c3bedd8cf5fb0e14"
+      "kaynak_sha256": "707d751b8f489b603fdeaa0df878bf46db3c8c38ee9e52a8c04878f12f84b076"
     },
     {
       "etiket": "blocks of the second addendum",
@@ -379,6 +379,10 @@
           "both-correct conditioning (S9-4)"
         ],
         [
+          "ImageNetV2",
+          "w beside the reported AutoAttack accuracy (S8-8)"
+        ],
+        [
           "gradient",
           "partial Mantel test with family terms (S10-3)"
         ],
@@ -393,8 +397,14 @@
       ],
       "kaynak": "paper/figures_v3/veri/kayit_birlesik.json",
       "anahtar_yolu": "kayitli_sonra_hesaplanan",
-      "hesap": "[['raporlar/konsey_2026-10-29/ON_KAYIT_2026-10-29.md:86', 'results/q1_research/ONKAYIT_SAPMALAR.md:67'], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:68', 'results/C1_REFERANS_FOYU.md:2936'], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:167', 'results/q1_research/ONKAYIT_SAPMALAR.md:75'], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:151', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:242'], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:167', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:373']]",
-      "kaynak_sha256": "6490c406865e77f2ab605260bb94ddd199d05ad5cbe6a823c3bedd8cf5fb0e14"
+      "hesap": "[['raporlar/konsey_2026-10-29/ON_KAYIT_2026-10-29.md:86', 'results/q1_research/ONKAYIT_SAPMALAR.md:67'], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:68', 'results/C1_REFERANS_FOYU.md:2936'], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:141', 'results/C1_REFERANS_FOYU.md:1907'], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:167', 'results/q1_research/ONKAYIT_SAPMALAR.md:75'], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:151', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:242'], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:167', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:373']]",
+      "foy_satiri": [
+        1909,
+        2076,
+        2119,
+        2936
+      ],
+      "kaynak_sha256": "707d751b8f489b603fdeaa0df878bf46db3c8c38ee9e52a8c04878f12f84b076"
     },
     {
       "etiket": "registered, not computed",
@@ -406,8 +416,8 @@
         ],
         [
           "ImageNetV2",
-          "intervals of G and q (rest of S8-1), group jackknife (rest of S8-3), four conditioning protocols (S8-7), w beside AutoAttack (S8-8)",
-          4
+          "intervals of G and q (rest of S8-1), group jackknife (rest of S8-3), four conditioning protocols (S8-7)",
+          3
         ],
         [
           "gradient",
@@ -417,8 +427,8 @@
       ],
       "kaynak": "paper/figures_v3/veri/kayit_birlesik.json",
       "anahtar_yolu": "kayitli_hesaplanmayan",
-      "hesap": "[['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:68', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:42'], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:141', ['raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:51', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:53', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:56', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:57']], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:167', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:61']]",
-      "kaynak_sha256": "6490c406865e77f2ab605260bb94ddd199d05ad5cbe6a823c3bedd8cf5fb0e14"
+      "hesap": "[['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:68', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:42'], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:141', ['raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:51', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:53', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:56']], ['raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:167', 'raporlar/konsey_2026-10-29/11_sonuc_b8_b10.md:61']]",
+      "kaynak_sha256": "707d751b8f489b603fdeaa0df878bf46db3c8c38ee9e52a8c04878f12f84b076"
     }
   ],
   "records_sha256": null,

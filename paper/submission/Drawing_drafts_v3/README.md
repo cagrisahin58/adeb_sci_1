@@ -26,9 +26,9 @@ no ImageNetV2 image is reproduced.
 | Figure 4 | visio/fig4_panel_members.vsdx | Visio drawing | 844f05b3560378b838e97df1dfe92b396f80804eccd746f5d5dae12c175d5ca3 |
 | Figure 4 | evidence/fig4_panel_members.fig.json | figure manifest | 9575086180c383b2410990f46d039c5464f81a55e494fd8b0d1659c55261e6e9 |
 | Figure 4 | evidence/fig4_panel_members.kanit.json | evidence file | 45d92b69c0f73286ade54ec95654656757b5a23a69430907c9a7499e8af2a7b1 |
-| Figure 5 | visio/fig5_registry_map.vsdx | Visio drawing | ee350ae00449d4fff68c9f07463f856afea61bc9d0f146060d19586b3c4d54e4 |
-| Figure 5 | evidence/fig5_registry_map.fig.json | figure manifest | 4a6c80e1191bbcc95fb8a6b088040fe361fabb9873d030b75905f651d1706b01 |
-| Figure 5 | evidence/fig5_registry_map.kanit.json | evidence file | ab6b487cb020ccfa962c331d9ae832fa6806dc17e5eea269f078cc1dcdf20782 |
+| Figure 5 | visio/fig5_registry_map.vsdx | Visio drawing | f31ec3a1a5d59427e3a694f019e32646a90f810abbe930b67dc3da1894291dfa |
+| Figure 5 | evidence/fig5_registry_map.fig.json | figure manifest | 0b24a8c13cb7687e11019dc4c1567345cbc12514154f2f5467e4c3a8641c34ae |
+| Figure 5 | evidence/fig5_registry_map.kanit.json | evidence file | 6ddf8b5cb088e771543fdc86a82530e458f63281e877217d3cc42ec42ee797d1 |
 | Figure 6 | charts/fig7_source_gap_split.svg | vector drawing | 842399ff5e65aece86e2b2c0a82f4fa96f979453bc0a8d77c73fcba42ac1f5a4 |
 | Figure 6 | charts/fig7_source_gap_split.fig.json | figure manifest | 543d6c4ea658b5feccfdeac1edb6adedf28d36c53ffafeba84aecad272495042 |
 | Figure 6 | charts/fig7_source_gap_split.mm.json | millimetre check | f325d1373309e3e9218231a2567eb18f8e6ade8530c5a6d338e7500c45cde9a5 |
