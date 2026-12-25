@@ -2,7 +2,7 @@
 
 **Manuscript:** Less a Weak Source than a Different One: Vulnerability, Similarity and Direction in CNN-ViT Adversarial Transfer under an Architecture-by-Initialization Design
 
-**Target:** IEEE Access (Open Access, Single-Blind Review), Regular Article
+**Target:** IEEE Access (Open Access, Single-Blind Review), Research Article
 
 **Date:** 2026-10-31 (rewritten after the council round and the 31.10 reviewer panel; the 2026-10-04 version carried the previous title and the "conditioning set / source effect" framing and is kept in `raporlar/hakem_konsey_2026-10-31/_gonderim_eski_2026-10-04/`)
 
@@ -19,6 +19,7 @@
 ## 0. Upload Precondition
 
 - [ ] **No upload before both of these arrive:** the second author's written approval of the submitted version (the cover letter states that both authors have approved it) and the second author's confirmation of the funding statement (`declarations.txt` §6, "no specific grant").
+- [ ] **Açık depo ikinci sürümle güncellenmeden (push) gönderim yapılmaz; adres açılıp ikinci ek belgelerinin göründüğü doğrulanır.** (Repository: https://github.com/cagrisahin58/cnn-vit-robustness-protocols. The manuscript, the cover letter and `declarations.txt` §2-3 already state that the registration text, deviation records, cell tables, scripts, verdict table and analysis outputs of the second addendum and the scripts and outputs of the exploratory analyses are there; the manuscript and `declarations.txt` also list the current reference sheet.)
 
 ---
 
@@ -26,14 +27,14 @@
 
 - [x] IEEE Access LaTeX template (`ieeeaccess.cls`, mandatory)
 - [x] Title matches across manuscript, cover letter, highlights, declarations and this list (gate 7)
-- [x] Abstract within the 250-word limit: 248 words (EN), checked by `scripts/check_abstract_body.py` on 2026-12-25
+- [x] Abstract within the 250-word limit: 250 words (EN), checked by `scripts/check_abstract_body.py` on 2026-12-25
 - [x] Abstract and Index Terms render in the PDF (gate 8, `check_pdf_render.py`)
 - [x] Index terms: 7 (adversarial robustness, transfer attacks, transferability, Vision Transformer, convolutional neural networks, pre-registration, evaluation methodology)
 - [x] Sections: Introduction, Related Work, Methodology, Experiments, Computational Details, Discussion, Conclusion, Appendix; Data and Code Availability; Acknowledgment
-- [x] Generative AI use disclosed in the Acknowledgment and in the cover letter
+- [x] Generative AI use disclosed in the Acknowledgment, with a citation to the system, and in the cover letter
 - [ ] **Author biographies complete.** Two `IEEEbiographynophoto` blocks are present; the second author's degrees and years are missing (reviewer panel A13). Photos and the `IEEEbiography` environment are added after acceptance.
 - [ ] **ORCID iDs for all authors** (the submitting author must have ORCID linked to the IEEE account)
-- [x] References in IEEE style (`IEEEtran.bst`): 92 entries in `main.bbl` (2026-12-25), conference and journal names abbreviated in IEEE style
+- [x] References in IEEE style (`IEEEtran.bst`): 95 entries in `main.bbl` (2026-12-25), conference and journal names abbreviated in IEEE style
 
 ## 2. Length
 
@@ -76,7 +77,7 @@ The Turkish mirror (`paper/manuscript_tr`) uses the same 16 figure files with En
 ## 4. References
 
 - [x] No unresolved citations in the last compilation (2026-12-25)
-- [x] Citation check of 2026-10-31 (`raporlar/atif_2026-10-31/rapor.md`); `sahin2026behavioral` (ATEEC 2026) cannot be verified externally until the proceedings appear
+- [x] Citation check of 2026-10-31 (`raporlar/atif_2026-10-31/rapor.md`); `sahin2026behavioral` (listed as unpublished, submitted to ATEEC 2026) cannot be verified externally until the proceedings appear
 - [ ] `aldahdooh2026adversarial`: only the abstract of the journal version could be read (2026-12-25; it states the cited finding); the full text is to be read once before submission
 - [ ] Reviewer panel B12: the keys of Awad, Springer and Zhang to be confirmed in the next citation round
 - [ ] DOIs added where available (recommended)
@@ -84,7 +85,7 @@ The Turkish mirror (`paper/manuscript_tr`) uses the same 16 figure files with En
 ## 5. Declarations and Statements
 
 - [x] Data availability: manuscript (Data and Code Availability) and `declarations.txt` §1, same scope (CIFAR-10, CIFAR-100, SVHN, ImageNetV2; RobustBench checkpoints; timm initializations)
-- [x] **Code availability.** Published on 2026-11-07: https://github.com/cagrisahin58/cnn-vit-robustness-protocols (initial release f1bcb81 built from development commit dc12ef2 with `scripts/acik_depo_kur.sh`; 1,127 files, 36 MB; HTTPS 200). The manuscript (`main.tex`, EN and TR), the cover letter and `declarations.txt` §2-3 now say "are available at" and keep the time-stamped development commits e32f2ce and 7325419 as a second anchor. Since 2026-12-24 all three limit this to the main registration, the first addendum and earlier analyses; the second addendum (a65507f) is not in the public release.
+- [x] **Code availability.** Published on 2026-11-07: https://github.com/cagrisahin58/cnn-vit-robustness-protocols (initial release f1bcb81 built from development commit dc12ef2 with `scripts/acik_depo_kur.sh`; 1,127 files, 36 MB; HTTPS 200). The manuscript (`main.tex`, EN and TR), the cover letter and `declarations.txt` §2-3 now say "are available at" and keep the time-stamped development commits e32f2ce and 7325419 as a second anchor. Since 2026-12-25 all three state that the documents, scripts and outputs of the second addendum (a65507f) and of the exploratory analyses are in the public repository, and that per-sample records are released only for the first two stages; this becomes true with the second release (§0).
   - [ ] Repository created on GitHub under `cagrisahin58` and published (user)
   - [ ] `bash scripts/acik_depo_kur.sh --dry-run` read, then `bash scripts/acik_depo_kur.sh` run and the printed `git push` lines executed (user)
   - [ ] The URL returns 200 (`curl -s -o /dev/null -w '%{http_code}' https://github.com/cagrisahin58/cnn-vit-robustness-protocols`)
@@ -104,7 +105,7 @@ The Turkish mirror (`paper/manuscript_tr`) uses the same 16 figure files with En
 ## 7. IEEE Access Portal
 
 - [ ] IEEE Author Portal account and ORCID link
-- [ ] Article type "Regular Article"
+- [ ] Article type "Research Article"
 - [ ] APC source confirmed (standard IEEE Access APC; check member and institutional discounts at upload)
 - [ ] Suggested reviewers entered from `suggested_reviewers.md` after their affiliations and e-mail addresses are re-checked
 

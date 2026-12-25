@@ -7,13 +7,13 @@
 \subsection{Computational Details}
 \label{subsec:computational}
 
-% FOY:M13.3:2631,2632,2633,2634,2635,2636 ; M10.5:1970,1972,1974 (hucre ve cift sayilari; eski Sekil 6'nin icerigi)
+% FOY:M13.3:2631,2632,2633,2634,2635,2636 (hucre sayilari)
 % KAYNAK: CLAUDE.md (Donanim: C1 kampanyasi RTX 5060 Ti 16GB, Q1 ve konsey bloklari RTX 5090 32GB); eski metin 04:638
 % KAYNAK: raporlar/konsey_2026-10-29/adeb_eval_pip_freeze.txt satir 156, 234, 266, 269; CLAUDE.md (CUDA 12.8)
 % KAYNAK: raporlar/konsey_2026-10-29/10_konteyner_yeniden_kurulum.md satir 276 (commit edilmis imaj adeb_eval:2026-10-30)
 % KAYNAK: eski metin 04:638 ve 03:192 (deterministik cuDNN, tohum 42)
 % FOY:M10.1:1789,1793,1794,1796
-The three CIFAR-10 training pairs of the original cell and their evaluations ran on an NVIDIA RTX 5060 Ti (16~GB), and everything else, except the repeat of block B, on an RTX 5090 (32~GB). Code ran in a container built on NVIDIA's PyTorch~25.01 image (PyTorch 2.6.0a0, CUDA 12.8) with timm 1.0.27, NumPy 1.26.4 and RobustBench commit \texttt{78fcc9e}, under deterministic cuDNN settings and seed 42. The registered CIFAR-100, ImageNetV2 and gradient blocks reused existing checkpoints and ran from a committed snapshot of the rebuilt container, with a forked copy of the transfer-matrix script that reproduced the original outputs exactly. In all, the registered blocks scored $196$ and $400$ cells on CIFAR-10 for $14$ and $20$ models, $228$ momentum and $95$ TGR cells, $225$ cells on CIFAR-100 and $196$ on ImageNetV2, and the Mantel tests use $190$, $105$ and $91$ model pairs.
+The three original CIFAR-10 training pairs and their evaluations ran on an NVIDIA RTX 5060 Ti (16~GB), and everything else, except the repeat of block B, on an RTX 5090 (32~GB). Code ran in a container built on NVIDIA's PyTorch~25.01 image (PyTorch 2.6.0a0, CUDA 12.8) with timm 1.0.27, NumPy 1.26.4 and RobustBench commit \texttt{78fcc9e}, under deterministic cuDNN settings and seed 42. The registered CIFAR-100, ImageNetV2 and gradient blocks reused existing checkpoints and ran from a committed snapshot of the rebuilt container, with a forked copy of the transfer-matrix script that reproduced the original outputs exactly. In all, the registered blocks scored $196$ and $400$ cells on CIFAR-10 for $14$ and $20$ models, $228$ momentum and $95$ TGR cells, $225$ cells on CIFAR-100 and $196$ on ImageNetV2.
 
 % KAYNAK: ON_KAYIT_SAPMALAR_CURUTME_2026-11-08.md (paylasimli GPU, bekleme ve kesinti; C1 ve C2 erken durma epoklari 42, 40, 46 ve 36)
 % KAYNAK: results/q1_research/ONKAYIT_SAPMALAR.md (03.12.2026 kaydi, 1. ayrilis: RTX 5060 Ti 16 GB, Windows 11, PyTorch 2.14.1, torchvision 0.29.1, timm 1.0.30)
@@ -21,4 +21,4 @@ The second addendum ran between 8 and 10 November 2026. The four runs of \cellna
 
 % FOY:M9.7:1673 ; M14.4:2770 ; M8.9:1315,1316 ; M9.1:1452,1453,1454,1455,1456,1457,1470,1485
 % KAYNAK: eski metin 04:638 (C1 AutoAttack: tam test kumesi, tohumlu 1000'lik parcalar)
-AutoAttack ran on the full test set in seeded 1{,}000-image chunks for the original pair and on the first 1{,}000 test images for the twelve models trained later. The three-seed training pipeline of the original pair took 21.7 GPU-hours and the six runs that complete the two-by-two design 17.79 hours, on a GPU at times shared with another process. Adversarial training stopped early in each of these six, after 36 to 58 of at most 80 epochs.
+AutoAttack ran on the full test set in seeded 1{,}000-image chunks for the original pair and on the first 1{,}000 test images for the twelve models trained later. The three-seed pipeline of the original pair took 21.7 GPU-hours and the six runs that complete the two-by-two design 17.79 hours, on a GPU at times shared with another process. Adversarial training stopped early in all six, after 36 to 58 of at most 80 epochs.
