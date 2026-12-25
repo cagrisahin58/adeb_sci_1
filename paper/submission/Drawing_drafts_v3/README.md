@@ -28,11 +28,11 @@ no ImageNetV2 image is reproduced.
 | Figure 4 | evidence/fig4_panel_members.kanit.json | evidence file | 45d92b69c0f73286ade54ec95654656757b5a23a69430907c9a7499e8af2a7b1 |
 | Figure 5 | visio/fig5_registry_map.vsdx | Visio drawing | ee350ae00449d4fff68c9f07463f856afea61bc9d0f146060d19586b3c4d54e4 |
 | Figure 5 | evidence/fig5_registry_map.fig.json | figure manifest | 4a6c80e1191bbcc95fb8a6b088040fe361fabb9873d030b75905f651d1706b01 |
-| Figure 5 | evidence/fig5_registry_map.kanit.json | evidence file | 3218086d2f31d5e4450e9946e6ec3a058d2774e7e33920dcc5eafc7f3b706dfc |
+| Figure 5 | evidence/fig5_registry_map.kanit.json | evidence file | ab6b487cb020ccfa962c331d9ae832fa6806dc17e5eea269f078cc1dcdf20782 |
 | Figure 6 | charts/fig7_source_gap_split.svg | vector drawing | 842399ff5e65aece86e2b2c0a82f4fa96f979453bc0a8d77c73fcba42ac1f5a4 |
 | Figure 6 | charts/fig7_source_gap_split.fig.json | figure manifest | 543d6c4ea658b5feccfdeac1edb6adedf28d36c53ffafeba84aecad272495042 |
 | Figure 6 | charts/fig7_source_gap_split.mm.json | millimetre check | f325d1373309e3e9218231a2567eb18f8e6ade8530c5a6d338e7500c45cde9a5 |
-| Figure 6 | evidence/fig7_source_gap_split.kanit.json | evidence file | a2aa803e2f20c45f83b01e531bc26e7ecc09af6e288c378001815e416a682a44 |
+| Figure 6 | evidence/fig7_source_gap_split.kanit.json | evidence file | 8f0d3f78d0fdf752ff8bb656d482f16eb38db88d58351a6478ea97e378eea168 |
 | Figure 7 | charts/fig8_similarity_matrix.svg | vector drawing | 77ea45e582c14cf9762ea36425e8e3a5dae40041f1b56ad1c156ca2f862d9223 |
 | Figure 7 | charts/fig8_similarity_matrix.fig.json | figure manifest | fd7b6a9bd138d934830b294af74a17c565baca51fcd9084431e1e916b9c8e0c5 |
 | Figure 7 | charts/fig8_similarity_matrix.mm.json | millimetre check | 5c6709d8c43d909f5818cbb08eb067186b2b0b6c9637112d5728b1e940c16e66 |
@@ -49,10 +49,10 @@ no ImageNetV2 image is reproduced.
 | Figure 10 | charts/fig11_gradient_alignment.fig.json | figure manifest | c465649e4e304e81febf1b2ba724b7240688c3fd43812879ab168bb9db0c98ba |
 | Figure 10 | charts/fig11_gradient_alignment.mm.json | millimetre check | b56d6c9e9a45637bdbc973e68ff15ec0324b1409034bb4e48ccc3156656c8592 |
 | Figure 10 | evidence/fig11_gradient_alignment.kanit.json | evidence file | 137e477ccfe42af007d12e2a94a4d0ee881de8339c869a70d3d0fc8d6dc4c6ec |
-| Figure 11 | charts/fig12_estimates_forest.svg | vector drawing | 89b6d118468f57964b881e6b01b49bf7b5f34d59b3eeb82f37c3deaaff22ed31 |
-| Figure 11 | charts/fig12_estimates_forest.fig.json | figure manifest | d20b03e7aa9b2b1eeb5e50573860d8699525f93a1098b36e35598ec5de818e24 |
-| Figure 11 | charts/fig12_estimates_forest.mm.json | millimetre check | b4fb1d3d5379042706ec1459463ccd6c2d0961ebd86c21b0f4ca24e8be357993 |
-| Figure 11 | evidence/fig12_estimates_forest.kanit.json | evidence file | ccab4793a81fd41c9d2ef28b34baa241ae0f72462d8c98a6861006b3a233c197 |
+| Figure 11 | charts/fig12_estimates_forest.svg | vector drawing | f97f0af4001f51221ec797fd9bf94431abb132dfb1a32866545b04734b2c4a8f |
+| Figure 11 | charts/fig12_estimates_forest.fig.json | figure manifest | 5e387b052d2a07fa7e56fe096d49b2da6f1bc36bae9c1171b7d1b917cd90f410 |
+| Figure 11 | charts/fig12_estimates_forest.mm.json | millimetre check | 6db0c18d2664c133fd0d899213b80433a3014baf79337a6b4d6f4546aeb50281 |
+| Figure 11 | evidence/fig12_estimates_forest.kanit.json | evidence file | a1a242736f341a0f039faffa9fc7aa7ad4d77ac0e9f9e3f2fe16802c1914fd8f |
 | Figure 12 | charts/addendum_sigma_omega.svg | vector drawing | dfeef054882b350e7a65be427c8c51083677435a1c0789ef7deb97a7c1a7ff76 |
 | Figure 12 | charts/addendum_sigma_omega.fig.json | figure manifest | 6628d0182dd9350eb4e54f6b2458dce5287a6aba0c69773f47c7f08b723e8614 |
 | Figure 12 | charts/addendum_sigma_omega.mm.json | millimetre check | 9332298c6d511ff5ed9761369977788dae1f9b3c7b40d1c990d63dd0fd783014 |
@@ -60,7 +60,7 @@ no ImageNetV2 image is reproduced.
 | Figure 13 | charts/fig14_protocol_sets.svg | vector drawing | 5c479293ad22edebd39376f1ff9c4381e159678dd030d3f388c137960c5415d3 |
 | Figure 13 | charts/fig14_protocol_sets.fig.json | figure manifest | c5db89de6947e5efdbf6f2c6ed73a63fe802ef627030ab82b0f261e396ad654f |
 | Figure 13 | charts/fig14_protocol_sets.mm.json | millimetre check | 4a4198a2f01421c8ed7dd2f80d481971fa94972dd05c44eafb9575627f88b777 |
-| Figure 13 | evidence/fig14_protocol_sets.kanit.json | evidence file | 210247b5dc5e69edd9dedb450da20d18199a40fd4e2695ae5a6612344afaf03c |
+| Figure 13 | evidence/fig14_protocol_sets.kanit.json | evidence file | d0e7287e0c89b81030a26e1b57fcd228be474b58016d536477f1cb5cd630308d |
 | Figure 14 | charts/fig15_spread_clean_gap.svg | vector drawing | 09e42cfd1222e73ee230f407aa430a88001222f383812d835b4a32f261c3e265 |
 | Figure 14 | charts/fig15_spread_clean_gap.fig.json | figure manifest | c1fdc8fddd6d55c539f21dde64291d87769ef336608066a356f70f1d8e486912 |
 | Figure 14 | charts/fig15_spread_clean_gap.mm.json | millimetre check | b52a5292553b4d4cae30e787073b7b0b6846609c158add4fa1fe74c744ffa04e |

@@ -57,6 +57,12 @@ def main():
              "foy": bul(FOY, "### M11.1 Hiyerarsik bootstrap"), "not": "the frozen script had no code for it; implementation deviation of the main registration"},
             {"kume": "CIFAR-100", "metin": "both-correct conditioning (S9-4)", "kayit": bul(EK1, "S9-4 temiz doğruluk karıştırıcısı"), "uretim": bul(FOY, "| rho(V-scr) = K-b, CIFAR-100, on kayit tanimli her-ikisi-dogru |"),
              "foy": bul(FOY, "| rho(V-scr) = K-b, CIFAR-100, on kayit tanimli her-ikisi-dogru |"), "not": "7 Nov 2026, exploratory, also in a consistent variant"},
+            {"kume": "ImageNetV2", "metin": "w beside the reported AutoAttack accuracy (S8-8)", "kayit": bul(EK1, "S8-8 her modelin ortak hatta"),
+             "uretim": bul(FOY, "| Takma ad | RobustBench adi |", "| w (%) |", "| RB bildirilen AA (%) |"), "foy": bul(FOY, "| IN_Singh_ConvNeXt-T-CvSt | Singh2023Revisiting_ConvNeXt-T-ConvStem | C1-R32 |"),
+             "foy_son": bul(FOY, "| IN_Debenedetti_XCiT-S12 | Debenedetti2022Light_XCiT-S12 | ikincil_panel |"),
+             "sonradan": [bul(SON, "| S8-8 w ile", "tablo üretilmemiş"), bul(SAP, "4. Not (üretilmemiş duyarlılık ve keşifsel çözümlemeler)", "S8-8")],
+             "not": "w itself came with the registered runs (b8_betimsel.json, 2026-10-31T04:43:53Z); the table that sets it beside AutoAttack is not among their outputs and was first "
+                    "printed in the reference sheet (commit 2fc9f57, 31 Oct 2026 08:26 +0300), after the result report"},
             {"kume": "gradient", "metin": "partial Mantel test with family terms (S10-3)", "kayit": bul(EK1, "S10-3 aynı aileden olma göstergesini"), "uretim": bul(SAP, "### 31.10.2026, ek ön kayıt §12: S10-3 sonradan üretildi"),
              "foy": bul(FOY, "### M11.2 S10-3"), "not": "registered in one sentence as exploratory; code and specification after the results"},
             {"kume": "gradient", "metin": "both-correct cosines (section 6.1; the subset S10-6 names)", "kayit": bul(EK1, "iki modelin de temiz doğru olduğu görüntülerle sınırlı c_ij duyarlılıktır"), "uretim": bul(SON, "her-ikisi-doğru duyarlılığı bu raporda yeniden hesaplanmıştır"),
@@ -64,9 +70,21 @@ def main():
             {"kume": "gradient", "metin": "ViT minus ResNet alignment of the seed pairs (S10-2)", "kayit": bul(EK1, "S10-2 C1 çiftlerinde"), "uretim": bul(SON, "| S10-2 γ(ViT) − γ(ResNet)"), "not": "exploratory recomputation in the result report"}],
         "kayitli_hesaplanmayan": [
             {"kume": "CIFAR-100", "metin": "Hodge split (S9-2)", "sayi": 1, "kayit": bul(EK1, "S9-2 r matrisinin Hodge"), "durum": bul(SON, "| S9-2 r'nin Hodge", "bulunamadı")},
-            {"kume": "ImageNetV2", "metin": "intervals of G and q (rest of S8-1), group jackknife (rest of S8-3), four conditioning protocols (S8-7), w beside AutoAttack (S8-8)", "sayi": 4, "kayit": bul(EK1, "S8-7 dört koşullama protokolü"),
-             "durum": [bul(SON, "| S8-1 çift başına", "D_k ve q_k aralıkları bulunamadı"), bul(SON, "| S8-3 tam", "jackknife bulunamadı"), bul(SON, "| S8-7 dört koşullama", "bulunamadı"), bul(SON, "| S8-8 w ile", "tablo üretilmemiş")]},
+            {"kume": "ImageNetV2", "metin": "intervals of G and q (rest of S8-1), group jackknife (rest of S8-3), four conditioning protocols (S8-7)", "sayi": 3, "kayit": bul(EK1, "S8-7 dört koşullama protokolü"),
+             "durum": [bul(SON, "| S8-1 çift başına", "D_k ve q_k aralıkları bulunamadı"), bul(SON, "| S8-3 tam", "jackknife bulunamadı"), bul(SON, "| S8-7 dört koşullama", "bulunamadı")],
+             "not": "S8-4 did not apply (no flagged model); of S8-6 the residual r is reported (11_sonuc_b8_b10.md, section 5), its potential share is printed nowhere but is one ratio of the stored log w and r"},
             {"kume": "gradient", "metin": "S10-1, S10-4, S10-5, S10-7", "sayi": 4, "kayit": bul(EK1, "S10-1 model düzeyi"), "durum": bul(SON, "| S10-1 ile S10-7", "bulunamadı")}],
+        # what the rule rows may draw: a band only where +-0.10 decides a registered test, and the sign of every predicted size as registered
+        "bant_satirlari": {
+            "K-b": {"bant": True, "kayit": bul(OK1, "K-b, ViT'nin yönlü terimi", "TOST ±0,10"), "not": "equivalence test"},
+            "H1": {"bant": True, "kayit": bul(OK1, "H1, girdi hattı eşitlenmişken", "ham %90 aralık (−0,10; 0,10) içindeyse"), "not": "refuted if the 90% interval lies inside"},
+            "H2": {"bant": True, "kayit": bul(OK1, "H2, başlatma ile mimarinin", "ham %90 aralık (−0,10; 0,10) içindeyse"), "not": "refuted if the 90% interval lies inside"},
+            "H3": {"bant": True, "kayit": bul(OK1, "H3, yönlü terimin mimariye ait olmaması", "TOST ±0,10"), "not": "equivalence test"},
+            "B8": {"bant": False, "kayit": bul(EK1, "Beklenti bu yüzden", "H1 ve H2'yi sınamaz"), "etiket": bul(EK1, "Ā^σ_IN için betimsel etiketler", "karar değildir"), "aile": bul(EK1, "B8'de Holm'lu bir karar ailesi yoktur"),
+                   "not": "expected sizes only; +-0.10 is used there for a descriptive label that the text calls no decision, so no band is drawn on a row that reads no rule"}},
+        "ongoru_isareti": {
+            "H10": {"isaret": "≥", "kayit": bul(EK1, "Ham sınama H10-d için öngörü", "öngörülen büyüklük ≥ 0,50"), "ozet": bul(EK1, "| B10 | H10-d", "büyüklük ≥ 0,50")},
+            "H10k": {"isaret": "≥", "kayit": bul(EK1, "Kısmi sınama H10k-d için öngörü", "öngörülen büyüklük ≥ 0,30"), "ozet": bul(EK1, "| B10 | H10k-d", "büyüklük ≥ 0,30")}},
         "gorulen": {
             "1": {"metin": "3×3 pair and 8×8 pool matrices, trial runs", "kaynak": [bul(OK1, "C1 çiftlerinin 3x3 matrisleri", "tek tohumlu 8x8 matrisi"), bul(OK1, "sahte 2x2 kod sınaması"), bul(OK1, "results/q1/konsey_smoke/")]},
             "2": {"metin": "CIFAR-10 ρ values", "kaynak": bul(EK1, "B2 model tablosunun ρ değerlerine göz atmıştır")},

@@ -1,13 +1,13 @@
 <!-- scoring: ayarli -->
 # Figure QC report
 
-Generated 2026-12-25T00:58:06+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
+Generated 2026-12-25T12:12:12+00:00; verdict from the ayarli scoring; both scorings are shown, 90 is the line.
 
 | Figure | Adjusted | Strict | Strict ceiling | Verdict | Strict verdict | Blocking | Warnings |
 |---|---:|---:|---|---|---|---|---:|
-| fig12_estimates_forest | 95.0 | 95.0 | 100/100 = 100.0 (90 = 90) | PASS | PASS | - | 0 |
+| fig12_estimates_forest | 94.0 | 94.0 | 100/100 = 100.0 (90 = 90) | PASS | PASS | - | 0 |
 
-## fig12_estimates_forest -- ayarli: 95.0/100 PASS (ceiling 100/100 = 100.0)
+## fig12_estimates_forest -- ayarli: 94.0/100 PASS (ceiling 100/100 = 100.0)
 
 | Check | Pts | Status | Detail |
 |---|---:|---|---|
@@ -30,14 +30,14 @@ Generated 2026-12-25T00:58:06+00:00; verdict from the ayarli scoring; both scori
 | D1 No dual axis | 4/4 | PASS | built with figspec, which blocks twinx |
 | D2 Axis conventions | 3/3 | PASS | enforced by figspec at draw time |
 | D3 Error-bar semantics declared | 3/3 | PASS | no error bars drawn |
-| D4 No text-on-text collisions | 5/5 | PASS | clean |
+| D4 No text-on-text collisions | 4/5 | WARN | 1 overlapping text boxes |
 | D5 No internal experiment codes in the artwork | 3/3 | PASS | clean |
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 1 'n = ...' annotations for 1 of 7 panels; exempt:  (key to the marks above); H1, A(σ, scr) (the six rows are conditions of one estimate); H2, I(σ) (the six rows are conditions of one estimate); H3, A(ρ) (the six rows are conditions of one estimate); ImageNetV2, descriptive (one model pair per row, image bootstrap); K-b, two data sets, two scales (three seeds per data set, as in the panel to the left) |
-| E1 Caption within the venue's word limit, with a bold lead-in | 2/4 | WARN | 98 words, 0 in mandatory sentences, 98 counted; limit 60 on ieee_access; lead-in yes |
-| E2 Manifest states the figure's one-sentence message | 3/3 | PASS | H1, H2 and H3 keep their registered regions in every condition; the ViT's own di... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.415 (2/5 on the disliked side); catalogue 18.995 |
+| E1 Caption within the venue's word limit, with a bold lead-in | 2/4 | WARN | 122 words, 0 in mandatory sentences, 122 counted; limit 60 on ieee_access; lead-in yes |
+| E2 Manifest states the figure's one-sentence message | 3/3 | PASS | H1 and H2 keep their predicted sizes and H3 its equivalence band in every condit... |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.407 (2/5 on the disliked side); catalogue 19.013 |
 
-## fig12_estimates_forest -- kati: 95.0/100 PASS (ceiling 100/100 = 100.0)
+## fig12_estimates_forest -- kati: 94.0/100 PASS (ceiling 100/100 = 100.0)
 
 | Check | Pts | Status | Detail |
 |---|---:|---|---|
@@ -60,14 +60,14 @@ Generated 2026-12-25T00:58:06+00:00; verdict from the ayarli scoring; both scori
 | D1 No dual axis | 4/4 | PASS | built with figspec, which blocks twinx |
 | D2 Axis conventions | 3/3 | PASS | enforced by figspec at draw time |
 | D3 Error-bar semantics declared | 3/3 | PASS | no error bars drawn |
-| D4 No text-on-text collisions | 5/5 | PASS | clean |
+| D4 No text-on-text collisions | 4/5 | WARN | 1 overlapping text boxes |
 | D5 No internal experiment codes in the artwork | 3/3 | PASS | clean |
 | D6 Sample size stated per panel, or exempt with a reason | 2/2 | PASS | 1 'n = ...' annotations for 1 of 7 panels; exempt:  (key to the marks above); H1, A(σ, scr) (the six rows are conditions of one estimate); H2, I(σ) (the six rows are conditions of one estimate); H3, A(ρ) (the six rows are conditions of one estimate); ImageNetV2, descriptive (one model pair per row, image bootstrap); K-b, two data sets, two scales (three seeds per data set, as in the panel to the left) |
-| E1 Caption within the venue's word limit, with a bold lead-in | 2/4 | WARN | 98 words, 0 in mandatory sentences, 98 counted; limit 60 on ieee_access; lead-in yes |
-| E2 Manifest states the figure's one-sentence message | 3/3 | PASS | H1, H2 and H3 keep their registered regions in every condition; the ViT's own di... |
-| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.415 (2/5 on the disliked side); catalogue 18.995 |
+| E1 Caption within the venue's word limit, with a bold lead-in | 2/4 | WARN | 122 words, 0 in mandatory sentences, 122 counted; limit 60 on ieee_access; lead-in yes |
+| E2 Manifest states the figure's one-sentence message | 3/3 | PASS | H1 and H2 keep their predicted sizes and H3 its equivalence band in every condit... |
+| E3 Structural comparison against the liked reference and the catalogue | 3/3 | PASS | 5/5 richness items pass; distance to the liked reference 0.407 (2/5 on the disliked side); catalogue 19.013 |
 
-F: kar/cm² 4.46 [2.30-4.30] · yazı kutusu 0.25 [0.13-0.28] · sayısal 0.40 · veri alanı 0.47 · derinlik 1 · akış 1/1 etiketli · ton 0.13 [0.86-0.92] · mürekkep 0.077 | beğeniye uzaklık 0.41 (2/5 beğenilmeyen tarafında) | eşikler tamam
+F: kar/cm² 4.44 [2.30-4.30] · yazı kutusu 0.25 [0.13-0.28] · sayısal 0.41 · veri alanı 0.46 · derinlik 1 · akış 0/0 etiketli · ton 0.13 [0.86-0.92] · mürekkep 0.077 | beğeniye uzaklık 0.41 (2/5 beğenilmeyen tarafında) | eşikler tamam
 
 ## Cross-figure consistency: PASS
 - 19 figures share one design system

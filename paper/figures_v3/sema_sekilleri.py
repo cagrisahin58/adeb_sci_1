@@ -567,19 +567,50 @@ def registry_map():
            "same rules": "", "est. ≤ 0.2 and p ≥ 0.2": "≤ 0.2 and p ≥ 0.2", "no decision": "no rule"}
     b8 = [("IN pairs", "A(σ), mean of two"), ("Liu pair", "A(σ, scr)")]
 
+    # sheet row(s) of M13.2 (c) and registration line(s) of every rule; the line the sheet names must be the one of the rule record
+    FS, SIN = Path("results/C1_REFERANS_FOYU.md").read_text(encoding="utf-8").splitlines(), json.loads(Path(RM.SRC).read_text(encoding="utf-8"))["sinamalar"]
+    m13 = next(k_ for k_, s_ in enumerate(FS) if s_.startswith("### M13.2"))
+    c13 = next(k_ for k_ in range(m13, len(FS)) if FS[k_].startswith("(c) Sinamalar"))
+
+    def kural_yeri(i, liu):
+        aday = {"K-a\u2013c": [("K-a", "B9"), ("K-b", "B9"), ("K-c", "B9")], "B8": [("B8-A_sigma_scr_Liu" if liu else "B8-A_sigma_IN", "B8")],
+                **{h_: [(f"{h_}-{d_}", "B10") for d_ in ("cifar10", "cifar100", "imagenetv2")] for h_ in ("H10", "H10k")}}
+        blk = {"K": "B2", "H": "B4"}
+        sat_, kay = [], []
+        for ad_, bl_ in aday.get(i) or [(i, i if i in ("B5", "B6") else blk[i[0]])]:
+            n_ = next(k_ for k_ in range(c13, len(FS)) if FS[k_].startswith(f"| {ad_} | {bl_} |"))
+            rec = next(s_ for s_ in SIN if (s_["kimlik"], s_["blok"]) == (ad_, bl_))
+            ky = {v_ for v_ in ((rec.get("on_kayit") or {}).get("kaynak"), *(b_.get("on_kayit") for b_ in rec.values() if isinstance(b_, dict))) if isinstance(v_, str)}
+            assert ky and all(k_ in FS[n_] for k_ in ky), (ad_, bl_, ky)
+            sat_.append(n_ + 1)
+            kay += [k_ for k_ in sorted(ky) if k_ not in kay]
+        if i == "K-a\u2013c":                                    # the repeat is registered in the addendum itself, on the line the sheet names
+            ek_ = "raporlar/konsey_2026-10-29/ON_KAYIT_EK_B8_B10_2026-10-30.md:53"
+            assert all(ek_ in FS[n_ - 1] for n_ in sat_), sat_
+            kay = [ek_] + kay
+        return (sat_ if len(sat_) > 1 else sat_[0]), "; ".join(kay)
+
     def v1sat(r):
         fam, holm, i, q, pred, band, fals, lim, txt = r
         nm, qq = AD[i] if i != "B8" else b8.pop(0)
+        fs_, ky_ = kural_yeri(i, nm == "Liu pair")
+        if band != Y["bant_satirlari"].get(i, {"bant": False})["bant"]:              # the v1 rows also gave the descriptive rows a band
+            assert band and i == "B8", i
+            band = False
+        if i in Y["ongoru_isareti"]:                                                # the sign the registration writes, which the v1 rows left out
+            assert pred[0] == Y["ongoru_isareti"][i]["isaret"] and lim == f"{pred[1]:g}", (i, pred, lim)
+            lim = f"{pred[0]} {lim}"
         if txt not in KUR:
             raise SystemExit(f"{i}: rule text {txt!r} has no printed form")
         ek = (pred[1] if pred else None, fals, .1 if band else None)
-        D.append(D_(f"{i} ({nm}): {q}", [pred, band, fals, lim, txt], RM.SRC, f"sinamalar[{i}]", f"read by the v1 rule rows(); printed: {qq} | {KUR[txt]}"))
+        D.append(D_(f"{i} ({nm}): {q}", [pred, band, fals, lim, txt], RM.SRC, f"sinamalar[{i}]", f"read by the v1 rule rows(); printed: {qq} | {KUR[txt]}; registered: {ky_}", fs_))
         return dict(id=nm, q=qq, eks=ek if any(e is not None for e in ek) else None, lim="flag > 10 points" if i == "B6" else lim, fal=KUR[txt])
     assert [r for f_ in fams for r in f_[2] if r[2] == "B6"][0][7] == "> 10 pt"
     ana = [[f_[0], f_[1], [v1sat(r) for r in f_[2]]] for f_ in fams[:4]]
     ana = ana[:-2] + [["Attack checks", "no Holm", ana[-2][2] + ana[-1][2]]]
     ek1 = [[{"gradient": "Input gradients"}.get(f_[0], f_[0]), f_[1], [v1sat(r) for r in f_[2]]] for f_ in fams[4:]]
-    y = .5 + hb + 1.25
+    ara = .75                                                       # added to the gaps between the blocks: the strip's sixth later item keeps the character density under 4.5 per cm2
+    y = .5 + hb + 1.25 + ara
     T(X["id"], y, "test", None, color="muted")
     T(X["q"], y, "quantity", None, color="muted")
     for t_ in (0, .5):
@@ -587,8 +618,8 @@ def registry_map():
     T(X["lim"], y, "predicted", None, color="muted", align="r")
     T(X["fal"] + 1.0, y, "refuted if", None, color="muted")
     y += LH + .25
-    y += blok("p1", "Main registration", 1, y, ana, "k_kayit") + 1.0
-    y += blok("p2", "Addendum", 2, y, ek1, "k_veri") + 1.0
+    y += blok("p1", "Main registration", 1, y, ana, "k_kayit") + 1.0 + ara
+    y += blok("p2", "Addendum", 2, y, ek1, "k_veri") + 1.0 + ara
     # ---------------------------------------------------------------- the second addendum, one line
     c = card("p3", L, y, R - L, 7.5, None, "k_coz")
     bl.ring("p3_n", gr(L + 2.5), gr(y + 1.25), 3, d=4.75, container=c)
@@ -598,16 +629,16 @@ def registry_map():
     for k in E["bloklar"]:
         xx = cip(xx, y + 1.25, k, c) + 1.0
     T(R - 2.5, y + 1.75, "rules: second-addendum table", c, color="muted", align="r")
-    y += 7.5 + 1.0
+    y += 7.5 + 1.0 + ara
     # ---------------------------------------------------------------- outside the registrations, one strip of three cards
     kap = {k: ", ".join(v["kapsam"]) for k, v in E["sapmalar"].items()}
     td = Y["tekrar"]["temiz_dogrulama"]
     v1, v2 = (f"{td[t]['deger']:.2f}" for t in ("2401", "2402"))
     son_, yok_ = Y["kayitli_sonra_hesaplanan"], Y["kayitli_hesaplanmayan"]
-    assert [q_["kume"] for q_ in son_] == ["main", "CIFAR-100", "gradient", "gradient", "gradient"]
-    assert {q_["kume"]: q_["sayi"] for q_ in yok_} == {"CIFAR-100": 1, "ImageNetV2": 4, "gradient": 4}
-    SER = [("Registered, computed later", ["hierarchical bootstrap: K-a, K-b", "CIFAR-100: both-correct set", "gradients: three analyses"]),
-           ("Registered, not computed", ["CIFAR-100: Hodge split", "ImageNetV2: four analyses", "gradients: four analyses"]),
+    assert [q_["kume"] for q_ in son_] == ["main", "CIFAR-100", "ImageNetV2", "gradient", "gradient", "gradient"]
+    assert {q_["kume"]: q_["sayi"] for q_ in yok_} == {"CIFAR-100": 1, "ImageNetV2": 3, "gradient": 4}
+    SER = [("Registered, computed later", ["hierarchical bootstrap: K-a, K-b", "CIFAR-100: both-correct set", "ImageNetV2: w beside AutoAttack", "gradients: three analyses"]),
+           ("Registered, not computed", ["CIFAR-100: Hodge split", "ImageNetV2: three analyses", "gradients: four analyses"]),
            ("Deviations, second addendum", [f"S1 matrix step rerun: {kap['S1']}", f"S2 training cut short: {kap['S2']}", f"S3 over time limit: {kap['S3']}",
                                             f"3 Dec, B again: {v1} and {v2}% clean,", f"{Y['tekrar']['esik']['deger']:.0f}% needed, no estimate"])]
     hs = 1.0 + LH + 5 * LH + 1.0
@@ -621,7 +652,7 @@ def registry_map():
         xw = xx + w_ - 3.5                                          # a warning mark: outside the registrations
         vf.poly(ad("dk"), [(xw, y + 1.25), (xw + 1.75, y + 4.25), (xw - 1.75, y + 4.25), (xw, y + 1.25)], fill=vf.C["vurgu"], line=None, role="mark", container=c)
         xx += w_ + 1.5
-    y += hs + 1.25
+    y += hs + 1.25 + ara
     # ---------------------------------------------------------------- key
     vf.poly(ad("m"), [(3.5, y + .9), (4.7, y + 2.1), (3.5, y + 3.3), (2.3, y + 2.1), (3.5, y + .9)], fill=vf.C["ink"], line=None, role="mark")
     T(6.0, y, "predicted size", None)
@@ -642,11 +673,11 @@ def registry_map():
           D_("seen before each freeze (not printed)", [G_[k]["metin"] for k in "123"], BIR, "gorulen", str([G_[k]["kaynak"] for k in "123"])),
           D_("blocks of the second addendum", list(E["bloklar"]), EKJ, "bloklar", "; ".join(v["kaynak"] for v in E["bloklar"].values())),
           D_("deviations and their blocks", kap, EKJ, "sapmalar.<S>.kapsam", "; ".join(v["kaynak"] for v in E["sapmalar"].values())),
-          D_("registered, computed after the results", [[q["kume"], q["metin"]] for q in son_], BIR, "kayitli_sonra_hesaplanan", str([[q["kayit"], q["uretim"]] for q in son_])),
+          D_("registered, computed after the results", [[q["kume"], q["metin"]] for q in son_], BIR, "kayitli_sonra_hesaplanan", str([[q["kayit"], q["uretim"]] for q in son_]), sorted({int(q["foy"].rsplit(":", 1)[1]) for q in son_ if q.get("foy")})),
           D_("registered, not computed", [[q["kume"], q["metin"], q["sayi"]] for q in yok_], BIR, "kayitli_hesaplanmayan", str([[q["kayit"], q["durum"]] for q in yok_]))]
     bitir("registry_map", y, "double", "Every test carried its predicted size and its refuting value before the runs it concerns; registered analyses that came late or not at all, and deviations, are named.", 7, D, foy,
           "Registered tests, their dates and their gaps. The time band (2026, UTC+3) sets three numbered freezes, with their commits, against the runs. Rows give each test's "
-          "predicted size (diamond), refuting value (upright line), equivalence band and refutation rule. The strip names registered analyses computed only after the results "
+          "predicted size (diamond), refuting value (upright line), any equivalence band and refutation rule. The strip names registered analyses computed only after the results "
           "or not computed, and deviations with the 3 December repeat.", sablon="tablodan_sekle")
 
 

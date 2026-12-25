@@ -33,6 +33,26 @@ def sekil(fn):
 @sekil
 def source_gap_split():
     D, foy, okunan = _v3.veri_v1("source_gap_split").veri()
+    SF = Path("results/C1_REFERANS_FOYU.md").read_text(encoding="utf-8").splitlines()
+    OZ_ = {"symmetric part": "simetrik pay ", "directional part": "yonlu pay ", "gap G": "K-a ayrintisi: D_s "}
+
+    def foy7(k, j, nm, v):
+        """The sheet line of one value, checked: the value must stand in its own cell or slot of that line."""
+        if k == "in":
+            n = 1930 + j
+            h = [q.strip() for q in SF[n - 1].strip("|").split("|")]
+            bas = [q.strip() for q in SF[1927].strip("|").split("|")]
+            hc_ = h[bas.index({"symmetric part": "Simetrik pay", "directional part": "Yonlu pay", "gap G": "D_k", "share q": "q_k"}[nm])]
+            ok = h[0] == str(j + 1) and hc_ == {"gap G": f"{v:.4f}", "directional part": f"{v:+.3f}"}.get(nm, f"{v:.3f}")
+        else:
+            q_, a_ = {"c10": (1587, 1593), "c100": (1838, 1848)}[k]
+            n = q_ if nm == "share q" else a_
+            bas = "(q_s: " if nm == "share q" else OZ_[nm]
+            t = SF[n - 1].split(bas, 1)[1].split(")" if nm == "share q" else ";", 1)[0].split(" / ")
+            ok = SF[n - 1].startswith("| K-a, simetrik oran" if nm == "share q" else "K-a ayrintisi") and t[j] == f"{v:.3f}"
+        if not ok:
+            raise SystemExit(f"fig7 {k} {j + 1} {nm} {v}: not at sheet line {n}")
+        return n
     H, hc = 61.0, 48.0
     cv = tuval("double", H, 4, "serit")
     w = (W2 - 1 - 3) / 3
@@ -59,7 +79,7 @@ def source_gap_split():
             q = f(d["q"][j], 3) + ("*" if kucuk else "")          # printed, because the stored mean of q (sheet line 1945) contains it
             cv.text(c.x + c.w - 1.5, c.y + 12.8 + (hc - 22.25) * (j + .55) / 3.1, q, fontsize=KF, color=INK if not kucuk else MUTED, ha="right", va="center")
             for nm, v in (("symmetric part", s), ("directional part", r), ("gap G", g), ("share q", d["q"][j])):
-                deg.append(D_(f"{k} pair {j + 1} {nm}", v, d["path"], f"b2.F_B2.K-a.{dict(zip(('symmetric part', 'directional part', 'gap G', 'share q'), ('simetrik_pay', 'yonlu_pay', 'D', 'q')))[nm]}[{j}]", "read as stored, v1 data rule"))
+                deg.append(D_(f"{k} pair {j + 1} {nm}", v, d["path"], f"b2.F_B2.K-a.{dict(zip(('symmetric part', 'directional part', 'gap G', 'share q'), ('simetrik_pay', 'yonlu_pay', 'D', 'q')))[nm]}[{j}]", "read as stored, v1 data rule", foy7(k, j, nm, v)))
         cv.text(c.x + c.w - 1.5, c.y + 10.0, "share q", fontsize=KF, color=MUTED, ha="right", va="center")
         if k == "in":
             ax.axvline(d["delta"], color=MUTED, lw=LW, ls=(0, (3, 2)), zorder=1)
@@ -353,6 +373,8 @@ def estimates_forest():
     KS = {q["kimlik"]: (n_, q) for n_, q in enumerate(yukle(KK)["sinamalar"]) if q["blok"] == "B4"}
     b1, b2 = (KS[k][1]["ongorulen_buyukluk"]["deger"] for k in ("H1", "H2"))
     assert (b1, b2) == (-.2, .1) and b1 == D["thr"]
+    # two shades, two meanings: BEK a predicted size (ON_KAYIT:54 no decision criterion; ON_KAYIT_EK_CURUTME:144), BANT the equivalence band of H3 and K-b
+    BEK = P.structural["dir_acik"]
     TAN = [("H1", "H1, A(σ, scr)", (-.63, -.07), [-.6, -.4, -.2], (-.63, b1), (-d_,), (-.15,)),
            ("H2", "H2, I(σ)", (-.04, .53), [0, .2, .4], (b2, .53), (d_,), (0.0,)),
            ("H3", "H3, A(ρ)", (-.14, .14), [-.1, 0, .1], (-d_, d_), (-d_, d_), (-d_, d_))]
@@ -364,7 +386,7 @@ def estimates_forest():
         ax = c.axes(left=sol + 1.0, right=VX, top=top, bottom=alt, grid=None)
         eksen(ax, xl, (5.5, -.5), xt, xl="log or logit units", yt=range(6) if i == 0 else [], ylab=lab if i == 0 else [])
         ax.xaxis.labelpad = PAD
-        ax.fill_between(bolge, -.5, 4.5, color=BANT, lw=0, zorder=.3)
+        ax.fill_between(bolge, -.5, 4.5, color=BANT if k == "H3" else BEK, lw=0, zorder=.3)
         for q in c1:                                         # main registration, first row
             ax.plot([q, q], [-.5, .5], color=VURGU, lw=LK, ls=(0, (2, 1)), zorder=1)
         for q in c2:                                         # second addendum, rows two to five
@@ -397,30 +419,42 @@ def estimates_forest():
     y2 = .5 + h1 + 1.5
     wa = 77.0
     a_ = kart(cv, "ρ(V-scr) in five conditions", .5, y2, wa, h1, note="n = 3 seeds")
-    ax = a_.axes(left=L0 - 1.0, right=VX, top=top, bottom=alt, grid=None)
-    YA = [0, 2, 3, 4, 5]
-    eksen(ax, (-.13, .175), (5.5, -.5), [-.1, 0, .1], xl="ρ, log units", yt=YA, ylab=["main (K-b, registered)"] + [q for q, *_ in KOS[1:]])
-    ax.fill_between([-d_, d_], -.5, .37, color=BANT, lw=0, zorder=.3)
+    ax = a_.axes(left=L0 - 1.0, right=VX + 2.0, top=top, bottom=alt, grid=None)
+    # seven text lines on the height of six rows: the interval of the 16/255 row is printed under its value, in the value column
+    y0, ps = -.1, 3.5 / rh                                                  # 3.5 mm between text lines keeps the text boxes apart (QC D4)
+    YA = [y0 + ps * q for q in (0, 2, 3, 5, 6)]
+    KAY = [.07, 0, 0, 0, -.06]                                              # marks of the first and last row stay clear of the axes ends
+    XA = (-.165, .18)
+    eksen(ax, XA, (5.5, -.5), [-.1, 0, .1], xl="ρ, log units", yt=YA, ylab=["main (K-b, registered)"] + [q for q, *_ in KOS[1:]])
+    ax.fill_between([-d_, d_], -.5, .32, color=BANT, lw=0, zorder=.3)
     ax.xaxis.labelpad = PAD
     for q in (-d_, d_):
-        ax.plot([q, q], [-.5, .37], color=VURGU, lw=LK, ls=(0, (2, 1)), zorder=1)
-        for u in ([1.6, 2.36], [3.62, 5.5]) if q < 0 else ([1.6, 5.5],):          # open where the interval of the 16/255 row is printed
-            ax.plot([q, q], u, color=MUTED, lw=LW, ls=(0, (3, 2)), zorder=.6)
-    q16 = HU["eps16"]["hucreler"]["V-scr"]["rho"]["ci90"]
-    ax.text(-.028, 2.98, f"[{f(q16[0], 3)}, {f(q16[1], 3)}]", ha="center", va="center", fontsize=KF, color=VURGU)
-    for u in ([-.5, .37], [1.6, 2.36], [3.62, 5.5]):
+        ax.plot([q, q], [-.5, .32], color=VURGU, lw=LK, ls=(0, (2, 1)), zorder=1)
+        ax.plot([q, q], [YA[1] - .5, 5.5], color=MUTED, lw=LW, ls=(0, (3, 2)), zorder=.6)
+    for u in ([-.5, .32], [YA[1] - .5, 5.5]):
         ax.plot([0, 0], u, color=INK, lw=LW, zorder=1)
-    cv.text(a_.x + 2.0, a_.y + top + rh * 1.5, "exploratory, not registered", fontsize=KF, color=MUTED, ha="left", va="center")
-    for y, (a, p, kk) in zip(YA, KOS):
+    q16 = HU["eps16"]["hucreler"]["V-scr"]["rho"]["ci90"]
+    satir_mm = lambda y_: a_.y + top + rh * (y_ + .5) + .25  # noqa: E731
+    cv.text(a_.x + a_.w - 1.9, satir_mm(YA[2] + ps), f"[{f(q16[0], 3)}, {f(q16[1], 3)}]", fontsize=KF, color=VURGU, ha="right", va="center")
+    kes = "exploratory, not registered"
+    sol_c = a_.x + L0 - 1.0 + (-d_ - XA[0]) / (XA[1] - XA[0]) * (a_.w - (L0 - 1.0) - VX - 2.0)      # the -0.10 line, mm
+    assert a_.x + 2.0 + gen(cv, kes) < sol_c - 1.0, (gen(cv, kes), sol_c)                          # the note ends before the reference lines
+    cv.text(a_.x + 2.0, satir_mm(y0 + ps) - .25, kes, fontsize=KF, color=MUTED, ha="left", va="center")
+    for jr, (y, (a, p, kk)) in enumerate(zip(YA, KOS)):                          # jr 0: the registered row; y: its drawn position
         q = HU[kk]["hucreler"]["V-scr"]["rho"]
         dis = abs(q["kestirim"]) > d_
-        c95 = R["K-b CIFAR-10, log"][3]["c95"] if not y else None                         # the exploratory record stores 90% intervals only
-        cizdir(ax, a_, y + .18, q["kestirim"], q["ci90"], c95, col=VURGU if dis else INK, mk="|", kalin=dis, ms=4.6, yd=y)
-        isaret(ax, q["tohumlar"], [y - .24] * 3, "vit", 0, 3.6)                               # seeds above their interval, so both show
-        if not y:
+        c95 = R["K-b CIFAR-10, log"][3]["c95"] if not jr else None                         # the exploratory record stores 90% intervals only
+        cizdir(ax, a_, y + KAY[jr] + .14, q["kestirim"], q["ci90"], c95, col=VURGU if dis else INK, mk="|", kalin=dis, ms=4.6, yd=y)
+        ys_ = [y + KAY[jr] - .24] * 3                                                                   # seeds above their interval, so both show
+        for a1 in range(3):
+            for a2 in range(a1):                                                            # seeds closer than 0.0005 step up, across the value axis only
+                if abs(q["tohumlar"][a1] - q["tohumlar"][a2]) < 5e-4:
+                    ys_[a2] -= .34
+        isaret(ax, q["tohumlar"], ys_, "vit", 0, 3.6)
+        if not jr:
             assert max(abs(u - v) for u, v in zip([q["kestirim"], *q["ci90"]], [R["K-b CIFAR-10, log"][3]["e"], *R["K-b CIFAR-10, log"][3]["c90"]])) < 1e-12
-        n = satir(FR[y - 1], "| " + {1: "eps 4/255", 2: "eps 16/255", 3: "PGD-50", 4: "son kontrol noktasi"}[y - 1], q["kestirim"]) if y else 1588
-        deg.append(D_(f"rho V-scr {a}: estimate, 90%, seeds", [q["kestirim"], *q["ci90"], *q["tohumlar"]], EJ, f"a_hucre_duzeyi.{kk}.hucreler.V-scr.rho", "exploratory; t interval over three seeds" if y else "registered test K-b of the main registration", n))
+        n = satir(FR[jr], "| " + {1: "eps 4/255", 2: "eps 16/255", 3: "PGD-50", 4: "son kontrol noktasi"}[jr], q["kestirim"]) if jr else 1588
+        deg.append(D_(f"rho V-scr {a}: estimate, 90%, seeds", [q["kestirim"], *q["ci90"], *q["tohumlar"]], EJ, f"a_hucre_duzeyi.{kk}.hucreler.V-scr.rho", "exploratory; t interval over three seeds" if jr else "registered test K-b of the main registration", n))
         fd.append((f"rho {a}", q["kestirim"], 3))
     # lower row, middle and right: K-b on two scales and two data sets; the ImageNetV2 pairs
     wb = 53.0
@@ -441,12 +475,12 @@ def estimates_forest():
     cx = c.axes(left=12.0, right=VX, top=top, bottom=alt, grid=None)
     eksen(cx, (-.27, .06), (3.5, -.5), [-.2, 0], xl="A(σ), log", yt=range(4), ylab=[k for k, _ in IN])
     cx.xaxis.labelpad = PAD
-    BEK = P.structural["dir_acik"]                  # an expected size without a decision rule: not the tone of a registered region
     J8 = yukle(J8P)
     cx.fill_between([-.27, J8["A_sigma_IN"]["beklenti_esigi"]], 1.5, 2.5, color=BEK, lw=0, zorder=.3)
     cx.fill_between([-.27, J8["A_sigma_scr_Liu"]["beklenti_esigi"]], 2.5, 3.5, color=BEK, lw=0, zorder=.3)
     cx.axvline(0, color=INK, lw=LW, zorder=1)
-    deg.append(D_("ImageNetV2 expectations, no decision", [J8["A_sigma_IN"]["beklenti_esigi"], J8["A_sigma_scr_Liu"]["beklenti_esigi"]], J8P, "A_sigma_IN.beklenti_esigi, A_sigma_scr_Liu.beklenti_esigi", "read as stored", 1938))
+    deg.append(D_("ImageNetV2 expectations, no decision", [J8["A_sigma_IN"]["beklenti_esigi"], J8["A_sigma_scr_Liu"]["beklenti_esigi"]], J8P, "A_sigma_IN.beklenti_esigi, A_sigma_scr_Liu.beklenti_esigi", "read as stored; one sheet line per value, in this order", [1938, 1939]))
+    assert "(esik -0.1;" in SF[1937] and "(esik -0.2;" in SF[1938]
     for ax_, c_, L in ((ax, b, [(k, k) for k in KB]), (cx, c, IN)):
         for y, (_, key) in enumerate(L):
             r = R[key]
@@ -457,16 +491,16 @@ def estimates_forest():
     cv.title_strip(ks)
     cv.title_strip([a_, b, c])
     lejant(cv, 5.0)
-    x = anahtar(cv, 2.0, H - 2.8, [("bant", BANT, "registered region"), ("bant", BEK, "expected size, no rule"), ("dikkesik", VURGU, "refutation limit"),
+    x = anahtar(cv, 2.0, H - 2.8, [("bant", BEK, "predicted size"), ("bant", BANT, "equivalence band ±0.10"), ("dikkesik", VURGU, "refuted beyond"),
                                    ("cizgi", INK, "90%, thin 95% CI"), ("dikkesik", MUTED, "±0.10, reference"), ("o:^", renk("vit"), "seed"), ("|", INK, "mean")], 1.7)
     assert x < W2 - 2.0, x
     f2 = foy_dogrula(fd)
     foy = {"ana_kayit": foy, "ikinci_ek": f2}
-    son(cv, "estimates_forest", "H1, H2 and H3 keep their registered regions in every condition; the ViT's own directional term leaves the band at 16/255, on CIFAR-100 and on the logit scale.",
+    son(cv, "estimates_forest", "H1 and H2 keep their predicted sizes and H3 its equivalence band in every condition; the ViT's own directional term leaves the band at 16/255, on CIFAR-100 and on the logit scale.",
         [p for _, p, _ in KOS] + [EJ] + [q for q in okunan if q != KOS[0][1]], deg, foy,
-        "Estimates by scale and condition. Thick and thin rules are 90% and 95% intervals; circles are log, diamonds logit. In H1, H2 and H3 the refutation limits follow the "
-        "main registration in the first row and the second addendum's own rules below. In ρ(V-scr) in five conditions only the first row is registered. ImageNetV2, descriptive: "
-        "expected sizes, no decision rule.")
+        "Estimates by scale and condition. Thick and thin rules are 90% and 95% intervals. Grey shades predicted sizes; beige is the equivalence band of H3 and K-b. Refutation limits "
+        "follow the main registration in the first row and the second addendum below. In ρ(V-scr) in five conditions only the first row is registered. ImageNetV2, descriptive has "
+        "no decision rule.")
 
 
 
@@ -612,6 +646,13 @@ def protocol_sets():
     ys = 4 + (ps - 1) / 2                                     # the spread row
     cv.text(x0, ty(ys - .17), "Spread over the protocols", fontsize=KF, color=INK, ha="left", va="center", fontweight="semibold")
     cv.text(x0, ty(ys + .2), "largest minus smallest", fontsize=KF, color=MUTED, ha="left", va="center")
+    def tohum_yeri(v, p):
+        """(note, sheet lines) of the seed-pair values of a three-pair setting: the lines that print all of them, else none."""
+        yz = " / ".join(f"{q:.2f}" for q in v)
+        L_ = [n_ for n_, t_ in enumerate(SF, 1) if yz in t_ and "both_correct_paired" not in t_]      # the paired difference is another quantity
+        if L_:
+            return "read as stored; the sheet prints the three values", L_
+        return f"read as stored; not printed in the sheet (which gives mean and SD, line {p}); source is this file and key path", None
     SAT = {"raw": 159, "target_correct": 160, "both_correct": 161, "successful_source": 162}
     AD = {"C10_Linf": ("CIFAR-10", "L-inf"), "C100_Linf": ("CIFAR-100", "L-inf"), "SVHN_Linf": ("SVHN", "L-inf"), "C10_L2": ("CIFAR-10, L2", "")}
     ks, xx, sayi = [a], a.x + wa + g, 0
@@ -655,7 +696,8 @@ def protocol_sets():
                 kay = max(sd * olc, max(abs(q - me) for q in v) * olc, .9) + 1.6
                 cv.text(mm(me) + (-kay if sol else kay), ty(j), yaz, fontsize=KF, color=INK, ha="right" if sol else "left", va="center")
                 deg.append(D_(f"{s['label']} {p} mean, SD", [me, sd], s["path"], f"protocols.{p}.diff.mean, std", "mean and SD over seed pairs", SAT[p]))
-            deg.append(D_(f"{s['label']} {p} seed pairs", v, s["path"], f"protocols.{p}.diff.values", "read as stored" if ilk or iki else "read as stored; the sheet prints only mean and SD of these pairs", CIFT if ilk else SAT[p] if iki else None))
+            nt_, fl_ = ("read as stored", CIFT if ilk else SAT[p]) if ilk or iki else tohum_yeri(v, SAT[p])
+            deg.append(D_(f"{s['label']} {p} seed pairs", v, s["path"], f"protocols.{p}.diff.values", nt_, fl_))
             sayi += len(v) + (0 if iki else 2)
         if ilk:                                                         # steps between neighbouring protocols, printed at their joining rules
             for a_, b_, key, ln, *_ in m.STEPS:
@@ -679,7 +721,11 @@ def protocol_sets():
             bx.plot([me], [ys], ls="none", marker="s", ms=5.0, mfc=GRI, mec=INK, mew=.5, zorder=4)
             cv.text(mm(max(S)) + 1.6, ty(ys), f(me), fontsize=KF, color=INK, ha="left", va="center")
         sayi += len(S)
-        deg.append(D_(f"{s['label']} spread", S, s["path"], "protocol_spread_pp.values", "per pair, read as stored; printed: mean of three pairs (sheet line 163), SVHN per pair", CIFT if ilk else 163 if iki else None))
+        nt_, fl_ = ("per pair, read as stored; printed: mean of three pairs (sheet line 163), SVHN per pair", CIFT if ilk else 163)
+        if not (ilk or iki):
+            nt_, fl_ = tohum_yeri(S, 163)
+            nt_ = "per pair, " + nt_ + "; printed in the figure: their mean"
+        deg.append(D_(f"{s['label']} spread", S, s["path"], "protocol_spread_pp.values", nt_, fl_))
         ks.append(c)
         xx += w + g
     assert sayi == 3 * 4 * 5 + 8 + 3 * 3 + 2, sayi
@@ -1031,6 +1077,10 @@ def addendum_sensitivity():
 
 if __name__ == "__main__":
     ad = [a for a in sys.argv[1:] if a in SEK] or list(SEK)
+    if "--yalniz-kanit" in sys.argv:            # rewrite the evidence file only; PDF, PNG and manifest of the build stay as they are
+        def son(cv, stem, mesaj, girdiler, deg, foy, *a, **k):  # noqa: F811
+            _v3.kanit(stem, OUT, "H", deg, foy, f"{_v3.V3}/veri_sekilleri.py {stem}")
+            print(f"EVIDENCE {stem} {len(deg)}, without sheet line: {sum('foy_satiri' not in q for q in deg)}")
     import traceback
     kot = []
     for a in ad:

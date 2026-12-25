@@ -1,6 +1,6 @@
 # Dış model konseyi, birinci aşama (bağımsız denetim): derleme
 
-Tur MAKALE1, 25.12.2026. Üç üyeden ikisi yanıt verdi. **Gemini üyesi eksik:** dört çağrının dördü de oturum açma adımında kaldı. Bu dosya üyelerin dediğini aktarır; yürütücünün kendi denetimi 9. bölümdedir. Satır numaraları koşu sırasındaki dosyalara göredir. `references.bib` koşu sürerken başka bir iş tarafından değiştirildi (2. bölüm).
+Tur MAKALE1, 25.12.2026. Üç üyeden ikisi yanıt verdi. **Gemini üyesi eksik:** dört çağrının dördü de oturum açma adımında kaldı. (Güncelleme, 25.12.2026 15:00: Gemini sonradan revize sürümü okudu; 10. bölüme bakınız. 1-9. bölümler ilk iki üyenin 32 sayfalık sürüme dair okumasıdır.) Bu dosya üyelerin dediğini aktarır; yürütücünün kendi denetimi 9. bölümdedir. Satır numaraları koşu sırasındaki dosyalara göredir. `references.bib` koşu sürerken başka bir iş tarafından değiştirildi (2. bölüm).
 
 Kısaltmalar: Codex = `yanitlar/MAKALE1_codex-gpt-6.md`, MiniMax = `yanitlar/MAKALE1_minimax-m4.md`. Bölüm dosyaları yalnız numarayla anılır (03 = `paper/manuscript/sections/03_methodology.tex`). "Föy" = `results/C1_REFERANS_FOYU.md`. "Kanıtlı" = üye dosya, satır ya da hesap göstermiş; "kendim açtım" = yürütücü de kaynağında baktı.
 
@@ -187,3 +187,109 @@ Yürütücünün föyde açıp tuttuğunu gördüğü değerler: q 0,936 (1587),
 - Codex'in C24 bulgusu koşu sırasında paralel iş tarafından düzeltildi. Kaynakça değiştiği için iki üyenin `references.bib` satırları artık kaymış durumda.
 - Uygulanabilirlik sınaması bu turda istenmedi.
 - `konsey.py` WSL ağ yolunu (`\\wsl.localhost\...`) desteklemiyor: Codex `C:\Windows` içinde, MiniMax var olmayan bir yolda açılırdı. Betik değiştirilmedi; geçici bir sarmalayıcı kullanıldı. İkinci aşamada da gerekecek.
+
+## 10. Gemini, bağımsız okuma (revize sürüm)
+
+**Sürüm farkı:** Codex ve MiniMax 32 sayfa, 19 şekillik sürümü okumuştu. Gemini kısaltılmış ve düzeltilmiş sürümü okudu (kayıt 40804be ve sonrası, 16 şekil, 14 tablo). Bu yüzden Gemini'nin bir bulguyu yazmaması, ona katılmadığı anlamına gelmez; bulgu düzeltilmiş olabilir. Satır numaraları bu sürüme aittir ve metin koşu sırasında da değişti (03, 04 ve 06 dosyaları 14:51'de).
+
+### 10.1 Durum
+
+- Görev: `sorular/MAKALE_KONSEY_1G.md` (sha256 333b1926…). Sorular ve yanıt biçimi aynı; durum bölümü, şekil listesi ve yasaklı klasörler güncellendi. Bağımsızlık için git geçmişi de kapatıldı, çünkü kayıt iletileri önceki bulguları anlatıyor.
+- Yanıt: `yanitlar/MAKALE1G_antigravity-gemini-4-neon.md`, 306 satır, çıkış 0, 11,4 dk. İstenen model `gemini-4-neon-high`; günlükte ayrıca model adı yok.
+- Sınır: Gemini'ye bağlanan bir ihlal bulunmadı. Koşu sırasında `paper/` altında değişen dosyalar İngilizce metin, Türkçe ayna, şekil hattı ve kapak mektubunun derlemesidir; `arsiv/b2_yardimci/` altında dört kapı sınama dosyası, `logs/_a3/` altında bir görüntü oluştu. Bunlar o sırada süren metin ve şekil işine benziyor. Gemini'nin günlüğü yalnız son iletiyi içerdiği için bu, günlükten kanıtlanamadı. `results/` ve `raporlar/konsey_2026-10-29/` değişmedi.
+
+### 10.2 Karar
+
+- **Büyük revizyon.** PDF sonrası ilk hüküm de buydu.
+- **Q1-Q2:** "Evet, revizyon sonrası". Metodolojik dürüstlük ve ölçüm hijyeni dergi ortalamasının üzerinde; çekirdek katkı günlük üslubu ve kopuk eklerin altında kalıyor.
+- **Uzunluk:** Makale "hâlâ belirgin biçimde uzun". Hedef 17-19 sayfa, 10-11 şekil, yaklaşık 8 tablo.
+- **Güçlü yanlar:** tanımlanabilirlik ve ayrıştırma; protokol ve h ölçeği; çürütmelerin açık yazılması; üç veri kümesinde gradyan hizalanması.
+
+### 10.3 Bulgular
+
+"Kendim açtım" dışındaki satırlarda kanıt üyenin gösterdiği yerdir.
+
+| # | Bulgu | Şiddet | Yer | Kanıt |
+|---|---|---|---|---|
+| Y1 | Başlık "farklılık"ı öne çıkarıyor; blok G, A ve B bunu sınırlıyor. Ya tamamlanmış bir V-scr+ koşusu eklenmeli ya da karışmanın çözülmediği daha erken söylenmeli. | major | main.tex 66-68; 04:486-548; 05:19-22 | kanıtlı; föy 2714, 2791 kendim açtım |
+| Y2 | Manşeti sınırlayan ikinci ek ile 7 Kasım analizleri açık depoda yok; SWSL ağırlıkları dışında hepsi eklenmeli. | major | main.tex 183; declarations.txt 57; cover_letter.tex 90 | kanıtlı |
+| Y3 | Hücre başına iki koşu. A, B, C1, C2, G hükümleri koşu değişkenliği içermeyen görüntü aralıklarına dayanıyor; koşu t aralıkları A'nın σ farkında ve C2 etkileşiminde sıfırı içeriyor. Bunlar Tablo 8'e taşınmalı. | major | 03:268; Tablo 8; 04:527-536 | kanıtlı |
+| Y4 | 27 sayfa, 30 şekil ve tablo; metin kronolojik denetim günlüğü gibi okunuyor. | major | bütün makale | kanıtlı |
+| Y5 | Girişteki "three behavioral readings" hiçbir yerde adlandırılmıyor. | major | 01:39 | kanıtlı; cümleyi kendim açtım |
+| Y6 | Şekil 11: ana satırdaki −0,20 ve +0,10 yalnız öngörülen büyüklük, ama "registered region" diye gölgeli. | major | fig12_estimates_forest.png; 03:272 | kanıtlı; şekli kendim açtım |
+| Y7 | Günlük dili: "an internal review" dört kez; betik ve makine aksaklıkları, kayıt karmaları ana metinde. | major | 03:299-314; 04:451, 542; 04z:15-17; 07:140 | kanıtlı; dört geçişi kendim saydım |
+| Y8 | Kapak mektubu 26 sayfa diyor, PDF 27 sayfa. | major | cover_letter.tex 78 | okuma anında doğru; **şimdi geçersiz**, 15:00'teki PDF 26 sayfa |
+| Y9 | Tablo 11 yalnız IV-E'de anılıyor ama Ek A'da duruyor. Tablo 12 Ek D'de, ama Ek D metni onu tanıtmıyor. | major | 07:87-106, 140-167; 04:70, 289 | kanıtlı; kendim açtım |
+| Y10 | ImageNetV2 modellerinin kendi normalizasyonuyla kullanıldığı ve Singh çiftindeki fark yazılmamış; sapma kaydı bunu açık iş saymıştı. | minor | 03:206-207; ONKAYIT_SAPMALAR.md not 8 | kanıtlı; metni kendim açtım, cümle yok |
+| Y11 | Özet, blok A'nın negatif σ_T sonucunu taşımıyor. | minor | main.tex 138 | kanıtlı |
+| Y12 | TGR uyarlaması doğrulanmamış; bu uyarı IV-E'de ve Şekil 9 altyazısında yok. | minor | 04:289-302; 05:60 | kanıtlı; IV-E ve altyazıyı kendim açtım |
+| Y13 | Şekil 5: "no rule" yazan ImageNetV2 satırlarında eşdeğerlik bandı çizili; H10 ve H10k'de "≥" yok. | minor | fig5_registry_map.png | kanıtlı; şekli kendim açtım |
+| Y14 | Şekil 1: (a) ve (c) 20 modeli, (d) ikinci eki gösteriyor. | minor | fig1_study_overview.png | kanıtlı |
+| Y15 | Şekil 9'da seçilen saldırı okunmuyor; Şekil 4'te iki gri ton yakın; Şekil 12(b) göstergesi aralığın yalnız görüntüye dayandığını söylemiyor; Şekil 11'de 16/255 aralık metni bandın üstünde; Şekil 13 SVHN ekseninde negatif işaret yok. | minor | ilgili şekiller | kanıtlı; Şekil 11'i kendim açtım |
+| Y16 | Tablo 4'te V-scr boşlukları Tablo 1'e bağlanmalı; Tablo 5'te Welch %95, Tablo 13'te %90. | minor | Tablo 4, 5, 13 | kanıtlı |
+| Y17 | Yenilik taraması Ekim 2026'da bitiyor, [88] ise Aralık 2026 tarihli. | minor | 02:38; references.bib | kanıtlı; ikisini kendim açtım (arXiv:2612.15845) |
+| Y18 | [89] için "no attack shows a consistent correlation" cümlesi tam metinden doğrulanmalı. | minor | 04:512 | üye tam metne erişemedi |
+| Y19 | [16] için "Proc." biçimi yanlış izlenim veriyor; ön sürüm hakemlere verilmeli. | minor | references.bib | kanıtlı |
+| Y20 | Aynı kalıplar yineleniyor ("largely explained" altı kez, koşul cümlesi dört kez); sınırlılıklar duvar gibi. | minor | main.tex 138; 01, 04, 05, 06 | kanıtlı |
+| Y21 | Şekil ve tablolar ilk anılış sırasıyla numaralı değil. | minor | 03:219, 268; 04:70, 192, 289 | kanıtlı |
+| Y22 | Özet tam 250 sözcük; tireli sözcükler ayrı sayılırsa sınır aşılabilir. | minor | main.tex 138 | kanıtlı; 250'yi kendim saydım |
+| Y23 | PyTorch 2.14.1 ve torchvision 0.29.1 sürümleri günlükten yeniden doğrulanmalı. | minor | 04z:17 | kuşku, kanıtsız |
+| Y24 | `highlights.txt` içindeki iç notlar portala sızabilir. | minor | highlights.txt 43-55 | kanıtlı |
+
+### 10.4 Sayı izleme
+
+Gemini 16 sayı grubu izledi, hepsini tutuyor buldu. Yürütücü şu değerleri föyde açtı, hepsi tutuyor: AutoAttack (16-17), toplamsal bölüşüm (390), H1-H3 (1526-1528), K-a ve K-b (1587-1588, 1838-1839), korunma oranı (1622, 1624), ImageNetV2 (1938-1939), gradyan (1971, 1984), blok B ve G (2714, 2791, 2798), bütçe okumaları (2845-2847, 2849), her-ikisi-doğru (2911, 2914, 2923, 3241), ikinci makine (3205, 3217, 3221), protokol eğimleri (1038-1039, 1073, 1075), S5 (1567).
+
+### 10.5 Kısaltma önerileri
+
+Üyenin toplamı: yaklaşık 2.600-2.800 sözcük, 4-5 şekil, 5-6 tablo, 8-9 sayfa. "Önceki üyeler" sütunu 32 sayfalık sürüme dair görüştür.
+
+| Yer (revize sürüm) | Öneri | Kazanç | Bedel (üyeye göre) | Önceki üyeler |
+|---|---|---|---|---|
+| 07:23-85 (Ek A, Tablo 10, Şekil 15-16) | Ek malzemeye | 302 sözcük, 1 tablo, 2 şekil | çok düşük | ikisi de |
+| 07:107-134 (Ek B, C) | Ek malzemeye | 581 | düşük | ikisi de |
+| 07:135-222 (Ek D, Tablo 12-14) | Ek malzemeye | 84 ve 3 tablo | çok düşük | ikisi de; Codex zıt basit etkilerin ana metinde kalmasını istiyordu |
+| 03:287-314 (ön kayıt) | 933 sözcükten 250-300'e | 650 | çok düşük | ikisi de; Codex bedeli yüksek saymıştı |
+| 04z:7-24 | Tek paragraf | 185 | yok | Codex |
+| Şekil 1 | Çıksın ya da Şekil 2 ile birleşsin | 1 şekil | yok | Codex |
+| Şekil 4 | Ek malzemeye | 1 şekil | düşük | Codex |
+| Tablo 11 | Çıksın | 1 tablo | çok düşük | hayır; Codex tabloyu tutup şekli eke almıştı |
+| Şekil 6 ya da Tablo 3 | Biri sadeleşsin | 1 şekil | çok düşük | kısmen |
+| 04:448-566 (ikinci ek) | 1.188 sözcükten 750'ye | 400 | düşük | ikisi de |
+| 05:15-68, 01:24-39 | Yinelemeler ayıklansın, sınırlılıklar 697'den 400'e | 450-550 | yok | Codex; MiniMax sınırlılıkları korumak istemişti |
+
+Çıkarılmasın dedikleri: Önerme 1 ve ayrıştırma, 2×2 tasarım, iki panel sınaması, IV-H ve blok G (Tablo 8, Şekil 12), gradyan hizalanması, protokol katmanı, kısaltılmış ön kayıt özeti.
+
+### 10.6 Önerilen kaynaklar
+
+Hepsi **doğrulanmadı** işaretlidir. Yürütücü yalnız başlıkların arXiv'de bulunduğunu denetledi; beşi de var.
+
+- Tramèr vd. 2017, "The Space of Transferable Adversarial Examples" (arXiv 1704.03453)
+- Ilyas vd. 2019, "Adversarial Examples Are Not Bugs, They Are Features", NeurIPS (1905.02175)
+- Wu vd. 2020, "Skip Connections Matter: On the Transferability of Adversarial Examples Generated with ResNets", ICLR (2002.05990)
+- Xie vd. 2019, "Improving Transferability of Adversarial Examples with Input Diversity", CVPR (1803.06978); "input diversity" saldırısının kaynağı olarak
+- Paul ve Chen 2022, "Vision Transformers are Robust Learners", AAAI (2105.07581)
+
+### 10.7 Öteki iki üyeyle karşılaştırma
+
+**Örtüşenler (revizyondan sonra da söylenenler):** büyük revizyon; başlığın kanıttan geniş okunması (O1); iki koşu sınırı (O3); uzunluk ve yineleme (O4, O5); Şekil 1 ve 5 (O9, O10); ATEEC durumu (O12); TGR'nin kapsamı (O13); açık depo boşluğu (O14). Codex de "three behavioral readings" cümlesinin çıkarılmasını, aynı bölge gölgesinin ayrılmasını ve `highlights.txt` notlarının ayrılmasını istemişti. Üç üye de sayı aktarımında hata bulmadı.
+
+**Ayrışanlar:**
+
+| Konu | Gemini | Codex / MiniMax |
+|---|---|---|
+| Yeni eğitim | Seçenek olarak tamamlanmış V-scr+ koşusu | Codex: daraltılmış makale için yeni eğitim şart değil |
+| Skip Connections Matter | Eklensin | Codex: bu tür cümleler kısalsın; revizyonda çıkarılmış |
+| Tablo 11 ile Şekil 9 | Tablo çıksın, şekil kalsın | Codex tersini önermişti |
+| Sınırlılıklar | Kısalsın | MiniMax: korunsun |
+| Blok G'nin ortak eğimi | Ayrı bulgu olarak yazmadı | İkisi de major saydı |
+| Ön kayıt anlatısını kısaltmanın bedeli | Çok düşük | Codex: yüksek |
+
+**Yalnız Gemini:** Y9 (Tablo 11-12'nin yeri), Y10 (normalizasyon cümlesi), Y13'ün ImageNetV2 bandı, Y17 (tarama tarihi), Y18, Y21, Y22.
+
+### 10.8 Yürütücünün gözlemleri
+
+- Y10'un konusu olan normalizasyon cümlesi önceki sürümde vardı ("normalization stays as each RobustBench model applies it"); kısaltmada düşmüş. Üyenin verdiği satır (ONKAYIT_SAPMALAR.md 55) bölüm girişidir, ilgili metin aynı başlığın 8. notudur.
+- Skip Connections Matter önceki kaynakçada vardı (`wu2020skip`), bugünkünde yok.
+- Kapak mektubu ile PDF'in sayfa sayısı şu an tutuyor (26), ama metin değiştikçe yeniden bakılmalı.
+
