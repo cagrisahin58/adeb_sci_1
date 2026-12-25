@@ -2916,13 +2916,13 @@ Tanim (dosyanin kendi alani): Cift basina ortak maske (iki model de temiz dogru)
 
 | Nicelik | Deger | Dosya | Anahtar yolu |
 |---|---|---|---|
-| simetrik pay q, CIFAR-10, ortalama | 0.577 | `her_ikisi_tutarli.json` | `cifar10.q_ort` |
-| simetrik pay q, CIFAR-10, tohumlar | 0.595; 0.569; 0.567 | `her_ikisi_tutarli.json` | `cifar10.q` |
+| simetrik pay q, CIFAR-10, ortalama (bu protokolde iki terimli pay tanimi gecersizdir, bkz. M17) | 0.577 | `her_ikisi_tutarli.json` | `cifar10.q_ort` |
+| simetrik pay q, CIFAR-10, tohumlar (bu protokolde iki terimli pay tanimi gecersizdir, bkz. M17) | 0.595; 0.569; 0.567 | `her_ikisi_tutarli.json` | `cifar10.q` |
 | kaynak acigi G, CIFAR-10, tohumlar | 0.711; 0.729; 0.767 | `her_ikisi_tutarli.json` | `cifar10.G` |
 | K-b TOST p (+-0,10), CIFAR-10 | 0.996 | `her_ikisi_tutarli.json` | `cifar10.K-b.tost_p` |
 | H3 TOST p (+-0,10), CIFAR-10 | 0.501 | `her_ikisi_tutarli.json` | `cifar10.B4.H3.tost_p` |
-| simetrik pay q, CIFAR-100, ortalama | 0.495 | `her_ikisi_tutarli.json` | `cifar100.q_ort` |
-| simetrik pay q, CIFAR-100, tohumlar | 0.474; 0.518; 0.492 | `her_ikisi_tutarli.json` | `cifar100.q` |
+| simetrik pay q, CIFAR-100, ortalama (bu protokolde iki terimli pay tanimi gecersizdir, bkz. M17) | 0.495 | `her_ikisi_tutarli.json` | `cifar100.q_ort` |
+| simetrik pay q, CIFAR-100, tohumlar (bu protokolde iki terimli pay tanimi gecersizdir, bkz. M17) | 0.474; 0.518; 0.492 | `her_ikisi_tutarli.json` | `cifar100.q` |
 | K-b TOST p (+-0,10), CIFAR-100 | 0.996 | `her_ikisi_tutarli.json` | `cifar100.K-b.tost_p` |
 
 On kayit tanimli (yari tutarli) her-ikisi-dogru surumu (`src/analysis/protokoller.py`: T ortak maskede, kosegendeki w hedef-dogru):
@@ -3224,6 +3224,55 @@ _Kaynak: `results/q1/curutme_2026-11-08/ofis_B/B_pilot.json`, `results/q1/curutm
 | tohum 2402, durum | KALDI | `ofis_B/V_scrp_ofis_s2402_manip.json` | `durum` |
 
 _Kaynak: `results/q1/curutme_2026-11-08/ofis_B/B_esik.json`, `V_scrp_ofis_s2401_manip.json`, `V_scrp_ofis_s2402_manip.json`_
+
+
+## M17: Kaynak aciginin uc terimli ayrisimi (2026-12-25)
+
+_Kaynak: `results/q1/curutme_2026-11-07/uc_terimli_ayrisim.json; experiments/q1_kesif_uc_terimli_ayrisim.py; raporlar/hakem_2026-12-25/01_hakem_ve_kisaltma_plani.md M1`_
+
+KESIFSELDIR: on kayitta yoktur, hicbir hukme girmez ve Holm ailesine dahil degildir. Kaynak acigi G uc terime ayrilir: G = simetrik + yonlu + panel kaymasi; simetrik = sigma_R - sigma_V, yonlu = -(rho_R - rho_V)/2, panel kaymasi = panel uyesinin log w'sinin ResNet ile ortak maske eksi ViT ile ortak maske farki (panel ortalamasi). Hedef-dogru protokolde ve T'nin ortak, w'nin hedef-dogru maskede oldugu on kayit tanimli surumde panel kaymasi sifirdir ve simetrik/G payi gecerlidir. T ve w ortak maskede hesaplaninca panel kaymasi sadelesmez; M15.1'deki simetrik/G paylari bu yuzden gecersizdir ve metne girmez, pay simetrik/(simetrik + yonlu) olarak okunur. Log olcek, bolunmus yari, uc tohum cifti.
+
+
+### M17.1 Uc terim ve pay, uc tohum ciftinin ortalamasi (KESIFSEL)
+
+| Veri | Protokol | G | simetrik | yonlu | panel kaymasi | simetrik/(simetrik + yonlu) | Anahtar yolu |
+|---|---|---|---|---|---|---|---|
+| CIFAR-10 | hedef-dogru | 0.389 | 0.365 | 0.025 | 0.000 | 0.936 | `cifar10.hedef_dogru` |
+| CIFAR-10 | tutarli her-ikisi-dogru | 0.735 | 0.424 | 0.098 | 0.213 | 0.812 | `cifar10.her_ikisi_dogru` |
+| CIFAR-10 | on kayit tanimli her-ikisi-dogru | 0.735 | 0.520 | 0.216 | 0.000 | 0.707 | `cifar10.kayit_tanimli` |
+| CIFAR-100 | hedef-dogru | 0.431 | 0.362 | 0.069 | 0.000 | 0.840 | `cifar100.hedef_dogru` |
+| CIFAR-100 | tutarli her-ikisi-dogru | 0.810 | 0.401 | 0.151 | 0.258 | 0.725 | `cifar100.her_ikisi_dogru` |
+| CIFAR-100 | on kayit tanimli her-ikisi-dogru | 0.810 | 0.515 | 0.295 | 0.000 | 0.635 | `cifar100.kayit_tanimli` |
+
+_Kaynak: `results/q1/curutme_2026-11-07/uc_terimli_ayrisim.json` <veri>.<protokol>.<terim>.ortalama; KESIFSEL_ON_KAYITLI_DEGIL alani tasir_
+
+
+### M17.2 Tutarli her-ikisi-dogru protokol, tohum ciftleri (KESIFSEL)
+
+| Veri | Terim | Tohum ciftleri 1; 2; 3 | Anahtar yolu |
+|---|---|---|---|
+| CIFAR-10 | G | 0.711; 0.729; 0.767 | `cifar10.her_ikisi_dogru.G.tohumlar` |
+| CIFAR-10 | simetrik | 0.423; 0.415; 0.435 | `cifar10.her_ikisi_dogru.simetrik.tohumlar` |
+| CIFAR-10 | yonlu | 0.092; 0.100; 0.104 | `cifar10.her_ikisi_dogru.yonlu.tohumlar` |
+| CIFAR-10 | panel kaymasi | 0.196; 0.214; 0.228 | `cifar10.her_ikisi_dogru.panel_kaymasi.tohumlar` |
+| CIFAR-10 | simetrik/(simetrik + yonlu) | 0.822; 0.806; 0.808 | `cifar10.her_ikisi_dogru.simetrik_bolu_simetrik_arti_yonlu.tohumlar` |
+| CIFAR-100 | G | 0.790; 0.837; 0.802 | `cifar100.her_ikisi_dogru.G.tohumlar` |
+| CIFAR-100 | simetrik | 0.374; 0.433; 0.395 | `cifar100.her_ikisi_dogru.simetrik.tohumlar` |
+| CIFAR-100 | yonlu | 0.149; 0.145; 0.160 | `cifar100.her_ikisi_dogru.yonlu.tohumlar` |
+| CIFAR-100 | panel kaymasi | 0.267; 0.259; 0.247 | `cifar100.her_ikisi_dogru.panel_kaymasi.tohumlar` |
+| CIFAR-100 | simetrik/(simetrik + yonlu) | 0.715; 0.750; 0.711 | `cifar100.her_ikisi_dogru.simetrik_bolu_simetrik_arti_yonlu.tohumlar` |
+
+_Kaynak: `results/q1/curutme_2026-11-07/uc_terimli_ayrisim.json` <veri>.her_ikisi_dogru.<terim>.tohumlar_
+
+
+### M17.3 Hedef-dogrudan tutarli her-ikisi-dogruya geciste artisin dokumu (KESIFSEL)
+
+| Veri | G artisi | simetrik | yonlu | panel kaymasi | Anahtar yolu |
+|---|---|---|---|---|---|
+| CIFAR-10 | 0.346 | 0.060 | 0.074 | 0.213 | `cifar10.artis_her_ikisi_dogru_eksi_hedef_dogru` |
+| CIFAR-100 | 0.378 | 0.039 | 0.082 | 0.258 | `cifar100.artis_her_ikisi_dogru_eksi_hedef_dogru` |
+
+_Kaynak: `results/q1/curutme_2026-11-07/uc_terimli_ayrisim.json` <veri>.artis_her_ikisi_dogru_eksi_hedef_dogru_
 
 
 ## Sabit dizgeler (artefakttan OKUNMAYAN, elle tasinmis literaller)

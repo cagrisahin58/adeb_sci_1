@@ -12,7 +12,7 @@
 > iddia sınırına göre yeniden yazıldı; `suggested_reviewers.md` ve
 > `author_biographies.tex` güncellendi. Belgelerin makaleyle tutarlılığını
 > `scripts/gonderim_tutarlilik.py` (kapı 7) denetler. Aşağıdaki sayılar
-> 31.10.2026 19:15 tarihli `main.pdf` ve `main.bbl` üzerinden sayıldı.
+> 25.12.2026 tarihli `main.pdf` ve `main.bbl` üzerinden güncellendi.
 
 ---
 
@@ -26,30 +26,31 @@
 
 - [x] IEEE Access LaTeX template (`ieeeaccess.cls`, mandatory)
 - [x] Title matches across manuscript, cover letter, highlights, declarations and this list (gate 7)
-- [x] Abstract within the 250-word limit: 248 words (EN), checked by `scripts/check_abstract_body.py` on 2026-12-24
+- [x] Abstract within the 250-word limit: 250 words (EN), checked by `scripts/check_abstract_body.py` on 2026-12-25
 - [x] Abstract and Index Terms render in the PDF (gate 8, `check_pdf_render.py`)
 - [x] Index terms: 7 (adversarial robustness, transfer attacks, transferability, Vision Transformer, convolutional neural networks, pre-registration, evaluation methodology)
 - [x] Sections: Introduction, Related Work, Methodology, Experiments, Computational Details, Discussion, Conclusion, Appendix; Data and Code Availability; Acknowledgment
 - [x] Generative AI use disclosed in the Acknowledgment and in the cover letter
 - [ ] **Author biographies complete.** Two `IEEEbiographynophoto` blocks are present; the second author's degrees and years are missing (reviewer panel A13). Photos and the `IEEEbiography` environment are added after acceptance.
 - [ ] **ORCID iDs for all authors** (the submitting author must have ORCID linked to the IEEE account)
-- [x] References in IEEE style (`IEEEtran.bst`): 80 entries in `main.bbl` (2026-12-24)
+- [x] References in IEEE style (`IEEEtran.bst`): 91 entries in `main.bbl` (2026-12-25), conference and journal names abbreviated in IEEE style
 
 ## 2. Length
 
-- [x] Page count: **32 pages** in `ieeeaccess.cls` (`main.pdf`, 2026-12-24, after the second addendum and the new figure set; 26 on 2026-10-31). Decision K3: the limit was raised to 32 (user, 2026-12-24; gate 8), the decision on shortening is open. IEEE Access is a flat-APC journal without a hard page limit; the length follows from the registered design (panel tests, two-by-two design, attack side, three external panels).
-- [ ] Reviewer panel B18: the methodology section is above its word budget; repetitions are to be trimmed in the next manuscript round.
+- [x] Page count: **26 pages** in `ieeeaccess.cls` (`main.pdf`, 2026-12-25; 32 on 2026-12-24). The main text ends on page 22, the appendices on page 24 and the references on page 26.
+- [ ] **Page rule of the journal.** IEEE Access sets no hard limit but strongly recommends fewer than 20 pages. The 2026 submission checklist (item 17) states that submissions over 20 pages undergo initial editorial review and may be returned as a draft for length reduction or a written justification. The FAQ on the same page asks authors who have a special reason to exceed 20 pages, not counting appendices and supplementary material, to send a pre-submission inquiry to the Editor-in-Chief first (https://ieeeaccess.ieee.org/authors/submission-guidelines/, read on 2026-12-25). The main text is about two pages over, so the inquiry is to be sent before the upload; the written justification is in the cover letter.
+- [x] Reviewer panel B18: the repetitions in the methodology and discussion sections were trimmed in the revision of 2026-12-25 (`raporlar/hakem_2026-12-25/03_metin_revizyonu.md`).
 
 ## 3. Figures and Tables
 
-- [x] 19 figures, all vector PDF, from the figure set v3 installed on 2026-12-24 (two new figures, 13 and 14, for the second addendum; the former Figures 13 to 17 are now 15 to 19); 15 table environments on 2026-12-24, two of them new with the second addendum (figure numbers of that round: 2026-10-31 visio-cizici round: five new figures, Figures 2, 4, 5, 6 and 13; the design, conditioning-mask, registry, protocol-by-setting and block-output cosine tables were replaced by Figures 2, 14, 5, 13 and 17)
-- [ ] **Flat figure paths for upload** (reviewer panel A13). The manuscript reads all 19 figures from `../figures_v3/` (file names in the table below; the file numbers follow the earlier order); for the source ZIP they must be copied next to `main.tex` and the paths flattened.
-- [ ] Font size at least 6.5 pt in every figure and the arrow from (c) to (d) in the study overview (reviewer panel A12, visio-cizici round). Font size: all 19 figures of the v3 set passed the printed-PDF check (`raporlar/sekil_v3_2026-12-24/02_cizim.md`); the arrow item is to be re-read against the new Figure 1, whose flow arrow runs from (c) to (e)
+- [x] 16 figures, all vector PDF, from the figure set v3 (on 2026-12-25 the timeline, the second addendum's sensitivity plot and the protocol-by-setting plot were merged into Figures 5, 11 and 13); 14 table environments (two gradient tables of Appendix A were merged into Table 10)
+- [ ] **Flat figure paths for upload** (reviewer panel A13). The manuscript reads all 16 figures from `../figures_v3/` (file names in the table below; the file numbers follow the earlier order); for the source ZIP they must be copied next to `main.tex` and the paths flattened.
+- [ ] Font size at least 6.5 pt in every figure and the arrow from (c) to (d) in the study overview (reviewer panel A12, visio-cizici round). Font size: all figures of the v3 set of 2026-12-24 passed the printed-PDF check (`raporlar/sekil_v3_2026-12-24/02_cizim.md`); the check has to be repeated for the figures merged on 2026-12-25 (`raporlar/hakem_2026-12-25/05_sekil_birlestirme.md`), and the arrow item is to be re-read against the new Figure 1, whose panel (e) was removed
 - [ ] Grayscale readability check
 
 Drawing drafts package for the submission: `paper/submission/Drawing_drafts_v3` (the packages `Drawing_drafts` and `Drawing_drafts_v2` belong to earlier figure sets and stay in place).
 
-Figures used by the manuscript (2026-12-24, figure set v3):
+Figures used by the manuscript (2026-12-25, figure set v3; the file numbers follow an earlier order):
 
 | Figure | Folder | File |
 |---|---|---|
@@ -58,27 +59,25 @@ Figures used by the manuscript (2026-12-24, figure set v3):
 | 3 | figures_v3 | fig3_decomposition_schematic.pdf |
 | 4 | figures_v3 | fig4_panel_members.pdf |
 | 5 | figures_v3 | fig5_registry_map.pdf |
-| 6 | figures_v3 | fig6_prereg_chain.pdf |
-| 7 | figures_v3 | fig7_source_gap_split.pdf |
-| 8 | figures_v3 | fig8_similarity_matrix.pdf |
-| 9 | figures_v3 | fig9_cells_interaction.pdf |
-| 10 | figures_v3 | fig10_attack_side.pdf |
-| 11 | figures_v3 | fig11_gradient_alignment.pdf |
-| 12 | figures_v3 | fig12_estimates_forest.pdf |
-| 13 | figures_v3 | addendum_sigma_omega.pdf |
-| 14 | figures_v3 | addendum_sensitivity.pdf |
-| 15 | figures_v3 | fig13_protocol_settings.pdf |
-| 16 | figures_v3 | fig14_protocol_sets.pdf |
-| 17 | figures_v3 | fig15_spread_clean_gap.pdf |
-| 18 | figures_v3 | fig16_epsilon_sweep.pdf |
-| 19 | figures_v3 | fig17_feature_degradation.pdf |
+| 6 | figures_v3 | fig7_source_gap_split.pdf |
+| 7 | figures_v3 | fig8_similarity_matrix.pdf |
+| 8 | figures_v3 | fig9_cells_interaction.pdf |
+| 9 | figures_v3 | fig10_attack_side.pdf |
+| 10 | figures_v3 | fig11_gradient_alignment.pdf |
+| 11 | figures_v3 | fig12_estimates_forest.pdf |
+| 12 | figures_v3 | addendum_sigma_omega.pdf |
+| 13 | figures_v3 | fig14_protocol_sets.pdf |
+| 14 | figures_v3 | fig15_spread_clean_gap.pdf |
+| 15 | figures_v3 | fig16_epsilon_sweep.pdf |
+| 16 | figures_v3 | fig17_feature_degradation.pdf |
 
-The Turkish mirror (`paper/manuscript_tr`) uses the same 19 figure files with English labels and Turkish captions; Turkish-labelled figures follow in the second round (plan 12.6).
+The Turkish mirror (`paper/manuscript_tr`) uses the same 16 figure files with English labels and Turkish captions; Turkish-labelled figures follow in the second round (plan 12.6).
 
 ## 4. References
 
-- [x] No unresolved citations in the last compilation
+- [x] No unresolved citations in the last compilation (2026-12-25)
 - [x] Citation check of 2026-10-31 (`raporlar/atif_2026-10-31/rapor.md`); `sahin2026behavioral` (ATEEC 2026) cannot be verified externally until the proceedings appear
+- [ ] `aldahdooh2026adversarial`: only the abstract of the journal version could be read; the full text is to be read once before submission
 - [ ] Reviewer panel B12: the keys of Awad, Springer and Zhang to be confirmed in the next citation round
 - [ ] DOIs added where available (recommended)
 

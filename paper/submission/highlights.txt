@@ -14,9 +14,10 @@ conditional on the test images and the panel.
 
 2. Trained from scratch, the ViT is less similar to the panel than
    ResNet-18 (-0.364 [-0.415, -0.314]), but less accurate and more
-   vulnerable. Over all 224-pixel models the vulnerability-adjusted
-   difference is only -0.021: by the registered rule, the dissimilarity
-   is largely explained by robustness level.
+   vulnerable. In a common regression on vulnerability over all 224-pixel
+   models, the mean residuals of ViTs and ResNets differ by only -0.021:
+   by the registered rule, the dissimilarity is largely explained by
+   robustness level.
 
 3. Equivalence of the ViT's directional term is limited to target-correct
    rates on the log scale, a CNN panel and CIFAR-10 at eps = 8/255: it is
@@ -32,8 +33,10 @@ conditional on the test images and the panel.
 
 5. On the same models the conditioning protocol moves the transfer
    asymmetry from +4.36 to +19.37 points (mean per-pair spread
-   15.01 +/- 0.84), against run-to-run standard deviations of 0.23 to
-   1.27 points; in absolute terms the CNN leads under AutoAttack
+   15.01 +/- 0.84), with the same sign in all three seed pairs. The
+   run-to-run standard deviation of the asymmetry is 0.23 to 1.27 points,
+   depending on the protocol; with three runs, the ratio of the two is
+   not used as evidence. In absolute terms the CNN leads under AutoAttack
    (37.93 +/- 0.14% against 29.14 +/- 0.40%).
 
 ----------------------------------------------------------------------

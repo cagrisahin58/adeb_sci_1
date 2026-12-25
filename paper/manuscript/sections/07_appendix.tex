@@ -37,39 +37,28 @@ The CNN's margin over the ViT is widest at small perturbation budgets ($77.30$ a
 % KAYNAK: eski 03_methodology.tex (Gradient Analysis, Spatial Locality Metrics; tanimlar)
 % FOY:Gradyan yapisi:90,91,92,93,95,97,99,100,101,102 ; Tablo 8 ek sutunlari:254,262 ; M8.10:1321 (kosum basina 500 goruntu)
 % FOY:M8.10:1325,1326,1327,1328,1330 ; Tablo 9 ek sutunlari:279,280,281,282
-Input gradients of per-sample losses were measured on $500$ test images per run. Sparsity is scored with Hoyer sparsity, the Gini coefficient and the fraction of components below 1\% of the per-sample maximum, all scale-invariant~\cite{hurley2009comparing}, and spatial locality on the normalized channel-summed energy map (Table~\ref{tab:spatial}). CNN gradients are sparser on all three measures in every run (Table~\ref{tab:gradient}). Paired tests within runs reject the null (Holm $p \leq 2.2\times10^{-12}$), but at the run level, the unit an architectural claim needs, Holm correction leaves $p = 0.108$, so the ordering is reproducible without being significant. Adversarial training produces it: clean-trained, the ViT is the sparser model (Hoyer $0.380$ against $0.347$), and a CIFAR-native ViT is less sparse than the upsampled one. The ViT has the higher absolute alignment (run-level $p = 0.0009$), while signed alignment stays at or below $0.0014$ for both. No spatial descriptor differs at the run level (Holm $p$ from $0.40$ to $0.54$), and two of them change sign across runs, so the sparser CNN gradients are not more localized.
+Input gradients of per-sample losses were measured on $500$ test images per run. Sparsity is scored with Hoyer sparsity, the Gini coefficient~\cite{hurley2009comparing} and the fraction of components below 1\% of the per-sample maximum, and spatial locality on the normalized channel-summed energy map. CNN gradients are sparser on all three measures in every run (Table~\ref{tab:gradient}), but at the run level, the unit an architectural claim needs, Holm correction leaves $p = 0.108$. Adversarial training produces the ordering: clean-trained, the ViT is the sparser model (Hoyer $0.380$ against $0.347$). No spatial descriptor differs at the run level, so the sparser CNN gradients are not more localized.
 
 % FOY:Gradyan yapisi:90,91,92,93 ; Tablo 8 ek sutunlari:254,255,262,263,264,265 ; M8.10:1321 (n = 500)
-\begin{table}[!t]
-\centering
-\caption{Gradient characteristics ($n=500$ images per run; mean$\pm$SD over three runs). The native control is one CIFAR-native ViT checkpoint (4$\times$4 patches) that predates the fixed-split protocol.}
-\label{tab:gradient}
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{lccc}
-\toprule
-\textbf{Metric} & \textbf{ResNet-18 AT} & \textbf{ViT-Tiny AT} & \textbf{ViT (native)} \\
-\midrule
-Hoyer sparsity & 0.4928$\pm$0.0120 & 0.4561$\pm$0.0055 & 0.4046 \\
-Gini coefficient & 0.6498$\pm$0.0089 & 0.6099$\pm$0.0051 & 0.5712 \\
-Fraction $<$1\% of max & 0.3477$\pm$0.0210 & 0.2682$\pm$0.0090 & 0.1785 \\
-Alignment (absolute) & 0.0378$\pm$0.0009 & 0.0562$\pm$0.0004 & 0.0794 \\
-Alignment (signed) & 0.0010$\pm$0.0003 & 0.0004$\pm$0.0001 & -- \\
-\bottomrule
-\end{tabular}
-\end{table}
-
 % FOY:C5:125,131,132,133,134 ; Tablo 9 ek sutunlari:279,280,281,282 (fark SD, Holm p)
 \begin{table}[!t]
 \centering
-\caption{Spatial locality of input gradients ($n=500$ per run; mean$\pm$SD over three runs). $p$: one-sample $t$-test on the three per-run paired differences, Holm-corrected over the four measures.}
-\label{tab:spatial}
+\caption{Input-gradient sparsity, alignment and spatial locality ($n=500$ images per run; mean$\pm$SD over three runs). Native: one CIFAR-native ViT checkpoint (4$\times$4 patches) that predates the fixed-split protocol. $p$: one-sample $t$-test on the three per-run paired differences, Holm-corrected over the four spatial measures.}
+\label{tab:gradient}
 \scriptsize
-\setlength{\tabcolsep}{1.6pt}
+\setlength{\tabcolsep}{1.2pt}
 \begin{tabular}{lcccc}
 \toprule
-\textbf{Measure} & \textbf{ResNet-18} & \textbf{ViT-Tiny} & \textbf{Diff.\ (R$-$V)} & \textbf{$p$ (Holm)} \\
+\textbf{Measure} & \textbf{ResNet-18} & \textbf{ViT-Tiny} & \multicolumn{2}{c}{\textbf{ViT (native)}} \\
 \midrule
+Hoyer sparsity & 0.4928$\pm$0.0120 & 0.4561$\pm$0.0055 & \multicolumn{2}{c}{0.4046} \\
+Gini coefficient & 0.6498$\pm$0.0089 & 0.6099$\pm$0.0051 & \multicolumn{2}{c}{0.5712} \\
+Fraction $<$1\% of max & 0.3477$\pm$0.0210 & 0.2682$\pm$0.0090 & \multicolumn{2}{c}{0.1785} \\
+Alignment (absolute) & 0.0378$\pm$0.0009 & 0.0562$\pm$0.0004 & \multicolumn{2}{c}{0.0794} \\
+Alignment (signed) & 0.0010$\pm$0.0003 & 0.0004$\pm$0.0001 & \multicolumn{2}{c}{--} \\
+\midrule
+ & & & \textbf{Diff.\ (R$-$V)} & \textbf{$p$ (Holm)} \\
+\cmidrule(lr){4-5}
 Area for 50\% energy & 0.0378$\pm$0.0017 & 0.0397$\pm$0.0010 & $-$0.0019$\pm$0.0027 & 0.54 \\
 Area for 90\% energy & 0.2345$\pm$0.0078 & 0.2570$\pm$0.0067 & $-$0.0224$\pm$0.0133 & 0.40 \\
 Spatial entropy (nat) & 5.2014$\pm$0.0387 & 5.2524$\pm$0.0197 & $-$0.0509$\pm$0.0580 & 0.54 \\
@@ -81,7 +70,7 @@ Moran's $I$ & 0.4141$\pm$0.0132 & 0.3941$\pm$0.0024 & $+$0.0200$\pm$0.0156 & 0.4
 % KAYNAK: eski 03_methodology.tex (Token Aggregation, Attention Metrics, Feature Degradation Metrics)
 % FOY:C4:110,111,113,120,122,123 ; Tablo 10:288-323 ; Dikkat entropisi:348,350
 % FOY:Dikkat entropisi TOST:1113,1138,1139
-Feature drift is the clean-to-adversarial cosine at each residual block output under the model's own PGD-10 attack ($n = 1{,}000$ per run). In the ViT it is gradual and leaves feature norms within $0.45\%$; in the CNN it concentrates in the first block of the last stage, with a cosine of $0.8777$ against $0.9607$ one block earlier and $0.9108$ one block later, and a $-13.14\pm1.89\%$ norm change. The CLS token drifts about three times as far as the patch-token mean at their minima, which lie at blocks 11 and 9. The entropy of the head-averaged CLS attention does not change: the largest per-layer change is $0.0045$ nats against clean values of $4.61$ to $5.11$, and run-level TOST at $\pm0.05$ nats accepts equivalence in all $12$ layers (top panel of Figure~\ref{fig:feature_degradation}). Attention displacement grows from $0.028$ to $0.084$ with depth, so the attack redirects attention without broadening it. Last-block drift does not separate flipped from unflipped images (run-level $p = 0.20$ for the ViT, $0.080$ for the CNN).
+Feature drift is the clean-to-adversarial cosine at each residual block output under the model's own PGD-10 attack ($n = 1{,}000$ per run). In the ViT it is gradual and leaves feature norms within $0.45\%$; in the CNN it concentrates in the first block of the last stage, with a cosine of $0.8777$ and a $-13.14\pm1.89\%$ norm change. The entropy of the head-averaged CLS attention does not change: the largest per-layer change is $0.0045$ nats against clean values of $4.61$ to $5.11$, and run-level TOST at $\pm0.05$ nats accepts equivalence in all $12$ layers (Figure~\ref{fig:feature_degradation}). Attention displacement grows from $0.028$ to $0.084$ with depth, so the attack redirects attention without broadening it.
 
 % FOY:Dikkat entropisi TOST:1113 ; Dikkat entropisi:334-345,350
 \begin{figure}[!t]
@@ -91,24 +80,42 @@ Feature drift is the clean-to-adversarial cosine at each residual block output u
 \label{fig:feature_degradation}
 \end{figure}
 
-% FOY:C2:143,144,146 ; M8.4:1196 (ayri MI-FGSM kosusu, ViT->CNN 15.42)
-% KAYNAK: eps 8/255, 10 adim (tasarim sabiti)
-An earlier matched-budget comparison on the pair agrees with Section~\ref{subsec:attack_side}: token gradient regularization~\cite{zhang2023tgr} transferred worse than MI-FGSM~\cite{dong2018boosting} from the ViT ($12.70\pm0.41$ against $15.71\pm0.60\%$ target-correct), in a run separate from the MI-FGSM check of Section~\ref{subsec:transfer} ($15.42\pm0.52\%$).
+% FOY:M9.6:1620,1621,1622,1624,1625,1626,1627,1628,1629,1654,1655,1648
+\begin{table}[!t]
+\centering
+\caption{Attack-side test: source gap between the 32-pixel ResNet-18 and the scratch-trained ViT-Tiny under PGD-10 and under each source's best attack (log units, panel mean), with hierarchical-bootstrap intervals that repeat the selection in every copy; design pairs are descriptive.}
+\label{tab:attack_side}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lc}
+\toprule
+\textbf{Quantity} & \textbf{Value} \\
+\midrule
+$\Gk{PGD}$ [90\% CI] & 0.3893 [0.370, 0.409] \\
+$\Gk{best}$ & 0.3738 \\
+Retained fraction $\Gk{best}/\Gk{PGD}$ & 0.960 \\
+\quad 90\% CI; 95\% CI & [0.941, 0.976]; [0.937, 0.981] \\
+Decision (threshold 0.5); full-sample ratio & support; 0.960 \\
+\midrule
+\cellname{R224-scr} / \cellname{V-scr}: $\Gk{PGD}$, $\Gk{best}$, ratio & 0.399, 0.383, 0.959 \\
+\cellname{R224-IN} / \cellname{V-IN}: $\Gk{PGD}$ & 0.072 (no ratio, $\Gk{PGD} \leq 0.10$) \\
+\bottomrule
+\multicolumn{2}{l}{\scriptsize Bootstrap copies: 2000, all valid. TGR selected for 0 of 5 ViT sources.}
+\end{tabular}
+\end{table}
 
 \section{Checkpoint Selection and Sources of Variance}
 \label{app:selection}
 \label{subsec:selection}
 
 % FOY:M8.7:1269,1273,1274,1286,1287,1293
-Varying only how the final checkpoint is chosen from a fixed trajectory (validation split, patience and curve smoothing; eighteen combinations) moves PGD-10 accuracy by $2.62$ to $2.85$ points per seed for the ResNet and $1.58$ to $2.09$ for the ViT. This dispersion is quoted in points and deliberately not as a ratio to seed-level dispersion, because that ratio runs from $0.67$ to $3.38$ (ResNet) and $0.63$ to $7.38$ (ViT) depending on the reference cell. Selection paths can be unstable while outcomes are not: on CIFAR-100 the selected epoch varies by $25$ epochs across ResNet seeds, yet the test PGD-10 standard deviation is $0.32$ points.
+Varying only how the final checkpoint is chosen from a fixed trajectory (validation split, patience and curve smoothing; eighteen combinations) moves PGD-10 accuracy by $2.62$ to $2.85$ points per seed for the ResNet and $1.58$ to $2.09$ for the ViT. This dispersion is quoted in points and deliberately not as a ratio to seed-level dispersion, which would depend on the reference cell ($0.67$ to $3.38$ for the ResNet, $0.63$ to $7.38$ for the ViT). Selection paths can be unstable while outcomes are not: on CIFAR-100 the selected epoch varies by $25$ epochs across ResNet seeds, yet the test PGD-10 standard deviation is $0.32$ points.
 
 % FOY:Secim kuralinin asimetriye etkisi:799,808,813,814,815,816,817,818,825 ; M8.14:1390,1392
-At their last checkpoints, twenty epochs after the selected ones, the three training pairs have a clean gap of $10.55\pm0.59$ instead of $12.26\pm0.90$ points and a four-protocol spread of $12.84\pm0.34$ points, with the CNN$\rightarrow$ViT sign kept under every protocol and the identity premise intact ($p \geq 0.9915$). The two-by-two contrasts at the last checkpoint are in Table~\ref{tab:addendum_sensitivity}.
+At their last checkpoints, twenty epochs after the selected ones, the three training pairs have a four-protocol spread of $12.84\pm0.34$ points, with the CNN$\rightarrow$ViT sign kept under every protocol and the identity premise intact ($p \geq 0.9915$).
 
-% FOY:TabloI:16,17 ; TabloIII:159,160,161,162,163 ; M8.8:1295-1309
-% FOY:M10.7:2049,2050 (saldiri tohumu SD'si; ilk C1 cifti 1001/2001, ilk 1000 goruntu, 3 saldiri tohumu,
-% artefakt alani np.std ddof 0: CNN 0.05, ViT 0.00 puan). 2026-10-31: TODO(foy) kapandi.
-The comparisons face four sources of variance. Over three attack seeds on the first $1{,}000$ test images of one seed pair, robust accuracy has a standard deviation of $0.05$ points for the CNN and $0.00$ for the ViT. Training runs move accuracy by a standard deviation of at most $0.55$ points and the transfer asymmetry by $0.23$ to $1.27$ points, depending on the protocol. Within a fixed seed pair the protocol moves the asymmetry by $15.01\pm0.84$ points, and the selection rule moves the spread by about two (Section~\ref{subsec:transfer}). The ratio of protocol to run dispersion is not used as evidence, since with two degrees of freedom its $\chi^2$ interval is very wide.
+% FOY:TabloI:16,17 ; TabloIII:159,160,161,162,163 ; M8.8:1295-1309 ; M10.7:2049,2050 (saldiri tohumu SD'si; CNN 0.05, ViT 0.00 puan) ; Secim kurali B:817
+The comparisons face four sources of variance. Over three attack seeds on the first $1{,}000$ test images of one seed pair, robust accuracy has a standard deviation of at most $0.05$ points. Training runs move accuracy by a standard deviation of at most $0.55$ points and the transfer asymmetry by $0.23$ to $1.27$ points, depending on the protocol. Within a fixed seed pair the protocol moves the asymmetry by $15.01\pm0.84$ points, and the selection rule moves the four-protocol spread by $-2.16\pm0.93$ points without changing the direction. With two degrees of freedom the ratio of protocol to run dispersion is not used as evidence.
 
 \section{Registered Predictions for CIFAR-100 and the $L_2$ Budget}
 \label{app:registrations}
@@ -119,18 +126,47 @@ Three directional predictions and three endpoint bands were registered before an
 
 % FOY:Turetilmis:229 (43.17 +- 1.10) ; M8.5:1235,1236,1245,1246,1247 ; M8.7:1280
 % KAYNAK: results/q1_research/E1_PILOT_KAPISI.md (on kayitli ViT temiz bandi 33-40)
-The clean-accuracy band for the ViT ($33$ to $40\%$) was missed at $43.17\pm1.10\%$, because the ViT kept $0.885$ of its clean pre-training accuracy under adversarial training against $0.802$ for the ResNet. Both adversarial endpoints fell inside their bands, by $0.22$ points (AutoAttack) and $0.48$ points (PGD-10), margins below the $0.18$ to $1.83$ points by which checkpoint selection moves PGD-10 accuracy on this dataset (Appendix~\ref{subsec:selection}).
+The clean-accuracy band for the ViT ($33$ to $40\%$) was missed at $43.17\pm1.10\%$, because the ViT kept $0.885$ of its clean pre-training accuracy under adversarial training against $0.802$ for the ResNet. Both adversarial endpoints fell inside their bands, by $0.22$ points (AutoAttack) and $0.48$ points (PGD-10), margins within the $0.18$ to $1.83$ points by which checkpoint selection moves PGD-10 accuracy on this dataset (Appendix~\ref{subsec:selection}), so neither endpoint is a sharp test.
 
 % FOY:TabloIII:159-164 (L2 sutunu) ; M8.2:1172,1173 ; M8.11:1337-1341 (McNemar, en buyuk p 2.729e-58)
 % KAYNAK: L2 eps = 0.5 (tasarim sabiti)
-Under an $L_2$ budget of $\eps = 0.5$ on the same CIFAR-10 checkpoints, the protocol spread fell to $10.92\pm0.82$ points with the sign positive in all twelve measurements, so two of three registered predictions hold. The third cannot fail once Equation~\eqref{eq:raw_identity} holds: the fitted slope of $+0.914$ estimates $1 - r_{\text{cond}}$, and we report the slope rather than a correlation, because the eighteen directions take only seven distinct target-error values, and six of the directions share the fixed WideResNet target. The CNN keeps its absolute advantage (McNemar $p \leq 2.729\times10^{-58}$ per seed pair).
+Under an $L_2$ budget of $\eps = 0.5$ on the same CIFAR-10 checkpoints, the protocol spread fell to $10.92\pm0.82$ points with the sign positive in all twelve measurements, so two of three registered predictions hold. The third is nearly guaranteed by Equation~\eqref{eq:raw_identity} when $r_{\text{cond}}$ varies little across targets: the fitted slope of $+0.914$ estimates $1 - r_{\text{cond}}$, and we report the slope rather than a correlation, because the eighteen directions take only seven distinct target-error values. The CNN keeps its absolute advantage (McNemar $p \leq 2.729\times10^{-58}$ per seed pair).
 
 \section{Exploratory Re-Analyses of the CIFAR-10 Families}
 \label{app:exploratory}
 
 % Kaynak notu (FOY grubu degil): foy M12.1 satir 2218-2220 ve M12.3 satir 2302-2320 (etiket, tanim, mimari
 % dogrulama); sapma kaydi results/q1_research/ONKAYIT_SAPMALAR.md satir 89 ve sonrasi. 2026-10-31 son gecis.
-Both analyses were specified after the results and an internal review had been seen, reuse the frozen functions unchanged and enter no decision family. Table~\ref{tab:simple_effects} splits the two-by-two contrasts into simple effects. Table~\ref{tab:reduced_panel} drops the four panel members with the eight-block ResNet-18 layout; the three left are fewer than the registered minimum of five, so the frozen script was run with its optional three-member flag.
+The re-analyses of Tables~\ref{tab:simple_effects} and~\ref{tab:reduced_panel} were specified after the results and an internal review had been seen, reuse the frozen functions unchanged and enter no decision family. The first splits the two-by-two contrasts into simple effects. The second drops the four panel members with the eight-block ResNet-18 layout; the three left are fewer than the registered minimum of five, so the frozen script was run with its optional three-member flag.
+
+% FOY:RobustBench havuzu:937,938,939,940,941,942,943,944 (temiz, p min)
+% FOY:M9.9:1745,1746,1747,1748,1749,1750,1751 (sigma, rho; masa 4 CNN ve B4 7 uyeli panel)
+% FOY:M9.9:1753 (Standard WRN satirinda sigma ve rho yok)
+% FOY:RobustBench havuzu:946 (56 yon, p ve artik)
+\begin{table}[!t]
+\centering
+\caption{The eight-model CIFAR-10 pool (PGD-10, $\eps = 8/255$, full test set). $p_{\min}$ is the smallest premise $p$ of Equation~\eqref{eq:general_identity} over directions into each target. $\sigma$ and $\rho$ are split-half log estimates against the four robust CNNs of the pool (desk analysis, seen before registration) and against the seven-member registered panel.}
+\label{tab:external_pool}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lcccccc}
+\toprule
+& & & \multicolumn{2}{c}{\textbf{4-CNN panel}} & \multicolumn{2}{c}{\textbf{7-member panel}} \\
+\cmidrule(lr){4-5} \cmidrule(lr){6-7}
+\textbf{Model} & \textbf{Clean} & \textbf{$p_{\min}$} & \textbf{$\sigma$} & \textbf{$\rho$} & \textbf{$\sigma$} & \textbf{$\rho$} \\
+\midrule
+ResNet-18 AT (ours) & 85.37 & 0.9911 & $-$0.694 & $-$0.018 & $-$0.648 & $-$0.022 \\
+ViT-Tiny AT (ours) & 74.10 & 0.9919 & $-$1.086 & $+$0.043 & $-$1.015 & $+$0.025 \\
+Standard WRN-28-10 & 94.78 & 0.9330 & -- & -- & -- & -- \\
+Wong2020 PRN-18 & 83.34 & 0.9892 & $-$0.656 & $-$0.033 & $-$0.576 & $-$0.033 \\
+Engstrom2019 RN-50 & 87.03 & 0.9846 & $-$0.566 & $-$0.058 & $-$0.508 & $-$0.055 \\
+Carmon2019 WRN-28-10 & 89.69 & 0.9884 & $-$0.519 & $+$0.008 & $-$0.472 & $-$0.009 \\
+Gowal2020 WRN-28-10 & 89.48 & 0.9895 & $-$0.521 & $+$0.083 & $-$0.467 & $+$0.065 \\
+Debenedetti2022 XCiT-S12 & 90.06 & 0.9940 & $-$0.609 & $-$0.096 & $-$0.561 & $-$0.095 \\
+\bottomrule
+\multicolumn{7}{p{0.95\columnwidth}}{\scriptsize Over all $56$ directions $p$ lies in $[0.9330, 1.0000]$ and the $p=1$ residual is at most $0.35$ points.}
+\end{tabular}
+\end{table}
 
 % FOY:M12.1:2228-2239,2245-2256 (A2: birlesik varyansli t %90, Welch %90, logit; kesifsel, on kayit disi)
 \begin{table}[!t]
@@ -165,7 +201,7 @@ Arch.\ main effect (H3) & $+$0.003 & [$-$0.020, $+$0.026] & [$-$0.034, $+$0.041]
 % FOY:M12.3:2335-2340,2344,2345,2351-2356,2362-2368 (A10: 3 ve 7 uyeli panel; kesifsel, on kayit disi)
 \begin{table}[!t]
 \centering
-\caption{CIFAR-10 families with the registered panel and, exploratorily, without its ResNet-18 variants (Engstrom2019 RN-50, Carmon2019 and Gowal2020 WRN-28-10), under the frozen rules; intervals as in Tables~\ref{tab:panel_tests} and~\ref{tab:fb4}. The H2 logit estimate stays positive ($+0.390$).}
+\caption{CIFAR-10 families with the registered panel and, exploratorily, without its ResNet-18 variants (Engstrom2019 RN-50, Carmon2019 and Gowal2020 WRN-28-10), under the frozen rules; intervals as in Tables~\ref{tab:panel_tests} and~\ref{tab:fb4}. The H2 logit estimate stays positive ($+0.390$), and both panels give region O1.}
 \label{tab:reduced_panel}
 \scriptsize
 \setlength{\tabcolsep}{1.6pt}
@@ -181,7 +217,6 @@ H3 & $+$0.003 & [$-$0.020, $+$0.026] & $+$0.004 & [$-$0.021, $+$0.029] & equiv. 
 K-a & 0.936 & [0.925, 0.948] & 0.921 & [0.905, 0.936] & support \\
 K-b & $+$0.012 & [$-$0.007, $+$0.031] & $+$0.018 & [$-$0.008, $+$0.044] & equiv. \\
 K-c & $+$0.566 & [$+$0.537, $+$0.604] & $+$0.673 & [$+$0.641, $+$0.714] & support \\
-Region & O1 & & O1 & & \\
 \bottomrule
 \end{tabular}
 \end{table}

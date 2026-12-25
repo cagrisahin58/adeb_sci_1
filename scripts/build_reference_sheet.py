@@ -4928,6 +4928,10 @@ L.append("07.11.2026 curutme konseyinin ic gecerlilik merceginin, 20 modelli MEV
          "ALINMAMISTIR (post-hoc guc hesabi metne girmez).\n")
 
 
+# 25.12.2026 (hakem bulgusu M1): tutarli her-ikisi-dogru protokolunde panel uyesinin w'si ese gore degisir; simetrik/G payi gecersizdir.
+_M15_PAY_NOT = " (bu protokolde iki terimli pay tanimi gecersizdir, bkz. M17)"
+
+
 def _m15_1():
     a_ = "her_ikisi_tutarli.json"
     L.append("Tanim (dosyanin kendi alani): " + str(_m15x(a_, "tanim")) + "\n")
@@ -4936,10 +4940,10 @@ def _m15_1():
                  _m15r(a_, "H2 (I^sigma), CIFAR-10, tutarli her-ikisi-dogru", "cifar10.B4.H2"),
                  _m15r(a_, "H3 (A^rho_scr), CIFAR-10, tutarli her-ikisi-dogru", "cifar10.B4.H3"),
                  _m15r(a_, "rho(V-scr) = K-b, CIFAR-100, tutarli her-ikisi-dogru", "cifar100.K-b")])
-    _m15s(a_, [("simetrik pay q, CIFAR-10, ortalama", "cifar10.q_ort"), ("simetrik pay q, CIFAR-10, tohumlar", "cifar10.q"),
+    _m15s(a_, [("simetrik pay q, CIFAR-10, ortalama" + _M15_PAY_NOT, "cifar10.q_ort"), ("simetrik pay q, CIFAR-10, tohumlar" + _M15_PAY_NOT, "cifar10.q"),
                ("kaynak acigi G, CIFAR-10, tohumlar", "cifar10.G"), ("K-b TOST p (+-0,10), CIFAR-10", "cifar10.K-b.tost_p"),
-               ("H3 TOST p (+-0,10), CIFAR-10", "cifar10.B4.H3.tost_p"), ("simetrik pay q, CIFAR-100, ortalama", "cifar100.q_ort"),
-               ("simetrik pay q, CIFAR-100, tohumlar", "cifar100.q"), ("K-b TOST p (+-0,10), CIFAR-100", "cifar100.K-b.tost_p")], plus=False)
+               ("H3 TOST p (+-0,10), CIFAR-10", "cifar10.B4.H3.tost_p"), ("simetrik pay q, CIFAR-100, ortalama" + _M15_PAY_NOT, "cifar100.q_ort"),
+               ("simetrik pay q, CIFAR-100, tohumlar" + _M15_PAY_NOT, "cifar100.q"), ("K-b TOST p (+-0,10), CIFAR-100", "cifar100.K-b.tost_p")], plus=False)
     b_, e_ = "ayrisim.json", "e_her_ikisi_dogru."
     L.append("On kayit tanimli (yari tutarli) her-ikisi-dogru surumu (`src/analysis/protokoller.py`: T ortak maskede, kosegendeki w hedef-dogru):\n")
     T(_M15_BAS, [_m15r(b_, "rho(V-scr) = K-b, CIFAR-10, on kayit tanimli her-ikisi-dogru", e_ + "cifar10.K-b"),
@@ -5150,6 +5154,65 @@ _m14("M16.3 Manipulasyon denetimi (KALDI ise cekismeli asama baslamaz)",
      f"`{_M16_K}ofis_B/B_esik.json`, `V_scrp_ofis_s2401_manip.json`, `V_scrp_ofis_s2402_manip.json`", _m16_3)
 
 # <<< M16 SONU (B blogunun ikinci makinedeki bagimsiz tekrari)
+
+
+# ===========================================================================
+# --- 7j. M17: Kaynak aciginin uc terimli ayrisimi (2026-12-25) --------------------------
+# KESIFSEL, on kayitli degil. Dayanak raporlar/hakem_2026-12-25/01_hakem_ve_kisaltma_plani.md M1; betik
+# experiments/q1_kesif_uc_terimli_ayrisim.py. Butun sayilar results/q1/curutme_2026-11-07/uc_terimli_ayrisim.json
+# dosyasindan okunur; elle sayi yazilmaz. Bolum M16'dan sonra, 'Sabit dizgeler'den once gelir; onceki satirlar kaymaz.
+# ===========================================================================
+_M17_J = "uc_terimli_ayrisim.json"
+_M17_VERI = (("CIFAR-10", "cifar10"), ("CIFAR-100", "cifar100"))
+_M17_PROT = (("hedef-dogru", "hedef_dogru"), ("tutarli her-ikisi-dogru", "her_ikisi_dogru"), ("on kayit tanimli her-ikisi-dogru", "kayit_tanimli"))
+_M17_TERIM = ("G", "simetrik", "yonlu", "panel_kaymasi", "simetrik_bolu_simetrik_arti_yonlu")
+
+sec("M17: Kaynak aciginin uc terimli ayrisimi (2026-12-25)",
+    f"{_M15_K}{_M17_J}; experiments/q1_kesif_uc_terimli_ayrisim.py; raporlar/hakem_2026-12-25/01_hakem_ve_kisaltma_plani.md M1")
+L.append("KESIFSELDIR: on kayitta yoktur, hicbir hukme girmez ve Holm ailesine dahil degildir. Kaynak acigi G uc terime ayrilir: G = simetrik + yonlu + "
+         "panel kaymasi; simetrik = sigma_R - sigma_V, yonlu = -(rho_R - rho_V)/2, panel kaymasi = panel uyesinin log w'sinin ResNet ile ortak maske "
+         "eksi ViT ile ortak maske farki (panel ortalamasi). Hedef-dogru protokolde ve T'nin ortak, w'nin hedef-dogru maskede oldugu on kayit tanimli "
+         "surumde panel kaymasi sifirdir ve simetrik/G payi gecerlidir. T ve w ortak maskede hesaplaninca panel kaymasi sadelesmez; M15.1'deki "
+         "simetrik/G paylari bu yuzden gecersizdir ve metne girmez, pay simetrik/(simetrik + yonlu) olarak okunur. Log olcek, bolunmus yari, uc tohum cifti.\n")
+
+
+def _m17_1():
+    s_ = []
+    for ve, vy in _M17_VERI:
+        for pe, py in _M17_PROT:
+            s_.append([ve, pe] + [_m9s(_m15x(_M17_J, f"{vy}.{py}.{k_}.ortalama"), 3) for k_ in _M17_TERIM] + [f"`{vy}.{py}`"])
+    T(["Veri", "Protokol", "G", "simetrik", "yonlu", "panel kaymasi", "simetrik/(simetrik + yonlu)", "Anahtar yolu"], s_)
+
+
+_m14("M17.1 Uc terim ve pay, uc tohum ciftinin ortalamasi (KESIFSEL)",
+     f"`{_M15_K}{_M17_J}` <veri>.<protokol>.<terim>.ortalama; KESIFSEL_ON_KAYITLI_DEGIL alani tasir", _m17_1)
+
+
+def _m17_2():
+    s_ = []
+    for ve, vy in _M17_VERI:
+        for k_ in _M17_TERIM:
+            y_ = f"{vy}.her_ikisi_dogru.{k_}.tohumlar"
+            s_.append([ve, "simetrik/(simetrik + yonlu)" if "_bolu_" in k_ else k_.replace("_", " "),
+                       "; ".join(_m9s(u_, 3) for u_ in _m15x(_M17_J, y_)), f"`{y_}`"])
+    T(["Veri", "Terim", "Tohum ciftleri 1; 2; 3", "Anahtar yolu"], s_)
+
+
+_m14("M17.2 Tutarli her-ikisi-dogru protokol, tohum ciftleri (KESIFSEL)", f"`{_M15_K}{_M17_J}` <veri>.her_ikisi_dogru.<terim>.tohumlar", _m17_2)
+
+
+def _m17_3():
+    s_ = []
+    for ve, vy in _M17_VERI:
+        a_ = f"{vy}.artis_her_ikisi_dogru_eksi_hedef_dogru"
+        s_.append([ve] + [_m9s(_m15x(_M17_J, f"{a_}.{k_}"), 3) for k_ in ("G", "simetrik", "yonlu", "panel_kaymasi")] + [f"`{a_}`"])
+    T(["Veri", "G artisi", "simetrik", "yonlu", "panel kaymasi", "Anahtar yolu"], s_)
+
+
+_m14("M17.3 Hedef-dogrudan tutarli her-ikisi-dogruya geciste artisin dokumu (KESIFSEL)",
+     f"`{_M15_K}{_M17_J}` <veri>.artis_her_ikisi_dogru_eksi_hedef_dogru", _m17_3)
+
+# <<< M17 SONU (uc terimli ayrisim)
 
 
 # --- 8. Sabit dizgeler -----------------------------------------------------------
